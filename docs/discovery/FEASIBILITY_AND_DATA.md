@@ -1,6 +1,6 @@
 # TrafficTwin AI — Feasibility and Data (Stage 01)
 
-**Version:** 1.1 (revised after independent review) · **Date:** 2026-12-09 · **Status:** Evidence log and plan, awaiting review by M01–M05
+**Version:** 1.1 (revised after independent review) · **Date:** 2026-12-09 · **Status:** Evidence log and plan, awaiting review by all five members
 **Verified** = observed directly (commands and outputs below, or re-checked in [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) §2). **Unverified** items are flagged. No dataset licence is assumed beyond the text quoted.
 
 ---
@@ -9,10 +9,10 @@
 
 | Machine | Spec | Notes |
 |---|---|---|
-| M01 (verified) | i7-12650H 10C/16T · 15.7 GB RAM · RTX 4050 Laptop 6 GB · Win 11 · Python 3.11.9 · Node 24.13.1 · Docker 29.9.2 · ffmpeg 8.0.1 | **Only 11.2 GB free on C:**; keep data, environments and Docker images on D: |
-| M02–M05 (reported, unverified) | 3 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
+| Gayashan (verified) | i7-12650H 10C/16T · 15.7 GB RAM · RTX 4050 Laptop 6 GB · Win 11 · Python 3.11.9 · Node 24.13.1 · Docker 29.9.2 · ffmpeg 8.0.1 | **Only 11.2 GB free on C:**; keep data, environments and Docker images on D: |
+| Lasal, Yasith, Hesara, Pasindu (reported, unverified) | 3 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
 
-**Team total:** five machines, four Windows (including M01) and one macOS.
+**Team total:** five machines, four Windows (including Gayashan) and one macOS.
 
 **macOS (verified, review E4):** `eclipse-sumo` 1.29.0 wheels exist for win_amd64, manylinux x86_64/aarch64 and **macOS 15 arm64 only**. An Intel Mac, or macOS older than 15, cannot `pip install` SUMO: it needs Homebrew or Docker on Linux. F-07 records the Mac's chip and OS version and names the supported path.
 
@@ -32,7 +32,7 @@
 
 ## 3. Spike S1: six-node SUMO pilot (verified)
 
-`spikes/sumo_six_node/pilot.py`, SUMO 1.29.0, M01 laptop. Provisional network: 500 m main edges at 50 km/h; detour A→C 300 m, C→D 500 m, D→B 300 m at 30 km/h; 1 lane; priority junctions. Poisson departures over 900 s; run end 1,800 s; step 1 s; teleport 300 s. Closure = edge `AB` removed. Raw CSV: `spikes/sumo_six_node/results/pilot_2026-12-09_sumo1.29.0.csv`.
+`spikes/sumo_six_node/pilot.py`, SUMO 1.29.0, Gayashan's laptop. Provisional network: 500 m main edges at 50 km/h; detour A→C 300 m, C→D 500 m, D→B 300 m at 30 km/h; 1 lane; priority junctions. Poisson departures over 900 s; run end 1,800 s; step 1 s; teleport 300 s. Closure = edge `AB` removed. Raw CSV: `spikes/sumo_six_node/results/pilot_2026-12-09_sumo1.29.0.csv`.
 
 | Demand (veh/h) | Closure | Mean speed km/h (seeds 1, 2) | Mean time loss s | Completion | Via detour |
 |---|---|---|---|---|---|
@@ -47,7 +47,7 @@
 1. **Feasible and fast:** 12/12 runs OK, 0 teleports, **0.18–0.64 s per run** across two sessions. Metrics are identical across re-runs on the same machine and SUMO version (E1).
 2. **Closure enforced:** 0% detour use when open, 100% when closed.
 3. **Signal:** the closure effect is strong; the normal-state demand effect is modest but monotonic.
-4. **Completion = 1.0 in every run**, so it carries no information yet. M02 revises the network (bottleneck, run limit or demand range) and re-pilots before freeze.
+4. **Completion = 1.0 in every run**, so it carries no information yet. Lasal revises the network (bottleneck, run limit or demand range) and re-pilots before freeze.
 5. **Entry wait is missing from time loss** (H1). At 1400 veh/h, seed 1, mean `departDelay` is 42.2 s (max 106.6 s) under closure and 1.8 s when open. Delay and journey targets are therefore redefined:
 
    | Metric (per vehicle) | Definition |
@@ -61,7 +61,7 @@
    Scenario values are means over arrived vehicles. Unfinished trips are written with `--tripinfo-output.write-unfinished` and reported separately, never dropped. Final definitions go into `docs/research/ML_PROTOCOL.md`.
 6. **Seed variance in loaded vehicles** (196 vs 229 at 800 veh/h): requested ≠ realised demand.
 7. **Baselines are strong on v1:** a constant per closure state gives 2.64 km/h speed MAE in-sample on the pilot (re-computed 2026-12-09). Hence baseline-relative goals and benchmark v2 (H2).
-8. For the OSM corridor, close edges in a way that keeps edge IDs stable (lane permissions or a rerouter); M02 to verify.
+8. For the OSM corridor, close edges in a way that keeps edge IDs stable (lane permissions or a rerouter); Lasal to verify.
 
 ## 4. Spike S2: PeMS feed archiving (verified, upgraded 2026-12-09)
 
@@ -76,7 +76,7 @@
 
 **Tests run (2026-12-09):** a live run accepted 7/7 files and a rerun accepted 0 (no duplicates). The report showed 100% of slots in the collected range. Six validation cases (good, truncated, length mismatch, wrong header, ragged row, duplicate ID) were accepted or rejected as expected.
 
-**Bridge collection is running** on M01's laptop since **2026-12-09 10:44 UTC (02:44 PT)**, ID `m01-laptop-bridge`, writing outside the repository to `D:\TrafficTwin-data\pems_archive`. It stops if the laptop sleeps or the Claude Code session ends, so it is a bridge only; F-01 moves collection to the VM.
+**Bridge collection is running** on Gayashan's laptop since **2026-12-09 10:44 UTC (02:44 PT)**, ID `m01-laptop-bridge`, writing outside the repository to `D:\TrafficTwin-data\pems_archive`. It stops if the laptop sleeps or the Claude Code session ends, so it is a bridge only; F-01 moves collection to the VM.
 
 **Health check (2026-12-09 11:50 UTC):** process running; 20 files for 9 Dec PT covering 02:00–03:35 PT (the first fetch picked up the ~35 min still listed); 20/20 slots present in that range, 0 rejected; every file 3,905 rows × 11 fields; 35 GB free on D:.
 
@@ -105,7 +105,7 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 - **Days 8–9:** build and test the calibration pipeline on early fit days or a synthetic reference. **Day 10:** run it on the real hold-out; record results before the Day 11 freeze.
 - **Fitted vs evaluated:** fit demand/route parameters to counts on fit days; evaluate counts and speeds on held-out days and detectors. Never report count error on the counts used to build demand.
 - **GEH** is computed on hourly flows (5-minute counts aggregated first).
-- **Proposed completeness threshold (needs approval by M02 + M03):** a day counts only if at least 95% of its 288 files are present. A selected station counts only if at least 90% of its intervals have non-empty values in the **verified** flow and speed columns. Days and stations below threshold are excluded and reported, never imputed.
+- **Proposed completeness threshold (needs approval by Lasal + Yasith):** a day counts only if at least 95% of its 288 files are present. A selected station counts only if at least 90% of its intervals have non-empty values in the **verified** flow and speed columns. Days and stations below threshold are excluded and reported, never imputed.
 - **No calibration claim** unless the mapping is verified (F-02) and the threshold is met. Otherwise apply the D2 fallback order: LargeST, then a labelled synthetic recovery demo with an unmet real-data gate.
 
 ## 6. Risks and fallbacks
@@ -123,8 +123,8 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 | CCTV filming permission, or class bias (three-wheelers) | M / M | Filming check first; total per direction as the primary metric |
 | Mac cannot pip-install SUMO | M / M | Name the supported path (Homebrew or Docker) |
 | Academic policy or public-repo conflict | M / H | Lecturer message Day 1; private repo until answered if needed |
-| M01 C: drive nearly full (11 GB free) | M / M | Data and environments on D:; raw data outside Git |
-| Individual ML experiments exceed available hours | M / H | Day-1 availability survey; per-member fallbacks (`APPROVAL_RECORD.md` §5); shared evaluation code (M03) |
+| Gayashan C: drive nearly full (11 GB free) | M / M | Data and environments on D:; raw data outside Git |
+| Individual ML experiments exceed available hours | M / H | Day-1 availability survey; per-member fallbacks (`APPROVAL_RECORD.md` §5); shared evaluation code (Yasith) |
 | Short feed history for flow forecasting (RQ5) | H / M | Frame as short-history evidence; LargeST alternative; agreed fallback experiment |
 | Annotation time for detector fine-tuning | M / M | Small frame sample; Day-7 go/no-go; fallback surrogate experiment |
 | 14-day plan slips | M / H | Planning package; Day-7 gates; cut order (`PROJECT_CONTEXT.md` §12.2); hard stop 15 Jan |
@@ -133,16 +133,16 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 
 | ID | Owner | Task | Done when |
 |---|---|---|---|
-| F-01 | M04 | Move collection to a free VM (cron every 5 min, District 4, `--id vm-primary`); run a backup instance on a second machine; daily `--report` | 24 h of VM files with a completeness report; backup running; gap log |
-| F-02 | M04 | Verify the feed column mapping from official documentation or `vds_config.xml`; parse the header as Pacific local time; define station-quality filters. | Mapping table with its source |
-| F-03 | M02 | Re-pilot with entry-wait metrics and a network revision so completion varies; OSM import spike for SR-87 and a US-101 segment; state what calibration fits and what it evaluates | Re-pilot CSV; both networks build; detour for ≥1 closure each; fit/evaluate statement; fallback area named |
-| F-04 | M03 | Pick ≥5 corridor sensors; persistence and seasonal baselines on the **validation slice only**; literature pass for forecasting | Validation baseline table; citations |
-| F-05 | M01 | Filming check (Q3); RF-DETR-N + ByteTrack + line-zone spike on an openly licensed clip or the team's clip; choose an open-source annotation tool (check its licence) and check that RF-DETR fine-tuning fits the 6 GB GPU | Counts and FPS on GPU and CPU, clip licence recorded; fine-tuning feasibility noted |
-| F-06 | M05 | Download Porto outside the repo, record its licence, extract a bounded subset and 3–5 hand-checked fixture trajectories; first EDA; wireframes for the primary journey, workspaces and provenance labels | Subset row count and checksum; fixtures; wireframes reviewed by M04 for API needs |
-| F-07 | All | Report OS, chip, RAM, GPU, free disk, Docker and available hours per day; confirm AI-tool access (Claude Code for M01, Codex for M02–M05); install SUMO and run the pilot | 5/5 reports; supported macOS path named |
-| F-08 | M01 | Paste the final idea text (manual); send the lecturer one message: rubric, AI policy and disclosure, public repo before grading | Sheet updated; message sent |
+| F-01 | Hesara | Move collection to a free VM (cron every 5 min, District 4, `--id vm-primary`); run a backup instance on a second machine; daily `--report` | 24 h of VM files with a completeness report; backup running; gap log |
+| F-02 | Hesara | Verify the feed column mapping from official documentation or `vds_config.xml`; parse the header as Pacific local time; define station-quality filters. | Mapping table with its source |
+| F-03 | Lasal | Re-pilot with entry-wait metrics and a network revision so completion varies; OSM import spike for SR-87 and a US-101 segment; state what calibration fits and what it evaluates | Re-pilot CSV; both networks build; detour for ≥1 closure each; fit/evaluate statement; fallback area named |
+| F-04 | Yasith | Pick ≥5 corridor sensors; persistence and seasonal baselines on the **validation slice only**; literature pass for forecasting | Validation baseline table; citations |
+| F-05 | Gayashan | Filming check (Q3); RF-DETR-N + ByteTrack + line-zone spike on an openly licensed clip or the team's clip; choose an open-source annotation tool (check its licence) and check that RF-DETR fine-tuning fits the 6 GB GPU | Counts and FPS on GPU and CPU, clip licence recorded; fine-tuning feasibility noted |
+| F-06 | Pasindu | Download Porto outside the repo, record its licence, extract a bounded subset and 3–5 hand-checked fixture trajectories; first EDA; wireframes for the primary journey, workspaces and provenance labels | Subset row count and checksum; fixtures; wireframes reviewed by Hesara for API needs |
+| F-07 | All | Report OS, chip, RAM, GPU, free disk, Docker and available hours per day; confirm AI-tool access (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); install SUMO and run the pilot | 5/5 reports; supported macOS path named |
+| F-08 | Gayashan | Paste the final idea text (manual); send the lecturer one message: rubric, AI policy and disclosure, public repo before grading | Sheet updated; message sent |
 
-Literature: each member covers their own method (M01 CV, M02 simulation and surrogates, M03 forecasting, M04 flow forecasting and calibration, M05 GPS travel time).
+Literature: each member covers their own method (Gayashan CV, Lasal simulation and surrogates, Yasith forecasting, Hesara flow forecasting and calibration, Pasindu GPS travel time).
 
 ### Reproduce the spikes
 

@@ -1,10 +1,10 @@
 # TrafficTwin AI — Independent Review of Stage 01 (Product Discovery)
 
-**Date:** 2026-12-09 · **Reviewer:** Claude Code (fresh session, no prior context), at M01's request
+**Date:** 2026-12-09 · **Reviewer:** Claude Code (fresh session, no prior context), at Gayashan's request
 **Scope:** `PROJECT_CONTEXT.md` v1.0, `PRODUCT_DISCOVERY.md`, `FEASIBILITY_AND_DATA.md`, `spikes/`, Git state at `2d8c573`
 **Status:** Review findings for team consideration. No project document was modified; nothing was committed.
 
-> **Independence caveat.** The discovery documents were also drafted with Claude Code. A fresh session removes shared conversation context, but it does not remove shared model blind spots. Agreement between agents is not evidence. Each owning member (M01–M05) should still review the findings in their own area.
+> **Independence caveat.** The discovery documents were also drafted with Claude Code. A fresh session removes shared conversation context, but it does not remove shared model blind spots. Agreement between agents is not evidence. Each owning member should still review the findings in their own area.
 
 **Verdict: APPROVE WITH CONDITIONS.** Two corrections must be made in the approval record at sign-off (B1, B2). One time-critical text change belongs in the idea sheet before the 10 December deadline (U1). Nothing requires rework of the discovery itself.
 
@@ -15,9 +15,9 @@
 - Claims are labelled honestly as verified, extrapolated or unverified. Measured, simulated and predicted values are kept apart, and fallbacks are explicit.
 - The licence diligence is sound. I re-checked it and it holds (E5). Excluding AGPL dependencies is consistent with publishing a public, permissively licensed repository.
 - The six-node fallback, the separate workspaces and the separate ML protocols are all correct design choices.
-- The spikes are small, reproducible and relevant. Neither the commit history nor the files contain AI co-author trailers. The "Prepared by: Claude Code with M01" disclosure is accurate and should be kept.
+- The spikes are small, reproducible and relevant. Neither the commit history nor the files contain AI co-author trailers. The "Prepared by: Claude Code with Gayashan" disclosure is accurate and should be kept.
 
-## 2. Verification performed (2026-12-09, M01 laptop, SUMO 1.29.0)
+## 2. Verification performed (2026-12-09, Gayashan's laptop, SUMO 1.29.0)
 
 | # | Check | Result |
 |---|---|---|
@@ -45,7 +45,7 @@ Severity levels:
 - `PRODUCT_DISCOVERY` header and §8 ("A Codex review is recorded")
 - `PROJECT_CONTEXT` §2, §10, §11, §16, plus the `AGENTS.md`/`CLAUDE.md` split
 
-As written, the gate cannot be met. Under `PROJECT_CONTEXT` §10, M02–M05 currently have **Codex only**, so their Claude Code access, and its cost, are unconfirmed.
+As written, the gate cannot be met. Under `PROJECT_CONTEXT` §10, Lasal, Yasith, Hesara and Pasindu currently have **Codex only**, so their Claude Code access, and its cost, are unconfirmed.
 
 *Correction:*
 1. Record the tooling decision (date, rationale) in the approval record.
@@ -68,7 +68,7 @@ Calibration is scheduled for Days 8–9, when only about 5 weekdays exist. The p
 
 ### Time-critical
 
-**U1. The idea-sheet text over-commits on calibration.** "…and the simulation is calibrated against matching sensor observations" commits to an outcome that depends on an unconfirmed feed mapping (H3) and a tight data window (B2). Suggested replacement for that clause (146 words in total, under the 150 limit): "…, and a calibration workflow fits the simulation to matching sensor observations where data permits." M01 makes the sheet edit manually.
+**U1. The idea-sheet text over-commits on calibration.** "…and the simulation is calibrated against matching sensor observations" commits to an outcome that depends on an unconfirmed feed mapping (H3) and a tight data window (B2). Suggested replacement for that clause (146 words in total, under the 150 limit): "…, and a calibration workflow fits the simulation to matching sensor observations where data permits." Gayashan makes the sheet edit manually.
 
 ### High
 
@@ -108,10 +108,10 @@ Calibration is scheduled for Days 8–9, when only about 5 weekdays exist. The p
 
 **H5. Workload and compression.**
 - Stages 02–04 (PRD, architecture and contracts, task plan) all fall on Day 2.
-- M03 owns two ML studies, the literature pass and the calibration protocol.
-- M05 alone owns about 10 screens.
-- M04 owns the API, jobs, two adapters, collector operations, CI and deployment.
-- M01 owns CV, architecture, integration, reviews and lecturer contact.
+- Yasith owns two ML studies, the literature pass and the calibration protocol.
+- Pasindu alone owns about 10 screens.
+- Hesara owns the API, jobs, two adapters, collector operations, CI and deployment.
+- Gayashan owns CV, architecture, integration, reviews and lecturer contact.
 
 *Fix:*
 - Merge Stages 02–04 into one compact Spec & Contracts pack, signed off by the end of Day 3. Members keep running their F-0x spikes meanwhile.
@@ -165,7 +165,7 @@ Calibration is scheduled for Days 8–9, when only about 5 weekdays exist. The p
 
 ### Low
 
-- **L1.** The existing-solutions table is uncited; the M03 Day-2 literature pass covers this. Surrogate modelling of traffic simulation is an established research area, so avoid novelty claims.
+- **L1.** The existing-solutions table is uncited; the Yasith Day-2 literature pass covers this. Surrogate modelling of traffic simulation is an established research area, so avoid novelty claims.
 - **L2.** The 15 Jan hard stop is missing from the `PROJECT_CONTEXT` header. Define what the extension may contain: calibration evaluation, the report, presentation and fixes, but no new modules. Report and presentation work is not scheduled after Day 13.
 - **L3.** `.gitignore` does not cover archived feed files (`*.gz`) if `--out` is pointed inside the repository. `README.md` is empty.
 - **L4.** `PROJECT_CONTEXT.md` is 61 KB. At Stage 05, give agents a short `CLAUDE.md` summary that links to it.
@@ -174,13 +174,13 @@ Calibration is scheduled for Days 8–9, when only about 5 weekdays exist. The p
 
 | When | Condition | Owner |
 |---|---|---|
-| At sign-off | B1: amend the gate and tooling, record the decision, start the AI-use log | M01 + team |
-| At sign-off | B2: correct the calibration timeline and hold-out protocol (§5, §6 RQ4) | M02 + M03 |
-| Before the 10 Dec sheet deadline | U1: hedge the calibration clause | M01 (manual) |
-| Now or Day 1 | H4: start the bridge collector with integrity checks; add a second collector | M04 |
-| Day 1 | H6: lecturer message. Q6/E4: machine survey, including the Mac architecture and OS | M01; all |
-| Day 2 | H3: feed mapping. M1: corridor choice with explicit criteria and a fallback | M04; M02 + M03 |
-| Day 3 (spec freeze) | H1, H2, M5: ML protocol fixes. H5: merged spec pack, page cap, cut triggers. M6: licence | M03; M01 + team |
+| At sign-off | B1: amend the gate and tooling, record the decision, start the AI-use log | Gayashan + team |
+| At sign-off | B2: correct the calibration timeline and hold-out protocol (§5, §6 RQ4) | Lasal + Yasith |
+| Before the 10 Dec sheet deadline | U1: hedge the calibration clause | Gayashan (manual) |
+| Now or Day 1 | H4: start the bridge collector with integrity checks; add a second collector | Hesara |
+| Day 1 | H6: lecturer message. Q6/E4: machine survey, including the Mac architecture and OS | Gayashan; all |
+| Day 2 | H3: feed mapping. M1: corridor choice with explicit criteria and a fallback | Hesara; Lasal + Yasith |
+| Day 3 (spec freeze) | H1, H2, M5: ML protocol fixes. H5: merged spec pack, page cap, cut triggers. M6: licence | Yasith; Gayashan + team |
 
 ## 5. Verdict
 
