@@ -3,7 +3,7 @@
 **Version:** 1.1 (revised after independent review) · **Date:** 2026-12-09 · **Status:** Awaiting review by M01–M05
 **Prepared by:** Claude Code with M01 · **Reviewed by:** a fresh Claude Code session ([`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md)); resolution in [`APPROVAL_RECORD.md`](APPROVAL_RECORD.md)
 **Companion:** [`FEASIBILITY_AND_DATA.md`](FEASIBILITY_AND_DATA.md) (evidence, spikes, data plan, risks, Day 1–2 tasks)
-**Authority:** `PROJECT_CONTEXT.md` v1.1. This file records discovery decisions and evidence; it does not replace the PRD, architecture or ML protocol.
+**Authority:** `PROJECT_CONTEXT.md` v1.2. This file records discovery decisions and evidence; it does not replace the PRD, architecture or ML protocol.
 
 ---
 
@@ -15,7 +15,7 @@
 | Submitted scope | Simulation-first: SUMO data, regression surrogates, closures, web app. Lists "real-world traffic data integration, live monitoring, advanced forecasting" as **future** work. | Same |
 | Scope change | The expanded scope **extends** the submitted idea. The description is updated (§1.1); lecturer approval is not required. | M01 decision, 2026-12-09 |
 | Sheet edit | M01 updates the sheet **manually**. No agent writes to it. | M01 instruction |
-| AI tooling | **Claude Code for all five members**, with fresh-session critical reviews plus human review by the responsible members. Access for M02–M05 to be confirmed on Day 1. | M01 decision, 2026-12-09 (B1) |
+| AI tooling | **Hybrid:** M01 uses Claude Code; M02–M05 use Codex. Reviews by Claude Code, Codex or both, followed by human verification by the responsible members | M01 decision, 2026-12-09 (`APPROVAL_RECORD.md` §1a, superseding the B1 decision) |
 | Academic verification | Rubric, AI-assistance policy and disclosure format, and whether a **public repository** is allowed before grading are **open**. | §7, Q1, Q2, Q7 |
 | Sprint | Day 1 = **Thu 2026-12-10**, Day 14 = **Wed 2026-12-23**. Optional extension to a **hard stop on 2027-01-15** for calibration evaluation, report, presentation and fixes only. | M01 |
 
@@ -56,10 +56,12 @@ Calibration is promised only "where data permits" (U1). The title drops "Digital
 |---|---|---|---|
 | RQ1 | Can regression surrogates estimate held-out SUMO outcomes (speed, total delay including entry wait, total journey time, completion) better than simple baselines, and faster than simulation? | **v1:** 240-run six-node benchmark (protected fallback). **v2 (planned):** 4–6 factors sampled by Latin hypercube, whole regions held out for test | Dummy mean; per-closure constant; piecewise-linear interpolation; seed-noise floor |
 | RQ2 | Do horizon-specific tree models beat persistence for 15/30/60-min speed forecasts? | PEMS-BAY 2017, 5-min speed: corridor subset (70/15/15) **and** the standard 70/10/20 split for comparability | Last-value and seasonal persistence |
-| RQ3 | How accurately does a detector plus tracker count line crossings? Primary metric: **total vehicles per direction**; per-class on a coarse mapping | Team-recorded clip with manual counts | Manual count |
+| RQ3 | How accurately does a detector plus tracker count line crossings, and does threshold tuning or fine-tuning on team-annotated frames (including three-wheelers) reduce count error versus the pretrained model? Primary metric: **total vehicles per direction** | Team-recorded clips with manual counts and annotated frames, split by clip or time block | Pretrained detector at default thresholds; manual count |
 | RQ4 | Where data permits, does fitting a few demand/route parameters reduce simulated-vs-observed error on **held-out days and detectors**? | Archived PeMS feed (flow + speed); LargeST fallback | Uncalibrated simulation |
+| RQ5 (feasibility-dependent) | Do horizon-specific models beat persistence for 15/30/60-min **flow** forecasts on the archived Dec 2026 feed? | Archived feed after mapping verification; LargeST flow alternative | Persistence; historical mean |
+| RQ6 (feasibility-dependent) | Can regression models predict taxi trip travel time from features known at trip start better than simple baselines? | Porto taxi subset, chronological split | Mean by hour; distance ÷ median speed |
 
-RQ1 and RQ2 are the independently trained ML contributions. RQ3 applies a pretrained model with our own evaluation; RQ4 is optimisation and validation.
+Proposed owners (`APPROVAL_RECORD.md` §5): RQ1 M02, RQ2 M03, RQ3 M01, RQ4 M02 with M04, RQ5 M04, RQ6 M05. Each member owns one trained and evaluated experiment; RQ5 and RQ6 have named fallback experiments. RQ4 is optimisation and validation rather than supervised learning.
 
 **Pilot evidence for RQ1** (feasibility doc §3, confirmed by the independent review):
 - One six-node run takes 0.18–0.64 s, so a six-node "speedup" is not a selling point.
@@ -74,13 +76,13 @@ RQ1 and RQ2 are the independently trained ML contributions. RQ3 applies a pretra
 | D2 Flow source | **Archive the public Caltrans 5-min feed**: bridge collector running since 9 Dec 10:44 UTC; free cloud VM as primary from Day 1; a second independent instance as backup. **LargeST** (CC BY-NC 4.0) as fallback | PEMS-BAY is speed-only; the feed keeps about 35 minutes |
 | D3 CCTV source | **Team-recorded clip** of a public road (Sri Lanka) after the filming check (Q3); manual counts; raw video not published. Until then, build the pipeline on an openly licensed clip if one with clear terms is found | Owned footage; no plates or faces shown |
 | D4 Detector licence | **RF-DETR N/S/M (Apache-2.0)**, `rfdetr` pinned **without** `[plus]`; **supervision** (MIT); no AGPL dependencies | Public repo intended to be permissively licensed |
-| D5 GPS | **UCI Porto taxi** (CC BY 4.0), bounded subset, separate workspace; no map matching in the minimum target. **M04 prepares the data** (download, licence record, subset, checksum, fixtures); **M05 builds the GPS adapter and view**; M04 reviews the adapter (proposed, `APPROVAL_RECORD.md` §5) | Verified licence and schema |
+| D5 GPS | **UCI Porto taxi** (CC BY 4.0), bounded subset, separate workspace; no map matching in the minimum target. **M05 owns GPS end to end**: data preparation, preprocessing, features and the travel-time experiment (RQ6) (proposed, `APPROVAL_RECORD.md` §5) | Verified licence and schema |
 | D6 Benchmarks | **v1** (240 runs) preserved as the reproducible fallback; **v2** multi-factor benchmark planned with leakage-safe region hold-out | Pilot evidence; review H2 |
 | D7 Workspaces | Bay Area corridor · six-node benchmark · Porto GPS · Sri Lanka CCTV clip, never merged into one synchronized network | `PROJECT_CONTEXT.md` §3, §6.1 |
-| D8 AI tooling | Claude Code for all members; fresh-session critical review plus human review by responsible members; AI use logged in `docs/AI_USE.md`; no AI co-authors in Git | Review B1 |
+| D8 AI tooling | Human-led, hybrid AI-assisted ADLC: Claude Code (M01) for discovery, requirements, architecture, planning, M01's tasks and integration; Codex (M02–M05) for their development, testing, debugging and peer reviews. Reviews by Claude Code, Codex or both, then human verification. Stage 05 adds `AGENTS.md` (shared rules) and `CLAUDE.md` (Claude Code-specific, references `AGENTS.md`). AI use logged in `docs/AI_USE.md`; no AI co-authors in Git | Review B1; corrected in `APPROVAL_RECORD.md` §1a |
 | D9 Planning | Stages 02–04 as one coordinated package (Days 2–3) with separate PRD, architecture/contracts and implementation-plan deliverables and gates; Day-7 feasibility gates per advanced module | Review H5 |
 
-**Non-goals:** unchanged from `PROJECT_CONTEXT.md` §4, plus: no Colombo calibration claim; no unconditional calibration claim; no "live monitoring" claim (archived feed data is shown as recorded replay); no LSTM/GNN until a strong baseline exists.
+**Non-goals:** unchanged from `PROJECT_CONTEXT.md` §4, plus: no Colombo calibration claim; no unconditional calibration claim; no "live monitoring" claim (archived feed data is shown as recorded replay); no LSTM/GNN until a strong baseline exists; no ML sensor anomaly detection without ground-truth labels.
 
 ## 6. Success criteria (measurable, evidence-based)
 
@@ -92,10 +94,11 @@ These define what must be **evidenced**, not which scores must be reached. Accur
 | Surrogate (RQ1) | Baselines, LR and RF (XGBoost optional) on untouched test data; MAE/RMSE/R² per target and per closure group, compared with baselines and seed noise; targets include entry wait; completion = arrived/loaded; measured latency vs SUMO on the same machine | v1 only if v2 misses its Day-7 gate; report negative results |
 | OSM closures | Bounded corridor network; at least 5 eligible closable edges; normal vs closure run; no-route case rejected clearly | SUMO-only estimates on OSM; ML stays on the benchmark |
 | Forecasting (RQ2) | At least 5 corridor sensors; chronological 70/15/15 plus the standard 70/10/20 split; MAE/RMSE at +15/+30/+60 vs persistence on test; replay labelled "recorded 2017" | Single sensor |
+| Flow forecasting (RQ5) | Verified mapping; ≥4 fit days pass the threshold; MAE/RMSE at +15/+30/+60 vs persistence on 17–18 Dec PT, framed as short-history evidence | LargeST flow; else the agreed PEMS-BAY variant with M03 |
 | Sensors | PEMS-BAY imported with manifest; archived feed stored raw, with column meanings assigned only after verification | PEMS-BAY only |
 | Calibration (RQ4) | Feed mapping verified; completeness threshold met (feasibility §5); fit on 10–16 Dec PT weekdays, hold out 17–18 Dec and ≥1 detector; GEH on **hourly** flows, count MAE/RMSE, speed MAE vs uncalibrated | LargeST 2017 flow; else a labelled synthetic parameter-recovery demo and an unmet real-data gate |
-| CCTV (RQ3) | At least one own 2–5 min clip end to end; two members count independently; total-per-direction count error (primary), coarse per-class error with three-wheeler confusion; FPS on GPU and CPU | One direction; total count only |
-| GPS | Porto subset prepared (M04); adapter ingests it and aggregates segment speeds and travel times (M05); fixture trajectories checked by hand | Smaller subset |
+| CCTV (RQ3) | At least one own 2–5 min clip end to end; two members count independently; total-per-direction count error (primary), coarse per-class error with three-wheeler confusion; FPS on GPU and CPU; pretrained vs tuned or fine-tuned model on a held-out segment | One direction; total count only |
+| GPS (RQ6) | Porto subset prepared and cleaned; segment speeds and travel times aggregated; fixture trajectories checked by hand; travel-time models vs baselines on a chronological test split | Smaller subset; else the agreed fallback experiment |
 | Product | Primary journey works UI → API → engines on real data; Playwright smoke test passes; install documented on clean Windows and on the **named supported macOS path** (pip on Apple Silicon macOS 15+, else Docker); CI green | Combined pages; no hosting |
 
 ## 7. Open questions
@@ -109,7 +112,7 @@ These define what must be **evidenced**, not which scores must be reached. Accur
 | Q5 | Final corridor: SR-87 vs US-101 segment, judged on station health, speed availability, ramp-detector coverage, detour and OSM quality | M02 + M03 | Day 2 |
 | Q6 | Each member's RAM, GPU, free disk, Docker (team: 4 Windows incl. M01, 1 macOS); the Mac's chip and macOS version | All | Day 1 |
 | Q7 | Is a public repository allowed before grading? If not, make it private until then | M01 → lecturer | Day 1 message; answer before Stage 06 |
-| Q8 | Claude Code access for M02–M05 | M02–M05 | Day 1 |
+| Q8 | AI-tool access: **answered** 2026-12-09 (M01): M02–M05 have Codex; each member confirms at sign-off | M02–M05 | Sign-off |
 | Q9 | Code licence (all five members must agree) | All | Day 3 |
 
 ## 8. Stage 01 gate

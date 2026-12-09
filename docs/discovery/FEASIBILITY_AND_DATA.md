@@ -124,6 +124,9 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 | Mac cannot pip-install SUMO | M / M | Name the supported path (Homebrew or Docker) |
 | Academic policy or public-repo conflict | M / H | Lecturer message Day 1; private repo until answered if needed |
 | M01 C: drive nearly full (11 GB free) | M / M | Data and environments on D:; raw data outside Git |
+| Individual ML experiments exceed available hours | M / H | Day-1 availability survey; per-member fallbacks (`APPROVAL_RECORD.md` §5); shared evaluation code (M03) |
+| Short feed history for flow forecasting (RQ5) | H / M | Frame as short-history evidence; LargeST alternative; agreed fallback experiment |
+| Annotation time for detector fine-tuning | M / M | Small frame sample; Day-7 go/no-go; fallback surrogate experiment |
 | 14-day plan slips | M / H | Planning package; Day-7 gates; cut order (`PROJECT_CONTEXT.md` §12.2); hard stop 15 Jan |
 
 ## 7. Day 1–2 feasibility packages (from 10 Dec; no contract dependency)
@@ -131,15 +134,15 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 | ID | Owner | Task | Done when |
 |---|---|---|---|
 | F-01 | M04 | Move collection to a free VM (cron every 5 min, District 4, `--id vm-primary`); run a backup instance on a second machine; daily `--report` | 24 h of VM files with a completeness report; backup running; gap log |
-| F-02 | M04 | Verify the feed column mapping from official documentation or `vds_config.xml`; parse the header as Pacific local time; define station-quality filters. Then prepare the GPS data: download Porto outside the repo, record its licence, extract a bounded 1-week subset and 3–5 hand-checked fixture trajectories, and hand them to M05 | Mapping table with its source; subset row count, checksum and fixtures handed to M05 |
+| F-02 | M04 | Verify the feed column mapping from official documentation or `vds_config.xml`; parse the header as Pacific local time; define station-quality filters. | Mapping table with its source |
 | F-03 | M02 | Re-pilot with entry-wait metrics and a network revision so completion varies; OSM import spike for SR-87 and a US-101 segment; state what calibration fits and what it evaluates | Re-pilot CSV; both networks build; detour for ≥1 closure each; fit/evaluate statement; fallback area named |
 | F-04 | M03 | Pick ≥5 corridor sensors; persistence and seasonal baselines on the **validation slice only**; literature pass for forecasting | Validation baseline table; citations |
-| F-05 | M01 | Filming check (Q3); RF-DETR-N + ByteTrack + line-zone spike on an openly licensed clip or the team's clip | Counts and FPS on GPU and CPU, clip licence recorded |
-| F-06 | M05 | Wireframes for the primary journey, workspaces and provenance labels. Days 5–6: GPS adapter on M04's subset (§7.4 of `PROJECT_CONTEXT.md`) | Wireframes reviewed by M04 for API needs; adapter fixture tests by Day 7 |
-| F-07 | All | Report OS, chip, RAM, GPU, free disk, Docker; confirm Claude Code access; install SUMO and run the pilot | 5/5 reports; supported macOS path named |
+| F-05 | M01 | Filming check (Q3); RF-DETR-N + ByteTrack + line-zone spike on an openly licensed clip or the team's clip; choose an open-source annotation tool (check its licence) and check that RF-DETR fine-tuning fits the 6 GB GPU | Counts and FPS on GPU and CPU, clip licence recorded; fine-tuning feasibility noted |
+| F-06 | M05 | Download Porto outside the repo, record its licence, extract a bounded subset and 3–5 hand-checked fixture trajectories; first EDA; wireframes for the primary journey, workspaces and provenance labels | Subset row count and checksum; fixtures; wireframes reviewed by M04 for API needs |
+| F-07 | All | Report OS, chip, RAM, GPU, free disk, Docker and available hours per day; confirm AI-tool access (Claude Code for M01, Codex for M02–M05); install SUMO and run the pilot | 5/5 reports; supported macOS path named |
 | F-08 | M01 | Paste the final idea text (manual); send the lecturer one message: rubric, AI policy and disclosure, public repo before grading | Sheet updated; message sent |
 
-Literature for simulation/surrogates is done by M02 and for CV by M01, so M03 is not the sole owner.
+Literature: each member covers their own method (M01 CV, M02 simulation and surrogates, M03 forecasting, M04 flow forecasting and calibration, M05 GPS travel time).
 
 ### Reproduce the spikes
 
