@@ -25,6 +25,12 @@ data/external/
 *.avi
 *.mov
 
+# Archived feed data and partial downloads (keep archives outside the repo)
+*.gz
+*.part
+pems_archive/
+_rejected/
+
 # SUMO run outputs
 *.tripinfo.xml
 *.summary.xml

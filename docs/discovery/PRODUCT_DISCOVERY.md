@@ -1,8 +1,9 @@
 # TrafficTwin AI — Product Discovery (Stage 01)
 
-**Status:** Draft for team approval · **Date:** 2026-12-09 · **Prepared by:** Claude Code with M01; to be independently reviewed with Codex
+**Version:** 1.1 (revised after independent review) · **Date:** 2026-12-09 · **Status:** Awaiting review by M01–M05
+**Prepared by:** Claude Code with M01 · **Reviewed by:** a fresh Claude Code session ([`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md)); resolution in [`APPROVAL_RECORD.md`](APPROVAL_RECORD.md)
 **Companion:** [`FEASIBILITY_AND_DATA.md`](FEASIBILITY_AND_DATA.md) (evidence, spikes, data plan, risks, Day 1–2 tasks)
-**Authority:** `PROJECT_CONTEXT.md` v1.0. This file records discovery decisions and evidence; it does not replace the PRD, architecture or ML protocol.
+**Authority:** `PROJECT_CONTEXT.md` v1.1. This file records discovery decisions and evidence; it does not replace the PRD, architecture or ML protocol.
 
 ---
 
@@ -10,22 +11,23 @@
 
 | Item | Status | Evidence |
 |---|---|---|
-| Idea submission | **Submitted as Group 11** (row 52 of the idea sheet), 131 words. The sheet is still editable and the deadline has not passed (M01). | Idea sheet read through the Drive connector on 2026-12-09 |
-| Submitted scope | Simulation-first: SUMO data, regression surrogates, closures, web app. It explicitly lists "real-world traffic data integration, live monitoring, advanced forecasting" as **future** work. | Same |
-| Scope change | The expanded scope **extends** the submitted idea rather than replacing it. Team decision: update the description; lecturer approval is not required. | M01, 2026-12-09 |
+| Idea submission | **Submitted as Group 11** (131 words). The sheet is still editable and the deadline has not passed. | Idea sheet read through the Drive connector, 2026-12-09 |
+| Submitted scope | Simulation-first: SUMO data, regression surrogates, closures, web app. Lists "real-world traffic data integration, live monitoring, advanced forecasting" as **future** work. | Same |
+| Scope change | The expanded scope **extends** the submitted idea. The description is updated (§1.1); lecturer approval is not required. | M01 decision, 2026-12-09 |
 | Sheet edit | M01 updates the sheet **manually**. No agent writes to it. | M01 instruction |
-| Rubric and AI-assistance policy | **Open** academic questions. | §7 |
-| Sprint | Day 1 = **2026-12-10**, Day 14 = **2026-12-23**. The team may extend to a **hard stop on 2027-01-15**. Submission is tentatively 2027-01-25. | M01 |
+| AI tooling | **Claude Code for all five members**, with fresh-session critical reviews plus human review by the responsible members. Access for M02–M05 to be confirmed on Day 1. | M01 decision, 2026-12-09 (B1) |
+| Academic verification | Rubric, AI-assistance policy and disclosure format, and whether a **public repository** is allowed before grading are **open**. | §7, Q1, Q2, Q7 |
+| Sprint | Day 1 = **Thu 2026-12-10**, Day 14 = **Wed 2026-12-23**. Optional extension to a **hard stop on 2027-01-15** for calibration evaluation, report, presentation and fixes only. | M01 |
 
-### 1.1 Proposed updated idea text (for manual entry)
+### 1.1 Final idea text (for manual entry)
 
 **Title:** TrafficTwin AI: An AI-Powered Traffic Simulation, Short-Term Forecasting and What-If Scenario Analysis Platform
 
-**Description (141 words):**
+**Description (146 words):**
 
-> TrafficTwin AI is a traffic decision-support platform combining machine learning, computer vision and SUMO traffic simulation to help planners evaluate road interventions before real-world implementation. Supervised regression models trained on reproducible SUMO experiments act as fast surrogates, estimating speed, delay, journey time and completion rate under varying demand and road closures. Users select roads to close on a real OpenStreetMap network and compare simulated outcomes. Separate time-series models forecast traffic 15, 30 and 60 minutes ahead using recorded freeway sensor data, and the simulation is calibrated against matching sensor observations. A pretrained detector and tracker count vehicles in recorded road video, while recorded GPS trajectories provide travel-speed analytics. An interactive web application visualises road networks, observations, forecasts and scenario comparisons. Models are evaluated against simple baselines using MAE, RMSE, R², vehicle-counting error and runtime, clearly distinguishing measured, simulated and predicted results.
+> TrafficTwin AI is a traffic decision-support platform combining machine learning, computer vision and SUMO traffic simulation to help planners evaluate road interventions before real-world implementation. Supervised regression models trained on reproducible SUMO experiments act as fast surrogates, estimating speed, delay, journey time and completion rate under varying demand and road closures. Users select roads to close on a real OpenStreetMap network and compare simulated outcomes. Separate time-series models forecast traffic 15, 30 and 60 minutes ahead using recorded freeway sensor data, and a calibration workflow fits the simulation to matching sensor observations where data permits. A pretrained detector and tracker count vehicles in recorded road video, while recorded GPS trajectories provide travel-speed analytics. An interactive web application visualises road networks, observations, forecasts and scenario comparisons. Models are evaluated against simple baselines using MAE, RMSE, R², vehicle-counting error and runtime, clearly distinguishing measured, simulated and predicted results.
 
-This drops "Digital Twin" from the submitted title. `PROJECT_CONTEXT.md` §1 allows "digital twin" only once a synchronized feed and validated calibration are demonstrated, and the report can still say "simulation-based digital twin prototype". The text promises calibration *against matching observations*, not *validated* calibration. Keep the old title if the team prefers it.
+Calibration is promised only "where data permits" (U1). The title drops "Digital Twin", which `PROJECT_CONTEXT.md` §1 allows only once a synchronized feed and validated calibration are demonstrated.
 
 ## 2. Problem and users
 
@@ -33,75 +35,88 @@ This drops "Digital Twin" from the submitted title. `PROJECT_CONTEXT.md` §1 all
 
 **Representative users:** traffic engineers, urban-planning analysts, road-works planners, researchers and students. **Immediate audiences:** the university panel and portfolio reviewers.
 
-**Primary journey:** pick a workspace → inspect observations and their provenance → view 15/30/60-min forecasts → configure normal vs closure scenarios → compare simulated and ML-estimated outcomes → review uncertainty, evaluation and limits.
+**Primary journey:** pick a workspace → inspect observations and their provenance → view 15/30/60-min forecasts → configure normal vs closure scenarios → compare simulated and ML-estimated outcomes → review uncertainty, evaluation and limits. Forecasting and simulation share the corridor's **geography only**: PEMS-BAY is speed-only, so forecasts do not drive SUMO demand.
 
 ## 3. Existing solutions and differentiation
 
-*From general domain knowledge. Each claim must be cited from primary sources in the final report; a literature pass is assigned to M03 on Day 2.*
+*From general domain knowledge. Every claim must be cited from primary sources in the final report (literature pass, Day 2, split by module owner). Surrogate modelling of traffic simulation and graph-based speed forecasting are established research areas: make no novelty claim.*
 
 | Category | Examples | Gap TrafficTwin targets |
 |---|---|---|
 | Commercial microsimulation | PTV Vissim, Aimsun Next | Licensed, expert-operated; no bundled ML surrogate or observation pipeline for students |
 | Open-source simulation | Eclipse SUMO (used here), MATSim | Powerful engines, but scenario comparison, surrogate and forecasting are not one guided workflow |
-| Traffic forecasting research | DCRNN on METR-LA/PEMS-BAY ([repo](https://github.com/liyaguang/DCRNN)) and successor graph models | Research code, not an end-user product; usually no link to what-if simulation |
+| Traffic forecasting research | DCRNN on METR-LA/PEMS-BAY ([repo](https://github.com/liyaguang/DCRNN)) and successor graph models | Research code, not an end-user product; no link to what-if simulation |
 | Consumer traffic services | Navigation-app traffic layers | Observe and forecast only; no intervention analysis; proprietary |
 
-**Differentiation (claimed only once it's built and measured):** one application that keeps **observation, forecasting and what-if simulation strictly separate yet connected**, labels provenance on every value (measured, simulated, ML-estimated, forecast), and evaluates every ML component honestly against simple baselines.
+**Differentiation (claimed only once built and measured):** one application that keeps observation, forecasting and what-if simulation separate yet connected, labels provenance on every value, and evaluates every ML component honestly against simple baselines.
 
 ## 4. ML research questions
 
-| # | Question | Data | Primary baseline |
+| # | Question | Data | Baselines |
 |---|---|---|---|
-| RQ1 | Can regression surrogates estimate held-out SUMO scenario outcomes (speed, time loss, journey time, completion) with useful accuracy and lower per-query latency than simulation? | 240-run six-node benchmark; later an OSM-corridor dataset | Dummy mean; piecewise-linear interpolation by closure state |
-| RQ2 | Do direct horizon-specific tree models beat persistence for 15/30/60-min speed forecasts on corridor sensors? | PEMS-BAY 2017, 5-min speed (verified) | Last-value persistence; seasonal persistence |
-| RQ3 | How accurately does a pretrained detector plus tracker count line crossings by direction and class on our own recorded clip? | Team-recorded clip + manual counts | Manual count (ground truth) |
-| RQ4 | Does fitting a small set of demand/route parameters reduce simulated-vs-observed count and speed error on held-out intervals of the same corridor? | Collected PeMS feed (flow+speed) + LargeST fallback | Uncalibrated simulation |
+| RQ1 | Can regression surrogates estimate held-out SUMO outcomes (speed, total delay including entry wait, total journey time, completion) better than simple baselines, and faster than simulation? | **v1:** 240-run six-node benchmark (protected fallback). **v2 (planned):** 4–6 factors sampled by Latin hypercube, whole regions held out for test | Dummy mean; per-closure constant; piecewise-linear interpolation; seed-noise floor |
+| RQ2 | Do horizon-specific tree models beat persistence for 15/30/60-min speed forecasts? | PEMS-BAY 2017, 5-min speed: corridor subset (70/15/15) **and** the standard 70/10/20 split for comparability | Last-value and seasonal persistence |
+| RQ3 | How accurately does a detector plus tracker count line crossings? Primary metric: **total vehicles per direction**; per-class on a coarse mapping | Team-recorded clip with manual counts | Manual count |
+| RQ4 | Where data permits, does fitting a few demand/route parameters reduce simulated-vs-observed error on **held-out days and detectors**? | Archived PeMS feed (flow + speed); LargeST fallback | Uncalibrated simulation |
 
-RQ1 and RQ2 are the substantive independently trained ML contributions. RQ3 applies a pretrained model with independent evaluation. RQ4 is optimisation and validation.
+RQ1 and RQ2 are the independently trained ML contributions. RQ3 applies a pretrained model with our own evaluation; RQ4 is optimisation and validation.
 
-**Pilot evidence relevant to RQ1** (see the feasibility doc, §3): one six-node run takes **0.18–0.37 s** wall-clock on M01's laptop. A surrogate "speedup" is therefore measured against a sub-second simulation; its practical value is easier to argue on the larger OSM corridor. Report this honestly and do not market the six-node speedup.
+**Pilot evidence for RQ1** (feasibility doc §3, confirmed by the independent review):
+- One six-node run takes 0.18–0.64 s, so a six-node "speedup" is not a selling point.
+- Under closure at 1400 veh/h, mean **entry wait** is 42.2 s (max 106.6 s) and is missing from SUMO time loss (162.9 s). Delay and journey targets therefore include it (H1).
+- A constant per closure state already gives about 2.6 km/h speed MAE in-sample. v1 alone is academically thin, so goals become baseline- and noise-relative and v2 is planned (H2).
 
 ## 5. Scope decisions (discovery)
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| D1 Real-data workspace | **Bay Area PeMS freeway corridor** (candidates: SR-87 or a US-101 segment, San José). Forecasting, calibration and OSM closures share **one site**. | Only option with verified, lawful, same-site sensor data inside 14 days |
-| D2 Flow source for calibration | **Archive the public Caltrans 5-min feed** from Day 1 on a **free cloud VM**; **LargeST** (2017–2021 flow, CC BY-NC 4.0) as fallback | PEMS-BAY is speed-only. The feed keeps only about 35 min of history, so every lost day is unrecoverable |
-| D3 CCTV source | **Team-recorded clip** of a public road (Sri Lanka), manual ground-truth counts, raw video not published | Owned footage, quickest licensing; no plates or faces shown |
-| D4 Detector licence | **RF-DETR (Nano/Small/Medium, Apache-2.0) + `supervision` (ByteTrack, line zones)**; **no AGPL dependencies** | Repo will be **public with a permissive licence** |
-| D5 GPS | **UCI Porto taxi** (CC BY 4.0), bounded subset; separate "Porto" workspace | Verified licence and schema |
-| D6 Six-node benchmark | Kept as the **protected fallback and the RQ1 core**; the network needs revision before freeze (completion rate showed no variance) | Pilot evidence |
-| D7 Workspaces | Bay Area corridor · Six-node benchmark · Porto GPS · Sri Lanka CCTV clip. **Never merged** into one synchronized network. | `PROJECT_CONTEXT.md` §3, §6.1 |
+| D1 Real-data workspace | **Bay Area PeMS freeway corridor** (SR-87 or a US-101 segment, San José). Forecasting, calibration and OSM closures share one site. Fallback if no corridor passes on Day 2: a small arterial area in the same region | Only verified, lawful same-site sensor data obtainable in time |
+| D2 Flow source | **Archive the public Caltrans 5-min feed**: bridge collector running since 9 Dec 10:44 UTC; free cloud VM as primary from Day 1; a second independent instance as backup. **LargeST** (CC BY-NC 4.0) as fallback | PEMS-BAY is speed-only; the feed keeps about 35 minutes |
+| D3 CCTV source | **Team-recorded clip** of a public road (Sri Lanka) after the filming check (Q3); manual counts; raw video not published. Until then, build the pipeline on an openly licensed clip if one with clear terms is found | Owned footage; no plates or faces shown |
+| D4 Detector licence | **RF-DETR N/S/M (Apache-2.0)**, `rfdetr` pinned **without** `[plus]`; **supervision** (MIT); no AGPL dependencies | Public repo intended to be permissively licensed |
+| D5 GPS | **UCI Porto taxi** (CC BY 4.0), bounded subset, separate workspace; no map matching in the minimum target. **M04 prepares the data** (download, licence record, subset, checksum, fixtures); **M05 builds the GPS adapter and view**; M04 reviews the adapter (proposed, `APPROVAL_RECORD.md` §5) | Verified licence and schema |
+| D6 Benchmarks | **v1** (240 runs) preserved as the reproducible fallback; **v2** multi-factor benchmark planned with leakage-safe region hold-out | Pilot evidence; review H2 |
+| D7 Workspaces | Bay Area corridor · six-node benchmark · Porto GPS · Sri Lanka CCTV clip, never merged into one synchronized network | `PROJECT_CONTEXT.md` §3, §6.1 |
+| D8 AI tooling | Claude Code for all members; fresh-session critical review plus human review by responsible members; AI use logged in `docs/AI_USE.md`; no AI co-authors in Git | Review B1 |
+| D9 Planning | Stages 02–04 as one coordinated package (Days 2–3) with separate PRD, architecture/contracts and implementation-plan deliverables and gates; Day-7 feasibility gates per advanced module | Review H5 |
 
-**Non-goals:** unchanged from `PROJECT_CONTEXT.md` §4, plus: no Colombo calibration claim, no "live monitoring" claim (archived feed data is shown as recorded replay), no LSTM/GNN unless a strong baseline exists first.
+**Non-goals:** unchanged from `PROJECT_CONTEXT.md` §4, plus: no Colombo calibration claim; no unconditional calibration claim; no "live monitoring" claim (archived feed data is shown as recorded replay); no LSTM/GNN until a strong baseline exists.
 
 ## 6. Success criteria (measurable, evidence-based)
 
-The team approves these at the Stage 01 gate. They define *what must be evidenced*, not which results must be achieved. Numerical accuracy goals from `PROJECT_CONTEXT.md` §7.1 remain **non-binding** until pilot and validation evidence exists.
+These define what must be **evidenced**, not which scores must be reached. Accuracy goals are relative to baselines and the seed-noise floor, never absolute numbers fixed in advance.
 
 | Module | Done means (verifiable) | Fallback if blocked |
 |---|---|---|
-| Six-node benchmark | Revised network frozen with a recorded rationale; 240/240 runs with status, seed, versions and raw outputs; re-running a seed reproduces its metrics exactly | Reduce seeds per scenario (document); never drop congested runs |
-| Surrogate (RQ1) | Dummy, interpolation, LR and RF (XGBoost optional) scored on the untouched test demand levels; MAE/RMSE/R² per target and per closure group; measured cold/warm latency vs SUMO on the same machine | Report negative results; interpolation may win |
-| OSM closures | Bounded corridor network; ≥5 eligible closable edges; normal vs closure run; a no-route case rejected with a clear message | SUMO-only estimates on OSM; ML stays on the benchmark |
-| Forecasting (RQ2) | ≥5 corridor sensors; chronological 70/15/15; MAE/RMSE at +15/+30/+60 vs persistence on test; replay view labelled "recorded 2017" | Single sensor |
-| Sensors | PEMS-BAY imported with manifest (interval, units in mph converted and labelled, missingness); archived feed parsed with a verified field layout | PEMS-BAY only |
-| Calibration (RQ4) | Grid search over a few parameters on fit days; held-out days compared with uncalibrated (count MAE/RMSE, GEH, speed MAE) | LargeST 2017 flow; otherwise a labelled synthetic parameter-recovery demo plus an unmet real-data gate |
-| CCTV (RQ3) | ≥1 own clip (2–5 min) processed end to end; two members count independently; per-direction/class count error; FPS on GPU and CPU | Fewer classes; single direction |
-| GPS | Porto subset ingested; segment speeds and travel times aggregated; fixture trajectories hand-verified | Smaller subset |
-| Product | Primary journey works UI → API → engines with real data; Playwright smoke test passes; documented install on a clean Windows **and** macOS machine; CI green | Fewer pages; no hosting |
+| Six-node benchmark v1 | Revised network frozen with rationale; 240/240 runs with status, seed, versions, raw outputs and unfinished trips written; re-running a seed reproduces its metrics **on the same OS, SUMO version and machine class** | Fewer seeds per scenario (documented); congested runs never dropped |
+| Surrogate (RQ1) | Baselines, LR and RF (XGBoost optional) on untouched test data; MAE/RMSE/R² per target and per closure group, compared with baselines and seed noise; targets include entry wait; completion = arrived/loaded; measured latency vs SUMO on the same machine | v1 only if v2 misses its Day-7 gate; report negative results |
+| OSM closures | Bounded corridor network; at least 5 eligible closable edges; normal vs closure run; no-route case rejected clearly | SUMO-only estimates on OSM; ML stays on the benchmark |
+| Forecasting (RQ2) | At least 5 corridor sensors; chronological 70/15/15 plus the standard 70/10/20 split; MAE/RMSE at +15/+30/+60 vs persistence on test; replay labelled "recorded 2017" | Single sensor |
+| Sensors | PEMS-BAY imported with manifest; archived feed stored raw, with column meanings assigned only after verification | PEMS-BAY only |
+| Calibration (RQ4) | Feed mapping verified; completeness threshold met (feasibility §5); fit on 10–16 Dec PT weekdays, hold out 17–18 Dec and ≥1 detector; GEH on **hourly** flows, count MAE/RMSE, speed MAE vs uncalibrated | LargeST 2017 flow; else a labelled synthetic parameter-recovery demo and an unmet real-data gate |
+| CCTV (RQ3) | At least one own 2–5 min clip end to end; two members count independently; total-per-direction count error (primary), coarse per-class error with three-wheeler confusion; FPS on GPU and CPU | One direction; total count only |
+| GPS | Porto subset prepared (M04); adapter ingests it and aggregates segment speeds and travel times (M05); fixture trajectories checked by hand | Smaller subset |
+| Product | Primary journey works UI → API → engines on real data; Playwright smoke test passes; install documented on clean Windows and on the **named supported macOS path** (pip on Apple Silicon macOS 15+, else Docker); CI green | Combined pages; no hosting |
 
 ## 7. Open questions
 
 | # | Question | Owner | Needed by |
 |---|---|---|---|
-| Q1 | Assessment rubric and weighting | M01 → lecturer | Before PRD sign-off (Day 2) |
-| Q2 | AI-assisted development policy and required disclosure | M01 → lecturer | Day 2 |
-| Q3 | University guidance on filming public roads (ethics/consent) for the CCTV clip | M01 | Before recording |
-| Q4 | Which free VM provider and who owns it; collector start time | M04 | **Day 1 morning** |
-| Q5 | Final corridor: SR-87 vs US-101 segment (detour availability, OSM quality, sensor density) | M02 + M03 | Day 2 |
-| Q6 | Each member's OS, RAM, GPU, free disk, Docker (1 macOS, 4 Windows; some NVIDIA) | All | Day 1 |
+| Q1 | Assessment rubric and weighting | M01 → lecturer | Day 2 |
+| Q2 | AI-assistance policy and required disclosure format | M01 → lecturer | Day 2 |
+| Q3 | University guidance on filming public roads for the CCTV clip | M01 | Before recording |
+| Q4 | Free VM provider and owner for the primary collector; host for the backup collector | M04 | Day 1 morning |
+| Q5 | Final corridor: SR-87 vs US-101 segment, judged on station health, speed availability, ramp-detector coverage, detour and OSM quality | M02 + M03 | Day 2 |
+| Q6 | Each member's RAM, GPU, free disk, Docker (team: 4 Windows incl. M01, 1 macOS); the Mac's chip and macOS version | All | Day 1 |
+| Q7 | Is a public repository allowed before grading? If not, make it private until then | M01 → lecturer | Day 1 message; answer before Stage 06 |
+| Q8 | Claude Code access for M02–M05 | M02–M05 | Day 1 |
+| Q9 | Code licence (all five members must agree) | All | Day 3 |
 
 ## 8. Stage 01 gate
 
-The team approves §5, §6 and the fallbacks in the feasibility doc. A Codex review is recorded with accepted/rejected findings. Then Stage 02 (PRD) and Stage 03 (contracts) proceed. The feasibility spikes in the companion doc **do not wait** for this gate.
+Stage 01 closes when all of the following hold:
+1. M01–M05 have reviewed this document and the feasibility doc (the human review step of D8).
+2. The conditions in [`APPROVAL_RECORD.md`](APPROVAL_RECORD.md) §3 are met or have an owner and deadline.
+3. Each member's sign-off is recorded there.
+
+A fresh-session critical review has been recorded ([`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md)), and M01 accepted its verdict on 2026-12-09. Feasibility tasks continue meanwhile.

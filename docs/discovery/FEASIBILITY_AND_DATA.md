@@ -1,36 +1,38 @@
 # TrafficTwin AI — Feasibility and Data (Stage 01)
 
-**Date:** 2026-12-09 · **Status:** Evidence log plus plan for team approval
-Everything marked **Verified** was observed directly in this session (commands and outputs below). **Unverified** items are explicitly flagged. No dataset licence is assumed beyond the text quoted.
+**Version:** 1.1 (revised after independent review) · **Date:** 2026-12-09 · **Status:** Evidence log and plan, awaiting review by M01–M05
+**Verified** = observed directly (commands and outputs below, or re-checked in [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) §2). **Unverified** items are flagged. No dataset licence is assumed beyond the text quoted.
 
 ---
 
 ## 1. Compute
 
-| Machine | Spec (verified for M01 only) | Notes |
+| Machine | Spec | Notes |
 |---|---|---|
-| M01 | i7-12650H 10C/16T · 15.7 GB RAM · RTX 4050 Laptop 6 GB (driver 621.47) · Win 11 · Python 3.11.9 · Node 24.13.1 · Docker 29.9.2 · ffmpeg 8.0.1 · gh 2.98 | **Only 11.2 GB free on C:**; keep data, venvs and Docker images on D: (34 GB free) |
-| M02–M05 | 4 Windows, 1 macOS; some NVIDIA (reported by M01) | Day-1 checklist (§7). SUMO pip wheels for macOS are unverified, so test on the Mac on Day 1 |
+| M01 (verified) | i7-12650H 10C/16T · 15.7 GB RAM · RTX 4050 Laptop 6 GB · Win 11 · Python 3.11.9 · Node 24.13.1 · Docker 29.9.2 · ffmpeg 8.0.1 | **Only 11.2 GB free on C:**; keep data, environments and Docker images on D: |
+| M02–M05 (reported, unverified) | 3 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
+
+**Team total:** five machines, four Windows (including M01) and one macOS.
+
+**macOS (verified, review E4):** `eclipse-sumo` 1.29.0 wheels exist for win_amd64, manylinux x86_64/aarch64 and **macOS 15 arm64 only**. An Intel Mac, or macOS older than 15, cannot `pip install` SUMO: it needs Homebrew or Docker on Linux. F-07 records the Mac's chip and OS version and names the supported path.
 
 ## 2. Resource inventory
 
 | Need | Resource | Status | Licence / terms | Key facts |
 |---|---|---|---|---|
-| Simulation | Eclipse SUMO **1.29.0** via `pip install eclipse-sumo` | **Verified** installed on Windows; `sumo`, `netconvert`, `duarouter`, `sumo-gui` present | EPL-2.0 (project licence; confirm in the report) | Ran 12 headless pilot runs (§3) |
-| Forecast series | **PEMS-BAY CSV** — [Zenodo 5146275](https://zenodo.org/records/5146275) | **Verified** download (85.7 MB) and profile | **CC BY 4.0** (Zenodo record metadata) | 325 sensors · 2017-01-01 → 2017-06-30 · 5-min · **speed (mph) only, no flow** · one 1-h gap (DST) · 0.003% zeros · metadata has lat/lon, freeway, direction, abs postmile, lanes |
-| Sensor locations | `PEMS-BAY-META.csv` (same record); also DCRNN `graph_sensor_locations_bay.csv` | **Verified** | as above; DCRNN code is MIT, data licence unstated there | Lets sensors be placed on an OSM network |
-| Current flow+speed | Caltrans PeMS public feed `pems.dot.ca.gov/feeds/D4/Data/5min/` + `vds_config.xml` (8.9 MB) | **Verified** reachable without an account; **only ~7 files (~35 min) retained** | Caltrans Use Policy: information is "considered in the public domain… unless otherwise indicated"; no clause on automated download found | ~3,905 D4 stations per file; timestamps are **Pacific local time**; **282/325 PEMS-BAY sensors still report** |
-| Historical PeMS UI | PeMS Clearinghouse | **Unavailable**: the page says "PeMS is being upgraded… does not replace the full PeMS interactive application or its historical reporting tools" | — | Do not plan on PeMS account downloads |
-| Historical flow (fallback) | [LargeST](https://github.com/liuxu77/LargeST) on Kaggle (`liuxu77/largest`) | **Unverified** download/size; README read | **CC BY-NC 4.0** (non-commercial OK for academic use) | PeMS flow 2017–2021, 5-min, 8,600 CA sensors; metadata has lat/lng; free Kaggle account needed |
-| GPS | [UCI Porto taxi](https://archive.ics.uci.edu/dataset/339/) | Page **verified**; not downloaded | **CC BY 4.0** | train.csv.zip 508.9 MB; 1.71 M trips, 442 taxis; POLYLINE = [lon, lat] every **15 s**; `TIMESTAMP` = trip start (Unix s); `MISSING_DATA` flag; `DAYTYPE` known to be wrong |
-| CCTV | Team-recorded clip (D3) | To record | Owned by the team; raw video not published | Check university filming guidance first (Q3) |
-| Detector / tracker | RF-DETR N/S/M + `supervision` | Licence from vendor pages; **not yet installed** | RF-DETR N/S/M/L **Apache-2.0**; other sizes use a Roboflow licence; `supervision` licence to confirm (expected MIT) | Ultralytics YOLO is **AGPL-3.0**, excluded by D4 |
-| CV benchmark (optional) | AI City Challenge | Request form only; research-only; redistribution not permitted (2022 form) | Not pursued (D3) | — |
-| Road geometry | OpenStreetMap via `netconvert` / OSM Web Wizard | Not yet tested | ODbL; attribution required | 2026 geometry vs 2017 sensor data (caveat for PEMS-BAY use) |
+| Simulation | Eclipse SUMO 1.29.0 via `pip install eclipse-sumo` | **Verified** on Windows; `sumo`, `netconvert`, `duarouter`, `sumo-gui` present | EPL-2.0 (confirm in report) | Pilot runs in §3 |
+| Forecast series | **PEMS-BAY CSV**, [Zenodo 5146275](https://zenodo.org/records/5146275) | **Verified** download (85.7 MB) and profile | **CC BY 4.0** (attribution required) | 325 sensors · 2017-01-01 → 2017-06-30 · 5-min · **speed (mph) only** · one 1-h DST gap · metadata with lat/lon, freeway, direction, postmile, lanes |
+| Current flow + speed | Caltrans PeMS feed `pems.dot.ca.gov/feeds/D4/Data/5min/` + `vds_config.xml` | **Verified** reachable without an account; **~35 min retention** (re-confirmed, E3) | Caltrans Use Policy: "considered in the public domain… unless otherwise indicated" | Header line (Pacific local timestamp) + 3,905 rows × 11 fields; 282/325 PEMS-BAY sensors still report; **column meanings unverified** (§4) |
+| Historical PeMS tools | PeMS Clearinghouse | **Unavailable** during the PeMS upgrade | — | Not planned on |
+| Historical flow (fallback) | [LargeST](https://github.com/liuxu77/LargeST) (Kaggle `liuxu77/largest`) | README read; **download not tested** | **CC BY-NC 4.0**: derivatives must not be committed under a permissive licence | PeMS flow 2017–2021, 5-min, sensor lat/lng; Kaggle account needed |
+| GPS | [UCI Porto taxi](https://archive.ics.uci.edu/dataset/339/) | Page verified; not downloaded | **CC BY 4.0** | 509 MB zip; 1.71 M trips; [lon, lat] every 15 s; `DAYTYPE` known to be wrong |
+| CCTV | Team-recorded clip | Blocked on filming check (Q3) | Team-owned; raw video not published | Pipeline may start on an openly licensed clip with clear terms |
+| Detector / tracker | `rfdetr` (N/S/M) + `supervision` | Licences **verified** (E5); not installed | `rfdetr` **Apache-2.0** for N/S/M/L; `[plus]` sizes are **PML 1.0**, so pin without `[plus]`; `supervision` **MIT** | Ultralytics YOLO (AGPL-3.0) excluded; COCO classes have no three-wheeler |
+| Road geometry | OpenStreetMap via `netconvert` | Not yet tested | **ODbL**: attribution and share-alike for derived `.net.xml` | 2026 map vs 2017 sensors matters only for PEMS-BAY, not calibration |
 
 ## 3. Spike S1: six-node SUMO pilot (verified)
 
-`spikes/sumo_six_node/pilot.py`, SUMO 1.29.0, M01 laptop. Provisional geometry: 500 m main/shared edges at 50 km/h; detour A→C 300 m, C→D 500 m, D→B 300 m at 30 km/h; 1 lane; priority junctions. Poisson departures (`period="exp(λ)"`) over 900 s; run end 1,800 s; step 1 s; teleport 300 s. Closure = edge `AB` removed with `netconvert --remove-edges.explicit`. Raw CSV: `spikes/sumo_six_node/results/pilot_2026-12-09_sumo1.29.0.csv`.
+`spikes/sumo_six_node/pilot.py`, SUMO 1.29.0, M01 laptop. Provisional network: 500 m main edges at 50 km/h; detour A→C 300 m, C→D 500 m, D→B 300 m at 30 km/h; 1 lane; priority junctions. Poisson departures over 900 s; run end 1,800 s; step 1 s; teleport 300 s. Closure = edge `AB` removed. Raw CSV: `spikes/sumo_six_node/results/pilot_2026-12-09_sumo1.29.0.csv`.
 
 | Demand (veh/h) | Closure | Mean speed km/h (seeds 1, 2) | Mean time loss s | Completion | Via detour |
 |---|---|---|---|---|---|
@@ -42,64 +44,108 @@ Everything marked **Verified** was observed directly in this session (commands a
 | 1400 | 1 | 20.63, 19.57 | 162.9, 178.4 | 1.0, 1.0 | 100% |
 
 **Findings:**
-1. **Feasible and fast:** 12/12 runs OK, 0 teleports, **0.18–0.37 s per run**. The full 240-run dataset should take minutes, not hours (extrapolated, not measured).
-2. **Closure enforced:** 0% of trips use the detour when open, 100% when closed.
+1. **Feasible and fast:** 12/12 runs OK, 0 teleports, **0.18–0.64 s per run** across two sessions. Metrics are identical across re-runs on the same machine and SUMO version (E1).
+2. **Closure enforced:** 0% detour use when open, 100% when closed.
 3. **Signal:** the closure effect is strong; the normal-state demand effect is modest but monotonic.
-4. **Problem: `completion_rate` = 1.0 in every run**, so this target carries no information at these settings. M02 must revise before freeze, for example by adding a capacity bottleneck on the detour, a shorter run limit, or extending demand beyond detour capacity. Re-pilot afterwards.
-5. **Seed variance in loaded vehicles** (196 vs 229 at 800 veh/h) shows that requested ≠ realised demand. Compute completion per run from loaded/requested counts.
-6. Removing the edge is fine for the benchmark. For the OSM corridor, close edges in a way that keeps edge IDs stable (lane permissions or a rerouter); M02 to verify.
-7. "Mean speed" here = trip-weighted mean of routeLength/duration over completed trips. The ML protocol must fix this definition.
+4. **Completion = 1.0 in every run**, so it carries no information yet. M02 revises the network (bottleneck, run limit or demand range) and re-pilots before freeze.
+5. **Entry wait is missing from time loss** (H1). At 1400 veh/h, seed 1, mean `departDelay` is 42.2 s (max 106.6 s) under closure and 1.8 s when open. Delay and journey targets are therefore redefined:
 
-## 4. Spike S2: PeMS feed archiving (verified)
+   | Metric (per vehicle) | Definition |
+   |---|---|
+   | `entry_wait_s` | SUMO `departDelay`: time from desired departure until the vehicle enters the network |
+   | `time_loss_s` | SUMO `timeLoss`: in-network time lost to driving below ideal speed |
+   | `total_delay_s` | `entry_wait_s` + `time_loss_s` |
+   | `total_journey_time_s` | `entry_wait_s` + `duration` (desired departure to arrival) |
+   | `completion_rate` (per run) | arrived / loaded; requested stays the nominal demand rate |
 
-`spikes/pems_feed_collector/collect.py` (stdlib only). A one-shot test archived 7 files (~40 KB gzip each); a rerun saved 0, so it is idempotent. Projected about **12 MB/day** for District 4 (extrapolated). **Open issue:** the data rows (e.g. `400001,70,.0107,65.4,18.55,.3,65.4,,0,50,0`) do **not** match the documented station-level field list (district, freeway, direction, etc. are absent). M04 must confirm the column mapping against `vds_config.xml` and the published spec before any metric is derived.
+   Scenario values are means over arrived vehicles. Unfinished trips are written with `--tripinfo-output.write-unfinished` and reported separately, never dropped. Final definitions go into `docs/research/ML_PROTOCOL.md`.
+6. **Seed variance in loaded vehicles** (196 vs 229 at 800 veh/h): requested ≠ realised demand.
+7. **Baselines are strong on v1:** a constant per closure state gives 2.64 km/h speed MAE in-sample on the pilot (re-computed 2026-12-09). Hence baseline-relative goals and benchmark v2 (H2).
+8. For the OSM corridor, close edges in a way that keeps edge IDs stable (lane permissions or a rerouter); M02 to verify.
 
-## 5. Matched-data plan (Bay Area corridor workspace)
+## 4. Spike S2: PeMS feed archiving (verified, upgraded 2026-12-09)
+
+`spikes/pems_feed_collector/collect.py` v0.2 (standard library only) addresses H4:
+- **Raw preservation:** files are stored byte-for-byte (gzipped). No column meaning is assigned.
+- **Structural validation before acceptance:** header timestamp equals the file-name timestamp; at least 3,500 data rows; equal field count on every row; integer first field; no duplicate IDs; length equals `Content-Length`.
+- **Atomic writes** (temp file + rename) and **no duplicates** (an accepted file is never re-downloaded).
+- **Rejected files** are kept raw under `_rejected/` and fetched again while still listed.
+- **Per-day `manifest.csv`:** SHA-256, bytes, rows, fields, fetch time, collector ID.
+- **`--report`** writes `completeness.csv`: expected vs present 5-minute slots per Pacific day, with the missing slot times.
+- **Backup:** a second instance with a different `--id` on another machine; archives merge by file name, comparing SHA-256.
+
+**Tests run (2026-12-09):** a live run accepted 7/7 files and a rerun accepted 0 (no duplicates). The report showed 100% of slots in the collected range. Six validation cases (good, truncated, length mismatch, wrong header, ragged row, duplicate ID) were accepted or rejected as expected.
+
+**Bridge collection is running** on M01's laptop since **2026-12-09 10:44 UTC (02:44 PT)**, ID `m01-laptop-bridge`, writing outside the repository to `D:\TrafficTwin-data\pems_archive`. It stops if the laptop sleeps or the Claude Code session ends, so it is a bridge only; F-01 moves collection to the VM.
+
+**Health check (2026-12-09 11:50 UTC):** process running; 20 files for 9 Dec PT covering 02:00–03:35 PT (the first fetch picked up the ~35 min still listed); 20/20 slots present in that range, 0 rejected; every file 3,905 rows × 11 fields; 35 GB free on D:.
+
+**Column meanings are unverified.** The review's profile (E3) is an inference, kept here only as a hypothesis for F-02 to confirm or reject: col 2 ≈ flow per 5 min, col 3 ≈ occupancy, col 4/col 7 ≈ speed (mph), col 5/col 6 ≈ VMT/VHT, col 8 empty, col 11 ≈ % observed (0–100). In one file, 41% of rows had no speed and 18% no flow. Nothing downstream may rely on these until F-02 records a verified mapping with its source.
+
+## 5. Matched-data plan and calibration schedule (corrected, B2)
 
 ```text
-PEMS-BAY 2017 speed  ──► forecasting train/val/test (chronological)      [RQ2]
-Archived feed Dec 2026 (flow+speed, same sensor IDs) ──► calibration fit days / held-out days  [RQ4]
-OSM 2026 corridor ──► SUMO network ──► closures, normal vs closure runs   [P0 closures]
-LargeST 2017 flow (fallback) ──► calibration if the archive is too short/gappy
+PEMS-BAY 2017 speed ──► forecasting train/val/test (chronological)                  [RQ2]
+Archived feed Dec 2026 (same sensor IDs) ──► fit days / held-out days + held-out detector [RQ4]
+OSM 2026 corridor ──► SUMO network ──► closures, normal vs closure runs              [P0]
+LargeST 2017 flow (fallback) ──► calibration if the archive fails the thresholds below
 ```
 
-- Calibration uses **current** feed data with **current** OSM geometry (same site, same period). PEMS-BAY is used for forecasting, not calibration.
-- **Earliest calibration-ready date:** with collection from Day 1 (Dec 10), about 7 fit days plus 3 held-out days are available by about Dec 20 (projected). Use weekday-only intervals if weekends differ.
-- Optional extra (not committed): test the 2017-trained forecaster on archived Dec 2026 data as a distribution-shift check. Label it clearly.
+Forecasting and simulation are linked by **geography only**: speed forecasts do not drive SUMO demand.
+
+| Window (Pacific dates) | Use | Data complete (Colombo time) | Sprint day |
+|---|---|---|---|
+| Wed 9 Dec (partial: files from 02:00 PT) | Pipeline testing only: at most 264/288 files (91.7%), below the 95% day threshold | 10 Dec 13:30 | Day 1 |
+| Thu 10, Fri 11, Mon 14, Tue 15, Wed 16 Dec | **Fit** (5 weekdays) | 17 Dec 13:30 | Day 8 |
+| Thu 17, Fri 18 Dec | **Temporal hold-out** | **19 Dec 13:30** | **Day 10** |
+| Any fit-window days, ≥1 detector not used in fitting | **Spatial hold-out** | as above | Day 10 |
+| 21 Dec – 1 Jan | Holiday traffic, atypical: not used for fit or hold-out | — | — |
+| Tue 5 – Fri 8 Jan 2027 | Optional **second hold-out** (post-holiday) | 9 Jan 13:30 | Extension |
+
+- **Days 8–9:** build and test the calibration pipeline on early fit days or a synthetic reference. **Day 10:** run it on the real hold-out; record results before the Day 11 freeze.
+- **Fitted vs evaluated:** fit demand/route parameters to counts on fit days; evaluate counts and speeds on held-out days and detectors. Never report count error on the counts used to build demand.
+- **GEH** is computed on hourly flows (5-minute counts aggregated first).
+- **Proposed completeness threshold (needs approval by M02 + M03):** a day counts only if at least 95% of its 288 files are present. A selected station counts only if at least 90% of its intervals have non-empty values in the **verified** flow and speed columns. Days and stations below threshold are excluded and reported, never imputed.
+- **No calibration claim** unless the mapping is verified (F-02) and the threshold is met. Otherwise apply the D2 fallback order: LargeST, then a labelled synthetic recovery demo with an unmet real-data gate.
 
 ## 6. Risks and fallbacks
 
 | Risk | Likelihood / impact | Mitigation and fallback |
 |---|---|---|
-| Collector starts late or has gaps | M / H | Start Day 1; until the VM is up, run `collect.py` on any always-on machine as a bridge; log gaps; fall back to LargeST |
-| Feed format undocumented or changes during the upgrade | M / M | Verify mapping Day 1; archive raw files unchanged; parse downstream |
-| LargeST too large to download | M / L | Fetch only the needed year and filter sensors; fallback = labelled synthetic calibration demo |
-| Completion target uninformative (seen in the pilot) | H / M | Revise the network on Day 2 and re-pilot before freeze |
-| Six-node surrogate speedup trivial (sub-second SUMO) | H / L | Report honestly; argue latency on the OSM corridor if measured |
-| Corridor closure lacks a realistic detour or arterial demand | M / M | Pick a corridor with parallel arterials; label arterial demand as assumed |
-| CCTV filming permission or ethics | L–M / M | Check guidance (Q3); film from a public place; publish only aggregates and redacted frames |
-| RF-DETR slow on CPU-only machines | M / L | Process on M01's GPU; short clip; record FPS for both |
-| macOS member cannot run SUMO/Docker | M / M | Day-1 install test; pair on a Windows machine |
-| M01 C: drive nearly full (11 GB free) | M / M | Everything on D:; exclude raw data from Git |
-| 14-day plan slips | M / H | Dec 23 target; hard stop Jan 15; cut order from `PROJECT_CONTEXT.md` §12.2 |
+| Collector gaps or late VM | M / H | Bridge running now; VM on Day 1; backup instance; daily `--report`; LargeST fallback |
+| Feed format changes during the PeMS upgrade | M / M | Raw files archived unchanged; validation rejects structural changes and logs them |
+| Feed columns cannot be verified | M / H | Day-7 gate: LargeST, else synthetic calibration demo |
+| Not enough complete fit/hold-out days | M / H | Threshold reported per day; second hold-out 5–8 Jan; LargeST |
+| LargeST too large to download | M / L | Fetch only the needed year and sensors |
+| Completion target uninformative | H / M | Network revision and re-pilot before freeze |
+| v1 surrogate trivially beaten by baselines | H / M | Baseline-relative goals; benchmark v2 |
+| Corridor lacks a realistic detour or ramp coverage | M / M | Explicit corridor criteria (Q5); fallback: small arterial area in the same region |
+| CCTV filming permission, or class bias (three-wheelers) | M / M | Filming check first; total per direction as the primary metric |
+| Mac cannot pip-install SUMO | M / M | Name the supported path (Homebrew or Docker) |
+| Academic policy or public-repo conflict | M / H | Lecturer message Day 1; private repo until answered if needed |
+| M01 C: drive nearly full (11 GB free) | M / M | Data and environments on D:; raw data outside Git |
+| 14-day plan slips | M / H | Planning package; Day-7 gates; cut order (`PROJECT_CONTEXT.md` §12.2); hard stop 15 Jan |
 
-## 7. Day 1–2 feasibility packages (start Dec 10; parallel, no contract dependency)
+## 7. Day 1–2 feasibility packages (from 10 Dec; no contract dependency)
 
 | ID | Owner | Task | Done when |
 |---|---|---|---|
-| F-01 | M04 | Deploy `collect.py` on a free VM (cron every 5 min, D4); bridge on an always-on PC until it runs | Log shows continuous saves for ≥2 h; gap log in place |
-| F-02 | M04 | Confirm feed column mapping vs `vds_config.xml`/spec; profile Porto zip and extract a 1-week subset | Field table in this doc; subset row count and checksum |
-| F-03 | M02 | Re-run `pilot.py`; propose network revision so completion varies; OSM import spike for SR-87 and a US-101 segment | Re-pilot CSV; both nets build; a detour exists for ≥1 closure each |
-| F-04 | M03 | Choose ≥5 corridor sensors; persistence and seasonal baselines on the **validation slice only**; literature pass for §3 of the discovery doc | Baseline table (val); citations list |
-| F-05 | M01 | Record a 2–5 min clip (after Q3); RF-DETR-N + ByteTrack + line zone spike; FPS on GPU/CPU | Annotated output + counts + FPS logged |
-| F-06 | M05 | Wireframes for the primary journey and the workspace/provenance labels; frontend starter spike (throwaway) | Wireframes reviewed by M04 for API needs |
-| F-07 | All | Report OS, RAM, GPU, free disk, Docker; install SUMO via pip and run `pilot.py` | 5/5 machines reported; failures noted |
-| F-08 | M01 | Paste updated idea text into the sheet (manual); ask the lecturer about rubric and AI policy | Sheet updated; questions sent |
+| F-01 | M04 | Move collection to a free VM (cron every 5 min, District 4, `--id vm-primary`); run a backup instance on a second machine; daily `--report` | 24 h of VM files with a completeness report; backup running; gap log |
+| F-02 | M04 | Verify the feed column mapping from official documentation or `vds_config.xml`; parse the header as Pacific local time; define station-quality filters. Then prepare the GPS data: download Porto outside the repo, record its licence, extract a bounded 1-week subset and 3–5 hand-checked fixture trajectories, and hand them to M05 | Mapping table with its source; subset row count, checksum and fixtures handed to M05 |
+| F-03 | M02 | Re-pilot with entry-wait metrics and a network revision so completion varies; OSM import spike for SR-87 and a US-101 segment; state what calibration fits and what it evaluates | Re-pilot CSV; both networks build; detour for ≥1 closure each; fit/evaluate statement; fallback area named |
+| F-04 | M03 | Pick ≥5 corridor sensors; persistence and seasonal baselines on the **validation slice only**; literature pass for forecasting | Validation baseline table; citations |
+| F-05 | M01 | Filming check (Q3); RF-DETR-N + ByteTrack + line-zone spike on an openly licensed clip or the team's clip | Counts and FPS on GPU and CPU, clip licence recorded |
+| F-06 | M05 | Wireframes for the primary journey, workspaces and provenance labels. Days 5–6: GPS adapter on M04's subset (§7.4 of `PROJECT_CONTEXT.md`) | Wireframes reviewed by M04 for API needs; adapter fixture tests by Day 7 |
+| F-07 | All | Report OS, chip, RAM, GPU, free disk, Docker; confirm Claude Code access; install SUMO and run the pilot | 5/5 reports; supported macOS path named |
+| F-08 | M01 | Paste the final idea text (manual); send the lecturer one message: rubric, AI policy and disclosure, public repo before grading | Sheet updated; message sent |
+
+Literature for simulation/surrogates is done by M02 and for CV by M01, so M03 is not the sole owner.
 
 ### Reproduce the spikes
 
 ```bash
 python -m venv .venv && .venv/Scripts/python -m pip install eclipse-sumo   # macOS/Linux: .venv/bin/python
 .venv/Scripts/python spikes/sumo_six_node/pilot.py --out <scratch_dir>
-python spikes/pems_feed_collector/collect.py --out <archive_dir> --district 4 --once
+python spikes/pems_feed_collector/collect.py --out <archive_dir_outside_repo> --district 4 --id <name>
+python spikes/pems_feed_collector/collect.py --out <archive_dir_outside_repo> --report
 ```
