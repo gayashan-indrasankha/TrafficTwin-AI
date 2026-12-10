@@ -1,7 +1,7 @@
 # TrafficTwin AI — Stage 01 Approval Record
 
 **Date:** 2026-12-09 · **Review:** [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) (fresh Claude Code session), verdict **APPROVE WITH CONDITIONS**
-**Status:** Gayashan accepted the verdict and decided the resolutions below on 2026-12-09. **Signed on 2026-12-10: Hesara, Pasindu and Yasith. Pending: Gayashan and Lasal.** Stage 01 is not approved until all five have signed §6.
+**Status:** Gayashan accepted the verdict and decided the resolutions below on 2026-12-09. **Signed on 2026-12-10: Hesara, Lasal, Pasindu and Yasith. Pending: Gayashan.** Stage 01 is not approved until all five have signed §6.
 **Timeline:** revised on 2026-12-10 to the 25 January 2027 deadline (§1c). "Day N" deadlines in §1–§2 are historical; §1c gives the dates that replace them.
 
 ## 1. Decisions by Gayashan (2026-12-09)
@@ -89,7 +89,7 @@ Decision codes: **A** accepted · **AC** accepted with conditions · **P** partl
 | C3 | Collector running with integrity checks; VM primary and backup started | Bridge stopped 9 Dec 13:57 UTC (low laptop memory) and again 10 Dec 09:54 UTC (session closed); restarted 10 Dec 14:18 UTC. 10 Dec PT is lost as a fit day (`FEASIBILITY` §4). VM and backup pending (Hesara, before 11 Dec 13:30 Colombo) |
 | C4 | Lecturer questions asked (H6) | Done: answers reported by Gayashan on 2026-12-10 (§1b); rubric to follow in lectures |
 | C5 | AI-tool access and machine survey reported by all members | Tools reported by Gayashan (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); Hesara and Lasal have confirmed Codex access. Machines reported: Gayashan, Hesara, Yasith and Lasal (Apple silicon MacBook Air; see [compute table](FEASIBILITY_AND_DATA.md#1-compute)); Pasindu partly (OS, CPU model and RAM missing). Hours reported: Hesara and Yasith, 1–2 per day, up to 2–3 when necessary; Lasal, about 6 hours/day from 10–23 Dec. Lasal consents to the use of his first name in the public GitHub repository. |
-| C6 | Each member reviews the documents in their area and signs §6 | 3 of 5 signed (Hesara, Pasindu, Yasith); Gayashan and Lasal pending |
+| C6 | Each member reviews the documents in their area and signs §6 | 4 of 5 signed (Hesara, Lasal, Pasindu, Yasith); Gayashan pending |
 | C7 | H-level items closed before the planning-package sign-off (20 Dec) | Open: H3 mapping, H5 rebalancing, H1/H2 protocol |
 
 ## 4. Feasibility gates (Sun 3 January 2027)
@@ -185,13 +185,13 @@ Each member checks the items below, at least those in their area, then records a
 - [ ] Final idea text, 146 words (`PRODUCT_DISCOVERY` §1.1).
 
 **Responsibilities**
-- [ ] Proposed workload distribution (§5): my ML experiment and fallback, my module's API, UI and tests, my share of the shared foundations, and whether the effort estimate fits my available hours.
+- [x] Proposed workload distribution (§5): my ML experiment and fallback, my module's API, UI and tests, my share of the shared foundations, and whether the effort estimate fits my available hours.
 - [ ] Learning outcomes (§5): I will personally do all nine steps for my experiment and explain it at the viva.
 - [ ] ML peer reviews (Gayashan→Lasal, Lasal→Pasindu, Pasindu→Gayashan, Yasith↔Hesara) and learning sessions on 20 Dec, 3 Jan and 10 Jan.
 - [ ] Owners of the first feasibility packages F-01 to F-08 (`FEASIBILITY` §7).
 
 **AI tools and disclosure**
-- [ ] My tool is correct: Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu (§1a), and I have access to it.
+- [x] My tool is correct: Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu (§1a), and I have access to it.
 - [ ] Reviews may use Claude Code, Codex or both, then human verification by the responsible members; the Stage 01 review is not repeated.
 - [ ] Stage 05 prepares `AGENTS.md` (shared rules) and `CLAUDE.md` (Claude Code-specific, references `AGENTS.md`).
 - [ ] AI-assisted work is logged in `docs/AI_USE.md`, naming the tool; no AI co-authors in Git commits.
@@ -204,7 +204,7 @@ Each member checks the items below, at least those in their area, then records a
 | When | Action | Owner |
 |---|---|---|
 | Before Fri 11 Dec, 13:30 Colombo | Collector running independently of Gayashan's laptop (11 Dec PT is the first fit day), then a backup instance | Hesara |
-| Sun 13 Dec | Remaining sign-offs | Gayashan, Lasal |
+| Sun 13 Dec | Remaining sign-off | Gayashan |
 | Sun 13 Dec | Missing machine details and available hours | Lasal, Pasindu, Gayashan |
 | Sun 13 Dec | Protect `main` | Gayashan |
 | Sun 20 Dec | Verified feed column mapping; Porto subset and fixtures; corridor choice and completeness threshold; ML protocol template | Hesara; Pasindu; Lasal + Yasith; Yasith |
@@ -225,7 +225,7 @@ Each member checks the items below, at least those in their area, then records a
 | Member | Reviewed on | Decision (approve / approve with comments / object) | Comments | Confirms new timeline, §1c (date) |
 |---|---|---|---|---|
 | Gayashan | | | | |
-| Lasal | | | | |
+| Lasal | 2026-12-10 | Approve with comments | I agree with the proposed RQ1 workload and the v1-only fallback if v2 is not ready. Codex access is confirmed. I can give about 6 hours/day from 10–23 Dec. I still need to verify the native SUMO installation and pilot on my Mac and confirm my January availability. | |
 | Yasith | 2026-12-10 | Approved with comments | Available 1–2 hours per day, extending to 2–3 hours when necessary | |
 | Hesara | 2026-12-10 | Approve with comments | Codex access confirmed. Comfortable with the proposed responsibilities and workload. Available 1–2 hours per day, extending to 2–3 hours when necessary. With AI assistance and shared components, I believe the workload is manageable. Comfortable with my first name appearing in the public GitHub repository. | |
 | Pasindu | |approve| | |
