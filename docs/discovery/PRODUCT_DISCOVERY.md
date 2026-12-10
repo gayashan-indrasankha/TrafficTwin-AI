@@ -1,23 +1,23 @@
 # TrafficTwin AI — Product Discovery (Stage 01)
 
-**Version:** 1.1 (revised after independent review) · **Date:** 2026-12-09 · **Status:** Awaiting review by all five members
+**Version:** 1.2 (timeline revised to 25 January 2027) · **Date:** 2026-12-10 · **Status:** Signed by Hesara, Pasindu and Yasith; Gayashan and Lasal pending
 **Prepared by:** Claude Code with Gayashan · **Reviewed by:** a fresh Claude Code session ([`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md)); resolution in [`APPROVAL_RECORD.md`](APPROVAL_RECORD.md)
-**Companion:** [`FEASIBILITY_AND_DATA.md`](FEASIBILITY_AND_DATA.md) (evidence, spikes, data plan, risks, Day 1–2 tasks)
-**Authority:** `PROJECT_CONTEXT.md` v1.2. This file records discovery decisions and evidence; it does not replace the PRD, architecture or ML protocol.
+**Companion:** [`FEASIBILITY_AND_DATA.md`](FEASIBILITY_AND_DATA.md) (evidence, spikes, data plan, risks, first feasibility tasks)
+**Authority:** `PROJECT_CONTEXT.md` v1.3. This file records discovery decisions and evidence; it does not replace the PRD, architecture or ML protocol.
 
 ---
 
-## 1. Academic status (verified 2026-12-09)
+## 1. Academic status (updated 2026-12-10)
 
 | Item | Status | Evidence |
 |---|---|---|
-| Idea submission | **Submitted as Group 11** (131 words). The sheet is still editable and the deadline has not passed. | Idea sheet read through the Drive connector, 2026-12-09 |
-| Submitted scope | Simulation-first: SUMO data, regression surrogates, closures, web app. Lists "real-world traffic data integration, live monitoring, advanced forecasting" as **future** work. | Same |
+| Idea submission | **Submitted as Group 11.** Gayashan has updated the sheet with the final text (§1.1). | Reported by Gayashan, 2026-12-10 |
+| Originally submitted scope (131 words) | Simulation-first: SUMO data, regression surrogates, closures, web app. Lists "real-world traffic data integration, live monitoring, advanced forecasting" as **future** work. | Idea sheet read through the Drive connector on 2026-12-09, before the update |
 | Scope change | The expanded scope **extends** the submitted idea. The description is updated (§1.1); lecturer approval is not required. | Gayashan's decision, 2026-12-09 |
 | Sheet edit | Gayashan updates the sheet **manually**. No agent writes to it. | Gayashan's instruction |
 | AI tooling | **Hybrid:** Gayashan uses Claude Code; Lasal, Yasith, Hesara and Pasindu use Codex. Reviews by Claude Code, Codex or both, followed by human verification by the responsible members | Gayashan's decision, 2026-12-09 (`APPROVAL_RECORD.md` §1a, superseding the B1 decision) |
 | Academic verification | AI coding tools and agents are allowed for the whole project, the repository may stay public, and the group receives one shared mark. The rubric is **open**. | Lecturer's answers, reported by Gayashan 2026-12-10 (`APPROVAL_RECORD.md` §1b) |
-| Sprint | Day 1 = **Thu 2026-12-10**, Day 14 = **Wed 2026-12-23**. Optional extension to a **hard stop on 2027-01-15** for calibration evaluation, report, presentation and fixes only. | Gayashan |
+| Timeline | Project deadline **Mon 2027-01-25** (tentative in the brief). Part-time work from 2026-12-10; gates 3 Jan, feature freeze 17 Jan, release candidate 21 Jan. Replaces the 14-day sprint. | Gayashan, 2026-12-10 (`APPROVAL_RECORD.md` §1c) |
 
 ### 1.1 Final idea text (for manual entry)
 
@@ -39,7 +39,7 @@ Calibration is promised only "where data permits" (U1). The title drops "Digital
 
 ## 3. Existing solutions and differentiation
 
-*From general domain knowledge. Every claim must be cited from primary sources in the final report (literature pass, Day 2, split by module owner). Surrogate modelling of traffic simulation and graph-based speed forecasting are established research areas: make no novelty claim.*
+*From general domain knowledge. Every claim must be cited from primary sources in the final report (literature pass by 20 Dec, split by module owner). Surrogate modelling of traffic simulation and graph-based speed forecasting are established research areas: make no novelty claim.*
 
 | Category | Examples | Gap TrafficTwin targets |
 |---|---|---|
@@ -72,15 +72,15 @@ Proposed owners (`APPROVAL_RECORD.md` §5): RQ1 Lasal, RQ2 Yasith, RQ3 Gayashan,
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| D1 Real-data workspace | **Bay Area PeMS freeway corridor** (SR-87 or a US-101 segment, San José). Forecasting, calibration and OSM closures share one site. Fallback if no corridor passes on Day 2: a small arterial area in the same region | Only verified, lawful same-site sensor data obtainable in time |
-| D2 Flow source | **Archive the public Caltrans 5-min feed**: bridge collector running since 9 Dec 10:44 UTC; free cloud VM as primary from Day 1; a second independent instance as backup. **LargeST** (CC BY-NC 4.0) as fallback | PEMS-BAY is speed-only; the feed keeps about 35 minutes |
+| D1 Real-data workspace | **Bay Area PeMS freeway corridor** (SR-87 or a US-101 segment, San José). Forecasting, calibration and OSM closures share one site. Fallback if no corridor passes by 20 Dec: a small arterial area in the same region | Only verified, lawful same-site sensor data obtainable in time |
+| D2 Flow source | **Archive the public Caltrans 5-min feed**: bridge collector since 9 Dec, with gaps (`FEASIBILITY_AND_DATA.md` §4); free cloud VM as primary as soon as possible; a second independent instance as backup. **LargeST** (CC BY-NC 4.0) as fallback | PEMS-BAY is speed-only; the feed keeps about 35 minutes |
 | D3 CCTV source | **Team-recorded clip** of a public road (Sri Lanka) after the filming check (Q3); manual counts; raw video not published. Until then, build the pipeline on an openly licensed clip if one with clear terms is found | Owned footage; no plates or faces shown |
 | D4 Detector licence | **RF-DETR N/S/M (Apache-2.0)**, `rfdetr` pinned **without** `[plus]`; **supervision** (MIT); no AGPL dependencies | Public repo intended to be permissively licensed |
 | D5 GPS | **UCI Porto taxi** (CC BY 4.0), bounded subset, separate workspace; no map matching in the minimum target. **Pasindu owns GPS end to end**: data preparation, preprocessing, features and the travel-time experiment (RQ6) (proposed, `APPROVAL_RECORD.md` §5) | Verified licence and schema |
 | D6 Benchmarks | **v1** (240 runs) preserved as the reproducible fallback; **v2** multi-factor benchmark planned with leakage-safe region hold-out | Pilot evidence; review H2 |
 | D7 Workspaces | Bay Area corridor · six-node benchmark · Porto GPS · Sri Lanka CCTV clip, never merged into one synchronized network | `PROJECT_CONTEXT.md` §3, §6.1 |
 | D8 AI tooling | Human-led, hybrid AI-assisted ADLC: Claude Code (Gayashan) for discovery, requirements, architecture, planning, Gayashan's tasks and integration; Codex (Lasal, Yasith, Hesara and Pasindu) for their development, testing, debugging and peer reviews. Reviews by Claude Code, Codex or both, then human verification. Stage 05 adds `AGENTS.md` (shared rules) and `CLAUDE.md` (Claude Code-specific, references `AGENTS.md`). AI use logged in `docs/AI_USE.md`; no AI co-authors in Git | Review B1; corrected in `APPROVAL_RECORD.md` §1a |
-| D9 Planning | Stages 02–04 as one coordinated package (Days 2–3) with separate PRD, architecture/contracts and implementation-plan deliverables and gates; Day-7 feasibility gates per advanced module | Review H5 |
+| D9 Planning | Stages 02–04 as one coordinated package (14–20 Dec) with separate PRD, architecture/contracts and implementation-plan deliverables and gates; 3 January feasibility gates per advanced module | Review H5 |
 
 **Non-goals:** unchanged from `PROJECT_CONTEXT.md` §4, plus: no Colombo calibration claim; no unconditional calibration claim; no "live monitoring" claim (archived feed data is shown as recorded replay); no LSTM/GNN until a strong baseline exists; no ML sensor anomaly detection without ground-truth labels.
 
@@ -91,12 +91,12 @@ These define what must be **evidenced**, not which scores must be reached. Accur
 | Module | Done means (verifiable) | Fallback if blocked |
 |---|---|---|
 | Six-node benchmark v1 | Revised network frozen with rationale; 240/240 runs with status, seed, versions, raw outputs and unfinished trips written; re-running a seed reproduces its metrics **on the same OS, SUMO version and machine class** | Fewer seeds per scenario (documented); congested runs never dropped |
-| Surrogate (RQ1) | Baselines, LR and RF (XGBoost optional) on untouched test data; MAE/RMSE/R² per target and per closure group, compared with baselines and seed noise; targets include entry wait; completion = arrived/loaded; measured latency vs SUMO on the same machine | v1 only if v2 misses its Day-7 gate; report negative results |
+| Surrogate (RQ1) | Baselines, LR and RF (XGBoost optional) on untouched test data; MAE/RMSE/R² per target and per closure group, compared with baselines and seed noise; targets include entry wait; completion = arrived/loaded; measured latency vs SUMO on the same machine | v1 only if v2 misses its 3 January gate; report negative results |
 | OSM closures | Bounded corridor network; at least 5 eligible closable edges; normal vs closure run; no-route case rejected clearly | SUMO-only estimates on OSM; ML stays on the benchmark |
 | Forecasting (RQ2) | At least 5 corridor sensors; chronological 70/15/15 plus the standard 70/10/20 split; MAE/RMSE at +15/+30/+60 vs persistence on test; replay labelled "recorded 2017" | Single sensor |
-| Flow forecasting (RQ5) | Verified mapping; ≥4 fit days pass the threshold; MAE/RMSE at +15/+30/+60 vs persistence on 17–18 Dec PT, framed as short-history evidence | LargeST flow; else the agreed PEMS-BAY variant with Yasith |
+| Flow forecasting (RQ5) | Verified mapping; ≥4 fit days pass the threshold; MAE/RMSE at +15/+30/+60 vs persistence on the January hold-out (feasibility §5), framed as short-history evidence | LargeST flow; else the agreed PEMS-BAY variant with Yasith |
 | Sensors | PEMS-BAY imported with manifest; archived feed stored raw, with column meanings assigned only after verification | PEMS-BAY only |
-| Calibration (RQ4) | Feed mapping verified; completeness threshold met (feasibility §5); fit on 10–16 Dec PT weekdays, hold out 17–18 Dec and ≥1 detector; GEH on **hourly** flows, count MAE/RMSE, speed MAE vs uncalibrated | LargeST 2017 flow; else a labelled synthetic parameter-recovery demo and an unmet real-data gate |
+| Calibration (RQ4) | Feed mapping verified; completeness threshold met (feasibility §5); fit on 11 and 14–18 Dec PT, hold out 5–8 Jan PT and ≥1 detector; GEH on **hourly** flows, count MAE/RMSE, speed MAE vs uncalibrated | LargeST 2017 flow; else a labelled synthetic parameter-recovery demo and an unmet real-data gate |
 | CCTV (RQ3) | At least one own 2–5 min clip end to end; two members count independently; total-per-direction count error (primary), coarse per-class error with three-wheeler confusion; FPS on GPU and CPU; pretrained vs tuned or fine-tuned model on a held-out segment | One direction; total count only |
 | GPS (RQ6) | Porto subset prepared and cleaned; segment speeds and travel times aggregated; fixture trajectories checked by hand; travel-time models vs baselines on a chronological test split | Smaller subset; else the agreed fallback experiment |
 | Product | Primary journey works UI → API → engines on real data; Playwright smoke test passes; install documented on clean Windows and on the **named supported macOS path** (pip on Apple Silicon macOS 15+, else Docker); CI green | Combined pages; no hosting |
@@ -108,12 +108,12 @@ These define what must be **evidenced**, not which scores must be reached. Accur
 | Q1 | Assessment rubric and weighting. Group marking (one mark for the whole group) **confirmed** 2026-12-10; the rest will be shared in upcoming lectures | Gayashan | When shared |
 | Q2 | AI-assistance policy: **answered** 2026-12-10, any AI coding tools and agents are allowed. No disclosure format specified; the team keeps `docs/AI_USE.md` | Gayashan | Done |
 | Q3 | University guidance on filming public roads for the CCTV clip | Gayashan | Before recording |
-| Q4 | Free VM provider and owner for the primary collector; host for the backup collector | Hesara | Day 1 morning |
-| Q5 | Final corridor: SR-87 vs US-101 segment, judged on station health, speed availability, ramp-detector coverage, detour and OSM quality | Lasal + Yasith | Day 2 |
-| Q6 | Each member's RAM, GPU, free disk, Docker (team: 4 Windows incl. Gayashan, 1 macOS); the Mac's chip and macOS version | All | Day 1 |
+| Q4 | Free VM provider and owner for the primary collector; host for the backup collector | Hesara | Before 11 Dec 13:30 Colombo |
+| Q5 | Final corridor: SR-87 vs US-101 segment, judged on station health, speed availability, ramp-detector coverage, detour and OSM quality | Lasal + Yasith | 20 Dec |
+| Q6 | Machine details still missing: Lasal (all; chip and macOS version if Lasal has the Mac); Pasindu (OS, CPU model, RAM). Available hours: Gayashan, Lasal, Pasindu | Lasal, Pasindu, Gayashan | 13 Dec |
 | Q7 | Public repository before grading: **answered** 2026-12-10, allowed | Gayashan | Done |
 | Q8 | AI-tool access: **answered** 2026-12-09 (Gayashan): Lasal, Yasith, Hesara and Pasindu have Codex; each member confirms at sign-off | Lasal, Yasith, Hesara and Pasindu | Sign-off |
-| Q9 | Code licence (all five members must agree) | All | Day 3 |
+| Q9 | Code licence (all five members must agree) | All | 20 Dec |
 
 ## 8. Stage 01 gate
 

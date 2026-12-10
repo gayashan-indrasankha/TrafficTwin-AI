@@ -1,6 +1,6 @@
 # TrafficTwin AI — Feasibility and Data (Stage 01)
 
-**Version:** 1.1 (revised after independent review) · **Date:** 2026-12-09 · **Status:** Evidence log and plan, awaiting review by all five members
+**Version:** 1.2 (timeline revised to 25 January 2027) · **Date:** 2026-12-10 · **Status:** Evidence log and plan; signed by Hesara, Pasindu and Yasith, Gayashan and Lasal pending
 **Verified** = observed directly (commands and outputs below, or re-checked in [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) §2). **Unverified** items are flagged. No dataset licence is assumed beyond the text quoted.
 
 ---
@@ -14,9 +14,9 @@
 | Hesara (Desktop) | i5-10400 6C/12T · 16 GB RAM · RX 6600 XT 8 GB · Win 10 · Docker Not Installed Yet | 40+ GB free disk |
 | Pasindu | Intel UHD Graphics · Python 3.11.9 · Node 24.15.0 · Docker 29.9.3 | C: 18.44 GB free · D: 274.01 GB free |
 | Yasith (Laptop) | i5-12450H 8C/12T · 16 GB RAM · RTX 2050 Laptop · Win 11 · Docker Not Installed | 30+ GB free disk |
-| Lasal (reported, unverified) | Specifications pending | Day-1 survey (F-07) |
+| Lasal (reported, unverified) | Specifications pending | Machine survey (F-07), by 13 Dec |
 
-**Team total:** five members; six known/reported machines, five Windows and one macOS (Hesara has two Windows machines).
+**Team total:** five members; six known/reported machines, five Windows and one macOS (Hesara has two Windows machines). Details other than Gayashan's are self-reported. By elimination the macOS machine appears to be Lasal's, to be confirmed; Lasal runs SUMO, so the Mac's chip and version matter (below). Pasindu's OS, CPU model and RAM are still missing.
 
 **macOS (verified, review E4):** `eclipse-sumo` 1.29.0 wheels exist for win_amd64, manylinux x86_64/aarch64 and **macOS 15 arm64 only**. An Intel Mac, or macOS older than 15, cannot `pip install` SUMO: it needs Homebrew or Docker on Linux. F-07 records the Mac's chip and OS version and names the supported path.
 
@@ -80,35 +80,37 @@
 
 **Tests run (2026-12-09):** a live run accepted 7/7 files and a rerun accepted 0 (no duplicates). The report showed 100% of slots in the collected range. Six validation cases (good, truncated, length mismatch, wrong header, ragged row, duplicate ID) were accepted or rejected as expected.
 
-**Bridge collection is running** on Gayashan's laptop since **2026-12-09 10:44 UTC (02:44 PT)**, ID `m01-laptop-bridge`, writing outside the repository to `D:\TrafficTwin-data\pems_archive`. It stops if the laptop sleeps or the Claude Code session ends, so it is a bridge only; F-01 moves collection to the VM.
+**Bridge collection** runs on Gayashan's laptop, first started **2026-12-09 10:44 UTC (02:44 PT)**, ID `m01-laptop-bridge`, writing outside the repository to `D:\TrafficTwin-data\pems_archive`. It stops if the laptop sleeps or the Claude Code session ends, so it is a bridge only; F-01 moves collection to the VM.
 
 **Health check (2026-12-09 11:50 UTC):** process running; 20 files for 9 Dec PT covering 02:00–03:35 PT (the first fetch picked up the ~35 min still listed); 20/20 slots present in that range, 0 rejected; every file 3,905 rows × 11 fields; 35 GB free on D:.
 
-**Interruption (9–10 Dec):** the bridge was stopped after its 13:57 UTC save on 9 Dec because the laptop ran low on memory. It was restarted on 10 Dec at 09:24 UTC as `gayashan-laptop-bridge`. The 00:00–00:35 PT files of 10 Dec (8 files) are lost, so that day can reach at most 280/288 (97.2%); it meets the 95% threshold only if no more than 6 further files are missed.
+**Interruption (9–10 Dec):** the bridge was stopped after its 13:57 UTC save on 9 Dec because the laptop ran low on memory. It was restarted on 10 Dec at 09:24 UTC as `gayashan-laptop-bridge`. The 00:00–00:35 PT files of 10 Dec (8 files) were lost. The collector stopped again after 09:54 UTC, when the Claude Code session closed, and was restarted at 14:18 UTC, recovering files from 05:35 PT. At least 54 files of 10 Dec PT are lost in total, so that day can reach at most 234/288 (81.3%) and cannot be a fit day. 11 Dec PT starts at 13:30 Colombo on 11 Dec; a collector that does not depend on a laptop session is needed before then.
 
 **Column meanings are unverified.** The review's profile (E3) is an inference, kept here only as a hypothesis for F-02 to confirm or reject: col 2 ≈ flow per 5 min, col 3 ≈ occupancy, col 4/col 7 ≈ speed (mph), col 5/col 6 ≈ VMT/VHT, col 8 empty, col 11 ≈ % observed (0–100). In one file, 41% of rows had no speed and 18% no flow. Nothing downstream may rely on these until F-02 records a verified mapping with its source.
 
-## 5. Matched-data plan and calibration schedule (corrected, B2)
+## 5. Matched-data plan and calibration schedule (revised 2026-12-10)
 
 ```text
 PEMS-BAY 2017 speed ──► forecasting train/val/test (chronological)                  [RQ2]
-Archived feed Dec 2026 (same sensor IDs) ──► fit days / held-out days + held-out detector [RQ4]
+Archived feed Dec 2026 – Jan 2027 (same sensor IDs) ──► fit days / held-out days + held-out detector [RQ4]
 OSM 2026 corridor ──► SUMO network ──► closures, normal vs closure runs              [P0]
 LargeST 2017 flow (fallback) ──► calibration if the archive fails the thresholds below
 ```
 
 Forecasting and simulation are linked by **geography only**: speed forecasts do not drive SUMO demand.
 
-| Window (Pacific dates) | Use | Data complete (Colombo time) | Sprint day |
-|---|---|---|---|
-| Wed 9 Dec (partial: files from 02:00 PT) | Pipeline testing only: at most 264/288 files (91.7%), below the 95% day threshold | 10 Dec 13:30 | Day 1 |
-| Thu 10, Fri 11, Mon 14, Tue 15, Wed 16 Dec | **Fit** (5 weekdays) | 17 Dec 13:30 | Day 8 |
-| Thu 17, Fri 18 Dec | **Temporal hold-out** | **19 Dec 13:30** | **Day 10** |
-| Any fit-window days, ≥1 detector not used in fitting | **Spatial hold-out** | as above | Day 10 |
-| 21 Dec – 1 Jan | Holiday traffic, atypical: not used for fit or hold-out | — | — |
-| Tue 5 – Fri 8 Jan 2027 | Optional **second hold-out** (post-holiday) | 9 Jan 13:30 | Extension |
+| Window (Pacific dates) | Use | Data complete (Colombo time) |
+|---|---|---|
+| Wed 9 and Thu 10 Dec (partial) | Pipeline testing only: both below the 95% day threshold (§4) | 11 Dec 13:30 |
+| Fri 11, Mon 14 – Fri 18 Dec | **Fit** (6 weekdays; at least 4 must pass the threshold) | 19 Dec 13:30 |
+| 21 Dec – 1 Jan | Holiday traffic, atypical: not used for fit or hold-out | — |
+| Tue 5 – Fri 8 Jan 2027 | **Temporal hold-out** (at least 2 must pass) | **9 Jan 13:30** |
+| Mon 11 – Wed 13 Jan | Spare hold-out days, used only to replace failed 5–8 Jan days | 14 Jan 13:30 |
+| Same windows, ≥1 detector not used in fitting | **Spatial hold-out** | as above |
 
-- **Days 8–9:** build and test the calibration pipeline on early fit days or a synthetic reference. **Day 10:** run it on the real hold-out; record results before the Day 11 freeze.
+- **Contingency, fixed in advance:** if fewer than 2 January days pass, fit on 11–16 Dec and hold out 17–18 Dec instead. The choice depends only on file completeness, never on results.
+- **December to January shift:** traffic may differ after the holidays. Report it as a limitation; do not re-fit on January data.
+- **Before 9 Jan:** build and test the calibration pipeline on fit days or a synthetic reference. **9–14 Jan:** run it on the real hold-out; record results before the 17 January freeze.
 - **Fitted vs evaluated:** fit demand/route parameters to counts on fit days; evaluate counts and speeds on held-out days and detectors. Never report count error on the counts used to build demand.
 - **GEH** is computed on hourly flows (5-minute counts aggregated first).
 - **Proposed completeness threshold (needs approval by Lasal + Yasith):** a day counts only if at least 95% of its 288 files are present. A selected station counts only if at least 90% of its intervals have non-empty values in the **verified** flow and speed columns. Days and stations below threshold are excluded and reported, never imputed.
@@ -118,10 +120,10 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 
 | Risk | Likelihood / impact | Mitigation and fallback |
 |---|---|---|
-| Collector gaps or late VM | M / H | Bridge running now; VM on Day 1; backup instance; daily `--report`; LargeST fallback |
+| Collector gaps or late VM | H / H | Already happened twice on the laptop bridge (9–10 Dec). VM before 11 Dec 13:30 Colombo, then a backup instance; daily `--report`; LargeST fallback |
 | Feed format changes during the PeMS upgrade | M / M | Raw files archived unchanged; validation rejects structural changes and logs them |
-| Feed columns cannot be verified | M / H | Day-7 gate: LargeST, else synthetic calibration demo |
-| Not enough complete fit/hold-out days | M / H | Threshold reported per day; second hold-out 5–8 Jan; LargeST |
+| Feed columns cannot be verified | M / H | 3 January gate: LargeST, else synthetic calibration demo |
+| Not enough complete fit/hold-out days | M / H | Threshold reported per day; spare January days and a contingency split fixed in advance (§5); LargeST |
 | LargeST too large to download | M / L | Fetch only the needed year and sensors |
 | Completion target uninformative | H / M | Network revision and re-pilot before freeze |
 | v1 surrogate trivially beaten by baselines | H / M | Baseline-relative goals; benchmark v2 |
@@ -130,23 +132,25 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 | Mac cannot pip-install SUMO | M / M | Name the supported path (Homebrew or Docker) |
 | Rubric published late or weighted differently than assumed (AI tools and public repo: allowed, 2026-12-10) | M / M | Check scope and report plan against the rubric once it is shared |
 | Gayashan C: drive nearly full (11 GB free) | M / M | Data and environments on D:; raw data outside Git |
-| Individual ML experiments exceed available hours | M / H | Day-1 availability survey; per-member fallbacks (`APPROVAL_RECORD.md` §5); shared evaluation code (Yasith) |
+| Individual ML experiments exceed available hours (1–2 h/day reported by Hesara and Yasith) | M / H | Work spread to 17 January; weekly checkpoints; per-member fallbacks (`APPROVAL_RECORD.md` §5); shared evaluation code (Yasith) |
 | Short feed history for flow forecasting (RQ5) | H / M | Frame as short-history evidence; LargeST alternative; agreed fallback experiment |
-| Annotation time for detector fine-tuning | M / M | Small frame sample; Day-7 go/no-go; fallback surrogate experiment |
-| 14-day plan slips | M / H | Planning package; Day-7 gates; cut order (`PROJECT_CONTEXT.md` §12.2); hard stop 15 Jan |
+| Annotation time for detector fine-tuning | M / M | Small frame sample; 3 January go/no-go; fallback surrogate experiment |
+| Plan slips over the holidays or other coursework | M / H | Weekly checkpoints; 3 January gates; cut order (`PROJECT_CONTEXT.md` §12.2); the 17 January freeze leaves 8 days before the deadline |
 
-## 7. Day 1–2 feasibility packages (from 10 Dec; no contract dependency)
+## 7. First feasibility packages (10–20 Dec; no contract dependency)
+
+Due by 13 Dec: F-07 and F-08, plus F-01 (ideally before 11 Dec 13:30 Colombo). The others are due by 20 Dec.
 
 | ID | Owner | Task | Done when |
 |---|---|---|---|
-| F-01 | Hesara | Move collection to a free VM (cron every 5 min, District 4, `--id vm-primary`); run a backup instance on a second machine; daily `--report` | 24 h of VM files with a completeness report; backup running; gap log |
+| F-01 | Hesara | Move collection to a free VM (as a continuously running service, District 4, `--id vm-primary`); run a backup instance on a second machine; daily `--report` | 24 h of VM files with a completeness report; backup running; gap log |
 | F-02 | Hesara | Verify the feed column mapping from official documentation or `vds_config.xml`; parse the header as Pacific local time; define station-quality filters. | Mapping table with its source |
 | F-03 | Lasal | Re-pilot with entry-wait metrics and a network revision so completion varies; OSM import spike for SR-87 and a US-101 segment; state what calibration fits and what it evaluates | Re-pilot CSV; both networks build; detour for ≥1 closure each; fit/evaluate statement; fallback area named |
 | F-04 | Yasith | Pick ≥5 corridor sensors; persistence and seasonal baselines on the **validation slice only**; literature pass for forecasting | Validation baseline table; citations |
 | F-05 | Gayashan | Filming check (Q3); RF-DETR-N + ByteTrack + line-zone spike on an openly licensed clip or the team's clip; choose an open-source annotation tool (check its licence) and check that RF-DETR fine-tuning fits the 6 GB GPU | Counts and FPS on GPU and CPU, clip licence recorded; fine-tuning feasibility noted |
 | F-06 | Pasindu | Download Porto outside the repo, record its licence, extract a bounded subset and 3–5 hand-checked fixture trajectories; first EDA; wireframes for the primary journey, workspaces and provenance labels | Subset row count and checksum; fixtures; wireframes reviewed by Hesara for API needs |
 | F-07 | All | Report OS, chip, RAM, GPU, free disk, Docker and available hours per day; confirm AI-tool access (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); install SUMO and run the pilot | 5/5 reports; supported macOS path named |
-| F-08 | Gayashan | Paste the final idea text (manual). Lecturer questions answered 2026-12-10 (`APPROVAL_RECORD.md` §1b) | Sheet updated |
+| F-08 | Gayashan | Paste the final idea text (manual). Lecturer questions answered 2026-12-10 (`APPROVAL_RECORD.md` §1b) | **Done 2026-12-10** (sheet update reported by Gayashan) |
 
 Literature: each member covers their own method (Gayashan CV, Lasal simulation and surrogates, Yasith forecasting, Hesara flow forecasting and calibration, Pasindu GPS travel time).
 

@@ -1,8 +1,8 @@
 # TrafficTwin AI — Stage 01 Approval Record
 
 **Date:** 2026-12-09 · **Review:** [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) (fresh Claude Code session), verdict **APPROVE WITH CONDITIONS**
-**Status:** Gayashan accepted the verdict and decided the resolutions below on 2026-12-09. **Lasal, Yasith, Hesara and Pasindu have not yet reviewed them.** Stage 01 is not approved until §6 is signed.
-Sprint dates used: Day 1 = Thu 10 Dec, Day 2 = 11 Dec, Day 3 = 12 Dec, Day 7 = Wed 16 Dec, Day 10 = Sat 19 Dec, Day 11 (freeze) = Sun 20 Dec, Day 14 = Wed 23 Dec 2026; hard stop 15 Jan 2027.
+**Status:** Gayashan accepted the verdict and decided the resolutions below on 2026-12-09. **Signed on 2026-12-10: Hesara, Pasindu and Yasith. Pending: Gayashan and Lasal.** Stage 01 is not approved until all five have signed §6.
+**Timeline:** revised on 2026-12-10 to the 25 January 2027 deadline (§1c). "Day N" deadlines in §1–§2 are historical; §1c gives the dates that replace them.
 
 ## 1. Decisions by Gayashan (2026-12-09)
 
@@ -33,6 +33,25 @@ Decision 1 assumed Claude Code access for all members. Gayashan has since confir
 - **Repository:** it may stay public (Q7).
 - **Marking:** one mark for the whole group, not individual marks (part of Q1). The goal that every member gains practical ML experience (§5) is the team's own and is unchanged.
 - **Still open:** the rubric and weighting, which the assignment brief says will be shared in upcoming lectures. No disclosure format was specified, so the team keeps `docs/AI_USE.md`.
+
+## 1c. Timeline correction by Gayashan (2026-12-10)
+
+The 14-day sprint (10–23 December) was set on the mistaken belief that the project was due on 25 December. The deadline is **Mon 25 January 2027** (tentative in the assignment brief). The plan now spreads the same work over the available weeks (`PROJECT_CONTEXT.md` §12):
+
+| Earlier deadline | Now |
+|---|---|
+| Day 1 (10 Dec) | Sun 13 Dec; collectors as soon as possible |
+| Days 2–3 (11–12 Dec): feasibility results, planning package sign-off | Sun 20 Dec |
+| Day 4 (13 Dec): backend and frontend skeletons | Sun 27 Dec |
+| Day 7 (16 Dec): feasibility gates | Sun 3 Jan |
+| Day 10 (19 Dec): calibration run; modules integrated | 9–14 Jan; Wed 13 Jan |
+| Day 11 (20 Dec): feature freeze | Sun 17 Jan |
+| Day 14 (23 Dec): sprint release | Release candidate Thu 21 Jan |
+| 15 Jan hard stop | Removed; 22–24 Jan is for rehearsal and fixes only |
+
+- **Calibration data:** fit on 11 and 14–18 Dec PT, hold out 5–8 Jan PT, with a contingency fixed in advance (`FEASIBILITY` §5). This also replaces 10 Dec, which was lost to collector gaps. Lasal and Yasith approve it together with the completeness threshold.
+- **Unchanged:** scope, owners, research questions, AI tools, gate evidence and fallbacks.
+- **Sign-offs:** Hesara, Pasindu and Yasith signed before this change. Their entries stand as written; each member confirms the new timeline in the last column of §6.
 
 ## 2. Finding trace
 
@@ -65,19 +84,19 @@ Decision codes: **A** accepted · **AC** accepted with conditions · **P** partl
 
 | # | Condition | Status (2026-12-10) |
 |---|---|---|
-| C1 | B1 and B2 corrected in the documents | Done, pending member review |
-| C2 | U1 text entered in the idea sheet before the deadline | Pending (Gayashan, manual) |
-| C3 | Collector running with integrity checks; VM primary and backup started | Bridge stopped 9 Dec 13:57 UTC (low laptop memory) and restarted 10 Dec 09:24 UTC; 8 files of 10 Dec PT lost (`FEASIBILITY` §4). VM and backup pending (Hesara, Day 1) |
+| C1 | B1 and B2 corrected in the documents | Done; review by Gayashan and Lasal pending (§6) |
+| C2 | U1 text entered in the idea sheet before the deadline | Done (reported by Gayashan, 2026-12-10) |
+| C3 | Collector running with integrity checks; VM primary and backup started | Bridge stopped 9 Dec 13:57 UTC (low laptop memory) and again 10 Dec 09:54 UTC (session closed); restarted 10 Dec 14:18 UTC. 10 Dec PT is lost as a fit day (`FEASIBILITY` §4). VM and backup pending (Hesara, before 11 Dec 13:30 Colombo) |
 | C4 | Lecturer questions asked (H6) | Done: answers reported by Gayashan on 2026-12-10 (§1b); rubric to follow in lectures |
-| C5 | AI-tool access and machine survey reported by all members | Tools reported by Gayashan (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); each member confirms at sign-off. Machine survey pending (all, Day 1) |
-| C6 | Each member reviews the documents in their area and signs §6 | Pending |
-| C7 | H-level items closed before the planning-package freeze (end of Day 3) | Open: H3 mapping, H5 rebalancing, H1/H2 protocol |
+| C5 | AI-tool access and machine survey reported by all members | Tools reported by Gayashan (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); Hesara has confirmed access. Machines reported: Gayashan, Hesara, Yasith; Pasindu partly (OS, CPU model and RAM missing); Lasal pending. Hours reported: Hesara and Yasith, 1–2 per day, up to 2–3 when necessary |
+| C6 | Each member reviews the documents in their area and signs §6 | 3 of 5 signed (Hesara, Pasindu, Yasith); Gayashan and Lasal pending |
+| C7 | H-level items closed before the planning-package sign-off (20 Dec) | Open: H3 mapping, H5 rebalancing, H1/H2 protocol |
 
-## 4. Day-7 feasibility gates (Wed 16 Dec)
+## 4. Feasibility gates (Sun 3 January 2027)
 
 A failed gate changes that module's **depth** through its fallback; it does not remove the module from the target.
 
-| Module | Evidence required by Day 7 | If not met |
+| Module | Evidence required by 3 January | If not met |
 |---|---|---|
 | Benchmark v1 (P0) | Revised network; 240 runs with entry-wait metrics and run status | Fewer seeds (documented); escalate as a P0 blocker |
 | Benchmark v2 | v2 design fixed; v2 pilot runs valid; generation script works | RQ1 reported on v1 only |
@@ -93,11 +112,11 @@ A failed gate changes that module's **depth** through its fallback; it does not 
 
 ## 5. Proposed workload distribution (revised 2026-12-09; pending team approval)
 
-This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an Applied Machine Learning assignment, so **every member owns one trained and evaluated ML experiment end to end**, plus the API, UI components and tests of their own module, built on shared foundations. Pretrained inference, data ingestion or UI work alone does not count as a member's ML experiment. Members approve or amend this in the planning package (Day 3).
+This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an Applied Machine Learning assignment, so **every member owns one trained and evaluated ML experiment end to end**, plus the API, UI components and tests of their own module, built on shared foundations. Pretrained inference, data ingestion or UI work alone does not count as a member's ML experiment. Members approve or amend this in the planning package (20 Dec).
 
 **Evaluation of the proposed allocation**
 - **Kept as proposed:** Lasal surrogate regression (RQ1), Yasith speed forecasting (RQ2), Pasindu GPS travel-time regression on Porto (RQ6, an established task: trips are sampled every 15 s, so duration is known), Gayashan detector adaptation with a fallback.
-- **Changed:** Hesara's forecasting experiment targets **flow** on the archived Dec 2026 feed (RQ5). PEMS-BAY has speed only, so this does not duplicate Yasith's work, and it reuses Yasith's feature and evaluation code. Its history is short (about one week of fit days by Day 8), which limits seasonal baselines; LargeST flow is the longer-history alternative.
+- **Changed:** Hesara's forecasting experiment targets **flow** on the archived Dec 2026 feed (RQ5). PEMS-BAY has speed only, so this does not duplicate Yasith's work, and it reuses Yasith's feature and evaluation code. Its history is short (six December fit weekdays, complete 19 Dec), which limits seasonal baselines; LargeST flow is the longer-history alternative.
 - **Not recommended as ML:** sensor anomaly detection. There are no ground-truth anomaly labels, so a detector could not be evaluated honestly. Data-quality rules stay in ingestion. Revisit only if a verified quality column provides labels.
 - **GPS moves to Pasindu end to end** (data preparation, preprocessing, features, model), replacing the earlier Hesara/Pasindu split, so Pasindu does their own dataset understanding.
 - **Calibration:** Lasal owns the protocol and runner; Hesara runs the parameter search and evaluation on Lasal's runner.
@@ -105,7 +124,7 @@ This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an App
 
 | Member (tool) | ML experiment | Fallback experiment | Module engineering | Shared work |
 |---|---|---|---|---|
-| Gayashan (Claude Code) | RQ3: CCTV counting; tune confidence and line-zone thresholds on a validation segment; fine-tune an Apache-2.0 RF-DETR size on team-annotated frames, including a three-wheeler class; compare with the pretrained model on a held-out segment | If fine-tuning is impractical by Day 7: a separately evaluated surrogate for the OSM corridor with Lasal, plus threshold tuning | CV pipeline; CV API, page and tests | Planning package coordination, architecture, integration reviews |
+| Gayashan (Claude Code) | RQ3: CCTV counting; tune confidence and line-zone thresholds on a validation segment; fine-tune an Apache-2.0 RF-DETR size on team-annotated frames, including a three-wheeler class; compare with the pretrained model on a held-out segment | If fine-tuning is impractical by 3 January: a separately evaluated surrogate for the OSM corridor with Lasal, plus threshold tuning | CV pipeline; CV API, page and tests | Planning package coordination, architecture, integration reviews |
 | Lasal (Codex) | RQ1: surrogate regression on v1 and v2 (baselines, LR, RF, optional XGBoost; tuning; error analysis) | v1 only | SUMO runner, v1 and v2 generation, OSM closures, calibration protocol; scenario API, page and tests | Metric definitions with Yasith |
 | Yasith (Codex) | RQ2: 15/30/60-min speed forecasting on PEMS-BAY, two splits | Single sensor | Forecasting API, view and tests | ML protocol template and shared evaluation module for all experiments |
 | Hesara (Codex) | RQ5 (feasibility-dependent): 15/30/60-min flow forecasting on the archived feed | LargeST flow; else a forecasting variant on PEMS-BAY agreed with Yasith | Collector, ingestion and data quality; calibration parameter search and evaluation; sensor API, page and tests | Backend foundation: API skeleton, jobs, persistence, CI, deployment |
@@ -123,9 +142,9 @@ This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an App
 | 6 Evaluation and error analysis | Count error by direction and class, FPS | MAE/RMSE/R² by target and closure vs seed noise | By horizon, sensor, peak | By horizon, station, missing data | By trip length and time of day |
 | 7 Integration and testing | Own API endpoint, UI component, unit and contract tests | ← | ← | ← | ← |
 | 8 Documentation | Model card, protocol section, `AI_USE.md` entries, contribution statement | ← | ← | ← | ← |
-| 9 Viva | Explains own method; learning sessions Days 3, 6, 9 | ← | ← | ← | ← |
+| 9 Viva | Explains own method; learning sessions 20 Dec, 3 Jan, 10 Jan | ← | ← | ← | ← |
 
-**Estimated effort (hours; rough planning estimates, not measurements).** Capacity assumption: about 6 focused hours a day, so about 60 h to the Day 11 freeze and about 80 h to Day 14. Actual availability is collected in the Day-1 survey.
+**Estimated effort (hours; rough planning estimates, not measurements).** The earlier assumption of about 6 hours a day is replaced by reported availability: Hesara and Yasith each report 1–2 hours a day, up to 2–3 when necessary; Gayashan, Lasal and Pasindu have not reported hours. At 1–2 hours every day, capacity is about 39–78 h to the 17 January freeze (39 days) and 46–92 h to 24 January (46 days). The estimates below need about 1.3–1.7 hours **every** day to 24 January, so steady work matters and days off must be made up.
 
 | Member | ML experiment | Module engineering | Shared work | Docs, reviews, sessions, viva | Total |
 |---|---|---|---|---|---|
@@ -139,20 +158,20 @@ This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an App
 
 | Member | Needs | By |
 |---|---|---|
-| All | Contracts and ML protocol template (Yasith) | Day 3 |
-| All | Backend skeleton (Hesara) and frontend shell (Pasindu) | Day 4 |
-| Gayashan | Filming check (Q3) and a team clip; open-source annotation tool (licence to check); Gayashan's RTX 4050 6 GB for fine-tuning | Day 3 |
-| Lasal | SUMO on their machine (supported macOS path if Lasal is the macOS member); corridor choice with Yasith; Hesara for the calibration search | Day 2; Day 8 |
-| Yasith | PEMS-BAY (downloaded and verified); CPU is sufficient | Day 1 |
-| Hesara | VM and verified feed mapping; fit days complete Day 8, test days Day 10; Yasith's feature and evaluation code; Lasal's runner | Day 2; Day 8–10 |
-| Pasindu | Porto zip (509 MB, CC BY 4.0) on their machine; CPU is sufficient | Day 2 |
+| All | Contracts and ML protocol template (Yasith) | 20 Dec |
+| All | Backend skeleton (Hesara) and frontend shell (Pasindu) | 27 Dec |
+| Gayashan | Filming check (Q3) and a team clip; open-source annotation tool (licence to check); Gayashan's RTX 4050 6 GB for fine-tuning | 27 Dec |
+| Lasal | SUMO on their machine (supported macOS path if Lasal is the macOS member); corridor choice with Yasith; Hesara for the calibration search | 20 Dec; 4 Jan |
+| Yasith | PEMS-BAY (downloaded and verified); CPU is sufficient | 13 Dec |
+| Hesara | VM and verified feed mapping; fit days complete 19 Dec, hold-out days 9 Jan; Yasith's feature and evaluation code; Lasal's runner | VM 11 Dec; mapping 20 Dec; code 27 Dec |
+| Pasindu | Porto zip (509 MB, CC BY 4.0) on their machine; CPU is sufficient | 20 Dec |
 
-**Peer review and shared learning.** ML reviews: Gayashan reviews Lasal, Lasal reviews Pasindu, Pasindu reviews Gayashan, and Yasith and Hesara review each other. Each review uses the reviewer's AI tool (§1a) and ends with human verification. Three 45-minute learning sessions (Days 3, 6 and 9) cover each member's data, baseline and error analysis.
+**Peer review and shared learning.** ML reviews: Gayashan reviews Lasal, Lasal reviews Pasindu, Pasindu reviews Gayashan, and Yasith and Hesara review each other. Each review uses the reviewer's AI tool (§1a) and ends with human verification. Three 45-minute learning sessions (20 Dec, 3 Jan and 10 Jan) cover each member's data, baseline and error analysis.
 
 **Remaining risks**
-- The upper estimates reach the assumed capacity; if availability is lower, fallbacks apply in the order of `PROJECT_CONTEXT.md` §12.2.
+- At the lower reported availability (1 hour a day) no estimate fits. If a member cannot average about 1.5 hours a day, fallbacks apply in the order of `PROJECT_CONTEXT.md` §12.2.
 - Gayashan carries CV plus coordination, and fine-tuning depends on filming permission and annotation time.
-- RQ5 rests on about one week of feed history and on the column mapping; results must be framed as short-history evidence.
+- RQ5 rests on about six weekdays of training history and on the column mapping; results must be framed as short-history evidence.
 - Six ML experiments need consistent protocols: Yasith's template and evaluation module, and peer review, guard this.
 - The idea text needs no change: it promises GPS travel-speed analytics, not prediction, so RQ5 and RQ6 are not over-claimed.
 
@@ -162,14 +181,14 @@ Each member checks the items below, at least those in their area, then records a
 
 **Scope**
 - [ ] The full expanded scope is kept: six-node benchmark v1 (v2 planned), ML surrogate, OSM closures, 15/30/60-min forecasting, calibration where data permits, CCTV counting, GPS analytics, sensors and the full-stack app (`PRODUCT_DISCOVERY` §5–6).
-- [ ] Day-7 gates change a module's depth, never remove it (§4).
+- [ ] The 3 January gates change a module's depth, never remove it (§4).
 - [ ] Final idea text, 146 words (`PRODUCT_DISCOVERY` §1.1).
 
 **Responsibilities**
 - [ ] Proposed workload distribution (§5): my ML experiment and fallback, my module's API, UI and tests, my share of the shared foundations, and whether the effort estimate fits my available hours.
 - [ ] Learning outcomes (§5): I will personally do all nine steps for my experiment and explain it at the viva.
-- [ ] ML peer reviews (Gayashan→Lasal, Lasal→Pasindu, Pasindu→Gayashan, Yasith↔Hesara) and learning sessions on Days 3, 6 and 9.
-- [ ] Owners of the Day 1–2 packages F-01 to F-08 (`FEASIBILITY` §7).
+- [ ] ML peer reviews (Gayashan→Lasal, Lasal→Pasindu, Pasindu→Gayashan, Yasith↔Hesara) and learning sessions on 20 Dec, 3 Jan and 10 Jan.
+- [ ] Owners of the first feasibility packages F-01 to F-08 (`FEASIBILITY` §7).
 
 **AI tools and disclosure**
 - [ ] My tool is correct: Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu (§1a), and I have access to it.
@@ -178,29 +197,37 @@ Each member checks the items below, at least those in their area, then records a
 - [ ] AI-assisted work is logged in `docs/AI_USE.md`, naming the tool; no AI co-authors in Git commits.
 
 **Hardware**
-- [ ] Team: five machines, four Windows (including Gayashan, verified) and one macOS. Each member reports RAM, GPU, free disk and Docker (F-07); the macOS member also reports the chip, macOS version and SUMO install path.
+- [ ] Team: five members, four on Windows (Hesara has two machines) and one on macOS. Each member reports RAM, GPU, free disk and Docker (F-07); the macOS member also reports the chip, macOS version and SUMO install path.
 
 **Deadlines**
 
 | When | Action | Owner |
 |---|---|---|
-| Before the 10 Dec idea deadline | Paste the final idea text into the sheet | Gayashan |
-| Day 1, Thu 10 Dec | VM collector and backup instance; machine and availability survey; protect `main` | Hesara; all; Gayashan |
-| Day 2, Fri 11 Dec | Verified feed column mapping; Porto subset and fixtures; corridor choice; literature pass for each member's method | Hesara; Pasindu; Lasal + Yasith; all |
-| Day 3, Sat 12 Dec | Completeness threshold; ML protocol template and shared evaluation module; code licence; planning package signed off, including §5; H-level items closed (C7) | Lasal + Yasith; Yasith; all; all; all |
-| Day 7, Wed 16 Dec | Day-7 feasibility gates (§4) | Module owners |
-| Day 10, Sat 19 Dec | Calibration run on the 17–18 Dec hold-out | Lasal |
-| Day 11, Sun 20 Dec · Day 14, Wed 23 Dec | Feature freeze · sprint release | All |
-| Fri 15 Jan 2027 | Hard stop (calibration evaluation, report, presentation and fixes only) | All |
+| Before Fri 11 Dec, 13:30 Colombo | Collector running independently of Gayashan's laptop (11 Dec PT is the first fit day), then a backup instance | Hesara |
+| Sun 13 Dec | Remaining sign-offs | Gayashan, Lasal |
+| Sun 13 Dec | Missing machine details and available hours | Lasal, Pasindu, Gayashan |
+| Sun 13 Dec | Protect `main` | Gayashan |
+| Sun 20 Dec | Verified feed column mapping; Porto subset and fixtures; corridor choice and completeness threshold; ML protocol template | Hesara; Pasindu; Lasal + Yasith; Yasith |
+| Sun 20 Dec | Literature pass; code licence; planning package signed off, including §5; H-level items closed (C7) | All |
+| Sun 27 Dec | Backend skeleton; frontend shell; shared evaluation module | Hesara; Pasindu; Yasith |
+| Sun 3 Jan | Feasibility gates (§4) | Module owners |
+| 9–14 Jan | Calibration on the January hold-out | Lasal + Hesara |
+| Wed 13 Jan | All modules integrated at minimum depth | All |
+| Sun 17 Jan | Feature freeze | All |
+| Thu 21 Jan | Release candidate; report complete | All |
+| 22–24 Jan | Rehearsal and fixes only | All |
+| **Mon 25 Jan 2027** | **Project deadline: presentation and submission (tentative)** | All |
 
-**Remaining actions:** C2, C3 and C5–C7 in §3, plus: Gayashan confirms which AI tool helped write `PROJECT_CONTEXT.md` v1.0 (`AI_USE.md`, first row) and records the rubric once it is shared.
+**Remaining actions:** C3 and C5–C7 in §3, plus: Gayashan confirms which AI tool helped write `PROJECT_CONTEXT.md` v1.0 (`AI_USE.md`, first row) and records the rubric once it is shared.
 
 **Sign-off.** Each member reviews `PRODUCT_DISCOVERY.md`, `FEASIBILITY_AND_DATA.md` and this record, at least the parts in their area, and records a decision here.
 
-| Member | Reviewed on | Decision (approve / approve with comments / object) | Comments |
-|---|---|---|---|
-| Gayashan | | | |
-| Lasal | | | |
-| Yasith | 2026-12-10 | Approved with comments | Available 1–2 hours per day, extending to 2–3 hours when necessary |
-| Hesara | 2026-12-10 | Approve with comments | Codex access confirmed. Comfortable with the proposed responsibilities and workload. Available 1–2 hours per day, extending to 2–3 hours when necessary. With AI assistance and shared components, I believe the workload is manageable. Comfortable with my first name appearing in the public GitHub repository. |
-| Pasindu | |approve| |
+| Member | Reviewed on | Decision (approve / approve with comments / object) | Comments | Confirms new timeline, §1c (date) |
+|---|---|---|---|---|
+| Gayashan | | | | |
+| Lasal | | | | |
+| Yasith | 2026-12-10 | Approved with comments | Available 1–2 hours per day, extending to 2–3 hours when necessary | |
+| Hesara | 2026-12-10 | Approve with comments | Codex access confirmed. Comfortable with the proposed responsibilities and workload. Available 1–2 hours per day, extending to 2–3 hours when necessary. With AI assistance and shared components, I believe the workload is manageable. Comfortable with my first name appearing in the public GitHub repository. | |
+| Pasindu | |approve| | |
+
+Note: Pasindu's entry has no review date; it was committed from Pasindu's account on 2026-12-10 (`7874f7c`). Still to add: Pasindu's review date, available hours and Codex access; Yasith's Codex access.
