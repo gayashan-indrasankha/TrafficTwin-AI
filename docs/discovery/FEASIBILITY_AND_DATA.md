@@ -13,7 +13,8 @@
 | Hesara (Laptop) | Ryzen5-5600H 6C/12T · 8 GB RAM  · Radeon Integrated Graphics · Win 10 · Docker Installed | 30+ GB free disk |
 | Hesara (Desktop) | i5-10400 6C/12T · 16 GB RAM · RX 6600 XT 8 GB · Win 10 · Docker Not Installed Yet | 40+ GB free disk |
 | Pasindu | Intel UHD Graphics · Python 3.11.9 · Node 24.15.0 · Docker 29.9.3 | C: 18.44 GB free · D: 274.01 GB free |
-| Lasal, Yasith, (reported, unverified) | 2 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
+| Yasith (Laptop) | i5-12450H 8C/12T · 16 GB RAM · RTX 2050 Laptop · Win 11 · Docker Not Installed | 30+ GB free disk |
+| Lasal (reported, unverified) | Specifications pending | Day-1 survey (F-07) |
 
 **Team total:** five members; six known/reported machines, five Windows and one macOS (Hesara has two Windows machines).
 
