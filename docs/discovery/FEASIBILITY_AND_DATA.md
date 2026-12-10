@@ -12,7 +12,8 @@
 | Gayashan (verified) | i7-12650H 10C/16T · 15.7 GB RAM · RTX 4050 Laptop 6 GB · Win 11 · Python 3.11.9 · Node 24.13.1 · Docker 29.9.2 · ffmpeg 8.0.1 | **Only 11.2 GB free on C:**; keep data, environments and Docker images on D: |
 | Hesara (Laptop) | Ryzen5-5600H 6C/12T · 8 GB RAM  · Radeon Integrated Graphics · Win 10 · Docker Installed | 30+ GB free disk |
 | Hesara (Desktop) | i5-10400 6C/12T · 16 GB RAM · RX 6600 XT 8 GB · Win 10 · Docker Not Installed Yet | 40+ GB free disk |
-| Lasal, Yasith, Pasindu (reported, unverified) | 2 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
+| Pasindu | Intel UHD Graphics · Python 3.11.9 · Node 24.15.0 · Docker 29.9.3 | C: 18.44 GB free · D: 274.01 GB free |
+| Lasal, Yasith, (reported, unverified) | 2 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
 
 **Team total:** five members; six known/reported machines, five Windows and one macOS (Hesara has two Windows machines).
 
