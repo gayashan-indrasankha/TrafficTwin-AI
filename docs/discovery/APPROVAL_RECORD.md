@@ -88,7 +88,7 @@ Decision codes: **A** accepted · **AC** accepted with conditions · **P** partl
 | C2 | U1 text entered in the idea sheet before the deadline | Done (reported by Gayashan, 2026-12-10) |
 | C3 | Collector running with integrity checks; VM primary and backup started | Bridge stopped 9 Dec 13:57 UTC (low laptop memory) and again 10 Dec 09:54 UTC (session closed); restarted 10 Dec 14:18 UTC. 10 Dec PT is lost as a fit day (`FEASIBILITY` §4). VM and backup pending (Hesara, before 11 Dec 13:30 Colombo) |
 | C4 | Lecturer questions asked (H6) | Done: answers reported by Gayashan on 2026-12-10 (§1b); rubric to follow in lectures |
-| C5 | AI-tool access and machine survey reported by all members | Tools reported by Gayashan (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); Hesara has confirmed access. Machines reported: Gayashan, Hesara, Yasith; Pasindu partly (OS, CPU model and RAM missing); Lasal pending. Hours reported: Hesara and Yasith, 1–2 per day, up to 2–3 when necessary |
+| C5 | AI-tool access and machine survey reported by all members | Tools reported by Gayashan (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); Hesara and Lasal have confirmed Codex access. Machines reported: Gayashan, Hesara, Yasith and Lasal (Apple silicon MacBook Air; see [compute table](FEASIBILITY_AND_DATA.md#1-compute)); Pasindu partly (OS, CPU model and RAM missing). Hours reported: Hesara and Yasith, 1–2 per day, up to 2–3 when necessary; Lasal, about 6 hours/day from 10–23 Dec. Lasal consents to the use of his first name in the public GitHub repository. |
 | C6 | Each member reviews the documents in their area and signs §6 | 3 of 5 signed (Hesara, Pasindu, Yasith); Gayashan and Lasal pending |
 | C7 | H-level items closed before the planning-package sign-off (20 Dec) | Open: H3 mapping, H5 rebalancing, H1/H2 protocol |
 
@@ -144,7 +144,7 @@ This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an App
 | 8 Documentation | Model card, protocol section, `AI_USE.md` entries, contribution statement | ← | ← | ← | ← |
 | 9 Viva | Explains own method; learning sessions 20 Dec, 3 Jan, 10 Jan | ← | ← | ← | ← |
 
-**Estimated effort (hours; rough planning estimates, not measurements).** The earlier assumption of about 6 hours a day is replaced by reported availability: Hesara and Yasith each report 1–2 hours a day, up to 2–3 when necessary; Gayashan, Lasal and Pasindu have not reported hours. At 1–2 hours every day, capacity is about 39–78 h to the 17 January freeze (39 days) and 46–92 h to 24 January (46 days). The estimates below need about 1.3–1.7 hours **every** day to 24 January, so steady work matters and days off must be made up.
+**Estimated effort (hours; rough planning estimates, not measurements).** Hesara and Yasith each report 1–2 hours a day, up to 2–3 when necessary. Lasal reports about 6 hours a day from 10–23 December. Gayashan and Pasindu have not reported hours. At 1–2 hours every day, capacity is about 39–78 h to the 17 January freeze (39 days) and 46–92 h to 24 January (46 days). The estimates below need about 1.3–1.7 hours **every** day to 24 January, so steady work matters and days off must be made up.
 
 | Member | ML experiment | Module engineering | Shared work | Docs, reviews, sessions, viva | Total |
 |---|---|---|---|---|---|
@@ -161,7 +161,7 @@ This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an App
 | All | Contracts and ML protocol template (Yasith) | 20 Dec |
 | All | Backend skeleton (Hesara) and frontend shell (Pasindu) | 27 Dec |
 | Gayashan | Filming check (Q3) and a team clip; open-source annotation tool (licence to check); Gayashan's RTX 4050 6 GB for fine-tuning | 27 Dec |
-| Lasal | SUMO on their machine (supported macOS path if Lasal is the macOS member); corridor choice with Yasith; Hesara for the calibration search | 20 Dec; 4 Jan |
+| Lasal | SUMO on Lasal’s Apple silicon Mac (verify the native macOS installation and pilot); corridor choice with Yasith; Hesara for the calibration search | 20 Dec; 4 Jan |
 | Yasith | PEMS-BAY (downloaded and verified); CPU is sufficient | 13 Dec |
 | Hesara | VM and verified feed mapping; fit days complete 19 Dec, hold-out days 9 Jan; Yasith's feature and evaluation code; Lasal's runner | VM 11 Dec; mapping 20 Dec; code 27 Dec |
 | Pasindu | Porto zip (509 MB, CC BY 4.0) on their machine; CPU is sufficient | 20 Dec |
