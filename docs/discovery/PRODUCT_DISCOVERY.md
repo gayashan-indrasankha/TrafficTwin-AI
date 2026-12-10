@@ -16,7 +16,7 @@
 | Scope change | The expanded scope **extends** the submitted idea. The description is updated (§1.1); lecturer approval is not required. | Gayashan's decision, 2026-12-09 |
 | Sheet edit | Gayashan updates the sheet **manually**. No agent writes to it. | Gayashan's instruction |
 | AI tooling | **Hybrid:** Gayashan uses Claude Code; Lasal, Yasith, Hesara and Pasindu use Codex. Reviews by Claude Code, Codex or both, followed by human verification by the responsible members | Gayashan's decision, 2026-12-09 (`APPROVAL_RECORD.md` §1a, superseding the B1 decision) |
-| Academic verification | Rubric, AI-assistance policy and disclosure format, and whether a **public repository** is allowed before grading are **open**. | §7, Q1, Q2, Q7 |
+| Academic verification | AI coding tools and agents are allowed for the whole project, the repository may stay public, and the group receives one shared mark. The rubric is **open**. | Lecturer's answers, reported by Gayashan 2026-12-10 (`APPROVAL_RECORD.md` §1b) |
 | Sprint | Day 1 = **Thu 2026-12-10**, Day 14 = **Wed 2026-12-23**. Optional extension to a **hard stop on 2027-01-15** for calibration evaluation, report, presentation and fixes only. | Gayashan |
 
 ### 1.1 Final idea text (for manual entry)
@@ -105,13 +105,13 @@ These define what must be **evidenced**, not which scores must be reached. Accur
 
 | # | Question | Owner | Needed by |
 |---|---|---|---|
-| Q1 | Assessment rubric and weighting | Gayashan → lecturer | Day 2 |
-| Q2 | AI-assistance policy and required disclosure format | Gayashan → lecturer | Day 2 |
+| Q1 | Assessment rubric and weighting. Group marking (one mark for the whole group) **confirmed** 2026-12-10; the rest will be shared in upcoming lectures | Gayashan | When shared |
+| Q2 | AI-assistance policy: **answered** 2026-12-10, any AI coding tools and agents are allowed. No disclosure format specified; the team keeps `docs/AI_USE.md` | Gayashan | Done |
 | Q3 | University guidance on filming public roads for the CCTV clip | Gayashan | Before recording |
 | Q4 | Free VM provider and owner for the primary collector; host for the backup collector | Hesara | Day 1 morning |
 | Q5 | Final corridor: SR-87 vs US-101 segment, judged on station health, speed availability, ramp-detector coverage, detour and OSM quality | Lasal + Yasith | Day 2 |
 | Q6 | Each member's RAM, GPU, free disk, Docker (team: 4 Windows incl. Gayashan, 1 macOS); the Mac's chip and macOS version | All | Day 1 |
-| Q7 | Is a public repository allowed before grading? If not, make it private until then | Gayashan → lecturer | Day 1 message; answer before Stage 06 |
+| Q7 | Public repository before grading: **answered** 2026-12-10, allowed | Gayashan | Done |
 | Q8 | AI-tool access: **answered** 2026-12-09 (Gayashan): Lasal, Yasith, Hesara and Pasindu have Codex; each member confirms at sign-off | Lasal, Yasith, Hesara and Pasindu | Sign-off |
 | Q9 | Code licence (all five members must agree) | All | Day 3 |
 

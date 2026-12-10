@@ -1,6 +1,6 @@
 # AI Assistance Log
 
-Running record of AI assistance on TrafficTwin AI, kept for academic disclosure. AI tools are **not** listed as Git co-authors; this file is the disclosure record instead. Adjust the format once the lecturer's AI policy is known (open question Q2).
+Running record of AI assistance on TrafficTwin AI, kept for academic disclosure. AI tools are **not** listed as Git co-authors; this file is the disclosure record instead. The lecturer allows any AI coding tools and agents for the whole project (reported by Gayashan, 2026-12-10) and specified no disclosure format, so the team keeps this log.
 
 **Rules**
 - Add a row for each piece of AI-assisted work you commit or submit: date, stage, tool, what the AI produced, and **who verified it and how**.
@@ -18,3 +18,4 @@ Running record of AI assistance on TrafficTwin AI, kept for academic disclosure.
 | 2026-12-09 | 01 | Claude Code (session with Gayashan) | Approval preparation: hardware correction, GPS ownership split, collector health check, team approval checklist, team page update, repository privacy and sensitive-content check, pull-request preparation | Gayashan gave the hardware facts and requested the changes. Docs pending review by all five members | `docs/discovery/APPROVAL_RECORD.md` §6, discovery docs |
 | 2026-12-09 | 01 | Claude Code (session with Gayashan) | AI-tool correction: hybrid allocation (Gayashan Claude Code, Lasal, Yasith, Hesara and Pasindu Codex), `AGENTS.md`/`CLAUDE.md` plan and review workflow across the context, discovery docs, approval record and team page | Gayashan confirmed the allocation and requested the changes. Pending review by all five members | `PROJECT_CONTEXT.md` §2, §10, §11, §13, §16; `APPROVAL_RECORD.md` §1a |
 | 2026-12-09 | 01 | Claude Code (session with Gayashan) | Workload redesign proposal: one ML experiment per member, learning-outcome matrix, effort estimates, dependencies, risks; updates to the context, discovery docs, approval record and team page | Gayashan set the objectives and proposed allocation; the critique and estimates are AI-drafted and unverified. Pending approval by all five members | `APPROVAL_RECORD.md` §5; `PROJECT_CONTEXT.md` §4, §7, §10, §12 |
+| 2026-12-10 | 01 | Claude Code (session with Gayashan) | Compared the assignment brief with the plan; recorded the lecturer's answers and the collector interruption; restarted the bridge collector | Gayashan reported the answers and approved the restart. Docs pending review by all five members | `APPROVAL_RECORD.md` §1b, §3; discovery docs; `PROJECT_CONTEXT.md` |

@@ -27,6 +27,13 @@ Decision 1 assumed Claude Code access for all members. Gayashan has since confir
 - **Unchanged:** scope, member responsibilities, technical decisions, feasibility evidence, deadlines and fallbacks. B1's core finding (the review gate must not depend on a tool members lack) stays resolved, because each member now uses a tool they have.
 - The §2 trace below is the historical record of the review resolution; rows affected by this correction are marked "see §1a".
 
+## 1b. Lecturer's answers (reported by Gayashan, 2026-12-10)
+
+- **AI tools:** any AI coding tools and agents may be used to develop the whole project (Q2).
+- **Repository:** it may stay public (Q7).
+- **Marking:** one mark for the whole group, not individual marks (part of Q1). The goal that every member gains practical ML experience (§5) is the team's own and is unchanged.
+- **Still open:** the rubric and weighting, which the assignment brief says will be shared in upcoming lectures. No disclosure format was specified, so the team keeps `docs/AI_USE.md`.
+
 ## 2. Finding trace
 
 Decision codes: **A** accepted · **AC** accepted with conditions · **P** partly accepted · **D** deferred (with reason).
@@ -41,7 +48,7 @@ Decision codes: **A** accepted · **AC** accepted with conditions · **P** partl
 | H3 | Feed mapping and data quality unresolved | A | Raw archive without column meanings; review's column profile kept only as a hypothesis (`FEASIBILITY` §4) | Verify mapping from an official source; Pacific-time header parsing; station-quality filters; corridor criteria | Hesara; criteria Lasal + Yasith | Day 2 |
 | H4 | Collector single point of failure | A | `collect.py` v0.2: structural validation, atomic writes, no duplicates, rejected files kept raw and retried, SHA-256 manifest, completeness report, collector IDs. Tested (`FEASIBILITY` §4). **Bridge collector running since 2026-12-09 10:44 UTC** | Move to a VM; start a backup instance on a second machine; daily report | Hesara | Day 1 |
 | H5 | Workload and stage compression | AC | Stages 02–04 as one package with separate deliverables and gates, signed off end of Day 3 (`PROJECT_CONTEXT` §11, §12); Day-7 gates (§4); rebalancing proposal (§5) | Members confirm the rebalancing. **UI page cap: deferred** to the planning package, to be decided from page workflows; `PROJECT_CONTEXT` §8 already allows combined views, and no target feature is cut | All | Day 3 |
-| H6 | Academic policy open; repo already public | A | Recorded as verification tasks (`PRODUCT_DISCOVERY` Q1, Q2, Q7) | One lecturer message: rubric, AI policy and disclosure format, public repo before grading. If public is not allowed, or no answer arrives before Stage 06, Gayashan decides whether to make the repo private | Gayashan | Send Day 1; answer before Stage 06 |
+| H6 | Academic policy open; repo already public | A | Recorded as verification tasks (`PRODUCT_DISCOVERY` Q1, Q2, Q7) | **Answered 2026-12-10, see §1b:** AI tools and a public repo are allowed. Remaining: record the rubric once it is shared | Gayashan | When shared in lectures |
 | M1 | Corridor untested in SUMO; circular calibration risk | A | Fit vs evaluate rule and fallback area added (`FEASIBILITY` §5, F-03; `PRODUCT_DISCOVERY` D1) | F-03 statement and corridor choice | Lasal + Yasith | Day 2 |
 | M2 | Forecasting and simulation not actually chained | A | "Geography only" stated; standard PEMS-BAY 70/10/20 split added (`PROJECT_CONTEXT` §7.2, `PRODUCT_DISCOVERY` §2, §4) | Flow forecasting from LargeST remains a stretch | Yasith | — |
 | M3 | CV class mismatch (no three-wheeler class) | A | Total per direction as the primary metric; coarse class mapping; `rfdetr` without `[plus]` (`PROJECT_CONTEXT` §7.3, D3, D4) | Pipeline on an openly licensed clip **only if** one with clear terms is found; otherwise wait for the team clip | Gayashan | Day 2 |
@@ -56,12 +63,12 @@ Decision codes: **A** accepted · **AC** accepted with conditions · **P** partl
 
 ## 3. Approval conditions for closing Stage 01
 
-| # | Condition | Status (2026-12-09) |
+| # | Condition | Status (2026-12-10) |
 |---|---|---|
 | C1 | B1 and B2 corrected in the documents | Done, pending member review |
 | C2 | U1 text entered in the idea sheet before the deadline | Pending (Gayashan, manual) |
-| C3 | Collector running with integrity checks; VM primary and backup started | Bridge running and healthy at 11:50 UTC (20/20 slots, 0 rejected); VM and backup pending (Hesara, Day 1) |
-| C4 | Lecturer message sent (H6) | Pending (Gayashan, Day 1) |
+| C3 | Collector running with integrity checks; VM primary and backup started | Bridge stopped 9 Dec 13:57 UTC (low laptop memory) and restarted 10 Dec 09:24 UTC; 8 files of 10 Dec PT lost (`FEASIBILITY` §4). VM and backup pending (Hesara, Day 1) |
+| C4 | Lecturer questions asked (H6) | Done: answers reported by Gayashan on 2026-12-10 (§1b); rubric to follow in lectures |
 | C5 | AI-tool access and machine survey reported by all members | Tools reported by Gayashan (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); each member confirms at sign-off. Machine survey pending (all, Day 1) |
 | C6 | Each member reviews the documents in their area and signs §6 | Pending |
 | C7 | H-level items closed before the planning-package freeze (end of Day 3) | Open: H3 mapping, H5 rebalancing, H1/H2 protocol |
@@ -178,7 +185,7 @@ Each member checks the items below, at least those in their area, then records a
 | When | Action | Owner |
 |---|---|---|
 | Before the 10 Dec idea deadline | Paste the final idea text into the sheet | Gayashan |
-| Day 1, Thu 10 Dec | VM collector and backup instance; lecturer message; machine and availability survey; protect `main` | Hesara; Gayashan; all; Gayashan |
+| Day 1, Thu 10 Dec | VM collector and backup instance; machine and availability survey; protect `main` | Hesara; all; Gayashan |
 | Day 2, Fri 11 Dec | Verified feed column mapping; Porto subset and fixtures; corridor choice; literature pass for each member's method | Hesara; Pasindu; Lasal + Yasith; all |
 | Day 3, Sat 12 Dec | Completeness threshold; ML protocol template and shared evaluation module; code licence; planning package signed off, including §5; H-level items closed (C7) | Lasal + Yasith; Yasith; all; all; all |
 | Day 7, Wed 16 Dec | Day-7 feasibility gates (§4) | Module owners |
@@ -186,7 +193,7 @@ Each member checks the items below, at least those in their area, then records a
 | Day 11, Sun 20 Dec · Day 14, Wed 23 Dec | Feature freeze · sprint release | All |
 | Fri 15 Jan 2027 | Hard stop (calibration evaluation, report, presentation and fixes only) | All |
 
-**Remaining actions:** C2–C7 in §3, plus: Gayashan confirms which AI tool helped write `PROJECT_CONTEXT.md` v1.0 (`AI_USE.md`, first row), and Gayashan decides whether the repository stays public until the lecturer answers Q7.
+**Remaining actions:** C2, C3 and C5–C7 in §3, plus: Gayashan confirms which AI tool helped write `PROJECT_CONTEXT.md` v1.0 (`AI_USE.md`, first row) and records the rubric once it is shared.
 
 **Sign-off.** Each member reviews `PRODUCT_DISCOVERY.md`, `FEASIBILITY_AND_DATA.md` and this record, at least the parts in their area, and records a decision here.
 

@@ -80,6 +80,8 @@
 
 **Health check (2026-12-09 11:50 UTC):** process running; 20 files for 9 Dec PT covering 02:00–03:35 PT (the first fetch picked up the ~35 min still listed); 20/20 slots present in that range, 0 rejected; every file 3,905 rows × 11 fields; 35 GB free on D:.
 
+**Interruption (9–10 Dec):** the bridge was stopped after its 13:57 UTC save on 9 Dec because the laptop ran low on memory. It was restarted on 10 Dec at 09:24 UTC as `gayashan-laptop-bridge`. The 00:00–00:35 PT files of 10 Dec (8 files) are lost, so that day can reach at most 280/288 (97.2%); it meets the 95% threshold only if no more than 6 further files are missed.
+
 **Column meanings are unverified.** The review's profile (E3) is an inference, kept here only as a hypothesis for F-02 to confirm or reject: col 2 ≈ flow per 5 min, col 3 ≈ occupancy, col 4/col 7 ≈ speed (mph), col 5/col 6 ≈ VMT/VHT, col 8 empty, col 11 ≈ % observed (0–100). In one file, 41% of rows had no speed and 18% no flow. Nothing downstream may rely on these until F-02 records a verified mapping with its source.
 
 ## 5. Matched-data plan and calibration schedule (corrected, B2)
@@ -122,7 +124,7 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 | Corridor lacks a realistic detour or ramp coverage | M / M | Explicit corridor criteria (Q5); fallback: small arterial area in the same region |
 | CCTV filming permission, or class bias (three-wheelers) | M / M | Filming check first; total per direction as the primary metric |
 | Mac cannot pip-install SUMO | M / M | Name the supported path (Homebrew or Docker) |
-| Academic policy or public-repo conflict | M / H | Lecturer message Day 1; private repo until answered if needed |
+| Rubric published late or weighted differently than assumed (AI tools and public repo: allowed, 2026-12-10) | M / M | Check scope and report plan against the rubric once it is shared |
 | Gayashan C: drive nearly full (11 GB free) | M / M | Data and environments on D:; raw data outside Git |
 | Individual ML experiments exceed available hours | M / H | Day-1 availability survey; per-member fallbacks (`APPROVAL_RECORD.md` §5); shared evaluation code (Yasith) |
 | Short feed history for flow forecasting (RQ5) | H / M | Frame as short-history evidence; LargeST alternative; agreed fallback experiment |
@@ -140,7 +142,7 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 | F-05 | Gayashan | Filming check (Q3); RF-DETR-N + ByteTrack + line-zone spike on an openly licensed clip or the team's clip; choose an open-source annotation tool (check its licence) and check that RF-DETR fine-tuning fits the 6 GB GPU | Counts and FPS on GPU and CPU, clip licence recorded; fine-tuning feasibility noted |
 | F-06 | Pasindu | Download Porto outside the repo, record its licence, extract a bounded subset and 3–5 hand-checked fixture trajectories; first EDA; wireframes for the primary journey, workspaces and provenance labels | Subset row count and checksum; fixtures; wireframes reviewed by Hesara for API needs |
 | F-07 | All | Report OS, chip, RAM, GPU, free disk, Docker and available hours per day; confirm AI-tool access (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); install SUMO and run the pilot | 5/5 reports; supported macOS path named |
-| F-08 | Gayashan | Paste the final idea text (manual); send the lecturer one message: rubric, AI policy and disclosure, public repo before grading | Sheet updated; message sent |
+| F-08 | Gayashan | Paste the final idea text (manual). Lecturer questions answered 2026-12-10 (`APPROVAL_RECORD.md` §1b) | Sheet updated |
 
 Literature: each member covers their own method (Gayashan CV, Lasal simulation and surrogates, Yasith forecasting, Hesara flow forecasting and calibration, Pasindu GPS travel time).
 
