@@ -201,6 +201,6 @@ Each member checks the items below, at least those in their area, then records a
 |---|---|---|---|
 | Gayashan | | | |
 | Lasal | | | |
-| Yasith | | | |
+| Yasith | 2026-12-10 | Approved with comments | Available 1–2 hours per day, extending to 2–3 hours when necessary |
 | Hesara | 2026-12-10 | Approve with comments | Codex access confirmed. Comfortable with the proposed responsibilities and workload. Available 1–2 hours per day, extending to 2–3 hours when necessary. With AI assistance and shared components, I believe the workload is manageable. Comfortable with my first name appearing in the public GitHub repository. |
 | Pasindu | |approve| |
