@@ -1,6 +1,6 @@
 # TrafficTwin AI — Product Discovery (Stage 01)
 
-**Version:** 1.2 (timeline revised to 25 January 2027) · **Date:** 2026-12-10 · **Status:** Signed by Hesara, Pasindu and Yasith; Gayashan and Lasal pending
+**Version:** 1.2 (timeline revised to 25 January 2027) · **Date:** 2026-12-11 · **Status:** Approved with conditions; signed by all five members (2026-12-11)
 **Prepared by:** Claude Code with Gayashan · **Reviewed by:** a fresh Claude Code session ([`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md)); resolution in [`APPROVAL_RECORD.md`](APPROVAL_RECORD.md)
 **Companion:** [`FEASIBILITY_AND_DATA.md`](FEASIBILITY_AND_DATA.md) (evidence, spikes, data plan, risks, first feasibility tasks)
 **Authority:** `PROJECT_CONTEXT.md` v1.3. This file records discovery decisions and evidence; it does not replace the PRD, architecture or ML protocol.
@@ -110,9 +110,9 @@ These define what must be **evidenced**, not which scores must be reached. Accur
 | Q3 | University guidance on filming public roads for the CCTV clip | Gayashan | Before recording |
 | Q4 | Free VM provider and owner for the primary collector; host for the backup collector | Hesara | Before 11 Dec 13:30 Colombo |
 | Q5 | Final corridor: SR-87 vs US-101 segment, judged on station health, speed availability, ramp-detector coverage, detour and OSM quality | Lasal + Yasith | 20 Dec |
-| Q6 | Machine details still missing: Lasal (all; chip and macOS version if Lasal has the Mac); Pasindu (OS, CPU model, RAM). Available hours: Gayashan, Lasal, Pasindu | Lasal, Pasindu, Gayashan | 13 Dec |
+| Q6 | Machine details still missing: Pasindu (OS, CPU model, RAM). Available hours: Pasindu (all), Lasal (January) | Pasindu, Lasal | 13 Dec |
 | Q7 | Public repository before grading: **answered** 2026-12-10, allowed | Gayashan | Done |
-| Q8 | AI-tool access: **answered** 2026-12-09 (Gayashan): Lasal, Yasith, Hesara and Pasindu have Codex; each member confirms at sign-off | Lasal, Yasith, Hesara and Pasindu | Sign-off |
+| Q8 | AI-tool access: **answered** 2026-12-09 (Gayashan): Lasal, Yasith, Hesara and Pasindu have Codex. Confirmed by Lasal and Hesara; Yasith and Pasindu still to confirm | Yasith, Pasindu | 13 Dec |
 | Q9 | Code licence (all five members must agree) | All | 20 Dec |
 
 ## 8. Stage 01 gate
@@ -123,3 +123,5 @@ Stage 01 closes when all of the following hold:
 3. Each member's sign-off is recorded there.
 
 A fresh-session critical review has been recorded ([`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md)), and Gayashan accepted its verdict on 2026-12-09. Feasibility tasks continue meanwhile.
+
+**Gate result (2026-12-11):** met. All five members have signed, and the open conditions (C3, C5, C7) have owners and deadlines.

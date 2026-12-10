@@ -1,6 +1,6 @@
 # TrafficTwin AI — Feasibility and Data (Stage 01)
 
-**Version:** 1.2 (timeline revised to 25 January 2027) · **Date:** 2026-12-10 · **Status:** Evidence log and plan; signed by Hesara, Pasindu and Yasith, Gayashan and Lasal pending
+**Version:** 1.2 (timeline revised to 25 January 2027) · **Date:** 2026-12-11 · **Status:** Evidence log and plan; signed by all five members (2026-12-11)
 **Verified** = observed directly (commands and outputs below, or re-checked in [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) §2). **Unverified** items are flagged. No dataset licence is assumed beyond the text quoted.
 
 ---
@@ -84,7 +84,7 @@
 
 **Health check (2026-12-09 11:50 UTC):** process running; 20 files for 9 Dec PT covering 02:00–03:35 PT (the first fetch picked up the ~35 min still listed); 20/20 slots present in that range, 0 rejected; every file 3,905 rows × 11 fields; 35 GB free on D:.
 
-**Interruption (9–10 Dec):** the bridge was stopped after its 13:57 UTC save on 9 Dec because the laptop ran low on memory. It was restarted on 10 Dec at 09:24 UTC as `gayashan-laptop-bridge`. The 00:00–00:35 PT files of 10 Dec (8 files) were lost. The collector stopped again after 09:54 UTC, when the Claude Code session closed, and was restarted at 14:18 UTC, recovering files from 05:35 PT. At least 54 files of 10 Dec PT are lost in total, so that day can reach at most 234/288 (81.3%) and cannot be a fit day. 11 Dec PT starts at 13:30 Colombo on 11 Dec; a collector that does not depend on a laptop session is needed before then.
+**Interruption (9–10 Dec):** the bridge was stopped after its 13:57 UTC save on 9 Dec because the laptop ran low on memory. It was restarted on 10 Dec at 09:24 UTC as `gayashan-laptop-bridge`. The 00:00–00:35 PT files of 10 Dec (8 files) were lost. The collector stopped again after 09:54 UTC, when the Claude Code session closed, and was restarted at 14:18 UTC, recovering files from 05:35 PT. It stopped again after 14:58 UTC (low memory), ran from about 15:31 to 15:58 UTC, and was not running when checked at 18:45 UTC. At least 54 files of 10 Dec PT are lost in total, so that day can reach at most 234/288 (81.3%) and cannot be a fit day. 11 Dec PT starts at 13:30 Colombo on 11 Dec; a collector that does not depend on a laptop session is needed before then.
 
 **Column meanings are unverified.** The review's profile (E3) is an inference, kept here only as a hypothesis for F-02 to confirm or reject: col 2 ≈ flow per 5 min, col 3 ≈ occupancy, col 4/col 7 ≈ speed (mph), col 5/col 6 ≈ VMT/VHT, col 8 empty, col 11 ≈ % observed (0–100). In one file, 41% of rows had no speed and 18% no flow. Nothing downstream may rely on these until F-02 records a verified mapping with its source.
 
@@ -120,7 +120,7 @@ Forecasting and simulation are linked by **geography only**: speed forecasts do 
 
 | Risk | Likelihood / impact | Mitigation and fallback |
 |---|---|---|
-| Collector gaps or late VM | H / H | Already happened twice on the laptop bridge (9–10 Dec). VM before 11 Dec 13:30 Colombo, then a backup instance; daily `--report`; LargeST fallback |
+| Collector gaps or late VM | H / H | Already happened repeatedly on the laptop bridge (9–10 Dec). VM before 11 Dec 13:30 Colombo, then a backup instance; daily `--report`; LargeST fallback |
 | Feed format changes during the PeMS upgrade | M / M | Raw files archived unchanged; validation rejects structural changes and logs them |
 | Feed columns cannot be verified | M / H | 3 January gate: LargeST, else synthetic calibration demo |
 | Not enough complete fit/hold-out days | M / H | Threshold reported per day; spare January days and a contingency split fixed in advance (§5); LargeST |

@@ -1,10 +1,10 @@
 # TrafficTwin AI — Final Master Project Context
 
 **File:** `PROJECT_CONTEXT.md`  
-**Version:** 1.3 — timeline revised to the 25 January 2027 deadline (pending team sign-off)  
-**Context date:** 2026-12-10 (Asia/Colombo)  
+**Version:** 1.3 — timeline revised to the 25 January 2027 deadline (agreed by the team, 2026-12-11)  
+**Context date:** 2026-12-11 (Asia/Colombo)  
 **Project owner:** Five-member university team  
-**Current ADLC stage:** Stage 01 — Product Discovery (signed by Hesara, Pasindu and Yasith; Gayashan and Lasal pending)  
+**Current ADLC stage:** Stage 01 — Product Discovery (approved with conditions; signed by all five members, 2026-12-11)  
 **Development target:** 2026-12-10 to 2027-01-17 (feature freeze); release candidate 2027-01-21; then fixes, report and rehearsal only  
 **Project deadline:** 2027-01-25 (tentative in the assignment brief)  
 **Status:** Final consolidated context for planning; not a claim of completed implementation, approved detailed architecture, or measured performance.
@@ -325,7 +325,7 @@ Stages 02–04 run as one coordinated planning package on 14–20 December: sepa
 
 ## 12. Execution plan to 25 January 2027
 
-This is a delivery target, not a measured velocity or guarantee. The earlier 14-day sprint (10–23 December, with a 15 January hard stop) assumed a December deadline and is replaced. The project deadline is **Mon 25 January 2027** (tentative in the assignment brief). Work runs part-time from Thu 10 December; the availability reported so far (Hesara and Yasith) is 1–2 hours a day, up to 2–3 when necessary. The full target scope is unchanged. Development ends at the feature freeze on **Sun 17 January**; the last week is for fixes, evidence, the report and rehearsal.
+This is a delivery target, not a measured velocity or guarantee. The earlier 14-day sprint (10–23 December, with a 15 January hard stop) assumed a December deadline and is replaced. The project deadline is **Mon 25 January 2027** (tentative in the assignment brief). Work runs part-time from Thu 10 December; the availability reported by Gayashan, Hesara and Yasith is 1–2 hours a day, up to 2–3 when necessary. The full target scope is unchanged. Development ends at the feature freeze on **Sun 17 January**; the last week is for fixes, evidence, the report and rehearsal.
 
 | Dates | Gayashan CV / integration | Lasal Simulation / surrogate | Yasith Forecasting | Hesara Sensors / calibration / backend | Pasindu GPS / frontend |
 |---|---|---|---|---|---|
@@ -461,6 +461,7 @@ At academic completion, release/tag the stable application, archive permitted ex
 |---|---|---|
 | 0.1 | 2026-12-09 | Original benchmark and then-proposed commercial roadmap consolidated in discussion. |
 | 0.2 | 2026-12-09 | Commercial continuation explicitly removed; academic/portfolio completion became final goal. |
+| 1.3 (update) | 2026-12-11 | Stage 01 approved with conditions: all five sign-offs recorded and the new timeline agreed. No scope change. |
 | 1.3 | 2026-12-10 | Timeline corrected: the project deadline is 25 January 2027, so the 14-day sprint and 15 January hard stop are replaced by a part-time plan with gates on 3 January, feature freeze on 17 January and a release candidate on 21 January (§12). Calibration fit and hold-out windows moved after collector gaps on 9–10 December (§7.5). Scope, owners, research questions and fallbacks unchanged. |
 | 1.2 (update) | 2026-12-10 | Lecturer's answers recorded: AI tools and a public repository allowed, one mark for the whole group; rubric still open. No scope change. |
 | 1.2 | 2026-12-09 | AI-tool allocation corrected: Gayashan Claude Code, Lasal, Yasith, Hesara and Pasindu Codex; hybrid ADLC; `AGENTS.md` (shared) plus `CLAUDE.md` (Claude Code-specific) in Stage 05; reviews by Claude Code, Codex or both plus human verification. Workload redesigned so each member owns one trained ML experiment plus their module's API, UI and tests (proposal, `APPROVAL_RECORD.md` §5); GPS moves to Pasindu end to end; flow forecasting (Hesara) and GPS travel-time regression (Pasindu) added as feasibility-dependent experiments with fallbacks; sensor anomaly detection not adopted. Scope, technical decisions, deadlines and fallbacks otherwise unchanged. |
