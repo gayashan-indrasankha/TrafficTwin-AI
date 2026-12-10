@@ -10,9 +10,11 @@
 | Machine | Spec | Notes |
 |---|---|---|
 | Gayashan (verified) | i7-12650H 10C/16T · 15.7 GB RAM · RTX 4050 Laptop 6 GB · Win 11 · Python 3.11.9 · Node 24.13.1 · Docker 29.9.2 · ffmpeg 8.0.1 | **Only 11.2 GB free on C:**; keep data, environments and Docker images on D: |
-| Lasal, Yasith, Hesara, Pasindu (reported, unverified) | 3 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
+| Hesara (Laptop) | Ryzen5-5600H 6C/12T · 8 GB RAM  · Radeon Integrated Graphics · Win 10 · Docker Installed | 30+ GB free disk |
+| Hesara (Desktop) | i5-10400 6C/12T · 16 GB RAM · RX 6600 XT 8 GB · Win 10 · Docker Not Installed Yet | 40+ GB free disk |
+| Lasal, Yasith, Pasindu (reported, unverified) | 2 Windows, 1 macOS; some with NVIDIA GPUs | Day-1 survey (F-07) |
 
-**Team total:** five machines, four Windows (including Gayashan) and one macOS.
+**Team total:** five members; six known/reported machines, five Windows and one macOS (Hesara has two Windows machines).
 
 **macOS (verified, review E4):** `eclipse-sumo` 1.29.0 wheels exist for win_amd64, manylinux x86_64/aarch64 and **macOS 15 arm64 only**. An Intel Mac, or macOS older than 15, cannot `pip install` SUMO: it needs Homebrew or Docker on Linux. F-07 records the Mac's chip and OS version and names the supported path.
 
