@@ -14,9 +14,9 @@
 | Hesara (Desktop) | i5-10400 6C/12T · 16 GB RAM · RX 6600 XT 8 GB · Win 10 · Docker Not Installed Yet | 40+ GB free disk |
 | Pasindu | Intel UHD Graphics · Python 3.11.9 · Node 24.15.0 · Docker 29.9.3 | C: 18.44 GB free · D: 274.01 GB free |
 | Yasith (Laptop) | i5-12450H 8C/12T · 16 GB RAM · RTX 2050 Laptop · Win 11 · Docker Not Installed | 30+ GB free disk |
-| Lasal (reported, unverified) | Specifications pending | Machine survey (F-07), by 13 Dec |
+| Lasal (Laptop) | MacBook Air · Apple M2 (arm64, 8-core CPU) · 16 GB RAM · integrated 8-core GPU · macOS 26.4 · Docker Desktop installed (CLI 29.7.2) | ~23 GiB free disk |
 
-**Team total:** five members; six known/reported machines, five Windows and one macOS (Hesara has two Windows machines). Details other than Gayashan's are self-reported. By elimination the macOS machine appears to be Lasal's, to be confirmed; Lasal runs SUMO, so the Mac's chip and version matter (below). Pasindu's OS, CPU model and RAM are still missing.
+**Team total:** five members; six known/reported machines, five Windows and one macOS (Hesara has two Windows machines). Details other than Gayashan's are self-reported. Lasal uses the Apple silicon Mac listed above for SUMO. Pasindu's OS, CPU model and RAM are still missing.
 
 **macOS (verified, review E4):** `eclipse-sumo` 1.29.0 wheels exist for win_amd64, manylinux x86_64/aarch64 and **macOS 15 arm64 only**. An Intel Mac, or macOS older than 15, cannot `pip install` SUMO: it needs Homebrew or Docker on Linux. F-07 records the Mac's chip and OS version and names the supported path.
 
