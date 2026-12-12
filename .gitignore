@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+.next/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Raw / restricted data and large artifacts (keep only small permitted fixtures and manifests)
+data/raw/
+data/external/
+*.h5
+*.zip
+*.mp4
+*.avi
+*.mov
+
+# Archived feed data and partial downloads (keep archives outside the repo)
+*.gz
+*.part
+pems_archive/
+_rejected/
+
+# SUMO run outputs
+*.tripinfo.xml
+*.summary.xml
+*.stats.xml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
