@@ -1,0 +1,1515 @@
+{
+ "project": "TrafficTwin AI",
+ "finish_target": "2027-01-20",
+ "phases": {
+  "1": "Unblock and decide",
+  "2": "Foundations",
+  "3": "Data and baselines",
+  "4": "Models and module features",
+  "5": "Integration and evaluation",
+  "6": "Release"
+ },
+ "epics": [
+  {
+   "key": "E1",
+   "name": "Planning and project setup",
+   "owner": "Gayashan",
+   "summary": "Approve the planning package, close Stage 01 conditions, set up the repository, rules and team process.",
+   "jira": "TA-1"
+  },
+  {
+   "key": "E2",
+   "name": "Simulation and surrogate ML (RQ1)",
+   "owner": "Lasal",
+   "summary": "SUMO runner, six-node benchmark v1 and v2, OSM corridor closures, surrogate regression models, scenario API and pages, calibration protocol.",
+   "jira": "TA-2"
+  },
+  {
+   "key": "E3",
+   "name": "Speed forecasting (RQ2)",
+   "owner": "Yasith",
+   "summary": "PEMS-BAY corridor sensors, EDA, features, baselines, direct RF/GBM per horizon, shared evaluation module, forecasting API and page.",
+   "jira": "TA-3"
+  },
+  {
+   "key": "E4",
+   "name": "Sensors, flow forecasting and calibration (RQ5)",
+   "owner": "Hesara",
+   "summary": "LargeST data, sensor ingestion, flow forecasting, calibration search on the SUMO corridor, sensor and calibration API and pages.",
+   "jira": "TA-4"
+  },
+  {
+   "key": "E5",
+   "name": "CCTV vehicle counting (RQ3)",
+   "owner": "Gayashan",
+   "summary": "Team clips, manual ground truth, RF-DETR + ByteTrack counting, threshold tuning, optional fine-tuning, CV API and page.",
+   "jira": "TA-5"
+  },
+  {
+   "key": "E6",
+   "name": "GPS travel-time prediction (RQ6)",
+   "owner": "Pasindu",
+   "summary": "Porto taxi subset, trajectory cleaning, features, travel-time regression, GPS API and page.",
+   "jira": "TA-6"
+  },
+  {
+   "key": "E7",
+   "name": "Backend platform",
+   "owner": "Hesara",
+   "summary": "Contracts, FastAPI skeleton, jobs, persistence, CI, Docker deployment, security checks.",
+   "jira": "TA-7"
+  },
+  {
+   "key": "E8",
+   "name": "Frontend platform",
+   "owner": "Pasindu",
+   "summary": "Next.js shell, shared map and chart components, dashboard, evaluation, dataset explorer and about pages, end-to-end tests.",
+   "jira": "TA-8"
+  },
+  {
+   "key": "E9",
+   "name": "Integration, evaluation and release",
+   "owner": "Gayashan",
+   "summary": "Vertical slice, integration reviews, learning sessions, claims verification, report, presentation and final release by 20 Jan.",
+   "jira": "TA-9"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "TT-001",
+   "epic": "E1",
+   "phase": 1,
+   "owner": "Gayashan",
+   "est_h": 2,
+   "pri": "M",
+   "req": "D1-D8",
+   "deps": [],
+   "title": "Approve the Stage 02-04 planning package",
+   "goal": "Get all five members to read and approve the PRD, architecture and implementation plan, including decisions D1-D8.",
+   "steps": [
+    "Share the three documents and this Jira board with the team.",
+    "Hold a 30-minute call: walk through D1-D8, the task list and the capacity check.",
+    "Record changes requested, update the documents.",
+    "Each member signs the approval tables in PRD.md and ARCHITECTURE.md.",
+    "Merge the planning branch to main by pull request."
+   ],
+   "done": [
+    "All five signatures recorded with dates.",
+    "Planning documents merged to main.",
+    "Any rejected decision recorded with the replacement decision."
+   ],
+   "jira": "TA-10"
+  },
+  {
+   "id": "TT-002",
+   "epic": "E1",
+   "phase": 1,
+   "owner": "Gayashan",
+   "est_h": 1,
+   "pri": "M",
+   "req": "C5, C6",
+   "deps": [],
+   "title": "Close Stage 01 conditions C5 and C6",
+   "goal": "Collect the missing member details so the capacity plan is real.",
+   "steps": [
+    "Get Pasindu's OS, CPU, RAM and daily hours.",
+    "Get Lasal's January hours.",
+    "Confirm Codex access for Yasith and Pasindu.",
+    "Get Pasindu's review date for the Stage 01 sign-off.",
+    "Update APPROVAL_RECORD.md."
+   ],
+   "done": [
+    "APPROVAL_RECORD.md shows C5 and C6 closed.",
+    "Capacity table updated with every member's real hours."
+   ],
+   "jira": "TA-11"
+  },
+  {
+   "id": "TT-003",
+   "epic": "E1",
+   "phase": 1,
+   "owner": "Gayashan",
+   "est_h": 1,
+   "pri": "M",
+   "req": "D4, NFR-6",
+   "deps": [],
+   "title": "Agree the code licence and add LICENSE",
+   "goal": "Close open question Q9 with a permissive licence compatible with RF-DETR.",
+   "steps": [
+    "Propose Apache-2.0 to the team; all five agree in writing (chat message is enough).",
+    "Add LICENSE file and licence section in README.",
+    "Record in docs/decisions/ADR-004."
+   ],
+   "done": [
+    "LICENSE on main.",
+    "Agreement recorded in APPROVAL_RECORD.md."
+   ],
+   "jira": "TA-12"
+  },
+  {
+   "id": "TT-004",
+   "epic": "E4",
+   "phase": 1,
+   "owner": "Hesara",
+   "est_h": 1,
+   "pri": "M",
+   "req": "C3, D2",
+   "deps": [],
+   "title": "Report collector status and archived days",
+   "goal": "Find out whether any complete days of the live Caltrans feed exist, because the laptop collector stopped on 10 Dec.",
+   "steps": [
+    "Check the cloud VM and backup collector: were they ever running?",
+    "List archived days and their completeness (share of 5-minute intervals present).",
+    "Post the result to the team and record it in FEASIBILITY_AND_DATA.md.",
+    "Decide with Gayashan: keep the collector running (optional extra data) or stop it."
+   ],
+   "done": [
+    "Written list of complete days (may be empty).",
+    "Condition C3 closed or replaced by decision D2."
+   ],
+   "jira": "TA-13"
+  },
+  {
+   "id": "TT-005",
+   "epic": "E4",
+   "phase": 1,
+   "owner": "Hesara",
+   "est_h": 3,
+   "pri": "M",
+   "req": "D2, RQ5, FR-CAL-1",
+   "deps": [],
+   "title": "Get LargeST Bay Area flow data and verify it",
+   "goal": "Obtain the historical flow dataset that replaces the missing December feed days for flow forecasting and calibration.",
+   "steps": [
+    "Download LargeST (or only the GBA / Bay Area subset and metadata).",
+    "Check licence and citation requirements.",
+    "Confirm interval (5 min), units (vehicles per interval), station metadata (lat/lon, freeway, direction).",
+    "Confirm column meanings against an official PeMS or LargeST source (closes review finding H3).",
+    "Write data/manifests/largest.json (DatasetManifest)."
+   ],
+   "done": [
+    "Data on disk outside the repo; manifest committed.",
+    "Column meanings cited from an official source.",
+    "List of stations on the chosen corridor (with TT-007)."
+   ],
+   "jira": "TA-14"
+  },
+  {
+   "id": "TT-006",
+   "epic": "E5",
+   "phase": 1,
+   "owner": "Gayashan",
+   "est_h": 3,
+   "pri": "M",
+   "req": "RQ3, FR-CV-1",
+   "deps": [],
+   "title": "Check filming permission and record team clips",
+   "goal": "Have lawful, team-owned road video for counting (closes Q3).",
+   "steps": [
+    "Check rules for filming a public road from a public place in Sri Lanka; record the source.",
+    "Pick a safe spot with a clear two-direction view, no faces or plates close up.",
+    "Record at least 3 clips of 3-5 minutes (different times of day), fixed phone on a stand, 1080p.",
+    "Store raw clips outside the repo; write a clip manifest (place, time, length, resolution)."
+   ],
+   "done": [
+    "Permission note recorded.",
+    ">=3 clips stored with manifest.",
+    "Clip split decided: validation clip and test clip are different clips."
+   ],
+   "jira": "TA-15"
+  },
+  {
+   "id": "TT-007",
+   "epic": "E2",
+   "phase": 1,
+   "owner": "Lasal",
+   "est_h": 2,
+   "pri": "M",
+   "req": "D6, Q5",
+   "deps": [],
+   "title": "Choose the corridor (SR-87 or US-101) with Yasith",
+   "goal": "One Bay Area corridor shared by speed forecasting, flow forecasting, calibration and OSM closures.",
+   "steps": [
+    "With Yasith, list PEMS-BAY sensors and LargeST stations on each candidate.",
+    "Check in OSM that a parallel arterial gives a real detour for closures.",
+    "Pick the corridor with >=5 sensors and a usable detour; record the bounding box.",
+    "Record in docs/decisions/ADR-006-corridor.md."
+   ],
+   "done": [
+    "Corridor, bounding box and sensor IDs recorded.",
+    "Yasith and Hesara confirm the sensor list."
+   ],
+   "jira": "TA-16"
+  },
+  {
+   "id": "TT-010",
+   "epic": "E1",
+   "phase": 2,
+   "owner": "Gayashan",
+   "est_h": 4,
+   "pri": "M",
+   "req": "D7, NFR-1",
+   "deps": [
+    "TT-001"
+   ],
+   "title": "Set up the repository, agent rules and branch protection",
+   "goal": "Everyone can clone, install and run the starter tests the same way (Stage 05).",
+   "steps": [
+    "Create the folder layout from ARCHITECTURE.md section 2 (only folders that get content).",
+    "Write AGENTS.md (shared rules for Codex and Claude Code: branches, tests, labels, no fabricated results, no AI co-author lines) and a short CLAUDE.md that points to it.",
+    "Add .env.example, .gitignore for data and artifacts, PR template with an evidence checklist.",
+    "Pin Python and Node versions; add pyproject.toml and frontend package.json placeholders owned by Hesara and Pasindu.",
+    "Turn on protection for main: PR, one approval, CI must pass."
+   ],
+   "done": [
+    "Every member clones and runs `pytest` successfully (each confirms).",
+    "main is protected.",
+    "AGENTS.md and CLAUDE.md merged."
+   ],
+   "jira": "TA-17"
+  },
+  {
+   "id": "TT-011",
+   "epic": "E7",
+   "phase": 2,
+   "owner": "Hesara",
+   "est_h": 4,
+   "pri": "M",
+   "req": "ARCH section 4",
+   "deps": [
+    "TT-001"
+   ],
+   "title": "Write the shared contracts (JSON Schemas and fixtures)",
+   "goal": "Freeze data shapes before parallel work starts.",
+   "steps": [
+    "Write JSON Schemas in contracts/ for every contract in ARCHITECTURE.md section 4.",
+    "Add one valid example fixture per schema.",
+    "Add a pytest that validates all fixtures.",
+    "Each contract owner reviews and approves their schemas in the PR."
+   ],
+   "done": [
+    "contracts/ merged with schemas, fixtures and a passing test.",
+    "Owners' approvals visible on the PR."
+   ],
+   "jira": "TA-18"
+  },
+  {
+   "id": "TT-012",
+   "epic": "E3",
+   "phase": 2,
+   "owner": "Yasith",
+   "est_h": 5,
+   "pri": "M",
+   "req": "RQ1-RQ6, FR-PLT-2",
+   "deps": [
+    "TT-010"
+   ],
+   "title": "Build the ML protocol template and shared evaluation module",
+   "goal": "All five experiments are evaluated the same way and produce EvaluationArtifact files.",
+   "steps": [
+    "Write docs/research/ML_PROTOCOL.md: template sections (question, data, split, leakage checks, baselines, models, tuning, metrics, error analysis, limitations).",
+    "Implement ml/common/evaluation.py: MAE, RMSE, R2, per-group metrics, baseline comparison table, predicted-vs-actual and residual plots.",
+    "Function to write an EvaluationArtifact JSON that validates against contracts/.",
+    "Unit tests with hand-computed values."
+   ],
+   "done": [
+    "Module merged with tests passing.",
+    "Each member has read the template (confirm in chat)."
+   ],
+   "jira": "TA-19"
+  },
+  {
+   "id": "TT-013",
+   "epic": "E7",
+   "phase": 2,
+   "owner": "Hesara",
+   "est_h": 6,
+   "pri": "M",
+   "req": "FR-PLT-4, NFR-1",
+   "deps": [
+    "TT-010",
+    "TT-011"
+   ],
+   "title": "Build the backend skeleton (FastAPI, SQLite, jobs)",
+   "goal": "A running API that every module plugs its routes into.",
+   "steps": [
+    "FastAPI app with settings from .env, /api/v1/health, common error shape.",
+    "SQLite via SQLModel or sqlite3: jobs table, runs table.",
+    "Background job runner (thread pool, max 2) storing JobStatus; GET /jobs/{id}.",
+    "Artifact store helper (read manifests and EvaluationArtifacts from artifacts/).",
+    "Router stubs per module so owners can fill them.",
+    "Dockerfile for the API and pytest tests for health and jobs."
+   ],
+   "done": [
+    "`docker compose up api` serves /health.",
+    "A dummy job goes queued -> running -> succeeded in a test.",
+    "Responses validate against contracts."
+   ],
+   "jira": "TA-20"
+  },
+  {
+   "id": "TT-014",
+   "epic": "E7",
+   "phase": 2,
+   "owner": "Hesara",
+   "est_h": 3,
+   "pri": "M",
+   "req": "NFR-3",
+   "deps": [
+    "TT-013"
+   ],
+   "title": "Set up CI on GitHub Actions",
+   "goal": "Every pull request is checked automatically.",
+   "steps": [
+    "Workflow: Python lint (ruff), pytest, contract tests.",
+    "Frontend job: install, lint, build (after TT-015).",
+    "Mark SUMO-dependent tests to skip when SUMO is missing.",
+    "Make CI a required check on main."
+   ],
+   "done": [
+    "CI runs on every PR and is required for merge."
+   ],
+   "jira": "TA-21"
+  },
+  {
+   "id": "TT-015",
+   "epic": "E8",
+   "phase": 2,
+   "owner": "Pasindu",
+   "est_h": 6,
+   "pri": "M",
+   "req": "FR-PLT-1, NFR-7",
+   "deps": [
+    "TT-010",
+    "TT-011"
+   ],
+   "title": "Build the frontend shell",
+   "goal": "A Next.js app with navigation to every page, so owners only build their page content.",
+   "steps": [
+    "Next.js + TypeScript + Tailwind + shadcn/ui, navy/blue theme.",
+    "Layout with navigation for the 9 pages from ARCHITECTURE.md section 6 (empty pages say 'not built yet', no fake numbers).",
+    "Typed API client from the contracts.",
+    "Shared components: data-label badge (observed/simulated/ml_estimate/forecast_replay/synthetic), loading, error, empty states, job status poller.",
+    "Dockerfile for the web app."
+   ],
+   "done": [
+    "`docker compose up` shows the shell talking to /health.",
+    "Label badge and job poller components documented with an example."
+   ],
+   "jira": "TA-22"
+  },
+  {
+   "id": "TT-016",
+   "epic": "E8",
+   "phase": 2,
+   "owner": "Pasindu",
+   "est_h": 4,
+   "pri": "M",
+   "req": "FR-SIM-3, FR-FC-1",
+   "deps": [
+    "TT-015"
+   ],
+   "title": "Build shared map and chart components and the Playwright harness",
+   "goal": "Reusable map and chart pieces used by every page.",
+   "steps": [
+    "MapLibre map that draws GeoJSON edges, highlights and selects edges by ID, shows OSM attribution.",
+    "Recharts time-series (history + forecast with different styles), comparison bars with units, scatter for predicted vs actual.",
+    "Playwright set up with one smoke test that opens the shell.",
+    "Short usage notes for other members."
+   ],
+   "done": [
+    "Components merged with a demo page using fixture data (labelled synthetic).",
+    "Playwright smoke test runs in CI."
+   ],
+   "jira": "TA-23"
+  },
+  {
+   "id": "TT-017",
+   "epic": "E2",
+   "phase": 2,
+   "owner": "Lasal",
+   "est_h": 3,
+   "pri": "M",
+   "req": "RQ1, H1/H2",
+   "deps": [
+    "TT-012"
+   ],
+   "title": "Fix the delay metric definitions and benchmark v2 design in the ML protocol",
+   "goal": "Close review findings H1/H2 before generating data.",
+   "steps": [
+    "With Yasith, write the RQ1 section of ML_PROTOCOL.md: entry_wait_s, total_delay_s, total_journey_time_s, completion_rate definitions (PROJECT_CONTEXT section 7.1).",
+    "Define v1 splits by demand level and the v2 design: 4-5 factors, ranges, Latin hypercube size, held-out region, seed-noise floor method.",
+    "Set goals relative to baselines and seed noise."
+   ],
+   "done": [
+    "RQ1 protocol section merged and reviewed by Yasith.",
+    "Finding H1/H2 marked closed in APPROVAL_RECORD.md."
+   ],
+   "jira": "TA-24"
+  },
+  {
+   "id": "TT-020",
+   "epic": "E2",
+   "phase": 3,
+   "owner": "Lasal",
+   "est_h": 3,
+   "pri": "M",
+   "req": "FR-SIM-1",
+   "deps": [
+    "TT-017"
+   ],
+   "title": "Re-pilot the six-node network with the new metrics and freeze v1",
+   "goal": "A benchmark whose outcomes vary meaningfully and whose metrics match the protocol.",
+   "steps": [
+    "Add departDelay (entry wait) and --tripinfo-output.write-unfinished to the pilot.",
+    "Run the 12 pilot runs; check entry wait, completion, teleports.",
+    "If outcomes are flat, revise speeds/lanes; document the final network.",
+    "Freeze v1 config with a version tag."
+   ],
+   "done": [
+    "Pilot CSV with the new metrics committed in results.",
+    "v1 network/config frozen and documented."
+   ],
+   "jira": "TA-26"
+  },
+  {
+   "id": "TT-021",
+   "epic": "E2",
+   "phase": 3,
+   "owner": "Lasal",
+   "est_h": 4,
+   "pri": "M",
+   "req": "FR-SIM-1, NFR-4",
+   "deps": [
+    "TT-011",
+    "TT-020"
+   ],
+   "title": "Build the SUMO runner module",
+   "goal": "One function turns a ScenarioSpec into a SimulationResult, used by datasets, API and calibration.",
+   "steps": [
+    "simulation/runner.py: build route/closure files, run SUMO via argument list in a temp dir, time limit.",
+    "simulation/metrics.py: parse tripinfo into the SimulationResult fields.",
+    "Store raw outputs and logs per run; run_status for failures vs congestion.",
+    "Unit tests on the six-node network (closure really blocks A->B)."
+   ],
+   "done": [
+    "Runner merged with tests; result validates against the contract.",
+    "Same seed gives identical results."
+   ],
+   "jira": "TA-27"
+  },
+  {
+   "id": "TT-022",
+   "epic": "E2",
+   "phase": 3,
+   "owner": "Lasal",
+   "est_h": 2,
+   "pri": "M",
+   "req": "RQ1",
+   "deps": [
+    "TT-021"
+   ],
+   "title": "Generate benchmark v1 (240 runs)",
+   "goal": "The guaranteed fallback dataset for RQ1.",
+   "steps": [
+    "12 demand levels x 2 closure states x 10 seeds.",
+    "Write runs Parquet/CSV with the run schema and the split column (train/val/test by demand level).",
+    "Write the dataset manifest; check counts per split."
+   ],
+   "done": [
+    "240 rows, no failed runs (or failures explained).",
+    "Manifest committed; dataset stored in artifacts or data dir."
+   ],
+   "jira": "TA-28"
+  },
+  {
+   "id": "TT-023",
+   "epic": "E2",
+   "phase": 3,
+   "owner": "Lasal",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ1",
+   "deps": [
+    "TT-021",
+    "TT-017"
+   ],
+   "title": "Generate benchmark v2 (Latin hypercube)",
+   "goal": "A richer dataset where ML can beat simple baselines.",
+   "steps": [
+    "Generate the factor samples from the protocol design.",
+    "Run with several seeds per point; compute the seed-noise floor.",
+    "Hold out the agreed region of factor space for test.",
+    "Manifest and summary plots."
+   ],
+   "done": [
+    "v2 dataset and manifest committed.",
+    "Seed-noise floor reported per target."
+   ],
+   "jira": "TA-29"
+  },
+  {
+   "id": "TT-030",
+   "epic": "E3",
+   "phase": 3,
+   "owner": "Yasith",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ2",
+   "deps": [
+    "TT-007"
+   ],
+   "title": "Prepare PEMS-BAY corridor data and splits",
+   "goal": "Clean speed series for >=5 corridor sensors with both split schemes.",
+   "steps": [
+    "Extract the corridor sensors; check interval and missing values (zeros used as missing in PEMS-BAY).",
+    "Create the chronological 70/15/15 split and the standard 70/10/20 split.",
+    "Write the manifest and a small fixture sample for tests."
+   ],
+   "done": [
+    "Prepared data and manifest; split boundaries recorded.",
+    "Missingness table per sensor."
+   ],
+   "jira": "TA-30"
+  },
+  {
+   "id": "TT-031",
+   "epic": "E3",
+   "phase": 3,
+   "owner": "Yasith",
+   "est_h": 3,
+   "pri": "M",
+   "req": "RQ2",
+   "deps": [
+    "TT-030"
+   ],
+   "title": "Speed EDA",
+   "goal": "Understand daily and weekly patterns before modelling.",
+   "steps": [
+    "Plots: daily profile, weekday vs weekend, sensor correlation, peak periods.",
+    "Note anomalies and gaps.",
+    "Summarise findings in the RQ2 protocol section."
+   ],
+   "done": [
+    "EDA notebook and figures committed; findings written."
+   ],
+   "jira": "TA-31"
+  },
+  {
+   "id": "TT-032",
+   "epic": "E3",
+   "phase": 3,
+   "owner": "Yasith",
+   "est_h": 5,
+   "pri": "M",
+   "req": "RQ2",
+   "deps": [
+    "TT-031",
+    "TT-012"
+   ],
+   "title": "Speed features and baselines on validation",
+   "goal": "Feature pipeline and the baselines every model must beat.",
+   "steps": [
+    "Features fitted on train only: lags, rolling means of the past, hour and weekday encoding.",
+    "Horizons +3, +6, +12 steps (5-minute data).",
+    "Persistence and seasonal (same time last week) baselines.",
+    "Score on validation with the shared module."
+   ],
+   "done": [
+    "Feature code with leakage tests (no future values).",
+    "Validation table: baselines for 3 horizons and >=5 sensors."
+   ],
+   "jira": "TA-32"
+  },
+  {
+   "id": "TT-040",
+   "epic": "E4",
+   "phase": 3,
+   "owner": "Hesara",
+   "est_h": 4,
+   "pri": "M",
+   "req": "FR-SEN-1",
+   "deps": [
+    "TT-005",
+    "TT-011"
+   ],
+   "title": "Build the sensor ingestion adapter",
+   "goal": "Turn LargeST (and PEMS-BAY) records into Observation rows with quality flags.",
+   "steps": [
+    "ingestion/sensors: read source files, map to Observation, UTC timestamps.",
+    "Remove duplicates, align 5-minute intervals, mark missing intervals (never zero-fill).",
+    "Quality flags and a completeness report per station.",
+    "Fixture tests."
+   ],
+   "done": [
+    "Adapter merged with tests; corridor observations written to Parquet.",
+    "Completeness report for corridor stations."
+   ],
+   "jira": "TA-33"
+  },
+  {
+   "id": "TT-041",
+   "epic": "E4",
+   "phase": 3,
+   "owner": "Hesara",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ5",
+   "deps": [
+    "TT-040",
+    "TT-032"
+   ],
+   "title": "Flow EDA and baselines (RQ5)",
+   "goal": "Understand corridor flow and set the baselines.",
+   "steps": [
+    "Pick the time period and corridor stations; write the RQ5 protocol section with a chronological split.",
+    "EDA: daily flow profile, weekday effect, gaps.",
+    "Persistence and historical-mean baselines on validation using Yasith's shared feature and evaluation code."
+   ],
+   "done": [
+    "RQ5 protocol section reviewed by Yasith.",
+    "Validation baseline table for 3 horizons."
+   ],
+   "jira": "TA-34"
+  },
+  {
+   "id": "TT-050",
+   "epic": "E5",
+   "phase": 3,
+   "owner": "Gayashan",
+   "est_h": 6,
+   "pri": "M",
+   "req": "FR-CV-1",
+   "deps": [
+    "TT-006",
+    "TT-011"
+   ],
+   "title": "Build the counting pipeline (RF-DETR + ByteTrack)",
+   "goal": "Per-direction, per-class vehicle counts with an annotated replay.",
+   "steps": [
+    "Install rfdetr (no [plus]) and supervision; pin versions.",
+    "Detect -> track (ByteTrack) -> count line crossings once per track, by direction.",
+    "Class mapping from COCO to car / motorcycle / bus / truck / other (note three-wheeler confusion).",
+    "Write counts per interval, FPS, annotated video; config file for line zones and thresholds.",
+    "Tests with a short fixture clip or synthetic detections."
+   ],
+   "done": [
+    "Pipeline runs on a team clip and outputs a VideoAnalysis JSON.",
+    "FPS measured on Gayashan's laptop."
+   ],
+   "jira": "TA-35"
+  },
+  {
+   "id": "TT-051",
+   "epic": "E5",
+   "phase": 3,
+   "owner": "Gayashan",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ3, FR-CV-2",
+   "deps": [
+    "TT-006"
+   ],
+   "title": "Manual ground-truth counts (with Pasindu as second counter)",
+   "goal": "Honest labels to evaluate counting.",
+   "steps": [
+    "Write a counting protocol (what counts as a crossing, classes, intervals of 1 minute).",
+    "Count the validation clip and the test clip; Pasindu counts the test clip independently.",
+    "Compare the two counters and resolve differences; record agreement."
+   ],
+   "done": [
+    "Count CSVs for validation and test clips.",
+    "Inter-counter agreement reported."
+   ],
+   "jira": "TA-36"
+  },
+  {
+   "id": "TT-060",
+   "epic": "E6",
+   "phase": 3,
+   "owner": "Pasindu",
+   "est_h": 3,
+   "pri": "M",
+   "req": "RQ6, FR-GPS-1",
+   "deps": [],
+   "title": "Get the Porto taxi data and make a bounded subset",
+   "goal": "A manageable, documented subset for GPS work.",
+   "steps": [
+    "Download the UCI Porto dataset (CC BY 4.0) outside the repo.",
+    "Choose a subset (for example 2-3 months), drop MISSING_DATA trips.",
+    "Write the manifest and a small fixture sample."
+   ],
+   "done": [
+    "Subset and manifest; row counts recorded."
+   ],
+   "jira": "TA-37"
+  },
+  {
+   "id": "TT-061",
+   "epic": "E6",
+   "phase": 3,
+   "owner": "Pasindu",
+   "est_h": 5,
+   "pri": "M",
+   "req": "FR-GPS-1",
+   "deps": [
+    "TT-060"
+   ],
+   "title": "Clean trajectories and build GPS features",
+   "goal": "Valid trips with reliable distance, duration and speed.",
+   "steps": [
+    "Parse POLYLINE; duration = (points - 1) x 15 s.",
+    "Haversine segment distance; flag impossible speeds and jumps; drop or repair with rules.",
+    "Features known at trip start: origin cell, hour, weekday, call type, taxi stand.",
+    "Aggregates by cell and hour for the map.",
+    "Unit tests with hand-calculated fixture trajectories."
+   ],
+   "done": [
+    "Cleaning and features merged with tests passing.",
+    "Cleaning report: trips kept and removed by reason."
+   ],
+   "jira": "TA-38"
+  },
+  {
+   "id": "TT-062",
+   "epic": "E6",
+   "phase": 3,
+   "owner": "Pasindu",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ6",
+   "deps": [
+    "TT-061",
+    "TT-012"
+   ],
+   "title": "GPS EDA and travel-time baselines",
+   "goal": "Understand trips and set baselines.",
+   "steps": [
+    "EDA: duration and distance distributions, time-of-day effect, outliers.",
+    "Chronological split; write the RQ6 protocol section.",
+    "Baselines: mean by hour; distance divided by median speed (only where distance is known at start - state it).",
+    "Score on validation."
+   ],
+   "done": [
+    "RQ6 protocol reviewed by Lasal.",
+    "Validation baseline table."
+   ],
+   "jira": "TA-39"
+  },
+  {
+   "id": "TT-024",
+   "epic": "E2",
+   "phase": 4,
+   "owner": "Lasal",
+   "est_h": 7,
+   "pri": "M",
+   "req": "RQ1, FR-SIM-2",
+   "deps": [
+    "TT-022",
+    "TT-023",
+    "TT-012"
+   ],
+   "title": "Train and tune surrogate models on v1 and v2",
+   "goal": "Models that estimate scenario outcomes, compared fairly with baselines.",
+   "steps": [
+    "Baselines: dummy, per-closure constant, piecewise interpolation.",
+    "Linear Regression (with demand x closure), Random Forest, optional XGBoost.",
+    "Tune on validation only; one model per target or justified multi-output.",
+    "Save artifacts with model card fields (feature schema, network version, supported domain)."
+   ],
+   "done": [
+    "Validation results table for every model and target.",
+    "Chosen models saved with manifests."
+   ],
+   "jira": "TA-40"
+  },
+  {
+   "id": "TT-025",
+   "epic": "E2",
+   "phase": 5,
+   "owner": "Lasal",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ1, NFR-5",
+   "deps": [
+    "TT-024"
+   ],
+   "title": "RQ1 test evaluation, speed benchmark and model card",
+   "goal": "Final, honest RQ1 results.",
+   "steps": [
+    "Evaluate once on test: MAE/RMSE/R2 per target and closure group, vs seed noise.",
+    "Residual and predicted-vs-actual plots.",
+    "Measure warm inference time and SUMO run time on the same machine.",
+    "Write the RQ1 model card and EvaluationArtifact."
+   ],
+   "done": [
+    "EvaluationArtifact committed and shown on Model Evaluation.",
+    "Model card with limitations."
+   ],
+   "jira": "TA-55"
+  },
+  {
+   "id": "TT-026",
+   "epic": "E2",
+   "phase": 4,
+   "owner": "Lasal",
+   "est_h": 6,
+   "pri": "M",
+   "req": "FR-SIM-3",
+   "deps": [
+    "TT-007",
+    "TT-021"
+   ],
+   "title": "Import the OSM corridor and support closures",
+   "goal": "Close real roads on the corridor network.",
+   "steps": [
+    "Export the corridor bounding box from OSM; netconvert to SUMO with documented options.",
+    "Check connectivity and that a detour exists; choose >=5 eligible closure edges or edge groups.",
+    "Demand: routes between corridor ends (later scaled by calibration).",
+    "NetworkSpec with GeoJSON keeping SUMO edge IDs.",
+    "Normal and closure runs through the runner; tests for refused invalid closures."
+   ],
+   "done": [
+    "Corridor NetworkSpec served by /networks.",
+    ">=5 closures each produce a valid closure run."
+   ],
+   "jira": "TA-41"
+  },
+  {
+   "id": "TT-027",
+   "epic": "E2",
+   "phase": 4,
+   "owner": "Lasal",
+   "est_h": 6,
+   "pri": "M",
+   "req": "FR-SIM-1..4",
+   "deps": [
+    "TT-013",
+    "TT-016",
+    "TT-021",
+    "TT-024"
+   ],
+   "title": "Scenario API and Scenario Simulator / Comparison pages",
+   "goal": "Users run scenarios and compare normal vs closure in the app.",
+   "steps": [
+    "Routes /networks, /simulations, /simulations/{run_id}, /predictions/scenario.",
+    "Simulator page: network choice, demand, closure selection on map, run job, ML estimate button (benchmark only).",
+    "Comparison page: same demand and seed, metrics with units, detour usage, labels.",
+    "Contract and integration tests."
+   ],
+   "done": [
+    "Scenario journey works end to end in the browser.",
+    "Playwright test for run + compare."
+   ],
+   "jira": "TA-42"
+  },
+  {
+   "id": "TT-028",
+   "epic": "E2",
+   "phase": 4,
+   "owner": "Lasal",
+   "est_h": 3,
+   "pri": "M",
+   "req": "FR-CAL-1",
+   "deps": [
+    "TT-026"
+   ],
+   "title": "Calibration protocol and runner hooks",
+   "goal": "Give Hesara a clean interface to fit the corridor simulation.",
+   "steps": [
+    "Write the calibration section of ML_PROTOCOL.md: parameters (demand multiplier per hour, route split), sensor-to-edge mapping, fit vs hold-out, GEH on hourly flows, what is fitted vs evaluated.",
+    "Runner accepts the parameters and outputs edge counts at mapped detectors.",
+    "Test that changing the multiplier changes counts as expected."
+   ],
+   "done": [
+    "Protocol reviewed by Hesara; runner hooks merged with tests."
+   ],
+   "jira": "TA-43"
+  },
+  {
+   "id": "TT-033",
+   "epic": "E3",
+   "phase": 4,
+   "owner": "Yasith",
+   "est_h": 7,
+   "pri": "M",
+   "req": "RQ2",
+   "deps": [
+    "TT-032"
+   ],
+   "title": "Train and tune direct RF/GBM speed models per horizon",
+   "goal": "Forecast models compared with persistence and seasonal baselines.",
+   "steps": [
+    "One model per horizon (direct strategy), RF and gradient boosting.",
+    "Tune on validation only; record search space.",
+    "Save artifacts with feature schema and supported sensors."
+   ],
+   "done": [
+    "Validation table: models vs baselines, 3 horizons, >=5 sensors.",
+    "Artifacts and manifests saved."
+   ],
+   "jira": "TA-44"
+  },
+  {
+   "id": "TT-034",
+   "epic": "E3",
+   "phase": 5,
+   "owner": "Yasith",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ2",
+   "deps": [
+    "TT-033"
+   ],
+   "title": "RQ2 test evaluation on both splits and model card",
+   "goal": "Final RQ2 results comparable with published work.",
+   "steps": [
+    "Evaluate once on the 70/15/15 test and the standard 70/10/20 test.",
+    "Error analysis: by horizon, sensor, peak vs off-peak, near missing data.",
+    "Model card and EvaluationArtifact."
+   ],
+   "done": [
+    "EvaluationArtifact committed; model card with limitations."
+   ],
+   "jira": "TA-56"
+  },
+  {
+   "id": "TT-035",
+   "epic": "E3",
+   "phase": 4,
+   "owner": "Yasith",
+   "est_h": 5,
+   "pri": "M",
+   "req": "FR-FC-1",
+   "deps": [
+    "TT-013",
+    "TT-016",
+    "TT-033"
+   ],
+   "title": "Forecasting API and Forecasting page (speed)",
+   "goal": "Users see replayed speed forecasts in the app.",
+   "steps": [
+    "POST /forecasts for metric=speed: load model, build features at origin, return 3 horizons and history.",
+    "Refuse origins outside the test period.",
+    "Forecasting page: sensor picker on map, origin picker, chart, model and data labels.",
+    "Tests (contract + one Playwright check)."
+   ],
+   "done": [
+    "Speed forecast journey works end to end."
+   ],
+   "jira": "TA-45"
+  },
+  {
+   "id": "TT-042",
+   "epic": "E4",
+   "phase": 4,
+   "owner": "Hesara",
+   "est_h": 5,
+   "pri": "M",
+   "req": "RQ5",
+   "deps": [
+    "TT-041"
+   ],
+   "title": "Train flow forecasting models and evaluate on test (RQ5)",
+   "goal": "Final RQ5 results.",
+   "steps": [
+    "Direct RF/GBM per horizon using shared code; tune on validation.",
+    "Evaluate once on test; error analysis by station and horizon.",
+    "Model card and EvaluationArtifact."
+   ],
+   "done": [
+    "EvaluationArtifact and model card committed."
+   ],
+   "jira": "TA-46"
+  },
+  {
+   "id": "TT-043",
+   "epic": "E4",
+   "phase": 4,
+   "owner": "Hesara",
+   "est_h": 6,
+   "pri": "M",
+   "req": "FR-CAL-1",
+   "deps": [
+    "TT-028",
+    "TT-040"
+   ],
+   "title": "Calibration parameter search and evaluation",
+   "goal": "Fit the corridor simulation to observed LargeST counts and test on held-out days.",
+   "steps": [
+    "First a synthetic recovery test: known multiplier -> can the search recover it? (label synthetic).",
+    "Map corridor stations to edges; choose fit days and held-out days (weekdays, no holidays).",
+    "Grid search over the parameters; keep all candidate scores and seeds.",
+    "Compare uncalibrated vs calibrated on held-out days: count MAE/RMSE, GEH on hourly flows.",
+    "Write CalibrationResult and a short report."
+   ],
+   "done": [
+    "CalibrationResult JSON and report committed.",
+    "Synthetic and real results clearly separated."
+   ],
+   "jira": "TA-47"
+  },
+  {
+   "id": "TT-044",
+   "epic": "E4",
+   "phase": 4,
+   "owner": "Hesara",
+   "est_h": 5,
+   "pri": "M",
+   "req": "FR-FC-2, FR-SEN-1, FR-CAL-1",
+   "deps": [
+    "TT-013",
+    "TT-016",
+    "TT-042",
+    "TT-043"
+   ],
+   "title": "Sensor, flow forecast and calibration API and pages",
+   "goal": "Sensors tab, flow forecast tab and SUMO & Calibration page in the app.",
+   "steps": [
+    "Routes /observations, /forecasts (metric=flow), /calibrations/{id}.",
+    "Sensors tab: series with gaps and quality flags.",
+    "Flow tab on the Forecasting page.",
+    "SUMO & Calibration page: mapping on map, uncalibrated vs calibrated charts.",
+    "Tests."
+   ],
+   "done": [
+    "All three views work end to end with real data."
+   ],
+   "jira": "TA-48"
+  },
+  {
+   "id": "TT-052",
+   "epic": "E5",
+   "phase": 4,
+   "owner": "Gayashan",
+   "est_h": 4,
+   "pri": "M",
+   "req": "RQ3, FR-CV-2",
+   "deps": [
+    "TT-050",
+    "TT-051"
+   ],
+   "title": "Tune thresholds on validation and evaluate on the test clip",
+   "goal": "Final RQ3 results for the pretrained and tuned detector.",
+   "steps": [
+    "Grid over confidence threshold and line-zone settings on the validation clip.",
+    "Evaluate default vs tuned once on the test clip: count MAE per direction and class, relative error, FPS.",
+    "Error analysis: occlusion, three-wheelers, night/day."
+   ],
+   "done": [
+    "Results table and EvaluationArtifact committed."
+   ],
+   "jira": "TA-49"
+  },
+  {
+   "id": "TT-053",
+   "epic": "E5",
+   "phase": 4,
+   "owner": "Gayashan",
+   "est_h": 8,
+   "pri": "C",
+   "req": "RQ3 stretch",
+   "deps": [
+    "TT-052"
+   ],
+   "title": "Stretch: fine-tune RF-DETR on team-annotated frames",
+   "goal": "Check whether adaptation improves counts (only after TT-052 and TT-055 are done).",
+   "steps": [
+    "Annotate sampled frames (incl. three-wheeler) with an open-source tool; split by clip.",
+    "Fine-tune the smallest RF-DETR size on the RTX 4050 6 GB.",
+    "Compare with the tuned pretrained model on the same test clip."
+   ],
+   "done": [
+    "Comparison added to RQ3 results, or a written note why it was stopped."
+   ],
+   "jira": "TA-50"
+  },
+  {
+   "id": "TT-054",
+   "epic": "E5",
+   "phase": 4,
+   "owner": "Gayashan",
+   "est_h": 5,
+   "pri": "M",
+   "req": "FR-CV-1, FR-CV-2",
+   "deps": [
+    "TT-013",
+    "TT-016",
+    "TT-050"
+   ],
+   "title": "CV API and CCTV Analytics page",
+   "goal": "Users run counting on an approved clip and see results.",
+   "steps": [
+    "POST /video/analyses starts a job; GET returns VideoAnalysis.",
+    "Upload limits and approved-clip list.",
+    "Page: video with overlay replay, counts by interval/direction/class, accuracy vs manual counts.",
+    "Tests."
+   ],
+   "done": [
+    "CCTV journey works end to end; Playwright check."
+   ],
+   "jira": "TA-51"
+  },
+  {
+   "id": "TT-055",
+   "epic": "E5",
+   "phase": 5,
+   "owner": "Gayashan",
+   "est_h": 2,
+   "pri": "M",
+   "req": "RQ3",
+   "deps": [
+    "TT-052"
+   ],
+   "title": "RQ3 model card",
+   "goal": "Document the CV method and its limits.",
+   "steps": [
+    "Model card: model, licence, thresholds, data, metrics, limitations (no speed estimate, no plates/faces)."
+   ],
+   "done": [
+    "Model card committed and linked on Model Evaluation."
+   ],
+   "jira": "TA-57"
+  },
+  {
+   "id": "TT-063",
+   "epic": "E6",
+   "phase": 4,
+   "owner": "Pasindu",
+   "est_h": 6,
+   "pri": "M",
+   "req": "RQ6, FR-GPS-2",
+   "deps": [
+    "TT-062"
+   ],
+   "title": "Train and tune travel-time models",
+   "goal": "Models that beat the GPS baselines where possible.",
+   "steps": [
+    "Linear Regression, Random Forest or gradient boosting.",
+    "Tune on validation only.",
+    "Save artifacts with feature schema."
+   ],
+   "done": [
+    "Validation table vs baselines; artifacts saved."
+   ],
+   "jira": "TA-52"
+  },
+  {
+   "id": "TT-064",
+   "epic": "E6",
+   "phase": 5,
+   "owner": "Pasindu",
+   "est_h": 3,
+   "pri": "M",
+   "req": "RQ6",
+   "deps": [
+    "TT-063"
+   ],
+   "title": "RQ6 test evaluation and model card",
+   "goal": "Final RQ6 results.",
+   "steps": [
+    "Evaluate once on test; error by trip length and time of day.",
+    "Model card and EvaluationArtifact."
+   ],
+   "done": [
+    "EvaluationArtifact and model card committed."
+   ],
+   "jira": "TA-58"
+  },
+  {
+   "id": "TT-065",
+   "epic": "E6",
+   "phase": 4,
+   "owner": "Pasindu",
+   "est_h": 4,
+   "pri": "M",
+   "req": "FR-GPS-1, FR-GPS-2",
+   "deps": [
+    "TT-013",
+    "TT-016",
+    "TT-061",
+    "TT-063"
+   ],
+   "title": "GPS API and GPS page",
+   "goal": "Aggregate speeds on a map and a travel-time estimate in the app.",
+   "steps": [
+    "GET /gps/aggregates, POST /gps/predictions.",
+    "GPS tab: speed by cell and hour on the map (aggregates only), prediction form.",
+    "Tests."
+   ],
+   "done": [
+    "GPS journey works end to end."
+   ],
+   "jira": "TA-53"
+  },
+  {
+   "id": "TT-090",
+   "epic": "E9",
+   "phase": 4,
+   "owner": "Gayashan",
+   "est_h": 3,
+   "pri": "M",
+   "req": "FR-PLT-4",
+   "deps": [
+    "TT-013",
+    "TT-015",
+    "TT-021"
+   ],
+   "title": "First vertical slice: UI -> API -> SUMO job",
+   "goal": "Prove the full path early, before every module builds on it.",
+   "steps": [
+    "Run a six-node scenario from the shell page through /simulations to a finished JobStatus and result.",
+    "Fix integration gaps with Hesara, Pasindu and Lasal.",
+    "Write the integration notes in docs/testing."
+   ],
+   "done": [
+    "Slice demonstrated and recorded (screen recording or Playwright run)."
+   ],
+   "jira": "TA-54"
+  },
+  {
+   "id": "TT-036",
+   "epic": "E3",
+   "phase": 5,
+   "owner": "Yasith",
+   "est_h": 3,
+   "pri": "M",
+   "req": "FR-PLT-2",
+   "deps": [
+    "TT-012",
+    "TT-015"
+   ],
+   "title": "Model Evaluation page",
+   "goal": "One page that shows every experiment's results against its baselines.",
+   "steps": [
+    "GET /evaluations reads all EvaluationArtifact files.",
+    "Page: per RQ a baseline-vs-model table, per-horizon or per-group metrics, predicted-vs-actual and residual plots, limitations.",
+    "Test with fixture artifacts (labelled synthetic) and then with the real ones."
+   ],
+   "done": [
+    "All existing EvaluationArtifacts appear correctly; Playwright check."
+   ],
+   "jira": "TA-59"
+  },
+  {
+   "id": "TT-091",
+   "epic": "E8",
+   "phase": 5,
+   "owner": "Pasindu",
+   "est_h": 2,
+   "pri": "M",
+   "req": "FR-PLT-1, FR-PLT-5",
+   "deps": [
+    "TT-015"
+   ],
+   "title": "Dashboard and About pages",
+   "goal": "The pages that tie the product together.",
+   "steps": [
+    "Dashboard: module cards with source, period, label and links to each page.",
+    "About: method, architecture, team contributions, limitations, links to model cards."
+   ],
+   "done": [
+    "Dashboard shows only real data status; About links every model card."
+   ],
+   "jira": "TA-60"
+  },
+  {
+   "id": "TT-092",
+   "epic": "E8",
+   "phase": 5,
+   "owner": "Pasindu",
+   "est_h": 3,
+   "pri": "M",
+   "req": "FR-PLT-3",
+   "deps": [
+    "TT-015"
+   ],
+   "title": "Dataset Explorer page",
+   "goal": "Every dataset is visible with its manifest.",
+   "steps": [
+    "GET /datasets list and detail.",
+    "Page: manifest fields, split counts, sample rows."
+   ],
+   "done": [
+    "All manifests listed."
+   ],
+   "jira": "TA-61"
+  },
+  {
+   "id": "TT-093",
+   "epic": "E8",
+   "phase": 5,
+   "owner": "Pasindu",
+   "est_h": 4,
+   "pri": "M",
+   "req": "NFR-3",
+   "deps": [
+    "TT-027",
+    "TT-035",
+    "TT-054",
+    "TT-065"
+   ],
+   "title": "End-to-end tests of the main journeys",
+   "goal": "Automatic proof that the product works.",
+   "steps": [
+    "Playwright: scenario run and compare; speed and flow forecast; CCTV result; GPS map; evaluation page.",
+    "Run in CI where possible (SUMO-heavy tests locally, record results)."
+   ],
+   "done": [
+    "E2E suite passes; results saved in docs/testing."
+   ],
+   "jira": "TA-62"
+  },
+  {
+   "id": "TT-094",
+   "epic": "E7",
+   "phase": 5,
+   "owner": "Hesara",
+   "est_h": 4,
+   "pri": "M",
+   "req": "NFR-1, NFR-4",
+   "deps": [
+    "TT-013",
+    "TT-015"
+   ],
+   "title": "Docker Compose deployment and security checks",
+   "goal": "One command starts the product on a clean machine, safely.",
+   "steps": [
+    "docker-compose.yml for api and web with volumes for artifacts and data.",
+    "Test on a second member's machine from a clean clone.",
+    "Security checks: upload limits, subprocess argument lists, no secrets in git (scan), error messages do not leak paths."
+   ],
+   "done": [
+    "Clean-machine run recorded.",
+    "Security checklist completed in docs/testing."
+   ],
+   "jira": "TA-63"
+  },
+  {
+   "id": "TT-095",
+   "epic": "E9",
+   "phase": 2,
+   "owner": "Gayashan",
+   "est_h": 3,
+   "pri": "M",
+   "req": "Learning outcomes",
+   "deps": [],
+   "title": "Run three learning sessions",
+   "goal": "Every member can explain every method at the viva.",
+   "steps": [
+    "Session 1 (after data and baselines): each member shows their data and baseline (45 min).",
+    "Session 2 (after models): each shows model and validation results.",
+    "Session 3 (after test evaluation): each shows error analysis.",
+    "Short notes after each session."
+   ],
+   "done": [
+    "Three sessions held with notes."
+   ],
+   "jira": "TA-25"
+  },
+  {
+   "id": "TT-096",
+   "epic": "E9",
+   "phase": 5,
+   "owner": "Gayashan",
+   "est_h": 4,
+   "pri": "M",
+   "req": "All",
+   "deps": [
+    "TT-090"
+   ],
+   "title": "Integration review and defect triage",
+   "goal": "All modules work together in one build.",
+   "steps": [
+    "Run every journey on main; log defects in Jira with owners.",
+    "Run peer ML reviews: Gayashan->Lasal, Lasal->Pasindu, Pasindu->Gayashan, Yasith<->Hesara.",
+    "Decide what is cut (stretch only) and record it."
+   ],
+   "done": [
+    "No open release-blocking defects.",
+    "Peer review notes recorded."
+   ],
+   "jira": "TA-64"
+  },
+  {
+   "id": "TT-097",
+   "epic": "E9",
+   "phase": 6,
+   "owner": "Yasith",
+   "est_h": 3,
+   "pri": "M",
+   "req": "NFR-2",
+   "deps": [
+    "TT-025",
+    "TT-034",
+    "TT-042",
+    "TT-043",
+    "TT-052",
+    "TT-064"
+   ],
+   "title": "Release manifest and claims check",
+   "goal": "Every number in the app, report and slides traces to real evidence.",
+   "steps": [
+    "List each feature as implemented and verified / with limitations / not implemented / blocked, with evidence links and owner.",
+    "Check each claim in the report and slides against EvaluationArtifacts."
+   ],
+   "done": [
+    "docs/testing/RELEASE_MANIFEST.md complete and reviewed by one more member."
+   ],
+   "jira": "TA-65"
+  },
+  {
+   "id": "TT-098",
+   "epic": "E9",
+   "phase": 6,
+   "owner": "Gayashan",
+   "est_h": 6,
+   "pri": "M",
+   "req": "Assignment",
+   "deps": [
+    "TT-097"
+   ],
+   "title": "Final report (each member writes their own sections)",
+   "goal": "A complete report ready for submission.",
+   "steps": [
+    "Report outline: problem, related work, system, data, five experiments, results, limitations, AI use, contributions.",
+    "Each member writes their experiment section and contribution statement (1-2 h each, tracked in their own model card task).",
+    "Gayashan compiles, edits and checks consistency; AI use disclosed from docs/AI_USE.md."
+   ],
+   "done": [
+    "Report PDF in the repo release, reviewed by all five."
+   ],
+   "jira": "TA-66"
+  },
+  {
+   "id": "TT-099",
+   "epic": "E9",
+   "phase": 6,
+   "owner": "Gayashan",
+   "est_h": 4,
+   "pri": "M",
+   "req": "Assignment",
+   "deps": [
+    "TT-093",
+    "TT-094",
+    "TT-097"
+   ],
+   "title": "Screenshots, demo script, slides and v1.0.0 release",
+   "goal": "Finished, tagged product and presentation by 20 Jan.",
+   "steps": [
+    "Real screenshots from the final build.",
+    "Demo script with a safe offline path (benchmark + replay).",
+    "Slide deck: each member presents their part.",
+    "Tag v1.0.0 and publish the GitHub release with the report."
+   ],
+   "done": [
+    "v1.0.0 tagged; slides and demo script ready for rehearsal before 25 Jan."
+   ],
+   "jira": "TA-67"
+  }
+ ],
+ "jira": {
+  "site": "https://gayashanindrasankha.atlassian.net",
+  "project_key": "TA"
+ }
+}
