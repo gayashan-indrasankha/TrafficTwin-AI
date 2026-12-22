@@ -1,0 +1,9 @@
+{
+  "name": "traffictwin-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Placeholder owned by Pasindu; the Next.js app is added in TT-015.",
+  "engines": {
+    "node": "24.x"
+  }
+}

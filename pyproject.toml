@@ -1,0 +1,31 @@
+# Python setup for the whole repository. Hesara adds the backend dependencies in TT-013.
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traffictwin-ai"
+version = "0.1.0"
+description = "Traffic simulation, short-term forecasting and what-if scenario analysis"
+requires-python = "==3.11.*"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]
+
+[tool.setuptools]
+# Code is imported from the repository root, so nothing is packaged.
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["spikes"]  # Stage 01 throwaway code, kept as evidence
