@@ -41,3 +41,28 @@ _rejected/
 Thumbs.db
 .vscode/
 .idea/
+
+# Linters
+.ruff_cache/
+
+# Model binaries and local databases
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.sqlite3
+*.db
+
+# Tables and arrays (small permitted samples in data/fixtures/ are allowed)
+*.parquet
+*.npy
+*.npz
+!data/fixtures/**/*.parquet
+
+# artifacts/: commit only metadata (manifests, evaluation JSON, model cards)
+artifacts/**
+!artifacts/**/
+!artifacts/**/*.json
+!artifacts/**/*.md
