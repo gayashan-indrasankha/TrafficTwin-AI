@@ -1,0 +1,5 @@
+TRIP_ID,CALL_TYPE,ORIGIN_STAND,TIMESTAMP,MISSING_DATA,POLYLINE
+synthetic-clean-001,B,1,1372636800,False,"[[-8.612,41.140],[-8.611,41.140],[-8.610,41.140]]"
+synthetic-clean-002,C,,1372637400,False,"[[-8.612,41.140],[-8.612,41.141]]"
+synthetic-missing,C,,1372636800,True,"[[-8.612,41.140],[-8.611,41.140]]"
+synthetic-jump,C,,1372636800,False,"[[-8.612,41.140],[-8.592,41.140]]"
