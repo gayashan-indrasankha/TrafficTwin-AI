@@ -53,6 +53,12 @@ The 14-day sprint (10–23 December) was set on the mistaken belief that the pro
 - **Unchanged:** scope, owners, research questions, AI tools, gate evidence and fallbacks.
 - **Sign-offs:** Hesara, Pasindu and Yasith signed before this change. Their entries stand as written. Gayashan confirmed the new timeline on 2026-12-11 and reported that the other four members have agreed to it (last column of §6).
 
+## 1d. Code licence (reported by Gayashan, 2026-12-24)
+
+- **Decision:** the source code is licensed under Apache-2.0 (D4, closes Q9).
+- **Agreement:** all five members (Gayashan, Lasal, Yasith, Hesara and Pasindu) agreed, as reported by Gayashan on 2026-12-24.
+- **Record:** `LICENSE` and `docs/decisions/ADR-004-apache-2.0-licence.md`.
+
 ## 2. Finding trace
 
 Decision codes: **A** accepted · **AC** accepted with conditions · **P** partly accepted · **D** deferred (with reason).

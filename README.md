@@ -44,3 +44,9 @@ All tests should pass. Then copy `.env.example` to `.env` and set `TT_DATA_DIR` 
 - [Implementation plan](docs/planning/IMPLEMENTATION_PLAN.md)
 - [Project context](PROJECT_CONTEXT.md)
 - [AI assistance log](docs/AI_USE.md)
+
+## Licence
+
+Copyright 2026 Gayashan, Lasal, Yasith, Hesara and Pasindu (the TrafficTwin AI team).
+
+Our source code is licensed under the [Apache License 2.0](LICENSE). Datasets and third-party software keep their own licences. The reasons are in [ADR-004](docs/decisions/ADR-004-apache-2.0-licence.md).

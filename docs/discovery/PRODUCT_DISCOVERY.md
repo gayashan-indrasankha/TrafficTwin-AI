@@ -113,7 +113,7 @@ These define what must be **evidenced**, not which scores must be reached. Accur
 | Q6 | Machine details still missing: Pasindu (OS, CPU model, RAM). Available hours: Pasindu (all), Lasal (January) | Pasindu, Lasal | 13 Dec |
 | Q7 | Public repository before grading: **answered** 2026-12-10, allowed | Gayashan | Done |
 | Q8 | AI-tool access: **answered** 2026-12-09 (Gayashan): Lasal, Yasith, Hesara and Pasindu have Codex. Confirmed by Lasal and Hesara; Yasith and Pasindu still to confirm | Yasith, Pasindu | 13 Dec |
-| Q9 | Code licence (all five members must agree) | All | 20 Dec |
+| Q9 | Code licence: **answered** 2026-12-24, Apache-2.0, agreed by all five members (reported by Gayashan) | All | Done |
 
 ## 8. Stage 01 gate
 
