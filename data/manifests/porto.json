@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "porto-taxi-2013-07-08-v1",
+  "source_url": "https://archive.ics.uci.edu/dataset/339/taxi+service+trajectory+prediction+challenge+ecml+pkdd+2015",
+  "licence": "CC BY 4.0",
+  "geography": "Porto, Portugal",
+  "time_zone": "UTC (Unix trip-start timestamps; local display zone Europe/Lisbon)",
+  "period": {
+    "start_utc": "2013-07-01T00:00:00Z",
+    "end_utc": "2013-09-01T00:00:00Z"
+  },
+  "interval_s": 15,
+  "checksum": "sha256:8967fecccce647c3af69018af0dffcdeeb9fb72a6302a2a341ac584acfd64d52",
+  "splits": {
+    "status": "Unsplit bounded subset. Define chronological train/validation/test windows in TT-061/TT-062 before modelling."
+  },
+  "limitations": [
+    "Subset includes Porto taxi trips only; it does not represent all vehicles or other geographies.",
+    "Trips flagged MISSING_DATA=True were excluded; other trajectory quality checks belong to TT-061.",
+    "UCI states that DAYTYPE was calculated incorrectly and should not be treated as a trusted holiday indicator.",
+    "No train, validation or test split has been assigned yet. Real trajectories stay outside the repository."
+  ]
+}
