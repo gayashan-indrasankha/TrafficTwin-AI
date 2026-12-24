@@ -42,7 +42,7 @@
    "key": "E5",
    "name": "CCTV vehicle counting (RQ3)",
    "owner": "Gayashan",
-   "summary": "Team clips, manual ground truth, RF-DETR + ByteTrack counting, threshold tuning, optional fine-tuning, CV API and page.",
+   "summary": "Team clips, manual ground truth, RF-DETR + ByteTrack counting, threshold tuning, fine-tuning, CV API and page.",
    "jira": "TA-5"
   },
   {
@@ -80,7 +80,7 @@
    "epic": "E1",
    "phase": 1,
    "owner": "Gayashan",
-   "est_h": 2,
+   "est_h": 0,
    "pri": "M",
    "req": "D1-D8",
    "deps": [],
@@ -98,14 +98,15 @@
     "Planning documents merged to main.",
     "Any rejected decision recorded with the replacement decision."
    ],
-   "jira": "TA-10"
+   "jira": "TA-10",
+   "organising": true
   },
   {
    "id": "TT-002",
    "epic": "E1",
    "phase": 1,
    "owner": "Gayashan",
-   "est_h": 1,
+   "est_h": 0,
    "pri": "M",
    "req": "C5, C6",
    "deps": [],
@@ -122,14 +123,15 @@
     "APPROVAL_RECORD.md shows C5 and C6 closed.",
     "Capacity table updated with every member's real hours."
    ],
-   "jira": "TA-11"
+   "jira": "TA-11",
+   "organising": true
   },
   {
    "id": "TT-003",
    "epic": "E1",
    "phase": 1,
    "owner": "Gayashan",
-   "est_h": 1,
+   "est_h": 0,
    "pri": "M",
    "req": "D4, NFR-6",
    "deps": [],
@@ -144,7 +146,8 @@
     "LICENSE on main.",
     "Agreement recorded in APPROVAL_RECORD.md."
    ],
-   "jira": "TA-12"
+   "jira": "TA-12",
+   "organising": true
   },
   {
    "id": "TT-004",
@@ -322,7 +325,7 @@
    "id": "TT-013",
    "epic": "E7",
    "phase": 2,
-   "owner": "Hesara",
+   "owner": "Gayashan",
    "est_h": 6,
    "pri": "M",
    "req": "FR-PLT-4, NFR-1",
@@ -351,23 +354,24 @@
    "id": "TT-014",
    "epic": "E7",
    "phase": 2,
-   "owner": "Hesara",
-   "est_h": 3,
+   "owner": "Gayashan",
+   "est_h": 1,
    "pri": "M",
    "req": "NFR-3",
    "deps": [
-    "TT-013"
+    "TT-013",
+    "TT-015"
    ],
-   "title": "Set up CI on GitHub Actions",
+   "title": "Finish CI on GitHub Actions",
    "goal": "Every pull request is checked automatically.",
    "steps": [
-    "Workflow: Python lint (ruff), pytest, contract tests.",
-    "Frontend job: install, lint, build (after TT-015).",
+    "Already done in TT-010: ruff and pytest run on every pull request, and that check is required on main.",
+    "Add a frontend job: install, lint, build.",
     "Mark SUMO-dependent tests to skip when SUMO is missing.",
-    "Make CI a required check on main."
+    "Make the frontend job a required check on main."
    ],
    "done": [
-    "CI runs on every PR and is required for merge."
+    "Python and frontend checks run on every PR and are required for merge."
    ],
    "jira": "TA-21"
   },
@@ -1106,21 +1110,23 @@
    "epic": "E5",
    "phase": 4,
    "owner": "Gayashan",
-   "est_h": 8,
-   "pri": "C",
-   "req": "RQ3 stretch",
+   "est_h": 10,
+   "pri": "M",
+   "req": "RQ3",
    "deps": [
     "TT-052"
    ],
-   "title": "Stretch: fine-tune RF-DETR on team-annotated frames",
-   "goal": "Check whether adaptation improves counts (only after TT-052 and TT-055 are done).",
+   "title": "Fine-tune RF-DETR on team-annotated frames",
+   "goal": "Train the detector on our own frames and check whether counts improve.",
    "steps": [
-    "Annotate sampled frames (incl. three-wheeler) with an open-source tool; split by clip.",
+    "Annotate sampled frames (incl. three-wheeler) with an open-source tool; split by clip and never use frames from the test clip.",
     "Fine-tune the smallest RF-DETR size on the RTX 4050 6 GB.",
+    "Compare at least three training settings (for example learning rate, augmentation, number of labelled frames) on the validation clip only; log the settings, seed and result of every run.",
     "Compare with the tuned pretrained model on the same test clip."
    ],
    "done": [
-    "Comparison added to RQ3 results, or a written note why it was stopped."
+    "Comparison added to RQ3 results, or a written note why it was stopped.",
+    "Every training run logged with its settings, seed and validation result, or a note why training was stopped."
    ],
    "jira": "TA-50"
   },
@@ -1159,7 +1165,8 @@
    "pri": "M",
    "req": "RQ3",
    "deps": [
-    "TT-052"
+    "TT-052",
+    "TT-053"
    ],
    "title": "RQ3 model card",
    "goal": "Document the CV method and its limits.",
@@ -1246,7 +1253,7 @@
    "id": "TT-090",
    "epic": "E9",
    "phase": 4,
-   "owner": "Gayashan",
+   "owner": "Hesara",
    "est_h": 3,
    "pri": "M",
    "req": "FR-PLT-4",
@@ -1259,7 +1266,7 @@
    "goal": "Prove the full path early, before every module builds on it.",
    "steps": [
     "Run a six-node scenario from the shell page through /simulations to a finished JobStatus and result.",
-    "Fix integration gaps with Hesara, Pasindu and Lasal.",
+    "Fix integration gaps with Gayashan, Pasindu and Lasal.",
     "Write the integration notes in docs/testing."
    ],
    "done": [
@@ -1317,7 +1324,7 @@
    "id": "TT-092",
    "epic": "E8",
    "phase": 5,
-   "owner": "Pasindu",
+   "owner": "Yasith",
    "est_h": 3,
    "pri": "M",
    "req": "FR-PLT-3",
@@ -1388,31 +1395,94 @@
   {
    "id": "TT-095",
    "epic": "E9",
-   "phase": 2,
+   "phase": 3,
    "owner": "Gayashan",
-   "est_h": 3,
+   "est_h": 0,
    "pri": "M",
    "req": "Learning outcomes",
-   "deps": [],
-   "title": "Run three learning sessions",
+   "deps": [
+    "TT-022",
+    "TT-032",
+    "TT-041",
+    "TT-050",
+    "TT-051",
+    "TT-062"
+   ],
+   "title": "Run learning session 1 (after data and baselines)",
    "goal": "Every member can explain every method at the viva.",
    "steps": [
-    "Session 1 (after data and baselines): each member shows their data and baseline (45 min).",
-    "Session 2 (after models): each shows model and validation results.",
-    "Session 3 (after test evaluation): each shows error analysis.",
-    "Short notes after each session."
+    "Agree a time with all five members once data and baselines are ready.",
+    "Run a 45-minute session: each member shows their data and baseline.",
+    "Write short notes: questions asked and anything someone could not explain."
    ],
    "done": [
-    "Three sessions held with notes."
+    "Session 1 held with all five members and notes shared."
    ],
-   "jira": "TA-25"
+   "jira": "TA-25",
+   "organising": true
+  },
+  {
+   "id": "TT-100",
+   "epic": "E9",
+   "phase": 4,
+   "owner": "Gayashan",
+   "est_h": 0,
+   "pri": "M",
+   "req": "Learning outcomes",
+   "deps": [
+    "TT-024",
+    "TT-033",
+    "TT-042",
+    "TT-052",
+    "TT-063"
+   ],
+   "title": "Run learning session 2 (after models)",
+   "goal": "Every member can explain every method at the viva.",
+   "steps": [
+    "Agree a time with all five members once models are ready.",
+    "Run a 45-minute session: each member shows their model and validation results.",
+    "Write short notes: questions asked and anything someone could not explain."
+   ],
+   "done": [
+    "Session 2 held with all five members and notes shared."
+   ],
+   "jira": "TA-68",
+   "organising": true
+  },
+  {
+   "id": "TT-101",
+   "epic": "E9",
+   "phase": 5,
+   "owner": "Gayashan",
+   "est_h": 0,
+   "pri": "M",
+   "req": "Learning outcomes",
+   "deps": [
+    "TT-025",
+    "TT-034",
+    "TT-042",
+    "TT-053",
+    "TT-064"
+   ],
+   "title": "Run learning session 3 (after test evaluations)",
+   "goal": "Every member can explain every method at the viva.",
+   "steps": [
+    "Agree a time with all five members once test evaluations are ready.",
+    "Run a 45-minute session: each member shows their test results and error analysis.",
+    "Write short notes: questions asked and anything someone could not explain."
+   ],
+   "done": [
+    "Session 3 held with all five members and notes shared."
+   ],
+   "jira": "TA-69",
+   "organising": true
   },
   {
    "id": "TT-096",
    "epic": "E9",
    "phase": 5,
    "owner": "Gayashan",
-   "est_h": 4,
+   "est_h": 0,
    "pri": "M",
    "req": "All",
    "deps": [
@@ -1429,14 +1499,15 @@
     "No open release-blocking defects.",
     "Peer review notes recorded."
    ],
-   "jira": "TA-64"
+   "jira": "TA-64",
+   "organising": true
   },
   {
    "id": "TT-097",
    "epic": "E9",
    "phase": 6,
-   "owner": "Yasith",
-   "est_h": 3,
+   "owner": "Gayashan",
+   "est_h": 0,
    "pri": "M",
    "req": "NFR-2",
    "deps": [
@@ -1445,6 +1516,7 @@
     "TT-042",
     "TT-043",
     "TT-052",
+    "TT-053",
     "TT-064"
    ],
    "title": "Release manifest and claims check",
@@ -1456,14 +1528,15 @@
    "done": [
     "docs/testing/RELEASE_MANIFEST.md complete and reviewed by one more member."
    ],
-   "jira": "TA-65"
+   "jira": "TA-65",
+   "organising": true
   },
   {
    "id": "TT-098",
    "epic": "E9",
    "phase": 6,
    "owner": "Gayashan",
-   "est_h": 6,
+   "est_h": 0,
    "pri": "M",
    "req": "Assignment",
    "deps": [
@@ -1479,14 +1552,15 @@
    "done": [
     "Report PDF in the repo release, reviewed by all five."
    ],
-   "jira": "TA-66"
+   "jira": "TA-66",
+   "organising": true
   },
   {
    "id": "TT-099",
    "epic": "E9",
    "phase": 6,
    "owner": "Gayashan",
-   "est_h": 4,
+   "est_h": 0,
    "pri": "M",
    "req": "Assignment",
    "deps": [
@@ -1505,7 +1579,8 @@
    "done": [
     "v1.0.0 tagged; slides and demo script ready for rehearsal before 25 Jan."
    ],
-   "jira": "TA-67"
+   "jira": "TA-67",
+   "organising": true
   }
  ],
  "jira": {

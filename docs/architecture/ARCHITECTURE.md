@@ -83,8 +83,8 @@ Common fields everywhere: `schema_version`, units in field names (`_kmh`, `_s`, 
 
 | Route | Method | Purpose | Owner |
 |---|---|---|---|
-| `/health` | GET | Liveness and versions | Hesara |
-| `/jobs/{id}` | GET | Job status | Hesara |
+| `/health` | GET | Liveness and versions | Gayashan |
+| `/jobs/{id}` | GET | Job status | Gayashan |
 | `/networks`, `/networks/{id}` | GET | NetworkSpec incl. GeoJSON | Lasal |
 | `/simulations` | POST | Start SUMO job (ScenarioSpec) → JobStatus | Lasal |
 | `/simulations/{run_id}` | GET | SimulationResult | Lasal |
@@ -94,7 +94,7 @@ Common fields everywhere: `schema_version`, units in field names (`_kmh`, `_s`, 
 | `/calibrations/{id}` | GET | CalibrationResult | Hesara |
 | `/video/analyses` | POST/GET | Start counting job on an approved clip / results | Gayashan |
 | `/gps/aggregates`, `/gps/predictions` | GET/POST | GPS analytics and travel-time estimate | Pasindu |
-| `/evaluations`, `/datasets` | GET | EvaluationArtifacts and manifests | Yasith / Hesara |
+| `/evaluations`, `/datasets` | GET | EvaluationArtifacts and manifests | Yasith |
 
 Errors use one shape: `{ "error": { "code", "message", "details" } }`, HTTP 400 for invalid input, 422 for unsupported domain, 404, 500.
 
@@ -108,7 +108,7 @@ Errors use one shape: `{ "error": { "code", "message", "details" } }`, HTTP 400 
 | GPS & Sensors | `/gps/*`, `/observations` | Pasindu (GPS), Hesara (sensors) |
 | CCTV Analytics | `/video/analyses`, `/jobs` | Gayashan |
 | SUMO & Calibration | `/calibrations`, `/simulations` | Hesara |
-| Model Evaluation, Dataset Explorer, About | `/evaluations`, `/datasets` | Pasindu |
+| Model Evaluation, Dataset Explorer, About | `/evaluations`, `/datasets` | Yasith (Model Evaluation, Dataset Explorer), Pasindu (About) |
 
 Pasindu owns the shell and shared components; each owner builds their own page inside it.
 

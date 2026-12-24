@@ -2,6 +2,9 @@
 
 **Status:** Approved by all five members on 21 Dec 2026 (verbal approval, recorded by Gayashan)  
 **Prepared:** 21 Dec 2026 by Gayashan with Claude Code  
+**Workload change 1 (agreed by all five members, reported by Gayashan on 24 Dec 2026):** Yasith compiles the report (TT-098); Lasal, Yasith and Pasindu each run one learning session (TT-095, TT-100, TT-101)  
+**Workload change 2 (agreed by all five members, reported by Gayashan on 24 Dec 2026):** detector fine-tuning (TT-053) becomes a required task for Gayashan; Gayashan finishes CI (TT-014); Hesara prepares the release (TT-099)  
+**Workload change 3 (agreed by all five members, reported by Gayashan on 24 Dec 2026; replaces the owners of organising tasks in changes 1 and 2):** Gayashan does all organising tasks with Claude Code, hours not counted; Gayashan builds the backend skeleton (TT-013) and compares more training settings (TT-053, 8 h to 10 h); Hesara runs the first vertical slice (TT-090); Yasith builds the Dataset Explorer page (TT-092)  
 **Finish target:** everything below done by **20 Jan 2027**; 21–24 Jan rehearsal only; submission 25 Jan  
 **Source of truth:** `docs/planning/backlog.json` (this file is generated from it). The team works from Jira project **TA** (TrafficTwin AI): https://gayashanindrasankha.atlassian.net/jira/software/projects/TA
 
@@ -15,21 +18,21 @@
 
 | Member | Core hours | Per day over 30 days (21 Dec – 19 Jan) |
 |---|---:|---:|
-| Gayashan | 52 | 1.7 h |
+| Gayashan | 45 | 1.5 h |
 | Lasal | 44 | 1.5 h |
 | Yasith | 39 | 1.3 h |
-| Hesara | 45 | 1.5 h |
-| Pasindu | 44 | 1.5 h |
+| Hesara | 39 | 1.3 h |
+| Pasindu | 41 | 1.4 h |
 
-Estimates are rough planning numbers, not measurements, and exclude about 2 h each for report sections and peer reviews. **Every member needs about 1.5–2 hours every day, including holidays.** If someone falls behind, use the cut order in section 5 rather than skipping evaluation.
+Estimates are rough planning numbers, not measurements, and exclude about 2 h each for report sections and peer reviews. They also exclude the organising tasks marked "not counted" (TT-001, TT-002, TT-003, TT-095, TT-096, TT-097, TT-098, TT-099, TT-100, TT-101), which Gayashan does with Claude Code. Their time was estimated at 24 h before this change. **Every member needs about 1.5 hours every day, including holidays.** If someone falls behind, use the cut order in section 5 rather than skipping evaluation.
 
 ## 3. Phases
 
 1. **Unblock and decide** — TT-001, TT-002, TT-003, TT-004, TT-005, TT-006, TT-007
-2. **Foundations** — TT-010, TT-011, TT-012, TT-013, TT-014, TT-015, TT-016, TT-017, TT-095
-3. **Data and baselines** — TT-020, TT-021, TT-022, TT-023, TT-030, TT-031, TT-032, TT-040, TT-041, TT-050, TT-051, TT-060, TT-061, TT-062
-4. **Models and module features** — TT-024, TT-026, TT-027, TT-028, TT-033, TT-035, TT-042, TT-043, TT-044, TT-052, TT-053, TT-054, TT-063, TT-065, TT-090
-5. **Integration and evaluation** — TT-025, TT-034, TT-055, TT-064, TT-036, TT-091, TT-092, TT-093, TT-094, TT-096
+2. **Foundations** — TT-010, TT-011, TT-012, TT-013, TT-014, TT-015, TT-016, TT-017
+3. **Data and baselines** — TT-020, TT-021, TT-022, TT-023, TT-030, TT-031, TT-032, TT-040, TT-041, TT-050, TT-051, TT-060, TT-061, TT-062, TT-095
+4. **Models and module features** — TT-024, TT-026, TT-027, TT-028, TT-033, TT-035, TT-042, TT-043, TT-044, TT-052, TT-053, TT-054, TT-063, TT-065, TT-090, TT-100
+5. **Integration and evaluation** — TT-025, TT-034, TT-055, TT-064, TT-036, TT-091, TT-092, TT-093, TT-094, TT-096, TT-101
 6. **Release** — TT-097, TT-098, TT-099
 
 **Critical path:** TT-001 → TT-010/TT-011 → TT-013 + TT-015 → TT-021 → TT-090 (vertical slice) → module APIs and pages → TT-093 end-to-end tests → TT-097 claims check → TT-098 report → TT-099 release.
@@ -40,9 +43,9 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 
 | ID | Jira | Phase | Owner | Task | Est (h) | Pri | Depends on | Req |
 |---|---|---|---|---|---:|---|---|---|
-| TT-001 | TA-10 | 1 | Gayashan | Approve the Stage 02-04 planning package | 2 | M | — | D1-D8 |
-| TT-002 | TA-11 | 1 | Gayashan | Close Stage 01 conditions C5 and C6 | 1 | M | — | C5, C6 |
-| TT-003 | TA-12 | 1 | Gayashan | Agree the code licence and add LICENSE | 1 | M | — | D4, NFR-6 |
+| TT-001 | TA-10 | 1 | Gayashan | Approve the Stage 02-04 planning package | not counted | M | — | D1-D8 |
+| TT-002 | TA-11 | 1 | Gayashan | Close Stage 01 conditions C5 and C6 | not counted | M | — | C5, C6 |
+| TT-003 | TA-12 | 1 | Gayashan | Agree the code licence and add LICENSE | not counted | M | — | D4, NFR-6 |
 | TT-004 | TA-13 | 1 | Hesara | Report collector status and archived days | 1 | M | — | C3, D2 |
 | TT-005 | TA-14 | 1 | Hesara | Get LargeST Bay Area flow data and verify it | 3 | M | — | D2, RQ5, FR-CAL-1 |
 | TT-006 | TA-15 | 1 | Gayashan | Check filming permission and record team clips | 3 | M | — | RQ3, FR-CV-1 |
@@ -50,12 +53,11 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 | TT-010 | TA-17 | 2 | Gayashan | Set up the repository, agent rules and branch protection | 4 | M | TT-001 | D7, NFR-1 |
 | TT-011 | TA-18 | 2 | Hesara | Write the shared contracts (JSON Schemas and fixtures) | 4 | M | TT-001 | ARCH section 4 |
 | TT-012 | TA-19 | 2 | Yasith | Build the ML protocol template and shared evaluation module | 5 | M | TT-010 | RQ1-RQ6, FR-PLT-2 |
-| TT-013 | TA-20 | 2 | Hesara | Build the backend skeleton (FastAPI, SQLite, jobs) | 6 | M | TT-010, TT-011 | FR-PLT-4, NFR-1 |
-| TT-014 | TA-21 | 2 | Hesara | Set up CI on GitHub Actions | 3 | M | TT-013 | NFR-3 |
+| TT-013 | TA-20 | 2 | Gayashan | Build the backend skeleton (FastAPI, SQLite, jobs) | 6 | M | TT-010, TT-011 | FR-PLT-4, NFR-1 |
+| TT-014 | TA-21 | 2 | Gayashan | Finish CI on GitHub Actions | 1 | M | TT-013, TT-015 | NFR-3 |
 | TT-015 | TA-22 | 2 | Pasindu | Build the frontend shell | 6 | M | TT-010, TT-011 | FR-PLT-1, NFR-7 |
 | TT-016 | TA-23 | 2 | Pasindu | Build shared map and chart components and the Playwright harness | 4 | M | TT-015 | FR-SIM-3, FR-FC-1 |
 | TT-017 | TA-24 | 2 | Lasal | Fix the delay metric definitions and benchmark v2 design in the ML protocol | 3 | M | TT-012 | RQ1, H1/H2 |
-| TT-095 | TA-25 | 2 | Gayashan | Run three learning sessions | 3 | M | — | Learning outcomes |
 | TT-020 | TA-26 | 3 | Lasal | Re-pilot the six-node network with the new metrics and freeze v1 | 3 | M | TT-017 | FR-SIM-1 |
 | TT-021 | TA-27 | 3 | Lasal | Build the SUMO runner module | 4 | M | TT-011, TT-020 | FR-SIM-1, NFR-4 |
 | TT-022 | TA-28 | 3 | Lasal | Generate benchmark v1 (240 runs) | 2 | M | TT-021 | RQ1 |
@@ -70,6 +72,7 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 | TT-060 | TA-37 | 3 | Pasindu | Get the Porto taxi data and make a bounded subset | 3 | M | — | RQ6, FR-GPS-1 |
 | TT-061 | TA-38 | 3 | Pasindu | Clean trajectories and build GPS features | 5 | M | TT-060 | FR-GPS-1 |
 | TT-062 | TA-39 | 3 | Pasindu | GPS EDA and travel-time baselines | 4 | M | TT-061, TT-012 | RQ6 |
+| TT-095 | TA-25 | 3 | Gayashan | Run learning session 1 (after data and baselines) | not counted | M | TT-022, TT-032, TT-041, TT-050, TT-051, TT-062 | Learning outcomes |
 | TT-024 | TA-40 | 4 | Lasal | Train and tune surrogate models on v1 and v2 | 7 | M | TT-022, TT-023, TT-012 | RQ1, FR-SIM-2 |
 | TT-026 | TA-41 | 4 | Lasal | Import the OSM corridor and support closures | 6 | M | TT-007, TT-021 | FR-SIM-3 |
 | TT-027 | TA-42 | 4 | Lasal | Scenario API and Scenario Simulator / Comparison pages | 6 | M | TT-013, TT-016, TT-021, TT-024 | FR-SIM-1..4 |
@@ -80,29 +83,31 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 | TT-043 | TA-47 | 4 | Hesara | Calibration parameter search and evaluation | 6 | M | TT-028, TT-040 | FR-CAL-1 |
 | TT-044 | TA-48 | 4 | Hesara | Sensor, flow forecast and calibration API and pages | 5 | M | TT-013, TT-016, TT-042, TT-043 | FR-FC-2, FR-SEN-1, FR-CAL-1 |
 | TT-052 | TA-49 | 4 | Gayashan | Tune thresholds on validation and evaluate on the test clip | 4 | M | TT-050, TT-051 | RQ3, FR-CV-2 |
-| TT-053 | TA-50 | 4 | Gayashan | Stretch: fine-tune RF-DETR on team-annotated frames | 8 | C | TT-052 | RQ3 stretch |
+| TT-053 | TA-50 | 4 | Gayashan | Fine-tune RF-DETR on team-annotated frames | 10 | M | TT-052 | RQ3 |
 | TT-054 | TA-51 | 4 | Gayashan | CV API and CCTV Analytics page | 5 | M | TT-013, TT-016, TT-050 | FR-CV-1, FR-CV-2 |
 | TT-063 | TA-52 | 4 | Pasindu | Train and tune travel-time models | 6 | M | TT-062 | RQ6, FR-GPS-2 |
 | TT-065 | TA-53 | 4 | Pasindu | GPS API and GPS page | 4 | M | TT-013, TT-016, TT-061, TT-063 | FR-GPS-1, FR-GPS-2 |
-| TT-090 | TA-54 | 4 | Gayashan | First vertical slice: UI -> API -> SUMO job | 3 | M | TT-013, TT-015, TT-021 | FR-PLT-4 |
+| TT-090 | TA-54 | 4 | Hesara | First vertical slice: UI -> API -> SUMO job | 3 | M | TT-013, TT-015, TT-021 | FR-PLT-4 |
+| TT-100 | TA-68 | 4 | Gayashan | Run learning session 2 (after models) | not counted | M | TT-024, TT-033, TT-042, TT-052, TT-063 | Learning outcomes |
 | TT-025 | TA-55 | 5 | Lasal | RQ1 test evaluation, speed benchmark and model card | 4 | M | TT-024 | RQ1, NFR-5 |
 | TT-034 | TA-56 | 5 | Yasith | RQ2 test evaluation on both splits and model card | 4 | M | TT-033 | RQ2 |
 | TT-036 | TA-59 | 5 | Yasith | Model Evaluation page | 3 | M | TT-012, TT-015 | FR-PLT-2 |
-| TT-055 | TA-57 | 5 | Gayashan | RQ3 model card | 2 | M | TT-052 | RQ3 |
+| TT-055 | TA-57 | 5 | Gayashan | RQ3 model card | 2 | M | TT-052, TT-053 | RQ3 |
 | TT-064 | TA-58 | 5 | Pasindu | RQ6 test evaluation and model card | 3 | M | TT-063 | RQ6 |
 | TT-091 | TA-60 | 5 | Pasindu | Dashboard and About pages | 2 | M | TT-015 | FR-PLT-1, FR-PLT-5 |
-| TT-092 | TA-61 | 5 | Pasindu | Dataset Explorer page | 3 | M | TT-015 | FR-PLT-3 |
+| TT-092 | TA-61 | 5 | Yasith | Dataset Explorer page | 3 | M | TT-015 | FR-PLT-3 |
 | TT-093 | TA-62 | 5 | Pasindu | End-to-end tests of the main journeys | 4 | M | TT-027, TT-035, TT-054, TT-065 | NFR-3 |
 | TT-094 | TA-63 | 5 | Hesara | Docker Compose deployment and security checks | 4 | M | TT-013, TT-015 | NFR-1, NFR-4 |
-| TT-096 | TA-64 | 5 | Gayashan | Integration review and defect triage | 4 | M | TT-090 | All |
-| TT-097 | TA-65 | 6 | Yasith | Release manifest and claims check | 3 | M | TT-025, TT-034, TT-042, TT-043, TT-052, TT-064 | NFR-2 |
-| TT-098 | TA-66 | 6 | Gayashan | Final report (each member writes their own sections) | 6 | M | TT-097 | Assignment |
-| TT-099 | TA-67 | 6 | Gayashan | Screenshots, demo script, slides and v1.0.0 release | 4 | M | TT-093, TT-094, TT-097 | Assignment |
+| TT-096 | TA-64 | 5 | Gayashan | Integration review and defect triage | not counted | M | TT-090 | All |
+| TT-101 | TA-69 | 5 | Gayashan | Run learning session 3 (after test evaluations) | not counted | M | TT-025, TT-034, TT-042, TT-053, TT-064 | Learning outcomes |
+| TT-097 | TA-65 | 6 | Gayashan | Release manifest and claims check | not counted | M | TT-025, TT-034, TT-042, TT-043, TT-052, TT-053, TT-064 | NFR-2 |
+| TT-098 | TA-66 | 6 | Gayashan | Final report (each member writes their own sections) | not counted | M | TT-097 | Assignment |
+| TT-099 | TA-67 | 6 | Gayashan | Screenshots, demo script, slides and v1.0.0 release | not counted | M | TT-093, TT-094, TT-097 | Assignment |
 
 ## 5. Cut order if time runs short
 
-1. Stretch work (TT-053 fine-tuning, multiple closures, hosting).
-2. Benchmark v2 size (fewer samples), fewer corridor sensors (minimum 1), smaller GPS subset.
+1. Stretch work (multiple closures, hosting).
+2. Fewer annotated frames for fine-tuning (TT-053), benchmark v2 size (fewer samples), fewer corridor sensors (minimum 1), smaller GPS subset.
 3. UI polish and extra report formats.
 4. Never cut: real test evaluation against baselines for every experiment, honest labels, the release manifest.
 
@@ -121,7 +126,7 @@ Approve the planning package, close Stage 01 conditions, set up the repository, 
 
 #### TT-001 (TA-10) — Approve the Stage 02-04 planning package
 
-Owner: Gayashan · Phase 1 · 2 h · Priority M · Req: D1-D8 · Depends on: —
+Owner: Gayashan · Phase 1 · hours not counted · Priority M · Req: D1-D8 · Depends on: —
 
 **Goal:** Get all five members to read and approve the PRD, architecture and implementation plan, including decisions D1-D8.
 
@@ -139,7 +144,7 @@ Owner: Gayashan · Phase 1 · 2 h · Priority M · Req: D1-D8 · Depends on: —
 
 #### TT-002 (TA-11) — Close Stage 01 conditions C5 and C6
 
-Owner: Gayashan · Phase 1 · 1 h · Priority M · Req: C5, C6 · Depends on: —
+Owner: Gayashan · Phase 1 · hours not counted · Priority M · Req: C5, C6 · Depends on: —
 
 **Goal:** Collect the missing member details so the capacity plan is real.
 
@@ -156,7 +161,7 @@ Owner: Gayashan · Phase 1 · 1 h · Priority M · Req: C5, C6 · Depends on: �
 
 #### TT-003 (TA-12) — Agree the code licence and add LICENSE
 
-Owner: Gayashan · Phase 1 · 1 h · Priority M · Req: D4, NFR-6 · Depends on: —
+Owner: Gayashan · Phase 1 · hours not counted · Priority M · Req: D4, NFR-6 · Depends on: —
 
 **Goal:** Close open question Q9 with a permissive licence compatible with RF-DETR.
 
@@ -605,7 +610,7 @@ Owner: Hesara · Phase 4 · 5 h · Priority M · Req: FR-FC-2, FR-SEN-1, FR-CAL-
 
 ### E5 — CCTV vehicle counting (RQ3) (Gayashan)
 
-Team clips, manual ground truth, RF-DETR + ByteTrack counting, threshold tuning, optional fine-tuning, CV API and page.
+Team clips, manual ground truth, RF-DETR + ByteTrack counting, threshold tuning, fine-tuning, CV API and page.
 
 #### TT-006 (TA-15) — Check filming permission and record team clips
 
@@ -670,19 +675,21 @@ Owner: Gayashan · Phase 4 · 4 h · Priority M · Req: RQ3, FR-CV-2 · Depends 
 **Done when:**
 - Results table and EvaluationArtifact committed.
 
-#### TT-053 (TA-50) — Stretch: fine-tune RF-DETR on team-annotated frames
+#### TT-053 (TA-50) — Fine-tune RF-DETR on team-annotated frames
 
-Owner: Gayashan · Phase 4 · 8 h · Priority C · Req: RQ3 stretch · Depends on: TT-052
+Owner: Gayashan · Phase 4 · 10 h · Priority M · Req: RQ3 · Depends on: TT-052
 
-**Goal:** Check whether adaptation improves counts (only after TT-052 and TT-055 are done).
+**Goal:** Train the detector on our own frames and check whether counts improve.
 
 **Steps:**
-1. Annotate sampled frames (incl. three-wheeler) with an open-source tool; split by clip.
+1. Annotate sampled frames (incl. three-wheeler) with an open-source tool; split by clip and never use frames from the test clip.
 2. Fine-tune the smallest RF-DETR size on the RTX 4050 6 GB.
-3. Compare with the tuned pretrained model on the same test clip.
+3. Compare at least three training settings (for example learning rate, augmentation, number of labelled frames) on the validation clip only; log the settings, seed and result of every run.
+4. Compare with the tuned pretrained model on the same test clip.
 
 **Done when:**
 - Comparison added to RQ3 results, or a written note why it was stopped.
+- Every training run logged with its settings, seed and validation result, or a note why training was stopped.
 
 #### TT-054 (TA-51) — CV API and CCTV Analytics page
 
@@ -701,7 +708,7 @@ Owner: Gayashan · Phase 4 · 5 h · Priority M · Req: FR-CV-1, FR-CV-2 · Depe
 
 #### TT-055 (TA-57) — RQ3 model card
 
-Owner: Gayashan · Phase 5 · 2 h · Priority M · Req: RQ3 · Depends on: TT-052
+Owner: Gayashan · Phase 5 · 2 h · Priority M · Req: RQ3 · Depends on: TT-052, TT-053
 
 **Goal:** Document the CV method and its limits.
 
@@ -825,7 +832,7 @@ Owner: Hesara · Phase 2 · 4 h · Priority M · Req: ARCH section 4 · Depends 
 
 #### TT-013 (TA-20) — Build the backend skeleton (FastAPI, SQLite, jobs)
 
-Owner: Hesara · Phase 2 · 6 h · Priority M · Req: FR-PLT-4, NFR-1 · Depends on: TT-010, TT-011
+Owner: Gayashan · Phase 2 · 6 h · Priority M · Req: FR-PLT-4, NFR-1 · Depends on: TT-010, TT-011
 
 **Goal:** A running API that every module plugs its routes into.
 
@@ -842,20 +849,20 @@ Owner: Hesara · Phase 2 · 6 h · Priority M · Req: FR-PLT-4, NFR-1 · Depends
 - A dummy job goes queued -> running -> succeeded in a test.
 - Responses validate against contracts.
 
-#### TT-014 (TA-21) — Set up CI on GitHub Actions
+#### TT-014 (TA-21) — Finish CI on GitHub Actions
 
-Owner: Hesara · Phase 2 · 3 h · Priority M · Req: NFR-3 · Depends on: TT-013
+Owner: Gayashan · Phase 2 · 1 h · Priority M · Req: NFR-3 · Depends on: TT-013, TT-015
 
 **Goal:** Every pull request is checked automatically.
 
 **Steps:**
-1. Workflow: Python lint (ruff), pytest, contract tests.
-2. Frontend job: install, lint, build (after TT-015).
+1. Already done in TT-010: ruff and pytest run on every pull request, and that check is required on main.
+2. Add a frontend job: install, lint, build.
 3. Mark SUMO-dependent tests to skip when SUMO is missing.
-4. Make CI a required check on main.
+4. Make the frontend job a required check on main.
 
 **Done when:**
-- CI runs on every PR and is required for merge.
+- Python and frontend checks run on every PR and are required for merge.
 
 #### TT-094 (TA-63) — Docker Compose deployment and security checks
 
@@ -924,7 +931,7 @@ Owner: Pasindu · Phase 5 · 2 h · Priority M · Req: FR-PLT-1, FR-PLT-5 · Dep
 
 #### TT-092 (TA-61) — Dataset Explorer page
 
-Owner: Pasindu · Phase 5 · 3 h · Priority M · Req: FR-PLT-3 · Depends on: TT-015
+Owner: Yasith · Phase 5 · 3 h · Priority M · Req: FR-PLT-3 · Depends on: TT-015
 
 **Goal:** Every dataset is visible with its manifest.
 
@@ -954,36 +961,63 @@ Vertical slice, integration reviews, learning sessions, claims verification, rep
 
 #### TT-090 (TA-54) — First vertical slice: UI -> API -> SUMO job
 
-Owner: Gayashan · Phase 4 · 3 h · Priority M · Req: FR-PLT-4 · Depends on: TT-013, TT-015, TT-021
+Owner: Hesara · Phase 4 · 3 h · Priority M · Req: FR-PLT-4 · Depends on: TT-013, TT-015, TT-021
 
 **Goal:** Prove the full path early, before every module builds on it.
 
 **Steps:**
 1. Run a six-node scenario from the shell page through /simulations to a finished JobStatus and result.
-2. Fix integration gaps with Hesara, Pasindu and Lasal.
+2. Fix integration gaps with Gayashan, Pasindu and Lasal.
 3. Write the integration notes in docs/testing.
 
 **Done when:**
 - Slice demonstrated and recorded (screen recording or Playwright run).
 
-#### TT-095 (TA-25) — Run three learning sessions
+#### TT-095 (TA-25) — Run learning session 1 (after data and baselines)
 
-Owner: Gayashan · Phase 2 · 3 h · Priority M · Req: Learning outcomes · Depends on: —
+Owner: Gayashan · Phase 3 · hours not counted · Priority M · Req: Learning outcomes · Depends on: TT-022, TT-032, TT-041, TT-050, TT-051, TT-062
 
 **Goal:** Every member can explain every method at the viva.
 
 **Steps:**
-1. Session 1 (after data and baselines): each member shows their data and baseline (45 min).
-2. Session 2 (after models): each shows model and validation results.
-3. Session 3 (after test evaluation): each shows error analysis.
-4. Short notes after each session.
+1. Agree a time with all five members once data and baselines are ready.
+2. Run a 45-minute session: each member shows their data and baseline.
+3. Write short notes: questions asked and anything someone could not explain.
 
 **Done when:**
-- Three sessions held with notes.
+- Session 1 held with all five members and notes shared.
+
+#### TT-100 (TA-68) — Run learning session 2 (after models)
+
+Owner: Gayashan · Phase 4 · hours not counted · Priority M · Req: Learning outcomes · Depends on: TT-024, TT-033, TT-042, TT-052, TT-063
+
+**Goal:** Every member can explain every method at the viva.
+
+**Steps:**
+1. Agree a time with all five members once models are ready.
+2. Run a 45-minute session: each member shows their model and validation results.
+3. Write short notes: questions asked and anything someone could not explain.
+
+**Done when:**
+- Session 2 held with all five members and notes shared.
+
+#### TT-101 (TA-69) — Run learning session 3 (after test evaluations)
+
+Owner: Gayashan · Phase 5 · hours not counted · Priority M · Req: Learning outcomes · Depends on: TT-025, TT-034, TT-042, TT-053, TT-064
+
+**Goal:** Every member can explain every method at the viva.
+
+**Steps:**
+1. Agree a time with all five members once test evaluations are ready.
+2. Run a 45-minute session: each member shows their test results and error analysis.
+3. Write short notes: questions asked and anything someone could not explain.
+
+**Done when:**
+- Session 3 held with all five members and notes shared.
 
 #### TT-096 (TA-64) — Integration review and defect triage
 
-Owner: Gayashan · Phase 5 · 4 h · Priority M · Req: All · Depends on: TT-090
+Owner: Gayashan · Phase 5 · hours not counted · Priority M · Req: All · Depends on: TT-090
 
 **Goal:** All modules work together in one build.
 
@@ -998,7 +1032,7 @@ Owner: Gayashan · Phase 5 · 4 h · Priority M · Req: All · Depends on: TT-09
 
 #### TT-097 (TA-65) — Release manifest and claims check
 
-Owner: Yasith · Phase 6 · 3 h · Priority M · Req: NFR-2 · Depends on: TT-025, TT-034, TT-042, TT-043, TT-052, TT-064
+Owner: Gayashan · Phase 6 · hours not counted · Priority M · Req: NFR-2 · Depends on: TT-025, TT-034, TT-042, TT-043, TT-052, TT-053, TT-064
 
 **Goal:** Every number in the app, report and slides traces to real evidence.
 
@@ -1011,7 +1045,7 @@ Owner: Yasith · Phase 6 · 3 h · Priority M · Req: NFR-2 · Depends on: TT-02
 
 #### TT-098 (TA-66) — Final report (each member writes their own sections)
 
-Owner: Gayashan · Phase 6 · 6 h · Priority M · Req: Assignment · Depends on: TT-097
+Owner: Gayashan · Phase 6 · hours not counted · Priority M · Req: Assignment · Depends on: TT-097
 
 **Goal:** A complete report ready for submission.
 
@@ -1025,7 +1059,7 @@ Owner: Gayashan · Phase 6 · 6 h · Priority M · Req: Assignment · Depends on
 
 #### TT-099 (TA-67) — Screenshots, demo script, slides and v1.0.0 release
 
-Owner: Gayashan · Phase 6 · 4 h · Priority M · Req: Assignment · Depends on: TT-093, TT-094, TT-097
+Owner: Gayashan · Phase 6 · hours not counted · Priority M · Req: Assignment · Depends on: TT-093, TT-094, TT-097
 
 **Goal:** Finished, tagged product and presentation by 20 Jan.
 

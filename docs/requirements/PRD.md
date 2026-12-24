@@ -24,7 +24,7 @@ TrafficTwin AI is a web application that helps a traffic planner (1) look at rec
 |---|---|---|
 | D1 | Finish target moves to **20 Jan 2027**; 21–24 Jan are for rehearsal only. | Gayashan's instruction, 21 Dec. |
 | D2 | Calibration and flow forecasting use **LargeST** (historical PeMS flow, Bay Area) as the primary data. The live-feed archive is used only if Hesara's cloud collector has complete days. | The laptop collector stopped on 10 Dec, so the 11 and 14–18 Dec fit days were not captured locally. Historical data removes the dependency on collection. |
-| D3 | Every module is built to its **minimum target** (`PROJECT_CONTEXT.md` §4). Detector fine-tuning, multiple closures and hosted deployment are **stretch** and start only after the core task of that member is done. | ~30 days of part-time work. |
+| D3 | Every module is built to its **minimum target** (`PROJECT_CONTEXT.md` §4). Detector fine-tuning is planned work for Gayashan (TT-053; agreed by all five members, reported by Gayashan on 24 Dec 2026). Multiple closures and hosted deployment are **stretch** and start only after the core task of that member is done. | ~30 days of part-time work. |
 | D4 | Code licence: **Apache-2.0** (matches RF-DETR; no AGPL dependencies). | Closes open question Q9; all five must agree. |
 | D5 | Stack: Next.js + FastAPI + SQLite + Docker Compose (details in Stage 03). No PostgreSQL, Redis or authentication. | Smallest stack that meets the requirements. |
 | D6 | Corridor (Q5) is chosen by Lasal and Yasith in task TT-007, by sensor coverage in PEMS-BAY and LargeST and an existing detour in OSM. | One shared geography for forecasting, calibration and OSM closures. |
@@ -37,7 +37,7 @@ TrafficTwin AI is a web application that helps a traffic planner (1) look at rec
 |---|---|---|---|---|---|
 | RQ1 | Lasal | Can regression surrogates estimate held-out SUMO outcomes accurately and much faster than simulation? | Six-node benchmark v1 (240 runs) and v2 (Latin hypercube, 4–5 factors) | Dummy mean, per-closure constant, piecewise interpolation | MAE, RMSE, R² per target and closure state; seed-noise floor; ms per query vs SUMO seconds |
 | RQ2 | Yasith | How well do direct RF/GBM models forecast speed 15/30/60 min ahead? | PEMS-BAY, ≥5 corridor sensors | Persistence, seasonal (same time last week) | MAE, RMSE by horizon, sensor, peak/off-peak; both splits (70/15/15 and standard 70/10/20) |
-| RQ3 | Gayashan | How accurately does a pretrained detector + tracker count vehicles per direction, and how much does threshold tuning (and, stretch, fine-tuning) help? | Team-recorded clips with manual counts | Pretrained RF-DETR at default thresholds | Count MAE per direction and class, relative error, FPS |
+| RQ3 | Gayashan | How accurately does a pretrained detector + tracker count vehicles per direction, and how much does threshold tuning and fine-tuning help? | Team-recorded clips with manual counts | Pretrained RF-DETR at default thresholds | Count MAE per direction and class, relative error, FPS |
 | RQ5 | Hesara | How well can flow be forecast 15/30/60 min ahead at corridor stations? | LargeST flow (corridor stations) | Persistence, historical mean by time of day | MAE, RMSE by horizon and station |
 | RQ6 | Pasindu | Can trip travel time be predicted from what is known at trip start? | Porto taxi (bounded subset) | Mean by hour; distance ÷ median speed | MAE, RMSE by trip length and time of day |
 
@@ -68,7 +68,7 @@ Priority: **M** = must for 20 Jan, **S** = should, **C** = stretch.
 | ID | Story | Acceptance criteria | Pri |
 |---|---|---|---|
 | FR-CV-1 | As an analyst I run vehicle counting on an approved sample clip. | Job produces annotated replay, counts per direction and class per interval, FPS; uploads capped in size and duration. | M |
-| FR-CV-2 | As a researcher I see counting accuracy against manual counts. | Count MAE and relative error on the held-out interval; pretrained vs tuned (and fine-tuned if done). | M |
+| FR-CV-2 | As a researcher I see counting accuracy against manual counts. | Count MAE and relative error on the held-out interval; pretrained vs tuned vs fine-tuned. | M |
 | FR-GPS-1 | As an analyst I see aggregate travel speeds from taxi trajectories. | Aggregates by area/time bucket on a map; no individual trips exposed; data source labelled Porto. | M |
 | FR-GPS-2 | As an analyst I get a predicted travel time for a trip start. | Prediction with model version and supported-input check. | S |
 
