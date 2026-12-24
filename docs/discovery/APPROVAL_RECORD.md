@@ -112,6 +112,8 @@ A failed gate changes that module's **depth** through its fallback; it does not 
 
 ## 5. Proposed workload distribution (revised 2026-12-09; pending team approval)
 
+> **Note (2026-12-24):** task owners changed after this record was signed. Current owners are in `docs/planning/IMPLEMENTATION_PLAN.md`. The text below is kept as signed.
+
 This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an Applied Machine Learning assignment, so **every member owns one trained and evaluated ML experiment end to end**, plus the API, UI components and tests of their own module, built on shared foundations. Pretrained inference, data ingestion or UI work alone does not count as a member's ML experiment. Members approve or amend this in the planning package (20 Dec).
 
 **Evaluation of the proposed allocation**
