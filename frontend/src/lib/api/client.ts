@@ -1,0 +1,60 @@
+import type { JobStatus } from "@/lib/contracts/JobStatus";
+
+type ApiErrorBody = {
+  error?: { code?: string; message?: string; details?: Record<string, unknown> };
+};
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+    public readonly code?: string,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+async function responseError(response: Response): Promise<ApiError> {
+  let body: ApiErrorBody = {};
+  try {
+    body = (await response.json()) as ApiErrorBody;
+  } catch {
+    // The backend may return an empty or non-JSON failure response.
+  }
+  return new ApiError(body.error?.message ?? `Request failed (${response.status})`, response.status, body.error?.code);
+}
+
+async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(path, { cache: "no-store", signal });
+  if (!response.ok) throw await responseError(response);
+  return (await response.json()) as T;
+}
+
+export async function checkHealth(signal?: AbortSignal): Promise<void> {
+  const response = await fetch("/api/v1/health", { cache: "no-store", signal });
+  if (!response.ok) throw await responseError(response);
+}
+
+const jobStates = new Set<JobStatus["state"]>(["queued", "running", "succeeded", "failed", "canceled"]);
+const jobLabels = new Set<JobStatus["label"]>(["observed", "simulated", "ml_estimate", "synthetic"]);
+
+export async function getJobStatus(jobId: string, signal?: AbortSignal): Promise<JobStatus> {
+  if (!jobId.trim()) {
+    throw new ApiError("Job ID is required", 400, "invalid_job_id");
+  }
+  const job = await request<JobStatus>(`/api/v1/jobs/${encodeURIComponent(jobId)}`, signal);
+  if (
+    !job ||
+    job.job_id !== jobId ||
+    !jobStates.has(job.state) ||
+    !jobLabels.has(job.label) ||
+    typeof job.progress !== "number" ||
+    !Number.isFinite(job.progress) ||
+    job.progress < 0 ||
+    job.progress > 1
+  ) {
+    throw new ApiError("Unexpected job status response", 502, "invalid_job_response");
+  }
+  return job;
+}

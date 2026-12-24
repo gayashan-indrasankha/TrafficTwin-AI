@@ -2,11 +2,11 @@
 
 A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 minutes ahead, and tests road closures with the SUMO simulator and a trained ML surrogate. It is a university Applied Machine Learning group project by Gayashan, Lasal, Yasith, Hesara and Pasindu.
 
-**Status:** in development. The repository has the planning documents, two feasibility spikes and the project setup. The app is not built yet.
+**Status:** in development. The frontend shell is available; module pages and the backend are still being built.
 
 ## Set up
 
-You need Git and **Python 3.11** (other versions are refused). The frontend will need **Node 24** from task TT-015.
+You need Git, **Python 3.11** (other versions are refused) and **Node 24** for the frontend.
 
 ### Windows (PowerShell)
 
@@ -29,6 +29,23 @@ python3.11 -m venv .venv
 ```
 
 All tests should pass. Then copy `.env.example` to `.env` and set `TT_DATA_DIR` to a folder outside the repository. Raw data never goes into Git.
+
+### Frontend shell
+
+After the Python setup, run these from `frontend/` with Node 24:
+
+```powershell
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm run dev
+```
+
+Open `http://localhost:3000`. The shell checks the backend `/api/v1/health`
+endpoint through a same-origin proxy. Until the backend is available, it shows
+"API unavailable". See [frontend/README.md](frontend/README.md) for Docker and
+component usage.
 
 ## Work on a task
 
