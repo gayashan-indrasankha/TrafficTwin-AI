@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "largest-ca-2019-v1",
+  "source_url": "https://www.kaggle.com/datasets/liuxu77/largest",
+  "licence": "CC BY-NC 4.0",
+  "geography": "California, USA (District 4 for Bay Area candidate stations)",
+  "time_zone": "America/Los_Angeles",
+  "period": {
+    "start_utc": "2019-01-01T08:00:00Z",
+    "end_utc": "2020-01-01T08:00:00Z"
+  },
+  "interval_s": 300,
+  "checksum": "sha256:6f93dfdc54614179300eb0c974367fda8a34d2d63ebe1d9f134864c1d288072a",
+  "splits": {
+    "status": "Unsplit source. Reserve chronological windows under the agreed RQ5 protocol before fitting."
+  },
+  "limitations": [
+    "Only the 2019 CA flow file and station metadata were acquired. No adjacency matrix or other years.",
+    "Source timestamps have no time zone. Period bounds assume Pacific local calendar dates. Verify DST handling before aligning intervals.",
+    "A complete timestamp index does not establish nonmissing flow at every station. See largest.md for metadata digest and sources.",
+    "Final corridor selection depends on TT-007."
+  ]
+}
