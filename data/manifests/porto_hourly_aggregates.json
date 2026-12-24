@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "porto-taxi-hourly-aggregates-2013-07-08-v1",
+  "source_url": "https://archive.ics.uci.edu/dataset/339/taxi+service+trajectory+prediction+challenge+ecml+pkdd+2015",
+  "licence": "CC BY 4.0",
+  "geography": "Porto, Portugal",
+  "time_zone": "UTC (hour buckets)",
+  "period": {
+    "start_utc": "2013-07-01T00:00:00Z",
+    "end_utc": "2013-09-01T00:00:00Z"
+  },
+  "interval_s": 3600,
+  "checksum": "sha256:4de45e85ddda507bd4af2fd7ba2ad39aa04b9233cb903e067cfd776e44465131",
+  "splits": {
+    "status": "Descriptive hourly aggregates, not assigned to a model split. Suppresses groups with fewer than five valid trips."
+  },
+  "limitations": [
+    "Origin-cell hourly taxi speeds only; counts are taxi trip counts, not all-vehicle flow.",
+    "Sparse cell/hour groups are omitted; displayed cells do not cover every place or hour.",
+    "Mean speed is the mean of valid trip-average speeds, not segment-weighted network speed.",
+    "No individual trip identifiers, coordinates or trajectories are in the aggregate JSONL."
+  ]
+}
