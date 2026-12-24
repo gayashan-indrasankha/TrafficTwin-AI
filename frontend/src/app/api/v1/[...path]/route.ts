@@ -4,23 +4,34 @@ type RouteContext = { params: Promise<{ path: string[] }> };
 
 async function forward(request: NextRequest, context: RouteContext) {
   const { path } = await context.params;
-  if (!path.length || path.some((part) => !/^[A-Za-z0-9_-]+$/.test(part))) {
+  if (!path.length || path.some((part) => part === "." || part === ".." || !/^[A-Za-z0-9_.-]+$/.test(part))) {
     return Response.json({ error: { code: "invalid_path", message: "Invalid API path", details: {} } }, { status: 400 });
   }
 
   try {
     const base = process.env.API_BASE_URL || "http://127.0.0.1:8000";
     const target = new URL(`/api/v1/${path.map(encodeURIComponent).join("/")}${request.nextUrl.search}`, base);
+    const headers = new Headers();
+    const contentType = request.headers.get("content-type");
+    const range = request.headers.get("range");
+    if (request.method === "POST" && contentType) headers.set("content-type", contentType);
+    if (range) headers.set("range", range);
+
     const upstream = await fetch(target, {
       method: request.method,
-      headers: request.method === "POST" ? { "content-type": request.headers.get("content-type") ?? "application/json" } : {},
-      body: request.method === "POST" ? await request.text() : undefined,
+      headers,
+      body: request.method === "POST" ? await request.arrayBuffer() : undefined,
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
+    const responseHeaders = new Headers();
+    for (const name of ["content-type", "content-range", "accept-ranges", "content-length"]) {
+      const value = upstream.headers.get(name);
+      if (value) responseHeaders.set(name, value);
+    }
     return new Response(upstream.body, {
       status: upstream.status,
-      headers: { "content-type": upstream.headers.get("content-type") ?? "application/json" },
+      headers: responseHeaders,
     });
   } catch {
     return Response.json(

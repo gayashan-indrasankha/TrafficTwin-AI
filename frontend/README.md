@@ -6,6 +6,7 @@ Run from `frontend/` with Node 24:
 npm ci
 npm run contracts:generate
 npm run typecheck
+npm run lint
 npm test
 npm run build
 npm run dev
@@ -61,6 +62,7 @@ New runtime dependencies are pinned: Next.js and React (MIT) provide the App
 Router; Tailwind (MIT) styles the shell; shadcn/ui-style Button, Badge and Card
 use Radix Slot (MIT), class-variance-authority (Apache-2.0), clsx (MIT) and
 tailwind-merge (MIT); lucide-react (ISC) supplies accessible icons. Development
-dependencies are pinned for TypeScript (Apache-2.0), JSON Schema type
+dependencies are pinned for TypeScript (Apache-2.0), ESLint and the Next.js
+ESLint config (MIT), JSON Schema type
 generation (MIT), Vitest and React Testing Library (MIT), jsdom (MIT),
 PostCSS/Tailwind tooling (MIT) and type declarations (MIT).
