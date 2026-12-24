@@ -88,6 +88,18 @@
 
 **Column meanings are unverified.** The review's profile (E3) is an inference, kept here only as a hypothesis for F-02 to confirm or reject: col 2 ≈ flow per 5 min, col 3 ≈ occupancy, col 4/col 7 ≈ speed (mph), col 5/col 6 ≈ VMT/VHT, col 8 empty, col 11 ≈ % observed (0–100). In one file, 41% of rows had no speed and 18% no flow. Nothing downstream may rely on these until F-02 records a verified mapping with its source.
 
+### TT-004 archive status (24 Dec 2026)
+
+**No complete days were saved.** The laptop checks above document partial
+Pacific days on 9 Dec (20 slots confirmed, final total unknown) and 10 Dec
+(at most 234 of 288 slots). Hesara never ran a VM or backup collector.
+The [planned fit days](../planning/IMPLEMENTATION_PLAN.md) were missed.
+
+On 24 Dec, Gayashan confirmed the team deliberately kept the live collector
+stopped after the laptop interruptions. [Decision D2](../requirements/PRD.md)
+replaces C3 with historical LargeST data for forecasting and calibration.
+Retain all existing files outside Git. The collection schedule below is historical.
+
 ## 5. Matched-data plan and calibration schedule (revised 2026-12-10)
 
 ```text
