@@ -1,0 +1,52 @@
+import type { NextRequest } from "next/server";
+
+type RouteContext = { params: Promise<{ path: string[] }> };
+
+async function forward(request: NextRequest, context: RouteContext) {
+  const { path } = await context.params;
+  if (!path.length || path.some((part) => part === "." || part === ".." || !/^[A-Za-z0-9_.-]+$/.test(part))) {
+    return Response.json({ error: { code: "invalid_path", message: "Invalid API path", details: {} } }, { status: 400 });
+  }
+
+  try {
+    const base = process.env.API_BASE_URL || "http://127.0.0.1:8000";
+    const target = new URL(`/api/v1/${path.map(encodeURIComponent).join("/")}${request.nextUrl.search}`, base);
+    const headers = new Headers();
+    const contentType = request.headers.get("content-type");
+    const range = request.headers.get("range");
+    if (request.method === "POST" && contentType) headers.set("content-type", contentType);
+    if (range) headers.set("range", range);
+
+    const body = request.method === "POST" ? await request.arrayBuffer() : undefined;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), request.method === "POST" ? 60_000 : 5_000);
+    let upstream: Response;
+    try {
+      upstream = await fetch(target, {
+        method: request.method,
+        headers,
+        body,
+        cache: "no-store",
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+    const responseHeaders = new Headers();
+    for (const name of ["content-type", "content-range", "accept-ranges", "content-length"]) {
+      const value = upstream.headers.get(name);
+      if (value) responseHeaders.set(name, value);
+    }
+    return new Response(upstream.body, {
+      status: upstream.status,
+      headers: responseHeaders,
+    });
+  } catch {
+    return Response.json(
+      { error: { code: "api_unavailable", message: "API is unavailable", details: {} } },
+      { status: 502 },
+    );
+  }
+}
+
+export { forward as GET, forward as POST };
