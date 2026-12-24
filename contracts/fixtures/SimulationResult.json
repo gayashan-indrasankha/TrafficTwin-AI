@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "label": "simulated",
+  "run_id": "example-run",
+  "scenario": {
+    "schema_version": "1.0",
+    "label": "synthetic",
+    "network_id": "example",
+    "network_version": "1",
+    "closed_edges": [],
+    "seed": 42,
+    "sim_end_s": 3600,
+    "route_policy": "shortest",
+    "demand_vph": 600
+  },
+  "requested": 600,
+  "loaded": 600,
+  "departed": 600,
+  "arrived": 590,
+  "unfinished": 10,
+  "teleport_count": 0,
+  "mean_speed_kmh": 40,
+  "mean_entry_wait_s": 2,
+  "mean_time_loss_s": 8,
+  "mean_total_delay_s": 10,
+  "mean_journey_time_s": 120,
+  "completion_rate": 0.9833333333333333,
+  "trips_via_detour": 0,
+  "run_status": "completed",
+  "runtime_s": 1,
+  "sumo_version": "1.29"
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/SimulationResult.schema.json",
+  "title": "SimulationResult",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "simulated"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario": {
+      "$ref": "ScenarioSpec.schema.json"
+    },
+    "requested": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "loaded": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "departed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "arrived": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unfinished": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "teleport_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mean_speed_kmh": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mean_entry_wait_s": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mean_time_loss_s": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mean_total_delay_s": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mean_journey_time_s": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "completion_rate": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "trips_via_detour": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "run_status": {
+      "enum": [
+        "completed",
+        "partial",
+        "failed",
+        "no_route"
+      ]
+    },
+    "runtime_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "sumo_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "run_id",
+    "scenario",
+    "requested",
+    "loaded",
+    "departed",
+    "arrived",
+    "unfinished",
+    "teleport_count",
+    "mean_speed_kmh",
+    "mean_entry_wait_s",
+    "mean_time_loss_s",
+    "mean_total_delay_s",
+    "mean_journey_time_s",
+    "completion_rate",
+    "trips_via_detour",
+    "run_status",
+    "runtime_s",
+    "sumo_version"
+  ],
+  "additionalProperties": false
+}

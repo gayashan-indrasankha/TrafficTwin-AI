@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/SurrogateRequest.schema.json",
+  "title": "SurrogateRequest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "synthetic"
+      ]
+    },
+    "scenario": {
+      "$ref": "ScenarioSpec.schema.json"
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "scenario"
+  ],
+  "additionalProperties": false
+}

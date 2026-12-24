@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "model_id": "example-model",
+  "model_version": "1",
+  "workspace": "porto",
+  "inputs": {
+    "origin_cell": "a",
+    "destination_cell": "b",
+    "departure_utc": "2020-01-01T00:00:00Z"
+  },
+  "travel_time_s": 240,
+  "in_supported_domain": true
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "workspace": "porto",
+  "cell_id": "example-cell",
+  "timestamp_utc": "2020-01-01T00:00:00Z",
+  "interval_s": 300,
+  "mean_speed_kmh": 30,
+  "count": 5
+}

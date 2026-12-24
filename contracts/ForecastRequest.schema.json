@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/ForecastRequest.schema.json",
+  "title": "ForecastRequest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "forecast_replay"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric": {
+      "enum": [
+        "speed",
+        "flow"
+      ]
+    },
+    "origin_utc": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "horizons_min": {
+      "const": [
+        15,
+        30,
+        60
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "source_id",
+    "location_id",
+    "metric",
+    "origin_utc",
+    "horizons_min"
+  ],
+  "additionalProperties": false
+}

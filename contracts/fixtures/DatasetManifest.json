@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "label": "synthetic",
+  "dataset_id": "example",
+  "source_url": "https://example.org/data",
+  "licence": "Example only",
+  "geography": "Bay Area",
+  "time_zone": "America/Los_Angeles",
+  "period": {
+    "start_utc": "2020-01-01T00:00:00Z",
+    "end_utc": "2020-01-02T00:00:00Z"
+  },
+  "interval_s": 300,
+  "checksum": "example-only",
+  "splits": {
+    "status": "Unsplit sample"
+  },
+  "limitations": [
+    "Fictional example only"
+  ]
+}

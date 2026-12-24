@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "label": "synthetic",
+  "experiment": "RQ5",
+  "dataset_id": "example",
+  "split": "validation",
+  "model_id": "example",
+  "baselines": [
+    {
+      "model_id": "persistence",
+      "metrics": [
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 3,
+          "unit": "vehicles/interval",
+          "horizon_min": 15
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 4,
+      "unit": "vehicles/interval",
+      "horizon_min": 15
+    }
+  ],
+  "environment": {
+    "python": "3.11"
+  },
+  "limitations": [
+    "Fictional example only"
+  ]
+}
