@@ -32,7 +32,7 @@ TrafficTwin-AI/
 ├── ml/common/            # shared evaluation module (Yasith), splits, plotting
 ├── ml/surrogate/  ml/forecast_speed/  ml/forecast_flow/  ml/gps_travel_time/
 ├── ingestion/            # sensors/, gps/, video/ adapters + quality checks
-├── cv/                   # counting pipeline, thresholds, (fine-tuning)
+├── cv/                   # counting pipeline, thresholds, fine-tuning
 ├── frontend/             # Next.js app
 ├── data/fixtures/        # small permitted samples + manifests only
 ├── artifacts/            # model/eval metadata (large files git-ignored)
