@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "label": "observed",
+  "label": "ml_estimate",
   "analysis_id": "example",
   "clip_id": "example-clip",
   "line_zones": [
@@ -26,10 +26,14 @@
       "count": 2
     }
   ],
-  "fps": 25,
+  "clip_fps": 25,
+  "processing_fps": 12.5,
   "model_id": "example",
   "thresholds": {
     "confidence": 0.5
+  },
+  "tracker_settings": {
+    "lost_track_buffer": 30
   },
   "annotated_video_ref": "example-replay"
 }

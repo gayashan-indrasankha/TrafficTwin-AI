@@ -11,7 +11,8 @@
       "enum": [
         "simulated",
         "observed",
-        "synthetic"
+        "synthetic",
+        "ml_estimate"
       ]
     },
     "job_id": {
@@ -126,6 +127,10 @@
   ],
   "additionalProperties": false,
   "allOf": [
+    {
+      "if": { "properties": { "label": { "const": "ml_estimate" } } },
+      "then": { "properties": { "type": { "const": "video_analysis" } } }
+    },
     {
       "if": {
         "properties": {

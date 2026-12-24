@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "label": "simulated",
+  "label": "ml_estimate",
   "job_id": "example",
-  "type": "simulation",
+  "type": "video_analysis",
   "state": "queued",
   "progress": 0,
   "error": null,

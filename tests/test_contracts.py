@@ -75,9 +75,16 @@ def test_contract(name):
         ("SimulationResult", {"scenario": {}}),
         ("JobStatus", {"state": "failed"}),
         ("JobStatus", {"state": "succeeded"}),
+        ("JobStatus", {"type": "simulation", "label": "ml_estimate"}),
         ("CalibrationResult", {"label": "simulated"}),
         ("GpsAggregate", {"workspace": "bay-area"}),
         ("VideoAnalysis", {"counts": [{"count": -1}]}),
+        ("VideoAnalysis", {"fps": 25}),
+        ("VideoAnalysis", {"clip_fps": 0}),
+        ("VideoAnalysis", {"processing_fps": -1}),
+        ("VideoAnalysis", {"thresholds": {"confidence": 1.1}}),
+        ("VideoAnalysis", {"tracker_settings": {"lost_track_buffer": -1}}),
+        ("VideoAnalysis", {"tracker_settings": {"lost_track_buffer": 1.5}}),
         ("EvaluationArtifact", {"baselines": []}),
         ("DatasetManifest", {"source_url": "invalid url"}),
     ],
@@ -87,7 +94,17 @@ def test_invalid_payload(name, changes):
         validator(name).validate({**example(name), **changes})
 
 
+@pytest.mark.parametrize("label", ["observed", "synthetic", "ml_estimate"])
+def test_video_labels(label):
+    video = example("VideoAnalysis")
+    if label == "observed":
+        del video["tracker_settings"]
+    validator("VideoAnalysis").validate({**video, "label": label})
+    validator("JobStatus").validate({**example("JobStatus"), "type": "video_analysis", "label": label})
+
+
 def test_alternative_inputs():
+    validator("JobStatus").validate({**example("JobStatus"), "type": "simulation", "label": "simulated"})
     scenario = example("ScenarioSpec")
     del scenario["demand_vph"]
     validator("ScenarioSpec").validate({**scenario, "factors": {"demand": 1.2}})

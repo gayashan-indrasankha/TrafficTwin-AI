@@ -9,6 +9,7 @@
     },
     "label": {
       "enum": [
+        "ml_estimate",
         "observed",
         "synthetic"
       ]
@@ -100,7 +101,13 @@
       },
       "minItems": 0
     },
-    "fps": {
+    "clip_fps": {
+      "description": "Frames per second in the source clip.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "processing_fps": {
+      "description": "Frames processed per second of elapsed processing time.",
       "type": "number",
       "exclusiveMinimum": 0
     },
@@ -117,6 +124,14 @@
         "maximum": 1
       }
     },
+    "tracker_settings": {
+      "description": "Optional whole-number tracker parameters, such as the lost track buffer in frames.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
     "annotated_video_ref": {
       "type": "string",
       "minLength": 1
@@ -129,7 +144,8 @@
     "clip_id",
     "line_zones",
     "counts",
-    "fps",
+    "clip_fps",
+    "processing_fps",
     "model_id",
     "thresholds",
     "annotated_video_ref"

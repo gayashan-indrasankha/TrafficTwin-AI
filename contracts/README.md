@@ -21,6 +21,10 @@ for a Python example. Run `python -m pytest tests/test_contracts.py` in the proj
   Split descriptions can record a pending split before preprocessing.
 - Gayashan — Video line endpoints are pixel pairs. Count intervals start at
   offsets in seconds from the beginning of the clip.
+  Use `ml_estimate` for detector counts and their video jobs, and `observed`
+  for manual counts. `clip_fps` describes the recording. `processing_fps` measures
+  throughput. Keep thresholds in [0, 1] and optional nonnegative integer
+  parameters such as `lost_track_buffer` (frames) in `tracker_settings`.
 - Pasindu — Porto inputs use cells and departure time. Public aggregates omit
   raw coordinates and trajectories.
 - Yasith — Baselines and model scores use the same metric fields. Group and
