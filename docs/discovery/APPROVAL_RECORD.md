@@ -1,7 +1,7 @@
 # TrafficTwin AI — Stage 01 Approval Record
 
 **Date:** 2026-12-09 · **Review:** [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) (fresh Claude Code session), verdict **APPROVE WITH CONDITIONS**
-**Status:** Gayashan accepted the verdict and decided the resolutions below on 2026-12-09. **All five members have signed §6** (Hesara, Lasal, Pasindu and Yasith on 2026-12-10; Gayashan on 2026-12-11), so **Stage 01 is approved with conditions**. C3, C5 and C7 in §3 stay open, each with an owner and deadline.
+**Status:** Gayashan accepted the verdict and decided the resolutions below on 2026-12-09. **All five members have signed §6** (Hesara, Lasal, Pasindu and Yasith on 2026-12-10; Gayashan on 2026-12-11), so **Stage 01 is approved with conditions**. C5 and C6 closed on 2026-12-25 and decision D2 replaced C3. C7 in §3 stays open.
 **Timeline:** revised on 2026-12-10 to the 25 January 2027 deadline (§1c). "Day N" deadlines in §1–§2 are historical; §1c gives the dates that replace them.
 
 ## 1. Decisions by Gayashan (2026-12-09)
@@ -88,14 +88,14 @@ Decision codes: **A** accepted · **AC** accepted with conditions · **P** partl
 
 ## 3. Approval conditions for closing Stage 01
 
-| # | Condition | Status (2026-12-11) |
+| # | Condition | Status (updated 2026-12-25) |
 |---|---|---|
 | C1 | B1 and B2 corrected in the documents | Done; all five members have signed (§6) |
 | C2 | U1 text entered in the idea sheet before the deadline | Done (reported by Gayashan, 2026-12-10) |
-| C3 | Collector running with integrity checks; VM primary and backup started | Bridge stopped 9 Dec 13:57 UTC (low laptop memory) and again 10 Dec 09:54 UTC (session closed); restarted 10 Dec 14:18 UTC, stopped after 14:58 UTC (low memory), ran again about 15:31–15:58 UTC, and was not running at 18:45 UTC. 10 Dec PT is lost as a fit day (`FEASIBILITY` §4). VM and backup pending (Hesara, before 11 Dec 13:30 Colombo) |
+| C3 | Collector running with integrity checks; VM primary and backup started | **Replaced by decision D2 on 2026-12-24** (TT-004, `FEASIBILITY` §4): the collector stays stopped and LargeST is used. History: bridge stopped 9 Dec 13:57 UTC (low laptop memory) and again 10 Dec 09:54 UTC (session closed); restarted 10 Dec 14:18 UTC, stopped after 14:58 UTC (low memory), ran again about 15:31–15:58 UTC, and was not running at 18:45 UTC. 10 Dec PT is lost as a fit day (`FEASIBILITY` §4). The VM and backup were never started |
 | C4 | Lecturer questions asked (H6) | Done: answers reported by Gayashan on 2026-12-10 (§1b); rubric to follow in lectures |
-| C5 | AI-tool access and machine survey reported by all members | Tools reported by Gayashan (Claude Code for Gayashan, Codex for Lasal, Yasith, Hesara and Pasindu); Hesara and Lasal have confirmed Codex access. Machines reported: Gayashan, Hesara, Yasith and Lasal (Apple silicon MacBook Air; see [compute table](FEASIBILITY_AND_DATA.md#1-compute)); Pasindu partly (OS, CPU model and RAM missing). Hours reported: Gayashan, Hesara and Yasith, 1–2 per day, up to 2–3 when necessary; Lasal, about 6 hours/day from 10–23 Dec (January to be confirmed); Pasindu not yet. Lasal consents to the use of his first name in the public GitHub repository. |
-| C6 | Each member reviews the documents in their area and signs §6 | Done: 5 of 5 signed (Pasindu's review date missing) |
+| C5 | AI-tool access and machine survey reported by all members | **Closed 2026-12-25.** Tools: Claude Code for Gayashan; Codex for Lasal, Yasith, Hesara and Pasindu, with access confirmed by all four (Yasith and Pasindu on a Plus plan, reported by Gayashan). Machines: reported for all five members ([compute table](FEASIBILITY_AND_DATA.md#1-compute)). Hours: Gayashan, Hesara and Yasith, 1–2 per day, up to 2–3 when necessary; Lasal and Pasindu, free the full day on any day (reported by Gayashan; no number of hours given). Lasal consents to the use of his first name in the public GitHub repository. |
+| C6 | Each member reviews the documents in their area and signs §6 | **Closed 2026-12-25.** 5 of 5 signed. Pasindu's review date is 2026-12-10, reported by Gayashan |
 | C7 | H-level items closed before the planning-package sign-off (20 Dec) | Open: H3 mapping, H5 rebalancing, H1/H2 protocol |
 
 ## 4. Feasibility gates (Sun 3 January 2027)
@@ -152,7 +152,7 @@ This replaces the earlier §5 proposal of the same day. TrafficTwin AI is an App
 | 8 Documentation | Model card, protocol section, `AI_USE.md` entries, contribution statement | ← | ← | ← | ← |
 | 9 Viva | Explains own method; learning sessions 20 Dec, 3 Jan, 10 Jan | ← | ← | ← | ← |
 
-**Estimated effort (hours; rough planning estimates, not measurements).** Gayashan, Hesara and Yasith each report 1–2 hours a day, up to 2–3 when necessary. Lasal reports about 6 hours a day from 10–23 December. Pasindu has not reported hours. At 1–2 hours every day, capacity is about 39–78 h to the 17 January freeze (39 days) and 46–92 h to 24 January (46 days). The estimates below need about 1.3–1.7 hours **every** day to 24 January, so steady work matters and days off must be made up.
+**Estimated effort (hours; rough planning estimates, not measurements).** Gayashan, Hesara and Yasith each report 1–2 hours a day, up to 2–3 when necessary. Lasal reports about 6 hours a day from 10–23 December. Pasindu had not reported hours. (Update 2026-12-25: Lasal and Pasindu are free the full day on any day, reported by Gayashan.) At 1–2 hours every day, capacity is about 39–78 h to the 17 January freeze (39 days) and 46–92 h to 24 January (46 days). The estimates below need about 1.3–1.7 hours **every** day to 24 January, so steady work matters and days off must be made up.
 
 | Member | ML experiment | Module engineering | Shared work | Docs, reviews, sessions, viva | Total |
 |---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Each member checks the items below, at least those in their area, then records a
 |---|---|---|
 | Before Fri 11 Dec, 13:30 Colombo | Collector running independently of Gayashan's laptop (11 Dec PT is the first fit day), then a backup instance | Hesara |
 | Done 11 Dec | All five sign-offs recorded | All |
-| Sun 13 Dec | Pasindu: OS, CPU, RAM, available hours, Codex access. Lasal: January availability. Yasith: Codex access | Pasindu, Lasal, Yasith |
+| Done 25 Dec (was due 13 Dec) | Pasindu: OS, CPU, RAM, available hours, Codex access. Lasal: January availability. Yasith: Codex access | Pasindu, Lasal, Yasith |
 | Sun 13 Dec | Protect `main` | Gayashan |
 | Sun 20 Dec | Verified feed column mapping; Porto subset and fixtures; corridor choice and completeness threshold; ML protocol template | Hesara; Pasindu; Lasal + Yasith; Yasith |
 | Sun 20 Dec | Literature pass; code licence; planning package signed off, including §5; H-level items closed (C7) | All |
@@ -226,7 +226,7 @@ Each member checks the items below, at least those in their area, then records a
 | 22–24 Jan | Rehearsal and fixes only | All |
 | **Mon 25 Jan 2027** | **Project deadline: presentation and submission (tentative)** | All |
 
-**Remaining actions:** C3, C5 and C7 in §3, plus: Gayashan records the rubric once it is shared.
+**Remaining actions:** C7 in §3, plus: Gayashan records the rubric once it is shared.
 
 **Sign-off.** Each member reviews `PRODUCT_DISCOVERY.md`, `FEASIBILITY_AND_DATA.md` and this record, at least the parts in their area, and records a decision here.
 
@@ -236,6 +236,6 @@ Each member checks the items below, at least those in their area, then records a
 | Lasal | 2026-12-10 | Approve with comments | I agree with the proposed RQ1 workload and the v1-only fallback if v2 is not ready. Codex access is confirmed. I can give about 6 hours/day from 10–23 Dec. I still need to verify the native SUMO installation and pilot on my Mac and confirm my January availability. | Agreed (reported by Gayashan, 2026-12-11) |
 | Yasith | 2026-12-10 | Approved with comments | Available 1–2 hours per day, extending to 2–3 hours when necessary | Agreed (reported by Gayashan, 2026-12-11) |
 | Hesara | 2026-12-10 | Approve with comments | Codex access confirmed. Comfortable with the proposed responsibilities and workload. Available 1–2 hours per day, extending to 2–3 hours when necessary. With AI assistance and shared components, I believe the workload is manageable. Comfortable with my first name appearing in the public GitHub repository. | Agreed (reported by Gayashan, 2026-12-11) |
-| Pasindu | |approve| | Agreed (reported by Gayashan, 2026-12-11) |
+| Pasindu | 2026-12-10 | Approve | Free the full day on any day. Codex access confirmed. (Date and comments reported by Gayashan, 2026-12-25) | Agreed (reported by Gayashan, 2026-12-11) |
 
-Note: Gayashan's row was entered on their instruction. Pasindu's entry has no review date; it was committed from Pasindu's account on 2026-12-10 (`7874f7c`). Still to add: Pasindu's review date, available hours and Codex access; Yasith's Codex access.
+Note: Gayashan's row was entered on their instruction. Pasindu's decision was committed from Pasindu's account on 2026-12-10 (`7874f7c`), which matches the review date added on 2026-12-25. Also reported by Gayashan on 2026-12-25: Yasith's Codex access, and that Lasal is free the full day in January.

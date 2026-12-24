@@ -16,13 +16,13 @@
 
 ## 2. Capacity check (honest)
 
-| Member | Core hours | Per day over 30 days (21 Dec – 19 Jan) |
-|---|---:|---:|
-| Gayashan | 45 | 1.5 h |
-| Lasal | 44 | 1.5 h |
-| Yasith | 39 | 1.3 h |
-| Hesara | 39 | 1.3 h |
-| Pasindu | 41 | 1.4 h |
+| Member | Core hours | Per day over 30 days (21 Dec – 19 Jan) | Available per day (reported) |
+|---|---:|---:|---|
+| Gayashan | 45 | 1.5 h | 1–2 h, up to 2–3 h when necessary |
+| Lasal | 44 | 1.5 h | Free the full day |
+| Yasith | 39 | 1.3 h | 1–2 h, up to 2–3 h when necessary |
+| Hesara | 39 | 1.3 h | 1–2 h, up to 2–3 h when necessary |
+| Pasindu | 41 | 1.4 h | Free the full day |
 
 Estimates are rough planning numbers, not measurements, and exclude about 2 h each for report sections and peer reviews. They also exclude the organising tasks marked "not counted" (TT-001, TT-002, TT-003, TT-095, TT-096, TT-097, TT-098, TT-099, TT-100, TT-101), which Gayashan does with Claude Code. Their time was estimated at 24 h before this change. **Every member needs about 1.5 hours every day, including holidays.** If someone falls behind, use the cut order in section 5 rather than skipping evaluation.
 
