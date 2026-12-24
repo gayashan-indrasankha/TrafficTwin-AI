@@ -17,13 +17,21 @@ async function forward(request: NextRequest, context: RouteContext) {
     if (request.method === "POST" && contentType) headers.set("content-type", contentType);
     if (range) headers.set("range", range);
 
-    const upstream = await fetch(target, {
-      method: request.method,
-      headers,
-      body: request.method === "POST" ? await request.arrayBuffer() : undefined,
-      cache: "no-store",
-      signal: AbortSignal.timeout(5000),
-    });
+    const body = request.method === "POST" ? await request.arrayBuffer() : undefined;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), request.method === "POST" ? 60_000 : 5_000);
+    let upstream: Response;
+    try {
+      upstream = await fetch(target, {
+        method: request.method,
+        headers,
+        body,
+        cache: "no-store",
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
     const responseHeaders = new Headers();
     for (const name of ["content-type", "content-range", "accept-ranges", "content-length"]) {
       const value = upstream.headers.get(name);

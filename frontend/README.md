@@ -27,7 +27,9 @@ charts and full workflows belong to later tasks.
 `npm run contracts:generate` generates TypeScript types from `../contracts/`
 into `src/lib/contracts/`. `src/lib/api/client.ts` uses the generated
 `JobStatus` type. The API proxy preserves the backend's JSON response and
-returns a structured error if the backend is unreachable.
+returns a structured error if the backend is unreachable. The proxy waits up
+to five seconds for ordinary response headers and up to 60 seconds for uploads.
+Once headers arrive, the timer is cleared so slow video bodies can stream.
 
 Use `DataLabelBadge` next to every reported number. It accepts the contract
 labels `observed`, `simulated`, `ml_estimate`, `forecast_replay` and `synthetic`:
