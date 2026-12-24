@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "analysis_id": "example",
+  "clip_id": "example-clip",
+  "line_zones": [
+    {
+      "id": "line",
+      "start_px": [
+        0,
+        5
+      ],
+      "end_px": [
+        20,
+        5
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "zone_id": "line",
+      "start_s": 0,
+      "interval_s": 30,
+      "direction": "north",
+      "class": "car",
+      "count": 2
+    }
+  ],
+  "fps": 25,
+  "model_id": "example",
+  "thresholds": {
+    "confidence": 0.5
+  },
+  "annotated_video_ref": "example-replay"
+}

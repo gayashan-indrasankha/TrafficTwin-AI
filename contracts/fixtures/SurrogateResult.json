@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "model_id": "example-model",
+  "model_version": "1",
+  "predictions": {
+    "mean_total_delay_s": 12
+  },
+  "units": {
+    "mean_total_delay_s": "s"
+  },
+  "in_supported_domain": true
+}

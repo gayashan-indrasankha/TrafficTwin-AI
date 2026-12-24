@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/GpsAggregate.schema.json",
+  "title": "GpsAggregate",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "observed",
+        "synthetic"
+      ]
+    },
+    "workspace": {
+      "const": "porto"
+    },
+    "cell_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "interval_s": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mean_speed_kmh": {
+      "type": "number",
+      "minimum": 0
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "workspace",
+    "cell_id",
+    "timestamp_utc",
+    "interval_s",
+    "mean_speed_kmh",
+    "count"
+  ],
+  "additionalProperties": false
+}

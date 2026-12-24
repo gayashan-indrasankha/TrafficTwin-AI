@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "label": "synthetic",
+  "network_id": "example",
+  "network_version": "1",
+  "closed_edges": [],
+  "seed": 42,
+  "sim_end_s": 3600,
+  "route_policy": "shortest",
+  "demand_vph": 600
+}

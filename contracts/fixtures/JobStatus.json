@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "label": "simulated",
+  "job_id": "example",
+  "type": "simulation",
+  "state": "queued",
+  "progress": 0,
+  "error": null,
+  "result_ref": null,
+  "created_utc": "2020-01-01T00:00:00Z",
+  "started_utc": null,
+  "finished_utc": null
+}

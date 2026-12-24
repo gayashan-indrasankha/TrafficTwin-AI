@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "label": "synthetic",
+  "network_id": "example",
+  "version": "1",
+  "kind": "six_node",
+  "workspace": "six-node",
+  "edges": [
+    {
+      "id": "AB",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001,
+            0
+          ]
+        ]
+      },
+      "length_m": 111,
+      "lanes": 1,
+      "speed_kmh": 50
+    }
+  ],
+  "eligible_closures": [
+    "AB"
+  ],
+  "attribution": "Illustrative geometry"
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/SurrogateResult.schema.json",
+  "title": "SurrogateResult",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "ml_estimate"
+      ]
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predictions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "units": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "in_supported_domain": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "model_id",
+    "model_version",
+    "predictions",
+    "units",
+    "in_supported_domain"
+  ],
+  "additionalProperties": false
+}

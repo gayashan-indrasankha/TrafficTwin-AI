@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/TravelTimePrediction.schema.json",
+  "title": "TravelTimePrediction",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "ml_estimate"
+      ]
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "const": "porto"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "origin_cell": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destination_cell": {
+          "type": "string",
+          "minLength": 1
+        },
+        "departure_utc": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      },
+      "required": [
+        "origin_cell",
+        "destination_cell",
+        "departure_utc"
+      ],
+      "additionalProperties": false
+    },
+    "travel_time_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "in_supported_domain": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "model_id",
+    "model_version",
+    "workspace",
+    "inputs",
+    "travel_time_s",
+    "in_supported_domain"
+  ],
+  "additionalProperties": false
+}

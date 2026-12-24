@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "source_id": "example-flow",
+  "location_id": "example-1",
+  "workspace": "bay-area",
+  "timestamp_utc": "2020-01-01T00:00:00Z",
+  "interval_s": 300,
+  "metric": "flow",
+  "value": null,
+  "unit": "vehicles/interval",
+  "quality_flag": "missing",
+  "dataset_version": "1"
+}

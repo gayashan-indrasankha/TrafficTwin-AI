@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "label": "forecast_replay",
+  "source_id": "example-flow",
+  "location_id": "example-1",
+  "metric": "flow",
+  "origin_utc": "2020-01-01T00:00:00Z",
+  "horizons_min": [
+    15,
+    30,
+    60
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "label": "synthetic",
+  "network_id": "example",
+  "mapping": [
+    {
+      "sensor_id": "example-1",
+      "edge_id": "AB"
+    }
+  ],
+  "params": {
+    "demand_multiplier": 1
+  },
+  "fit_window": {
+    "start_utc": "2020-01-01T00:00:00Z",
+    "end_utc": "2020-01-02T00:00:00Z"
+  },
+  "holdout_window": {
+    "start_utc": "2020-01-02T00:00:00Z",
+    "end_utc": "2020-01-03T00:00:00Z"
+  },
+  "metrics": {
+    "uncalibrated": {
+      "count_mae": 3,
+      "count_rmse": 4,
+      "geh": 1
+    },
+    "calibrated": {
+      "count_mae": 2,
+      "count_rmse": 3,
+      "geh": 0.5
+    }
+  },
+  "data_label": "synthetic"
+}

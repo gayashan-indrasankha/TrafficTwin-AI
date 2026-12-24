@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/CalibrationResult.schema.json",
+  "title": "CalibrationResult",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "synthetic",
+        "simulated"
+      ]
+    },
+    "network_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edge_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sensor_id",
+          "edge_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "params": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "fit_window": {
+      "type": "object",
+      "properties": {
+        "start_utc": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "end_utc": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      },
+      "required": [
+        "start_utc",
+        "end_utc"
+      ],
+      "additionalProperties": false
+    },
+    "holdout_window": {
+      "type": "object",
+      "properties": {
+        "start_utc": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "end_utc": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      },
+      "required": [
+        "start_utc",
+        "end_utc"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "uncalibrated": {
+          "type": "object",
+          "properties": {
+            "count_mae": {
+              "type": "number",
+              "minimum": 0
+            },
+            "count_rmse": {
+              "type": "number",
+              "minimum": 0
+            },
+            "geh": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "count_mae",
+            "count_rmse",
+            "geh"
+          ],
+          "additionalProperties": false
+        },
+        "calibrated": {
+          "type": "object",
+          "properties": {
+            "count_mae": {
+              "type": "number",
+              "minimum": 0
+            },
+            "count_rmse": {
+              "type": "number",
+              "minimum": 0
+            },
+            "geh": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "count_mae",
+            "count_rmse",
+            "geh"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "uncalibrated",
+        "calibrated"
+      ],
+      "additionalProperties": false
+    },
+    "data_label": {
+      "enum": [
+        "observed",
+        "synthetic"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "network_id",
+    "mapping",
+    "params",
+    "fit_window",
+    "holdout_window",
+    "metrics",
+    "data_label"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "data_label": {
+            "const": "synthetic"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "label": {
+            "const": "synthetic"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "data_label": {
+            "const": "observed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "label": {
+            "const": "simulated"
+          }
+        }
+      }
+    }
+  ]
+}

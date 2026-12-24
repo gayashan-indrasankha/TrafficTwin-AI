@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traffictwin.example/contracts/ScenarioSpec.schema.json",
+  "title": "ScenarioSpec",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "label": {
+      "enum": [
+        "synthetic",
+        "simulated"
+      ]
+    },
+    "network_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "network_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "closed_edges": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sim_end_s": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "route_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "demand_vph": {
+      "type": "number",
+      "minimum": 0
+    },
+    "factors": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "label",
+    "network_id",
+    "network_version",
+    "closed_edges",
+    "seed",
+    "sim_end_s",
+    "route_policy"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "demand_vph"
+      ]
+    },
+    {
+      "required": [
+        "factors"
+      ]
+    }
+  ]
+}
