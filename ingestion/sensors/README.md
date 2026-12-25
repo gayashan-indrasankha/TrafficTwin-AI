@@ -65,3 +65,38 @@ All speed slots were present. Counts below were checked against both Parquet fil
 
 Station 404453 has the most zero-flow readings. Inspect them before modelling.
 No claim is made that a zero indicates a broken detector.
+
+## Observed checks after PR #19
+
+### LargeST clock check for TT-041
+
+In the raw 2019 HDF5 file, all 132 cells for the 11 SR-87 stations at
+02:00 through 02:55 on 10 March were NaN. Both adjacent hours had 132
+positive readings each. The source keeps the skipped hour as empty slots.
+
+Compare the ten weekdays from 25 February through 8 March with the ten
+from 11 through 22 March. For each five-minute local clock time from 05:00
+through 09:55, average flow across days and stations, retaining measured
+zeros. Both corridor profiles peaked at **05:40**. Eight of 11 stations
+also kept the same individual peak time. The Pearson correlation between
+the corridor profiles was 0.982 at matching times, versus 0.735 and 0.302
+when comparing with the later period one hour earlier and later, respectively.
+The evidence supports Pacific wall time across the spring transition.
+It does not resolve the repeated autumn hour or establish the source timezone
+independently. Keep the existing DST exclusions for now.
+
+### PEMS-BAY zero speeds for TT-030
+
+**Treat zero PEMS-BAY speeds as missing in TT-030.** Mask them before
+building features, baselines or targets and report excluded targets.
+Keep the TT-040 observation and its suspect flag for auditing. This rule
+applies only to speed from PEMS-BAY. LargeST flow has its own quality rules.
+
+All 25 zero speeds matched between the source CSV and Parquet by station
+and timestamp. Times below are Pacific local time in 2017.
+
+| Date and time | Stations reporting zero speed |
+|---|---|
+| May 5, 19:55 | All 11 |
+| May 9, 20:35 | 404451, 404452, 404453 |
+| June 15, 01:00 | All 11 |
