@@ -192,11 +192,11 @@ task or of an earlier specification is not reading confirmation.
 
 | Member | Confirmation / chat reference |
 |---|---|
-| Gayashan | Pending |
-| Lasal | Pending |
-| Yasith | Pending |
-| Hesara | Pending |
-| Pasindu | Pending |
+| Gayashan | Confirmed in team chat, 25 Dec 2026 |
+| Lasal | Confirmed in team chat, 25 Dec 2026 |
+| Yasith | Confirmed in team chat, 25 Dec 2026 |
+| Hesara | Confirmed in team chat, 25 Dec 2026 |
+| Pasindu | Confirmed in team chat, 25 Dec 2026 |
 
 ## Dependencies for PR review
 
