@@ -11,6 +11,7 @@ requires-python = "==3.11.*"
 dependencies = [
     "fastapi==0.168.4",
     "jsonschema[format-nongpl]==4.25.1",
+    "matplotlib==3.10.8", # PSF-based licence; shared evaluation report figures.
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
     "referencing==0.37.0",
