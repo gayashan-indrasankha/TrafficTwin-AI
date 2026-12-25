@@ -110,6 +110,7 @@ experiment metrics are implied):
 ```python
 from ml.common.evaluation import evaluate_regression, write_evaluation_artifact
 
+output_path = "artifacts/forecast_speed/evaluation_speed_validation_15min.json"
 scores = evaluate_regression(
     actual, {model_id: predicted, "persistence": baseline}, model_id=model_id,
     target="speed_kmh", unit="km/h", groups=sensor_groups, horizon_min=15,
@@ -121,6 +122,11 @@ artifact = {
 }
 write_evaluation_artifact(output_path, artifact)
 ```
+
+Save results as `artifacts/<module>/evaluation*.json`, for example
+`artifacts/forecast_speed/evaluation_speed_validation_15min.json`. The backend
+discovers evaluation files recursively under `artifacts/` only when their names
+match `evaluation*.json`; other JSON filenames will not appear in `/evaluations`.
 
 Supply actual version strings, seed, workspace, protocol/config/split-manifest
 references and hardware in `environment` (string values). Include limitations and
@@ -145,7 +151,7 @@ metrics, split membership or baseline alignment; owners verify these.
 | RQ2 / Yasith | PEMS-BAY corridor sensors; chronological 70/15/15 and standard 70/10/20, split by target timestamp. | Persistence and same time last week; direct RF/GBM per 15/30/60-minute horizon; MAE/RMSE by horizon, sensor, peak/off-peak, separate artifacts per split. |
 | RQ3 / Gayashan | Permitted team clips/manual counts; split by clip or separated intervals, prevent adjacent-frame leakage. | Pretrained RF-DETR default thresholds versus validation-tuned and fine-tuned variants; held-out count MAE by direction/class, relative error and measured processing FPS. |
 | RQ5 / Hesara | LargeST corridor flow; freeze chronological train/validation/test boundaries before tuning. Older December collector dates do not apply. | Persistence and training historical mean by time of day; MAE/RMSE by 15/30/60-minute horizon and station. |
-| RQ6 / Pasindu | Porto bounded subset; chronological/group splits with dependent trips kept together; features known at trip start. | Training mean by hour and distance / training median speed; MAE/RMSE by trip length and time of day. No realised trip distance, duration or future GPS features as inputs. |
+| RQ6 / Pasindu | Porto bounded subset; chronological/group splits with dependent trips kept together; features known at trip start. | Training mean by hour and distance / training median speed; which distance is available at trip start is **TO CONFIRM with Pasindu** before this baseline is implemented. MAE/RMSE by trip length and time of day. No realised trip distance, duration or future GPS features as inputs. |
 
 RQ1 follow-up TT-017 is owned by Lasal with Yasith review. Before generating the
 benchmark, it must freeze entry wait (`departDelay`), total delay (entry wait +

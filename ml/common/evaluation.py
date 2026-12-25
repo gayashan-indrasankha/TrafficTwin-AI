@@ -55,7 +55,7 @@ def regression_metrics(actual: Sequence[Real], predicted: Sequence[Real]) -> dic
         scores = {
             "MAE": math.fsum(abs(r) / count for r in residuals),
             "RMSE": math.sqrt(squared_error / count),
-            "R2": None if len(actual) < 2 or total_variation == 0 else 1 - squared_error / total_variation,
+            "R2": None if min(actual) == max(actual) else 1 - squared_error / total_variation,
         }
     except (OverflowError, ValueError) as exc:
         raise ValueError("Metric arithmetic overflowed; check input scale") from exc

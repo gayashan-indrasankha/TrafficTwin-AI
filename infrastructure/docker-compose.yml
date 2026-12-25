@@ -1,0 +1,14 @@
+# The web service and the full deployment checks are added in TT-094.
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infrastructure/api.Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000" # reachable from this computer only
+    volumes:
+      - ../artifacts:/app/artifacts:ro # evaluation results and models: the API only reads them
+      - api-state:/state # the job database survives a restart
+
+volumes:
+  api-state:

@@ -30,6 +30,14 @@ def test_undefined_r2(actual, predicted):
     assert regression_metrics(actual, predicted)["R2"] is None
 
 
+def test_constant_target_r2_with_rounded_mean():
+    # Synthetic completion rates: summing 49 copies of 1/49 rounds the mean.
+    scores = regression_metrics([1.0] * 49, [0.99] * 49)
+    assert scores["R2"] is None
+    assert scores["MAE"] == pytest.approx(0.01)
+    assert scores["RMSE"] == pytest.approx(0.01)
+
+
 @pytest.mark.parametrize(
     "actual,predicted",
     [
