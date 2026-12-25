@@ -9,6 +9,7 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npx playwright install --no-shell chromium
 npm run dev
 ```
 
@@ -19,8 +20,8 @@ Compose. If the backend is unavailable, the header says **API unavailable**.
 No fake health or data values are displayed.
 
 The shell links the architecture's nine page groups. Module pages explicitly
-say **Not built yet** until their owners add content. The dashboard, map,
-charts and full workflows belong to later tasks.
+say **Not built yet** until their owners add content. Full module workflows
+belong to later tasks.
 
 ## Contract types and shared components
 
@@ -68,3 +69,47 @@ dependencies are pinned for TypeScript (Apache-2.0), ESLint and the Next.js
 ESLint config (MIT), JSON Schema type
 generation (MIT), Vitest and React Testing Library (MIT), jsdom (MIT),
 PostCSS/Tailwind tooling (MIT) and type declarations (MIT).
+
+## Shared map and charts (TT-016)
+
+Open `/components-demo` to see the MapLibre map and Recharts components fed by
+`data/fixtures/tt016_demo.json`. All values there are labelled **synthetic**;
+they are not observations, forecasts or model scores. The demo network uses
+the `six-node` workspace. It is not a Porto or Bay Area road network.
+
+`NetworkMap` accepts a `NetworkSpec`, `selectedEdgeId`, and `onSelectEdge`.
+It draws GeoJSON lines, highlights the selected edge and shows the network's
+attribution plus OpenStreetMap tile attribution. Map clicks and the accessible
+edge buttons select only IDs in `eligible_closures`. Other owners should still
+validate requested closures in their API. Tiles come from OpenStreetMap's
+standard service; do not bulk-download or prefetch them. The edge list remains
+usable if tiles cannot load.
+
+```tsx
+<NetworkMap network={network} selectedEdgeId={selectedId} onSelectEdge={setSelectedId} />
+```
+
+`TimeSeriesChart` takes separate history and forecast arrays of UTC points;
+`null` history values stay missing. The time axis uses elapsed UTC minutes,
+and isolated history samples have visible dots. `ComparisonBarChart` takes
+named values with a provenance label for each bar; `null` values remain missing.
+`PredictionScatterChart` takes actual/predicted pairs and draws a y = x
+reference line. Pass the correct unit and label for every series or bar.
+History is solid blue and forecast is dashed orange.
+
+```tsx
+<TimeSeriesChart title="Speed" unit="km/h" label="forecast_replay" history={history} forecast={forecast} />
+<ComparisonBarChart title="Travel time" unit="s" items={[{ name: "Run", value: 42, label: "simulated" }]} />
+<PredictionScatterChart title="Predicted vs actual" unit="s" label="ml_estimate" points={points} />
+```
+
+Run the Playwright smoke test after `npm run build`. On Windows, start the
+production server in one terminal with
+`node node_modules/next/dist/bin/next start --port 3100`, then run
+`npm run test:e2e` in another terminal. The test opens the shell and synthetic
+demo, verifies the road source loads even with OSM tiles unavailable, and
+checks visible history points and eligible edge selection. GitHub Actions starts the server
+automatically and runs the smoke test in Chromium on each pull request.
+
+New pinned dependencies: MapLibre GL JS (BSD-3-Clause) renders the map;
+Recharts (MIT) renders charts; Playwright (Apache-2.0) runs the smoke test.

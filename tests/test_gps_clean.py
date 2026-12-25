@@ -33,6 +33,7 @@ def test_hand_calculated_distance_duration_speed_and_start_features() -> None:
     assert clean["start_utc"] == "2013-07-01T00:00:00Z"
     assert clean["hour_utc"] == 0
     assert clean["weekday_utc"] == 0
+    assert clean["destination_cell"] == "porto-g01-0-0"
     assert clean["call_type"] == "B"
     assert clean["taxi_stand_id"] == "5"
     assert clean["label"] == "observed"
@@ -42,9 +43,16 @@ def test_hand_calculated_distance_duration_speed_and_start_features() -> None:
 def test_later_positions_change_targets_but_not_start_features() -> None:
     first = clean_trip(sample_row("[[0,0],[0,0.001]]"))
     second = clean_trip(sample_row("[[0,0],[0,0.001],[0,0.002]]"))
-    for field in ("start_utc", "origin_cell_id", "hour_utc", "weekday_utc", "call_type", "taxi_stand_id"):
+    for field in ("start_utc", "origin_cell", "hour_utc", "weekday_utc", "call_type", "taxi_stand_id"):
         assert first[field] == second[field]
     assert first["duration_s"] != second["duration_s"]
+    assert first["destination_cell"] == second["destination_cell"]
+
+
+def test_destination_cell_uses_last_gps_point() -> None:
+    clean = clean_trip(sample_row("[[0.009,0],[0.010,0]]"))
+    assert clean["origin_cell"] == "porto-g01-0-0"
+    assert clean["destination_cell"] == "porto-g01-1-0"
 
 
 @pytest.mark.parametrize(
@@ -98,6 +106,8 @@ def test_fixture_processing_and_aggregate_contract(tmp_path: Path) -> None:
     assert [row["trip_id"] for row in rows] == ["synthetic-clean-001", "synthetic-clean-002"]
     assert rows[0]["duration_s"] == "30"
     assert rows[1]["duration_s"] == "15"
+    assert rows[0]["destination_cell"]
+    assert rows[1]["destination_cell"]
     aggregate = json.loads(aggregates.read_text(encoding="utf-8"))
     schema = json.loads((ROOT / "contracts" / "GpsAggregate.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER).validate(aggregate)
@@ -126,7 +136,7 @@ def test_bad_source_does_not_leave_outputs(tmp_path: Path) -> None:
     assert not aggregates.exists()
 
 
-@pytest.mark.parametrize("name", ["porto_clean_features", "porto_hourly_aggregates"])
+@pytest.mark.parametrize("name", ["porto_clean_features", "porto_clean_features_v2", "porto_hourly_aggregates"])
 def test_derived_manifests_match_shared_contract(name: str) -> None:
     manifest = json.loads((ROOT / "data" / "manifests" / f"{name}.json").read_text(encoding="utf-8"))
     schema = json.loads((ROOT / "contracts" / "DatasetManifest.schema.json").read_text(encoding="utf-8"))
