@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "porto-taxi-clean-features-2013-07-08-v2-rq6-split-v1",
+  "source_url": "https://archive.ics.uci.edu/dataset/339/taxi+service+trajectory+prediction+challenge+ecml+pkdd+2015",
+  "licence": "CC BY 4.0",
+  "geography": "Porto, Portugal",
+  "time_zone": "UTC",
+  "period": {
+    "start_utc": "2013-07-01T00:00:00Z",
+    "end_utc": "2013-09-01T00:00:00Z"
+  },
+  "interval_s": null,
+  "checksum": "sha256:5c560395b65a881b50b9401c0e919a8731fabd9fa8eea62802e2db4c901c610c",
+  "splits": {
+    "algorithm": "Whole trip assigned by UTC departure; both duplicate-ID rows excluded; trip excluded if inferred arrival crosses its partition end.",
+    "train": "[2013-07-01T00:00:00Z, 2013-08-14T00:00:00Z): 176175 observed trips",
+    "validation": "[2013-08-14T00:00:00Z, 2013-08-23T00:00:00Z): 31742 observed trips",
+    "test": "[2013-08-23T00:00:00Z, 2013-09-01T00:00:00Z): 31621 observed trips; not scored in TT-062",
+    "exclusions": "2 observed rows with a conflicting duplicate trip ID; 75 observed trips crossing a partition boundary. Input: 239615 observed rows."
+  },
+  "limitations": [
+    "This manifest describes a split of the external TT-016 v2 feature CSV, not an additional published trip dataset. The v2 source manifest must merge before this branch.",
+    "Duration is inferred from 15-second trajectory sampling. Taxi identity is not present in the feature CSV, so repeated trips by a taxi cannot be grouped across temporal partitions.",
+    "The test partition has not been scored or used for parameter selection."
+  ]
+}
