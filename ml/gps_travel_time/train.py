@@ -165,10 +165,13 @@ def train(
     manifest_path: Path,
     trials_path: Path,
     evaluation_path: Path,
+    *,
+    source_manifest_path: Path = Path("data/manifests/porto_clean_features_v2.json"),
+    baseline_artifact_path: Path = Path("artifacts/gps_travel_time/evaluation_tt062_validation.json"),
 ) -> dict:
     _check_model_path(model_path)
     trips, checksum, duplicate_rows = load_trips(features_path)
-    source_manifest = json.loads(Path("data/manifests/porto_clean_features_v2.json").read_text(encoding="utf-8"))
+    source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
     if checksum != source_manifest["checksum"]:
         raise ValueError("Input checksum does not match the TT-016 source manifest")
     splits, _ = split_trips(trips)
@@ -274,9 +277,7 @@ def train(
     }
     actual = y_validation.tolist()
     predicted = selected_predictions.tolist()
-    baseline_artifact = json.loads(
-        Path("artifacts/gps_travel_time/evaluation_tt062_validation.json").read_text(encoding="utf-8")
-    )
+    baseline_artifact = json.loads(baseline_artifact_path.read_text(encoding="utf-8"))
     if (
         baseline_artifact["dataset_id"] != baseline_report["dataset_id"]
         or baseline_artifact["environment"]["input_checksum"] != checksum

@@ -98,6 +98,12 @@ data directory:
 
 The local run used Python 3.11.9, NumPy 2.4.6 and scikit-learn 1.9.1 on an
 Intel64 Family 6 Model 140 processor. [scikit-learn 1.9.1](https://pypi.org/project/scikit-learn/1.9.1/)
-is pinned under the BSD-3-Clause licence. It is needed for linear regression and histogram
-gradient boosting. The dataset licence is CC BY 4.0. Model and data binaries
-stay outside the repository. Human review of these TT-063 results is pending.
+is pinned under the BSD-3-Clause licence for linear regression and histogram
+gradient boosting. [NumPy 2.4.6](https://pypi.org/project/numpy/2.4.6/) is also
+pinned because the trainer imports it directly for feature matrices, target
+transforms and prediction checks. PyPI lists its licence expression as
+BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0. The dataset licence is
+CC BY 4.0. Model and data binaries stay outside the repository. Gayashan's
+PR #24 review confirmed the pretraining selection rule, leakage checks, and
+table values against the result files; final approval remains pending the
+requested tests and dependency pin.

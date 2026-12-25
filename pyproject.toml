@@ -13,6 +13,7 @@ dependencies = [
     "h5py==3.14.0",
     "jsonschema[format-nongpl]==4.25.1",
     "matplotlib==3.10.8", # PSF-based licence; shared evaluation report figures.
+    "numpy==2.4.6", # BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0; direct RQ6 feature matrices and transforms.
     "pyarrow==21.0.0",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
