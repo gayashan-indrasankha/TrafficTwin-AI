@@ -23,8 +23,26 @@ noncommercial purposes. No raw records are redistributed here.
 - All latitudes and longitudes are in range. For each candidate route, filter
   District = 4, then Fwy starting with SR87- (44 stations) or US101-
   (731 stations). Both counts include both directions. All IDs occur in
-  the matrix. Restrict by the selected segment and Direction after TT-007.
+  the matrix. The segment filter below narrows the SR-87 selection.
   These are route totals, not final station selections.
+
+## SR-87 northbound stations for TT-005
+
+For the San José segment proposed in [TT-007, PR #11](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/11),
+filter `ca_meta.csv` to District 4, Fwy `SR87-N`, Direction `N` and Type
+`Mainline`. Keep rows within the inclusive WGS84 bounds
+`37.263 <= Lat <= 37.311` and `-121.888 <= Lng <= -121.853`.
+
+The 11 station IDs in increasing latitude order (south to north) are
+`401129`, `401957`, `404451`, `400178`, `401567`, `404452`,
+`401597`, `400418`, `400654`, `400664` and `404453`.
+
+On 25 December 2026 each ID matched exactly one column in both 2019 HDF5
+indexes (`t/axis0` and `t/block0_items`). Check interval completeness
+separately in TT-040. For calibration, verify the northbound edge against
+the 2019 coordinates. Station `401129` is at 37.265284, -121.858973 in
+LargeST, south of its reported 2017 PEMS-BAY position. Keep the two
+observation periods separate.
 
 ## Column interpretation
 
