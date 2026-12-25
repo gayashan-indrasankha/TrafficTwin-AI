@@ -36,6 +36,7 @@ packages = []
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers"
+markers = ["sumo: needs the SUMO program; skipped when SUMO is not installed"]
 
 [tool.ruff]
 target-version = "py311"
