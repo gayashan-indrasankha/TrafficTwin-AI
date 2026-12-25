@@ -8,7 +8,10 @@ name = "traffictwin-ai"
 version = "0.1.0"
 description = "Traffic simulation, short-term forecasting and what-if scenario analysis"
 requires-python = "==3.11.*"
-dependencies = []
+dependencies = [
+    "jsonschema[format-nongpl]==4.25.1", # MIT; validate EvaluationArtifact files at runtime.
+    "matplotlib==3.10.8", # PSF-based licence; shared evaluation report figures.
+]
 
 [project.optional-dependencies]
 dev = [
