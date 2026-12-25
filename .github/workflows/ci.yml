@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The job name is the required check on main. Renaming it blocks every merge.
+  # Both job names, python and frontend, are required checks on main. Renaming one blocks every merge.
   python:
     name: python
     runs-on: ubuntu-latest
