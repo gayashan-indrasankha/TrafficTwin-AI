@@ -17,6 +17,7 @@ dependencies = [
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
     "referencing==0.37.0",
+    "scikit-learn==1.9.1", # BSD-3-Clause; RQ6 linear and histogram gradient-boosted regressors (Python 3.11).
     "tzdata==2026.6",
     "uvicorn==0.58.0",
 ]

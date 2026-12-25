@@ -33,6 +33,8 @@ class Trip:
     duration_s: float
     distance_km: float  # Realised distance: diagnostic and evaluation grouping only.
     start_distance_km: float  # Cell-centre straight-line distance, known at request time.
+    origin_cell: str | None = None
+    destination_cell: str | None = None
 
 
 def _cell_centre(cell: str) -> tuple[float, float]:
@@ -113,6 +115,8 @@ def load_trips(path: Path) -> tuple[list[Trip], str, int]:
                         duration_s,
                         distance_km,
                         start_distance_km(row["origin_cell"], row["destination_cell"]),
+                        row["origin_cell"],
+                        row["destination_cell"],
                     )
                 )
             except (KeyError, TypeError, ValueError) as exc:

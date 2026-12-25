@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "model_id": "porto_travel_time_hgb_log_200_31",
+  "model_version": "tt063-v1-04db03912833",
+  "format": "trusted-local-pickle-v1",
+  "file_relative_to_TT_DATA_DIR": "porto/models/tt063_model.pkl",
+  "checksum": "sha256:04db0391283373ad026ea743e1ff789e40bce29b88b0d6795726a08bfa412af1",
+  "source_dataset_id": "porto-taxi-clean-features-2013-07-08-v2",
+  "source_checksum": "sha256:5c560395b65a881b50b9401c0e919a8731fabd9fa8eea62802e2db4c901c610c",
+  "source_licence": "CC BY 4.0",
+  "model_software_licence": "BSD-3-Clause (scikit-learn 1.9.1)",
+  "split_manifest": "data/manifests/porto_rq6_split.json",
+  "fitted_on": "train only",
+  "training_rows": 176175,
+  "selection": "lowest overall validation MAE_s; RMSE_s then frozen candidate order for ties",
+  "selected_candidate": "hgb_log_200_31",
+  "target_transform": "log1p",
+  "feature_schema_version": "1.0",
+  "feature_schema": [
+    {
+      "name": "origin_lon_deg",
+      "type": "finite_float64",
+      "unit": "deg"
+    },
+    {
+      "name": "origin_lat_deg",
+      "type": "finite_float64",
+      "unit": "deg"
+    },
+    {
+      "name": "destination_lon_deg",
+      "type": "finite_float64",
+      "unit": "deg"
+    },
+    {
+      "name": "destination_lat_deg",
+      "type": "finite_float64",
+      "unit": "deg"
+    },
+    {
+      "name": "start_distance_km",
+      "type": "finite_float64",
+      "unit": "km"
+    },
+    {
+      "name": "departure_hour_sin",
+      "type": "finite_float64",
+      "unit": "1"
+    },
+    {
+      "name": "departure_hour_cos",
+      "type": "finite_float64",
+      "unit": "1"
+    },
+    {
+      "name": "departure_weekday_sin",
+      "type": "finite_float64",
+      "unit": "1"
+    },
+    {
+      "name": "departure_weekday_cos",
+      "type": "finite_float64",
+      "unit": "1"
+    }
+  ],
+  "feature_derivation": "0.01-degree Porto cell centres; Haversine straight-line distance; UTC hour and weekday encoded as sine/cosine by ml/gps_travel_time/train.py:feature_row",
+  "request_fields": [
+    "origin_cell",
+    "destination_cell",
+    "departure_utc"
+  ],
+  "supported_workspace": "porto",
+  "supported_cell_prefix": "porto-g01",
+  "supported_training_bounds": {
+    "origin_lon_deg": {
+      "min": -9.175,
+      "max": -6.965
+    },
+    "origin_lat_deg": {
+      "min": 38.705,
+      "max": 41.825
+    },
+    "destination_lon_deg": {
+      "min": -9.175,
+      "max": -6.965
+    },
+    "destination_lat_deg": {
+      "min": 38.565,
+      "max": 42.075
+    }
+  },
+  "library_versions": {
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "python": "3.11.9"
+  },
+  "hardware": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "seed": 42,
+  "test_scored": false,
+  "limitations": [
+    "Only Porto taxi trips from the bounded 2013 subset are supported.",
+    "Destination is a user-supplied cell at prediction time; training labels use completed trip endpoints.",
+    "Taxi identity and road-network distance are unavailable; long trips and GPS errors may remain.",
+    "Pickle is loaded only from a trusted local file after checksum verification; never accept uploaded model binaries."
+  ]
+}

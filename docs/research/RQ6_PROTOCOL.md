@@ -114,7 +114,8 @@ before its validation result or any TT-063 model fit is seen.
 
 ## TT-063 model-selection rule (fixed before model training)
 
-Select the candidate with the **lowest overall validation MAE in seconds** on
+Selection rule frozen in commit `53d735a` before model training: select the
+candidate with the **lowest overall validation MAE in seconds** on
 the identical TT-062 eligible rows. Always report overall and grouped RMSE
 alongside MAE, and report R2. Break an exact MAE tie by lower overall
 validation RMSE, then by the candidate order below. Preserve every trial,
@@ -190,10 +191,10 @@ From the repository root, with the external file present:
 .venv\Scripts\python -m ml.gps_travel_time.baselines --features "$env:TT_DATA_DIR\porto\porto_2013_07_08_features_v2.csv" --output artifacts/gps_travel_time/tt062_validation.json
 ```
 
-No additional dependency or random seed was used. These fixed baselines do
-not require tuning. TT-063 may compare linear regression and tree models using
-only the three supported request inputs, tune on validation, and keep the
-same row eligibility mask. The model and preprocessing must be frozen before
-TT-064 evaluates the test set once. The split and baseline evaluation were
-run locally on 25 December 2026; human verification and Lasal's protocol
-review are pending.
+The TT-062 baselines used no additional dependency or random seed. TT-063
+uses pinned scikit-learn 1.9.1 and seed 42 for its tree candidates. The model
+and preprocessing must be frozen before TT-064 evaluates the test set once.
+The TT-063 validation results and model artifacts are documented in
+`docs/research/RQ6_TT063_VALIDATION.md`. The split and baseline evaluation
+were run locally on 25 December 2026; Gayashan reviewed the TT-062 protocol
+in place of Lasal, as reported in the team message.
