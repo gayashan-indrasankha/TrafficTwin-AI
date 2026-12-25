@@ -21,8 +21,8 @@ Source: UCI Porto taxi trajectories, CC BY 4.0, July–August 2013 bounded
 subset, cleaned in TT-061. The external file is
 `TT_DATA_DIR/porto/porto_2013_07_08_features_v2.csv`. Its observed SHA-256 is
 `5c560395b65a881b50b9401c0e919a8731fabd9fa8eea62802e2db4c901c610c`.
-The source manifest is `data/manifests/porto_clean_features_v2.json` in
-TT-016 (merge pending as of this draft). The split manifest is
+The source manifest is `data/manifests/porto_clean_features_v2.json` from
+merged TT-016. The split manifest is
 `data/manifests/porto_rq6_split.json`.
 
 The split is deterministic, with no sampling or random seed. Departure is
@@ -69,6 +69,14 @@ over 3,600 s; 862 observed train trips have realised GPS path distance over
 tails could reflect genuine long trips or remaining GPS errors. There are
 9,345 observed train trips whose start and destination fall in the same cell.
 
+**Long-trip handling for TT-063:** retain every quality-approved trip in all
+three partitions. Do not trim, cap or filter validation/test targets. Use the
+training-only duration distribution to set any robust training treatment;
+the proposed first model fits `log1p(duration_s)` on training rows, converts
+predictions back with `expm1`, and reports errors in seconds on the unchanged
+validation rows. Compare it with an untransformed model using validation only.
+Lasal's agreement on this policy is pending; the test set remains untouched.
+
 ## Baselines and leakage rules
 
 1. **Mean by UTC hour:** compute the training mean duration for each departure
@@ -82,8 +90,19 @@ tails could reflect genuine long trips or remaining GPS errors. There are
    baseline based on distance available at request time. The realised GPS
    path distance and recorded mean speed are **never predictors**. Same-cell
    requests get 0 s from this simple baseline; 1,624 observed validation
-   trips have this limitation. Neither baseline was adjusted after seeing
-   validation scores.
+   trips have this limitation.
+3. **Mean by start-distance range:** use the same cell-centre distance available
+   at trip start, grouped into fixed `<2 km`, `2–<5 km`, and `>=5 km` ranges.
+   Compute one mean duration per range from training rows only. Use the global
+   training mean for any range absent from training. This adds a stronger
+   comparison without using the realised GPS path distance. Observed training
+   counts and fitted means are: `<2 km` 55,017 and 506.206 s, `2–<5 km`
+   89,692 and 666.581 s, `>=5 km` 31,466 and 1,067.260 s. All ranges
+   occur in training, so validation used no fallback in this run.
+
+The first two required baselines were fixed before their validation scores
+were seen. The third baseline was added after reviewer feedback and its
+validation result must be treated as exploratory until the protocol is frozen.
 
 Validation grouping by realised trip length is **diagnostic after prediction**;
 the realised distance is not a feature. Length buckets are under 2 km, 2 to
@@ -94,25 +113,27 @@ are excluded to improve a baseline's score.
 
 ## Validation baseline table (observed reference; baseline estimates)
 
-| Group | Observed trips | Mean by hour MAE (s) | Mean by hour RMSE (s) | Cell-distance / median-speed MAE (s) | Cell-distance / median-speed RMSE (s) |
-|---|---:|---:|---:|---:|---:|
-| Overall | 31,742 | 305.771 | 643.711 | 329.324 | 746.530 |
-| Realised length <2 km | 5,659 | 393.421 | 424.695 | 154.465 | 246.305 |
-| Realised length 2–<5 km | 14,877 | 207.661 | 277.786 | 189.417 | 301.977 |
-| Realised length >=5 km | 11,206 | 391.758 | 990.047 | 603.366 | 1,194.538 |
-| Departure 00–05 UTC | 5,231 | 276.927 | 408.897 | 350.636 | 569.576 |
-| Departure 06–11 UTC | 8,505 | 344.792 | 886.474 | 358.730 | 985.557 |
-| Departure 12–17 UTC | 9,581 | 328.686 | 585.667 | 342.668 | 681.508 |
-| Departure 18–23 UTC | 8,425 | 258.228 | 523.427 | 271.231 | 624.141 |
+| Group | Observed trips | Hour MAE (s) | Hour RMSE (s) | Distance / speed MAE (s) | Distance / speed RMSE (s) | Distance-range mean MAE (s) | Distance-range mean RMSE (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Overall | 31,742 | 305.771 | 643.711 | 329.324 | 746.530 | 258.882 | 617.182 |
+| Realised length <2 km | 5,659 | 393.421 | 424.695 | 154.465 | 246.305 | 239.020 | 286.812 |
+| Realised length 2–<5 km | 14,877 | 207.661 | 277.786 | 189.417 | 301.977 | 180.402 | 262.649 |
+| Realised length >=5 km | 11,206 | 391.758 | 990.047 | 603.366 | 1,194.538 | 373.101 | 972.546 |
+| Departure 00–05 UTC | 5,231 | 276.927 | 408.897 | 350.636 | 569.576 | 253.696 | 369.817 |
+| Departure 06–11 UTC | 8,505 | 344.792 | 886.474 | 358.730 | 985.557 | 286.049 | 865.666 |
+| Departure 12–17 UTC | 9,581 | 328.686 | 585.667 | 342.668 | 681.508 | 269.067 | 552.422 |
+| Departure 18–23 UTC | 8,425 | 258.228 | 523.427 | 271.230 | 624.141 | 223.094 | 496.665 |
 
-Overall R2 is 0.006 for mean by hour and -0.337 for cell-distance / median
-speed. The first baseline has lower overall validation MAE and RMSE; the
-second has lower MAE on short trips. Neither result is a test-set claim.
+Overall R2 is 0.006 for mean by hour, -0.337 for cell-distance / median
+speed, and 0.086 for the exploratory distance-range mean. The distance-range
+mean has the lowest overall validation MAE and RMSE of these baselines. The
+cell-distance / median-speed baseline has the lowest MAE below 2 km.
+None of these results is a test-set claim.
 Exact unrounded aggregates and all group R2 values are in
 `artifacts/gps_travel_time/tt062_validation.json`. The companion
-`artifacts/gps_travel_time/tt062_evaluation.json` follows the shared
+`artifacts/gps_travel_time/evaluation_tt062_validation.json` follows the shared
 EvaluationArtifact contract. Its primary model ID is the mean-by-hour
-baseline, while the other baseline appears in `baselines`.
+baseline, while the other baselines appear in `baselines`.
 
 ## Reproduction, model work and limitations
 

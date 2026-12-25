@@ -183,10 +183,13 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
     splits, crossing = split_trips(trips)
     train, validation = splits["train"], splits["validation"]
     by_hour: dict[int, list[float]] = defaultdict(list)
+    by_start_distance_range: dict[str, list[float]] = defaultdict(list)
     for trip in train:
         by_hour[trip.hour].append(trip.duration_s)
+        by_start_distance_range[_length_bucket(trip.start_distance_km)].append(trip.duration_s)
     global_mean = mean(trip.duration_s for trip in train)
     hour_means = {hour: mean(values) for hour, values in by_hour.items()}
+    range_means = {distance_range: mean(values) for distance_range, values in by_start_distance_range.items()}
     speeds = [trip.start_distance_km / (trip.duration_s / 3600) for trip in train if trip.start_distance_km > 0]
     if not speeds:
         raise ValueError("No positive train trip-start distances for median-speed baseline")
@@ -194,6 +197,9 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
     predictions = {
         "mean_by_hour": [hour_means.get(trip.hour, global_mean) for trip in validation],
         "cell_distance_over_median_speed": [trip.start_distance_km / median_speed * 3600 for trip in validation],
+        "mean_by_start_distance_range": [
+            range_means.get(_length_bucket(trip.start_distance_km), global_mean) for trip in validation
+        ],
     }
     outcomes = {}
     for name, predicted in predictions.items():
@@ -240,6 +246,13 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
             "median_cell_distance_speed_kmh": median_speed,
             "positive_cell_distance_train_count": len(speeds),
             "validation_unseen_hour_count": sum(trip.hour not in by_hour for trip in validation),
+            "start_distance_range_train_count": {
+                distance_range: len(values) for distance_range, values in by_start_distance_range.items()
+            },
+            "start_distance_range_train_mean_duration_s": range_means,
+            "validation_unseen_start_distance_range_count": sum(
+                _length_bucket(trip.start_distance_km) not in range_means for trip in validation
+            ),
             "validation_same_cell_count": sum(trip.start_distance_km == 0 for trip in validation),
         },
         "validation_baselines": outcomes,
@@ -248,7 +261,7 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
 
 
 def evaluation_artifact(report: dict) -> dict:
-    """Use the shared contract for the two fixed validation baselines."""
+    """Use the shared contract for the fixed validation baselines."""
 
     def records(scores: dict) -> list[dict]:
         result = []
@@ -293,7 +306,11 @@ def evaluation_artifact(report: dict) -> dict:
             {
                 "model_id": "cell_distance_over_median_speed_baseline",
                 "metrics": records(results["cell_distance_over_median_speed"]),
-            }
+            },
+            {
+                "model_id": "mean_by_start_distance_range_baseline",
+                "metrics": records(results["mean_by_start_distance_range"]),
+            },
         ],
         "metrics": records(results["mean_by_hour"]),
         "environment": {
@@ -321,7 +338,7 @@ def main() -> None:
     parser.add_argument(
         "--artifact",
         type=Path,
-        default=Path("artifacts/gps_travel_time/tt062_evaluation.json"),
+        default=Path("artifacts/gps_travel_time/evaluation_tt062_validation.json"),
         help="Contract-valid evaluation JSON path",
     )
     args = parser.parse_args()

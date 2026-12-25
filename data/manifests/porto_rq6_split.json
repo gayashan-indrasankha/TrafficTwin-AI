@@ -20,7 +20,7 @@
     "exclusions": "2 observed rows with a conflicting duplicate trip ID; 75 observed trips crossing a partition boundary. Input: 239615 observed rows."
   },
   "limitations": [
-    "This manifest describes a split of the external TT-016 v2 feature CSV, not an additional published trip dataset. The v2 source manifest must merge before this branch.",
+    "This manifest describes a split of the external TT-016 v2 feature CSV, not an additional published trip dataset. The source manifest is data/manifests/porto_clean_features_v2.json.",
     "Duration is inferred from 15-second trajectory sampling. Taxi identity is not present in the feature CSV, so repeated trips by a taxi cannot be grouped across temporal partitions.",
     "The test partition has not been scored or used for parameter selection."
   ]

@@ -1,0 +1,47 @@
+{
+  "network": {
+    "schema_version": "1.0",
+    "label": "synthetic",
+    "network_id": "tt016-demo",
+    "version": "1",
+    "kind": "six_node",
+    "workspace": "six-node",
+    "edges": [
+      {
+        "id": "edge-a",
+        "geometry": { "type": "LineString", "coordinates": [[0, 0], [0.001, 0]] },
+        "length_m": 111,
+        "lanes": 1,
+        "speed_kmh": 40
+      },
+      {
+        "id": "edge-b",
+        "geometry": { "type": "LineString", "coordinates": [[0.001, 0], [0.001, 0.001]] },
+        "length_m": 111,
+        "lanes": 1,
+        "speed_kmh": 30
+      }
+    ],
+    "eligible_closures": ["edge-a"],
+    "attribution": "Synthetic network geometry for component demonstration"
+  },
+  "history": [
+    { "timestamp_utc": "2026-01-01T00:00:00Z", "value": 36 },
+    { "timestamp_utc": "2026-01-01T00:15:00Z", "value": null },
+    { "timestamp_utc": "2026-01-01T00:30:00Z", "value": 32 }
+  ],
+  "forecast": [
+    { "timestamp_utc": "2026-01-01T00:45:00Z", "value": 34 },
+    { "timestamp_utc": "2026-01-01T01:00:00Z", "value": 31 }
+  ],
+  "comparison": [
+    { "name": "Normal", "value": 42, "label": "synthetic" },
+    { "name": "Closure", "value": 29, "label": "synthetic" },
+    { "name": "Unavailable", "value": null, "label": "synthetic" }
+  ],
+  "scatter": [
+    { "actual": 20, "predicted": 22 },
+    { "actual": 30, "predicted": 28 },
+    { "actual": 40, "predicted": 39 }
+  ]
+}
