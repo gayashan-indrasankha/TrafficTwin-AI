@@ -37,6 +37,8 @@ class JobStore:
         self._change(job_id, "running", "progress = ?", progress)
 
     def mark_succeeded(self, job_id: str, result_ref: str) -> None:
+        if not result_ref:
+            raise ValueError("A succeeded job needs a result reference")
         self._change(
             job_id, "running", "state = 'succeeded', progress = 1, result_ref = ?, finished_utc = ?", result_ref, utc_now()
         )

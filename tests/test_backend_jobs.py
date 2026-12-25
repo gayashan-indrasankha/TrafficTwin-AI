@@ -158,6 +158,15 @@ def test_only_the_allowed_state_changes_are_possible(client, runner):
         store.create("simulation", "ml_estimate")
 
 
+def test_the_store_refuses_an_empty_result_reference(client, runner):
+    job_id = runner.store.create("simulation", "synthetic").job_id
+    runner.store.mark_running(job_id)
+    with pytest.raises(ValueError, match="result reference"):
+        runner.store.mark_succeeded(job_id, "")
+    job = get_job(client, job_id)
+    assert (job["state"], job["result_ref"]) == ("running", None)  # nothing was saved
+
+
 def test_runs_are_saved_and_need_an_existing_job(client, runner):
     database = client.app.state.database
     job_id = runner.store.create("simulation", "synthetic").job_id
