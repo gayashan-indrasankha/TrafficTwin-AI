@@ -2,7 +2,7 @@
 
 A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 minutes ahead, and tests road closures with the SUMO simulator and a trained ML surrogate. It is a university Applied Machine Learning group project by Gayashan, Lasal, Yasith, Hesara and Pasindu.
 
-**Status:** in development. The frontend shell is available; module pages and the backend are still being built.
+**Status:** in development. The frontend shell and the backend skeleton are available; the modules are still being built.
 
 ## Set up
 
@@ -28,7 +28,9 @@ python3.11 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-All tests should pass. Then copy `.env.example` to `.env` and set `TT_DATA_DIR` to a folder outside the repository. Raw data never goes into Git.
+All tests should pass. Tests that need SUMO are skipped when it is not installed. To run them too, install it with `.venv\Scripts\python -m pip install eclipse-sumo==1.29.0`, and put `@pytest.mark.sumo` above every new test that starts SUMO. GitHub skips these tests, so run them yourself before a pull request that changes the simulation.
+
+Then copy `.env.example` to `.env` and set `TT_DATA_DIR` to a folder outside the repository. Raw data never goes into Git.
 
 ### Frontend shell
 
@@ -47,12 +49,20 @@ endpoint through a same-origin proxy. Until the backend is available, it shows
 "API unavailable". See [frontend/README.md](frontend/README.md) for Docker and
 component usage.
 
+### Backend
+
+```powershell
+docker compose up api
+```
+
+Then open <http://127.0.0.1:8000/docs>. See [backend/README.md](backend/README.md) to run it without Docker or to add a route.
+
 ## Work on a task
 
 1. Pick your task in Jira (project TA) and read it in the [implementation plan](docs/planning/IMPLEMENTATION_PLAN.md).
 2. Create a branch from the latest `main`, named like `tt-012-evaluation-module`.
 3. Follow [AGENTS.md](AGENTS.md). It applies to people and AI agents.
-4. Run `ruff check .` and `pytest`, then open a pull request. It needs one approval and passing CI.
+4. Run `ruff check .` and `pytest`, and the frontend commands above if you changed `frontend/`. Then open a pull request. It needs one approval, and both CI checks (`python` and `frontend`) must pass.
 
 ## Documents
 

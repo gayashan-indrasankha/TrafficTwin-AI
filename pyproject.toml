@@ -1,4 +1,4 @@
-# Python setup for the whole repository. Hesara adds the backend dependencies in TT-013.
+# Python setup for the whole repository.
 [build-system]
 requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
@@ -8,12 +8,22 @@ name = "traffictwin-ai"
 version = "0.1.0"
 description = "Traffic simulation, short-term forecasting and what-if scenario analysis"
 requires-python = "==3.11.*"
-dependencies = []
+dependencies = [
+    "fastapi==0.168.4",
+    "h5py==3.14.0",
+    "jsonschema[format-nongpl]==4.25.1",
+    "matplotlib==3.10.8", # PSF-based licence; shared evaluation report figures.
+    "pyarrow==21.0.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "referencing==0.37.0",
+    "tzdata==2026.6",
+    "uvicorn==0.58.0",
+]
 
 [project.optional-dependencies]
 dev = [
-    "jsonschema[format-nongpl]==4.25.1",
-    "referencing==0.37.0",
+    "httpx2==2.18.2",
     "pytest==9.2.0",
     "ruff==0.17.8",
 ]
@@ -26,6 +36,7 @@ packages = []
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers"
+markers = ["sumo: needs the SUMO program; skipped when SUMO is not installed"]
 
 [tool.ruff]
 target-version = "py311"
