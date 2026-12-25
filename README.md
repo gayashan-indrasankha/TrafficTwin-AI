@@ -2,7 +2,7 @@
 
 A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 minutes ahead, and tests road closures with the SUMO simulator and a trained ML surrogate. It is a university Applied Machine Learning group project by Gayashan, Lasal, Yasith, Hesara and Pasindu.
 
-**Status:** in development. The frontend shell is available; module pages and the backend are still being built.
+**Status:** in development. The frontend shell and the backend skeleton are available; the modules are still being built.
 
 ## Set up
 
@@ -46,6 +46,14 @@ Open `http://localhost:3000`. The shell checks the backend `/api/v1/health`
 endpoint through a same-origin proxy. Until the backend is available, it shows
 "API unavailable". See [frontend/README.md](frontend/README.md) for Docker and
 component usage.
+
+### Backend
+
+```powershell
+docker compose up api
+```
+
+Then open <http://127.0.0.1:8000/docs>. See [backend/README.md](backend/README.md) to run it without Docker or to add a route.
 
 ## Work on a task
 
