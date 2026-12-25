@@ -35,8 +35,9 @@
     { "timestamp_utc": "2026-01-01T01:00:00Z", "value": 31 }
   ],
   "comparison": [
-    { "name": "Normal", "value": 42 },
-    { "name": "Closure", "value": 29 }
+    { "name": "Normal", "value": 42, "label": "synthetic" },
+    { "name": "Closure", "value": 29, "label": "synthetic" },
+    { "name": "Unavailable", "value": null, "label": "synthetic" }
   ],
   "scatter": [
     { "actual": 20, "predicted": 22 },

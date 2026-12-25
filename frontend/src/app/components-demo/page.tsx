@@ -21,7 +21,7 @@ export default function ComponentsDemo() {
       <DemoNetwork network={fixture.network as NetworkSpec} />
       <div className="grid gap-5 lg:grid-cols-2">
         <TimeSeriesChart title="Speed history and forecast" unit="km/h" label="synthetic" history={fixture.history} forecast={fixture.forecast} />
-        <ComparisonBarChart title="Scenario comparison" unit="km/h" label="synthetic" items={fixture.comparison} />
+        <ComparisonBarChart title="Scenario comparison" unit="km/h" items={fixture.comparison as { name: string; value: number | null; label: "synthetic" }[]} />
         <PredictionScatterChart title="Predicted vs actual" unit="km/h" label="synthetic" points={fixture.scatter} />
       </div>
     </div>

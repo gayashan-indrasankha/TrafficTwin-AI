@@ -19,6 +19,7 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
   const selectedRef = useRef(selectedEdgeId);
   const onSelectRef = useRef(onSelectEdge);
   const [error, setError] = useState<string | null>(null);
+  const [roadsReady, setRoadsReady] = useState(false);
   const features = useMemo(() => networkFeatures(network), [network]);
 
   useEffect(() => {
@@ -26,6 +27,9 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
     let map: MapLibreMap | undefined;
     import("maplibre-gl").then((maplibre) => {
       if (disposed || !containerRef.current) return;
+      setRoadsReady(false);
+      setError(null);
+      maplibre.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
       const instance = new maplibre.Map({
         container: containerRef.current,
         style: {
@@ -72,11 +76,24 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
         }
         instance.fitBounds(bounds, { padding: 48, maxZoom: 14, duration: 0 });
       });
+      instance.on("sourcedata", (event) => {
+        if (
+          event.sourceId === "network-edges" &&
+          instance.isSourceLoaded("network-edges") &&
+          instance.querySourceFeatures("network-edges").length > 0
+        ) {
+          setRoadsReady(true);
+        }
+      });
       instance.on("click", "network-edges", (event) => {
         const edgeId = event.features?.[0]?.properties?.edgeId;
         if (typeof edgeId === "string" && selectableEdge(network, edgeId)) onSelectRef.current?.(edgeId);
       });
-      instance.on("error", () => setError("Map tiles could not be loaded. Edge selection remains available below."));
+      instance.on("error", (event) => {
+        if (/worker/i.test(String(event.error))) {
+          setError("Map worker failed to load. Road rendering is unavailable.");
+        }
+      });
     }).catch(() => setError("Map could not be loaded. Edge selection remains available below."));
 
     return () => {
@@ -104,20 +121,20 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
         <span>{network.attribution}</span>
       </div>
       <div ref={containerRef} aria-label="Map with network edges" className="h-80 overflow-hidden rounded-xl border border-slate-200 bg-slate-100" />
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="text-sm text-blue-700 underline">© OpenStreetMap contributors</a>
+      {roadsReady && <p role="status" className="text-sm text-slate-600">Network roads loaded</p>}
       {error && <p role="status" className="text-sm text-amber-800">{error}</p>}
       <div aria-label="Selectable edges" className="flex flex-wrap gap-2">
-        {network.edges.map((edge) => {
-          const selectable = selectableEdge(network, edge.id);
+        {network.edges.filter((edge) => selectableEdge(network, edge.id)).map((edge) => {
           return (
             <button
               key={edge.id}
               type="button"
-              disabled={!selectable}
               aria-pressed={selectedEdgeId === edge.id}
               onClick={() => onSelectEdge?.(edge.id)}
               className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium enabled:hover:bg-blue-50 enabled:focus-visible:outline-2 enabled:focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-orange-100 aria-pressed:border-orange-500"
             >
-              {edge.id}{selectable ? "" : " (not eligible)"}
+              {edge.id}
             </button>
           );
         })}

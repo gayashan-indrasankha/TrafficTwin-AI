@@ -90,14 +90,16 @@ usable if tiles cannot load.
 ```
 
 `TimeSeriesChart` takes separate history and forecast arrays of UTC points;
-`null` history values stay missing. `ComparisonBarChart` takes named values,
-and `PredictionScatterChart` takes actual/predicted pairs. Pass a unit and the
-one provenance label for every series. History is solid blue and forecast is
-dashed orange.
+`null` history values stay missing. The time axis uses elapsed UTC minutes,
+and isolated history samples have visible dots. `ComparisonBarChart` takes
+named values with a provenance label for each bar; `null` values remain missing.
+`PredictionScatterChart` takes actual/predicted pairs and draws a y = x
+reference line. Pass the correct unit and label for every series or bar.
+History is solid blue and forecast is dashed orange.
 
 ```tsx
 <TimeSeriesChart title="Speed" unit="km/h" label="forecast_replay" history={history} forecast={forecast} />
-<ComparisonBarChart title="Travel time" unit="s" label="simulated" items={items} />
+<ComparisonBarChart title="Travel time" unit="s" items={[{ name: "Run", value: 42, label: "simulated" }]} />
 <PredictionScatterChart title="Predicted vs actual" unit="s" label="ml_estimate" points={points} />
 ```
 
@@ -105,7 +107,8 @@ Run the Playwright smoke test after `npm run build`. On Windows, start the
 production server in one terminal with
 `node node_modules/next/dist/bin/next start --port 3100`, then run
 `npm run test:e2e` in another terminal. The test opens the shell and synthetic
-demo and checks eligible edge selection. GitHub Actions starts the server
+demo, verifies the road source loads even with OSM tiles unavailable, and
+checks visible history points and eligible edge selection. GitHub Actions starts the server
 automatically and runs the smoke test in Chromium on each pull request.
 
 New pinned dependencies: MapLibre GL JS (BSD-3-Clause) renders the map;
