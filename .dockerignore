@@ -1,6 +1,11 @@
 .git
 .venv
 .env*
+**/.env*
+**/.npmrc
+**/*.pem
+**/*.key
+**/.git
 **/node_modules
 **/.next
 **/.pytest_cache
