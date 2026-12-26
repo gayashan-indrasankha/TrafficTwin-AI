@@ -96,7 +96,7 @@ Decision codes: **A** accepted · **AC** accepted with conditions · **P** partl
 | C4 | Lecturer questions asked (H6) | Done: answers reported by Gayashan on 2026-12-10 (§1b); rubric to follow in lectures |
 | C5 | AI-tool access and machine survey reported by all members | **Closed 2026-12-25.** Tools: Claude Code for Gayashan; Codex for Lasal, Yasith, Hesara and Pasindu, with access confirmed by all four (Yasith and Pasindu on a Plus plan, reported by Gayashan). Machines: reported for all five members ([compute table](FEASIBILITY_AND_DATA.md#1-compute)). Hours: Gayashan, Hesara and Yasith, 1–2 per day, up to 2–3 when necessary; Lasal and Pasindu, free the full day on any day (reported by Gayashan; no number of hours given). Lasal consents to the use of his first name in the public GitHub repository. |
 | C6 | Each member reviews the documents in their area and signs §6 | **Closed 2026-12-25.** 5 of 5 signed. Pasindu's review date is 2026-12-10, reported by Gayashan |
-| C7 | H-level items closed before the planning-package sign-off (20 Dec) | Open: H3 mapping, H5 rebalancing, H1/H2 protocol |
+| C7 | H-level items closed before the planning-package sign-off (20 Dec) | H3 closed 26 Dec 2026 under D2. See [LargeST column definitions and sources](../../data/manifests/largest.md#column-interpretation) and [station quality checks](../../ingestion/sensors/README.md). The unused live-feed mapping remains unverified. Still open: H5 rebalancing, H1/H2 protocol. |
 
 ## 4. Feasibility gates (Sun 3 January 2027)
 
