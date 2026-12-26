@@ -9,6 +9,35 @@ afterEach(() => vi.unstubAllGlobals());
 const context = (path: string[]) => ({ params: Promise.resolve({ path }) });
 
 describe("API proxy", () => {
+  it("rejects a declared oversized request before reading or forwarding it", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const request = new NextRequest("http://localhost/api/v1/video/analyses", {
+      method: "POST", headers: { "content-length": "200000001" }, body: "test",
+    });
+    const response = await POST(request, context(["video", "analyses"]));
+    expect(response.status).toBe(413);
+    expect(request.bodyUsed).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("counts streamed bytes even without a declared length", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const request = new NextRequest("http://localhost/api/v1/video/analyses", { method: "POST" });
+    const chunk = new Uint8Array(1_000_000);
+    let reads = 0;
+    const body = new ReadableStream({
+      pull(controller) {
+        if (++reads > 201) controller.close();
+        else controller.enqueue(chunk);
+      },
+    });
+    Object.defineProperty(request, "body", { value: body });
+    expect((await POST(request, context(["video", "analyses"]))).status).toBe(413);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("forwards binary POST bodies without decoding them", async () => {
     const bytes = new Uint8Array([0, 255, 128, 10]);
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));

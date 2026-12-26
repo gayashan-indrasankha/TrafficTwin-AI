@@ -49,7 +49,27 @@ endpoint through a same-origin proxy. Until the backend is available, it shows
 "API unavailable". See [frontend/README.md](frontend/README.md) for Docker and
 component usage.
 
-### Backend
+### Start the full app with Docker
+
+With Docker Desktop running and a recent Docker Compose supporting `include`,
+run this from the repository root. A fresh clone needs no .env or datasets.
+
+```sh
+docker compose up
+```
+
+Open [the website](http://127.0.0.1:3000) and check
+[API health through the web service](http://127.0.0.1:3000/api/v1/health).
+The first build downloads both images and dependencies. Use
+`docker compose up --build` after changing code. Stop with Ctrl+C and
+`docker compose down`. The database volume survives shutdown.
+
+The API reads `artifacts/` and a separate data volume read-only. To use
+local inputs, set `TT_DATA_DIR` in the root .env to an absolute external
+directory before starting. Use forward slashes on Windows. Only mount data
+you intend to share with the API. See [deployment checks](docs/testing/TT-094.md).
+
+### Backend only
 
 ```powershell
 docker compose up api

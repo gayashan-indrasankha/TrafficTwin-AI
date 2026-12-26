@@ -58,8 +58,10 @@ The web image builds from the repository root so contract generation can read
 docker build -f frontend/Dockerfile -t traffictwin-web:tt-015 .
 ```
 
-The Docker Compose integration with the real backend needs TT-013 and the
-deployment configuration. The shell itself does not supply a mock API.
+From the repository root, `docker compose up` starts both services.
+Compose points the server proxy at `http://api:8000`. The proxy rejects
+POST bodies above 200 MB including multipart framing. The backend video
+route remains disabled pending TT-054.
 
 New runtime dependencies are pinned: Next.js and React (MIT) provide the App
 Router; Tailwind (MIT) styles the shell; shadcn/ui-style Button, Badge and Card

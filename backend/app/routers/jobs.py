@@ -13,5 +13,5 @@ router = APIRouter(tags=["jobs"])
 def get_job(job_id: str, runner: JobRunnerDep) -> JobStatus:
     job = runner.store.get(job_id)
     if job is None:
-        raise ApiError(404, "job_not_found", "No job has this ID.", {"job_id": job_id})
+        raise ApiError(404, "job_not_found", "No job has this ID.")
     return job

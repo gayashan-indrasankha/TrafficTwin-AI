@@ -45,6 +45,17 @@ def test_health_reports_status_and_versions(client):
     assert body["python_version"].startswith("3.11.")
 
 
+def test_unknown_job_does_not_echo_a_path(client):
+    response = client.get("/api/v1/jobs/D%3A%5Cprivate%5Cclip.mp4")
+    assert_error(response, 404, "job_not_found")
+    assert "private" not in response.text
+
+
+def test_unimplemented_video_route_does_not_accept_uploads(client):
+    response = client.post("/api/v1/video/analyses", content=b"synthetic", headers={"Content-Type": "video/mp4"})
+    assert_error(response, 501, "not_built_yet")
+
+
 @pytest.mark.parametrize(("method", "path"), STUB_ROUTES)
 def test_unfinished_routes_say_so_and_return_no_data(client, method, path):
     error = assert_error(client.request(method, f"/api/v1{path}"), 501, "not_built_yet")
