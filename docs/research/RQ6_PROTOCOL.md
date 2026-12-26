@@ -1,8 +1,8 @@
 # RQ6 travel-time protocol and TT-062 validation
 
-Owner: Pasindu. Reviewer: Lasal (**review pending**). Protocol version: 1, drafted
-25 December 2026. Workspace: `porto` only. This protocol is subject to Lasal's
-review before the TT-062 Jira issue can be Done.
+Owner: Pasindu. TT-062 protocol reviewer: Gayashan (review reported by the
+team after PR #21 merged). Protocol version: 2, updated 25 December 2026
+before TT-063 model training. Workspace: `porto` only.
 
 ## Question and supported request
 
@@ -75,7 +75,7 @@ training-only duration distribution to set any robust training treatment;
 the proposed first model fits `log1p(duration_s)` on training rows, converts
 predictions back with `expm1`, and reports errors in seconds on the unchanged
 validation rows. Compare it with an untransformed model using validation only.
-Lasal's agreement on this policy is pending; the test set remains untouched.
+The team will review this model treatment in TT-063; the test set remains untouched.
 
 ## Baselines and leakage rules
 
@@ -99,10 +99,46 @@ Lasal's agreement on this policy is pending; the test set remains untouched.
    counts and fitted means are: `<2 km` 55,017 and 506.206 s, `2–<5 km`
    89,692 and 666.581 s, `>=5 km` 31,466 and 1,067.260 s. All ranges
    occur in training, so validation used no fallback in this run.
+4. **Median by start-distance range:** use the same fixed start-distance ranges
+   (`<2 km`, `2–<5 km`, `>=5 km`) and compute one median duration per range
+   from training rows only. Use the global training median for any range absent
+   from training. Score it on exactly the same validation trips as every model
+   and the other baselines. The training medians are 375 s, 600 s, and 930 s
+   in ascending distance-range order; the global fallback is 585 s. This
+   baseline was defined before TT-063 training.
 
 The first two required baselines were fixed before their validation scores
-were seen. The third baseline was added after reviewer feedback and its
-validation result must be treated as exploratory until the protocol is frozen.
+were seen. The distance-range mean was added after reviewer feedback; its
+validation result is exploratory. The distance-range median is specified here
+before its validation result or any TT-063 model fit is seen.
+
+## TT-063 model-selection rule (fixed before model training)
+
+Selection rule frozen in commit `53d735a` before model training: select the
+candidate with the **lowest overall validation MAE in seconds** on
+the identical TT-062 eligible rows. Always report overall and grouped RMSE
+alongside MAE, and report R2. Break an exact MAE tie by lower overall
+validation RMSE, then by the candidate order below. Preserve every trial,
+including any result worse than a baseline. Compare the selected model with
+both start-distance-range baselines and the two original RQ6 baselines.
+
+The candidate budget is fixed: ordinary linear regression on raw duration,
+linear regression on `log1p(duration_s)`, and histogram gradient boosting on
+`log1p(duration_s)` at two fixed configurations: 100 iterations with 15
+leaves, and 200 iterations with 31 leaves, both at learning rate 0.05.
+Candidate order is the order in this sentence. Use random seed 42 for the
+tree models. Every candidate trains on the training partition only. Convert
+log-target predictions with `expm1` and clamp any negative predictions to
+zero seconds, including raw linear predictions. No validation or test target
+is used for feature fitting. The selected model will remain trained on train
+only for TT-064; there is no train-plus-validation refit before the one-time
+test evaluation.
+
+Features come only from the supported request: origin/destination cell-centre
+longitude and latitude, their straight-line distance in km, sine/cosine of
+UTC departure hour, and sine/cosine of UTC weekday. No call type, taxi stand,
+realised GPS path, elapsed duration, arrival point or future positions are
+model inputs. Missing or malformed inputs are rejected, not imputed.
 
 Validation grouping by realised trip length is **diagnostic after prediction**;
 the realised distance is not a feature. Length buckets are under 2 km, 2 to
@@ -124,10 +160,22 @@ are excluded to improve a baseline's score.
 | Departure 12–17 UTC | 9,581 | 328.686 | 585.667 | 342.668 | 681.508 | 269.067 | 552.422 |
 | Departure 18–23 UTC | 8,425 | 258.228 | 523.427 | 271.230 | 624.141 | 223.094 | 496.665 |
 
+| Group | Observed trips | Distance-range median MAE (s) | Distance-range median RMSE (s) |
+|---|---:|---:|---:|
+| Overall | 31,742 | 237.131 | 624.091 |
+| Realised length <2 km | 5,659 | 145.979 | 216.052 |
+| Realised length 2–<5 km | 14,877 | 163.036 | 260.622 |
+| Realised length >=5 km | 11,206 | 381.531 | 994.745 |
+| Departure 00–05 UTC | 5,231 | 209.630 | 356.816 |
+| Departure 06–11 UTC | 8,505 | 259.811 | 872.695 |
+| Departure 12–17 UTC | 9,581 | 264.253 | 570.440 |
+| Departure 18–23 UTC | 8,425 | 200.468 | 499.511 |
+
 Overall R2 is 0.006 for mean by hour, -0.337 for cell-distance / median
-speed, and 0.086 for the exploratory distance-range mean. The distance-range
-mean has the lowest overall validation MAE and RMSE of these baselines. The
-cell-distance / median-speed baseline has the lowest MAE below 2 km.
+speed, 0.086 for the distance-range mean, and 0.066 for the distance-range
+median. The distance-range median has the lowest overall validation MAE; the
+distance-range mean has the lowest overall RMSE. The median also has the
+lowest MAE below 2 km.
 None of these results is a test-set claim.
 Exact unrounded aggregates and all group R2 values are in
 `artifacts/gps_travel_time/tt062_validation.json`. The companion
@@ -143,10 +191,10 @@ From the repository root, with the external file present:
 .venv\Scripts\python -m ml.gps_travel_time.baselines --features "$env:TT_DATA_DIR\porto\porto_2013_07_08_features_v2.csv" --output artifacts/gps_travel_time/tt062_validation.json
 ```
 
-No additional dependency or random seed was used. These fixed baselines do
-not require tuning. TT-063 may compare linear regression and tree models using
-only the three supported request inputs, tune on validation, and keep the
-same row eligibility mask. The model and preprocessing must be frozen before
-TT-064 evaluates the test set once. The split and baseline evaluation were
-run locally on 25 December 2026; human verification and Lasal's protocol
-review are pending.
+The TT-062 baselines used no additional dependency or random seed. TT-063
+uses pinned scikit-learn 1.9.1 and seed 42 for its tree candidates. The model
+and preprocessing must be frozen before TT-064 evaluates the test set once.
+The TT-063 validation results and model artifacts are documented in
+`docs/research/RQ6_TT063_VALIDATION.md`. The split and baseline evaluation
+were run locally on 25 December 2026; Gayashan reviewed the TT-062 protocol
+in place of Lasal, as reported in the team message.

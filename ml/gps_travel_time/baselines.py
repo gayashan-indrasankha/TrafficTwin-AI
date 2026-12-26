@@ -33,6 +33,8 @@ class Trip:
     duration_s: float
     distance_km: float  # Realised distance: diagnostic and evaluation grouping only.
     start_distance_km: float  # Cell-centre straight-line distance, known at request time.
+    origin_cell: str | None = None
+    destination_cell: str | None = None
 
 
 def _cell_centre(cell: str) -> tuple[float, float]:
@@ -113,6 +115,8 @@ def load_trips(path: Path) -> tuple[list[Trip], str, int]:
                         duration_s,
                         distance_km,
                         start_distance_km(row["origin_cell"], row["destination_cell"]),
+                        row["origin_cell"],
+                        row["destination_cell"],
                     )
                 )
             except (KeyError, TypeError, ValueError) as exc:
@@ -188,8 +192,10 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
         by_hour[trip.hour].append(trip.duration_s)
         by_start_distance_range[_length_bucket(trip.start_distance_km)].append(trip.duration_s)
     global_mean = mean(trip.duration_s for trip in train)
+    global_median = median(trip.duration_s for trip in train)
     hour_means = {hour: mean(values) for hour, values in by_hour.items()}
     range_means = {distance_range: mean(values) for distance_range, values in by_start_distance_range.items()}
+    range_medians = {distance_range: median(values) for distance_range, values in by_start_distance_range.items()}
     speeds = [trip.start_distance_km / (trip.duration_s / 3600) for trip in train if trip.start_distance_km > 0]
     if not speeds:
         raise ValueError("No positive train trip-start distances for median-speed baseline")
@@ -199,6 +205,9 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
         "cell_distance_over_median_speed": [trip.start_distance_km / median_speed * 3600 for trip in validation],
         "mean_by_start_distance_range": [
             range_means.get(_length_bucket(trip.start_distance_km), global_mean) for trip in validation
+        ],
+        "median_by_start_distance_range": [
+            range_medians.get(_length_bucket(trip.start_distance_km), global_median) for trip in validation
         ],
     }
     outcomes = {}
@@ -243,6 +252,7 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
         "baseline_fit": {
             "mean_by_hour_train_count": {str(hour): len(by_hour[hour]) for hour in range(24)},
             "global_train_mean_duration_s": global_mean,
+            "global_train_median_duration_s": global_median,
             "median_cell_distance_speed_kmh": median_speed,
             "positive_cell_distance_train_count": len(speeds),
             "validation_unseen_hour_count": sum(trip.hour not in by_hour for trip in validation),
@@ -250,6 +260,7 @@ def analyse(trips: list[Trip], checksum: str, duplicate_rows: int = 0) -> dict:
                 distance_range: len(values) for distance_range, values in by_start_distance_range.items()
             },
             "start_distance_range_train_mean_duration_s": range_means,
+            "start_distance_range_train_median_duration_s": range_medians,
             "validation_unseen_start_distance_range_count": sum(
                 _length_bucket(trip.start_distance_km) not in range_means for trip in validation
             ),
@@ -310,6 +321,10 @@ def evaluation_artifact(report: dict) -> dict:
             {
                 "model_id": "mean_by_start_distance_range_baseline",
                 "metrics": records(results["mean_by_start_distance_range"]),
+            },
+            {
+                "model_id": "median_by_start_distance_range_baseline",
+                "metrics": records(results["median_by_start_distance_range"]),
             },
         ],
         "metrics": records(results["mean_by_hour"]),

@@ -56,8 +56,9 @@ def test_baselines_fit_training_only_and_use_start_distance():
     assert report["validation_baselines"]["mean_by_hour"]["overall"]["MAE"] == 1800
     assert report["validation_baselines"]["cell_distance_over_median_speed"]["overall"]["MAE"] == 0
     assert report["validation_baselines"]["mean_by_start_distance_range"]["overall"]["MAE"] == 1800
+    assert report["validation_baselines"]["median_by_start_distance_range"]["overall"]["MAE"] == 1800
     assert report["baseline_fit"]["start_distance_range_train_count"] == {">=5 km": 2}
-    assert len(evaluation_artifact(report)["baselines"]) == 2
+    assert len(evaluation_artifact(report)["baselines"]) == 3
     assert report["test_scored"] is False
     assert report["eda"]["duration_s"]["max"] == 7200
     assert evaluation_artifact(report)["metrics"][0]["value"] == 1800
@@ -72,8 +73,24 @@ def test_unseen_start_distance_range_falls_back_to_training_mean():
     report = analyse(rows, "sha256:synthetic")
     assert report["baseline_fit"]["validation_unseen_start_distance_range_count"] == 1
     assert report["validation_baselines"]["mean_by_start_distance_range"]["overall"]["MAE"] == 50
+    assert report["validation_baselines"]["median_by_start_distance_range"]["overall"]["MAE"] == 50
     assert report["validation_baselines"]["cell_distance_over_median_speed"]["overall"]["MAE"] == 150
     assert report["eda"]["duration_s"]["max"] == 100
+
+
+def test_distance_range_median_uses_uneven_training_durations():
+    rows = [
+        trip("train-short", 13, 10, 10, 10),
+        trip("train-middle", 13, 10, 20, 10),
+        trip("train-long", 13, 10, 100, 10),
+        trip("validation", 14, 10, 20, 10),
+        trip("test", 23, 10, 1000, 10),
+    ]
+    report = analyse(rows, "sha256:synthetic")
+    assert report["baseline_fit"]["start_distance_range_train_median_duration_s"] == {">=5 km": 20}
+    assert report["baseline_fit"]["start_distance_range_train_mean_duration_s"][">=5 km"] == pytest.approx(130 / 3)
+    assert report["validation_baselines"]["median_by_start_distance_range"]["overall"]["MAE"] == 0
+    assert report["validation_baselines"]["mean_by_start_distance_range"]["overall"]["MAE"] > 0
 
 
 def test_missing_destination_and_duplicate_ids_are_excluded(tmp_path):

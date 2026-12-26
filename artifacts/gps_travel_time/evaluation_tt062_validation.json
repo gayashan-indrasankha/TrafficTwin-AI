@@ -345,6 +345,176 @@
           "group": "departure_utc:18-23"
         }
       ]
+    },
+    {
+      "model_id": "median_by_start_distance_range_baseline",
+      "metrics": [
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 237.13108814819483,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 624.0912421690246,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.06575741918539502,
+          "unit": "1"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 163.035894333535,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 260.62210348078025,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.1365870404134435,
+          "unit": "1",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 145.97897154974376,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 216.05178813104268,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.2983978196996362,
+          "unit": "1",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 381.53087631625914,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 994.7448578568941,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.13413128857268974,
+          "unit": "1",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 209.63008984897726,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 356.81641702400333,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.24403564343571882,
+          "unit": "1",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 259.8112874779541,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 872.695468621432,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.02970891123493158,
+          "unit": "1",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 264.25268761089654,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 570.4397429749318,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.05212759381499532,
+          "unit": "1",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 200.46765578635015,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 499.5107398529952,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.0952550007378582,
+          "unit": "1",
+          "group": "departure_utc:18-23"
+        }
+      ]
     }
   ],
   "metrics": [
