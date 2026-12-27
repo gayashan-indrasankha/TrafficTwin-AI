@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LONG_ZERO_SLOTS = 12  # RQ5, fixed from Jan-Aug training data
 
 
-def training_grid(path, start, end, stations=SR87):
-    """Read only train rows and check the complete TT-040 station/time grid."""
+def read_grid(path, start, end, stations=SR87):
+    """Read one half-open UTC window and check the complete TT-040 grid."""
     bounds = [t.strftime("%Y-%m-%dT%H:%M:%SZ") for t in (start, end)]
     expected = {
         "dataset_version": FLOW.version,
@@ -93,7 +93,7 @@ def main():
     manifest = json.loads((ROOT / "data/manifests/largest.json").read_text())
     start, end = map(datetime.fromisoformat, manifest["splits"]["train"].split("/"))
     path = Path(os.environ["TT_DATA_DIR"]) / "sensors" / f"{FLOW.version}.parquet"
-    times, values = training_grid(path, start, end)
+    times, values = read_grid(path, start, end)
     print("observed | training station slots, missing, zero", values.size, np.isnan(values).sum(), (values == 0).sum())
     print("Station | Missing | Longest gap (slots) | Zeros | Longest zero run (slots)")
     runs = long_runs = long_slots = 0

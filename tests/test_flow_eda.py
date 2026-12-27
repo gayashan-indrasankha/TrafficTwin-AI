@@ -9,7 +9,7 @@ import pytest
 
 from ingestion.sensors.grid import STEP
 from ingestion.sensors.sources import FLOW, PACIFIC
-from ml.forecast_flow.eda import long_zero_mask, longest, profiles, training_grid
+from ml.forecast_flow.eda import long_zero_mask, longest, profiles, read_grid
 
 
 def test_long_zero_mask_flags_whole_runs_and_breaks_at_gaps():
@@ -39,7 +39,7 @@ def test_only_training_keeps_null_and_zero_across_spring_jump(tmp_path):
         reading(start, 0, "suspect"),
     ]
     pq.write_table(pa.Table.from_pylist(rows), path)
-    times, grid = training_grid(path, start, start + 2 * STEP, ["a"])
+    times, grid = read_grid(path, start, start + 2 * STEP, ["a"])
     assert [t.hour for t in times] == [1, 3]
     np.testing.assert_equal(grid, [[0], [np.nan]])
 
@@ -52,7 +52,7 @@ def test_bad_grid_rejected(tmp_path, change):
     rows = [reading(FLOW.start, 1, "valid"), reading(FLOW.start + STEP, 2, "valid") | change]
     pq.write_table(pa.Table.from_pylist(rows), path)
     with pytest.raises(ValueError):
-        training_grid(path, FLOW.start, FLOW.start + 2 * STEP, ["a"])
+        read_grid(path, FLOW.start, FLOW.start + 2 * STEP, ["a"])
 
 
 def test_profiles_pool_station_readings_by_local_hour():

@@ -36,6 +36,28 @@ FEATURE_VERSION = "speed-origin-features-v1"
 HORIZONS_STEPS = (3, 6, 12)
 
 
+def history_features(values):
+    """Stateless TT-032 lags and trailing means. Callers apply source-specific zero rules."""
+    values = np.asarray(values, dtype=float)
+    count = len(values)
+    arrays = []
+    for lag in LAGS_STEPS:
+        shifted = np.full_like(values, np.nan)
+        if lag == 0:
+            shifted[:] = values
+        elif lag < count:
+            shifted[lag:] = values[:-lag]
+        arrays.append(shifted)
+    for width in ROLLING_STEPS:
+        rolling = np.full_like(values, np.nan)
+        if width < count:
+            windows = np.lib.stride_tricks.sliding_window_view(values, width, axis=0)
+            rolling[width:] = np.mean(windows[:-1], axis=-1)
+        arrays.append(rolling)
+    eligible = np.logical_and.reduce([np.isfinite(array) for array in arrays])
+    return arrays, eligible
+
+
 def build_features(times, speeds, *, stations=SR87, scheme, label):
     """Build an internal ML table, preserving every origin and missing feature.
 
@@ -66,21 +88,7 @@ def build_features(times, speeds, *, stations=SR87, scheme, label):
     ):
         raise ValueError("Expected consecutive five-minute UTC origins")
     count, sensor_count = speeds.shape
-    arrays = []
-    for lag in LAGS_STEPS:
-        shifted = np.full_like(speeds, np.nan)
-        if lag == 0:
-            shifted[:] = speeds
-        elif lag < count:
-            shifted[lag:] = speeds[:-lag]
-        arrays.append(shifted)
-    for width in ROLLING_STEPS:
-        rolling = np.full_like(speeds, np.nan)
-        if width < count:
-            windows = np.lib.stride_tricks.sliding_window_view(speeds, width, axis=0)
-            rolling[width:] = np.mean(windows[:-1], axis=-1)
-        arrays.append(rolling)
-    eligible = np.logical_and.reduce([np.isfinite(array) for array in arrays])
+    arrays, eligible = history_features(speeds)
     local = [t.astimezone(PACIFIC) for t in times]
     hours = np.array([t.hour + t.minute / 60 for t in local])
     weekdays = np.array([t.weekday() for t in local])
