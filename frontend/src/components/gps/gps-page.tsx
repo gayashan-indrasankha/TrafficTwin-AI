@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { GpsMap } from "./gps-map";
 import { getGpsAggregates, predictTravelTime } from "@/lib/api/client";
 import type { GpsAggregate } from "@/lib/contracts/GpsAggregate";
@@ -16,15 +16,22 @@ export function GpsPage() {
   const [departure, setDeparture] = useState("2013-08-24T13:00:00Z");
   const [result, setResult] = useState<TravelTimePrediction | null>(null);
   const [error, setError] = useState("");
-  function clearEstimate() { setResult(null); }
+  const estimateRequest = useRef(0);
+  function clearEstimate() { estimateRequest.current += 1; setResult(null); }
   async function load() {
     setError(""); setRows([]); setLoaded(false);
     try { setRows(await getGpsAggregates(hour)); setLoaded(true); }
     catch (issue) { setError(issue instanceof Error ? issue.message : "Could not load Porto aggregates"); }
   }
   async function predict() {
-    try { setError(""); setResult(await predictTravelTime({ origin_cell: origin, destination_cell: destination, departure_utc: departure })); }
-    catch (issue) { setResult(null); setError(issue instanceof Error ? issue.message : "Could not predict travel time"); }
+    const request = ++estimateRequest.current;
+    setError(""); setResult(null);
+    try {
+      const answer = await predictTravelTime({ origin_cell: origin, destination_cell: destination, departure_utc: departure });
+      if (request === estimateRequest.current) setResult(answer);
+    } catch (issue) {
+      if (request === estimateRequest.current) setError(issue instanceof Error ? issue.message : "Could not predict travel time");
+    }
   }
   return <div className="space-y-6">
     <h1 className="text-3xl font-bold">Porto GPS</h1>
