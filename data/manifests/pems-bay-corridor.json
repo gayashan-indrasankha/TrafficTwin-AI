@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "pems-bay-sr87-northbound-prepared-v1",
+  "source_url": "https://zenodo.org/records/5146275",
+  "licence": "CC BY 4.0",
+  "geography": "SR-87 northbound, San Jose, California, USA; bay-area workspace",
+  "time_zone": "America/Los_Angeles",
+  "period": {
+    "start_utc": "2017-01-01T08:00:00Z",
+    "end_utc": "2017-07-01T07:00:00Z"
+  },
+  "interval_s": 300,
+  "checksum": "sha256:58be4f7bdc4d0f5639084c2020b2b94270e3fe00b999b3d0520840be1d9f953e",
+  "splits": {
+    "70-15-15.train": "2017-01-01T08:00:00Z/2017-05-08T00:05:00Z",
+    "70-15-15.validation": "2017-05-08T00:05:00Z/2017-06-04T03:35:00Z",
+    "70-15-15.test": "2017-06-04T03:35:00Z/2017-07-01T07:00:00Z",
+    "70-10-20.train": "2017-01-01T08:00:00Z/2017-05-08T00:05:00Z",
+    "70-10-20.validation": "2017-05-08T00:05:00Z/2017-05-26T02:25:00Z",
+    "70-10-20.test": "2017-05-26T02:25:00Z/2017-07-01T07:00:00Z"
+  },
+  "limitations": [
+    "Derived from Semin Kwak, PEMS-BAY and METR-LA in csv, v5, CC BY 4.0. Original source and licence are retained in pems-bay.json.",
+    "Raw source SHA-256: sha256:c39dc8f5f3a7f1e9e9deeab1f3fdfa7b87d2b4e45b4075d4c3bd3c62c3051ef2. The checksum field here covers TT_DATA_DIR/forecast_speed/pems-bay-corridor-step1.parquet, not the raw CSV or individual partition files.",
+    "Selected station IDs, south to north: 401129, 401957, 404451, 400178, 401567, 404452, 401597, 400418, 400654, 400664, 404453.",
+    "Speeds converted from mph to km/h by multiplying by 1.609344; zero speeds masked as missing without imputation. Raw and TT-040 observations remain unchanged. No flow data.",
+    "Observation dataset_version retains pems-bay-2017-v5 as the source version. This manifest identifies the derived prepared dataset.",
+    "All split intervals are UTC, start-inclusive and end-exclusive. Round training and test time-slot counts with Python round; validation receives the remainder. All stations share boundaries before any target exclusions.",
+    "Partition files are TT_DATA_DIR/forecast_speed/splits/<scheme>/<partition>.parquet. Concatenating each scheme in chronological order reconstructs the checksum-covered full grid exactly; external split audit also records the input checksum.",
+    "The spring local clock jump is continuous on the UTC grid. Counts describe source slots, not forecast examples. No model fitting or test-performance evaluation has run. See docs/research/RQ2_PREPARATION.md for observed missingness and boundaries."
+  ]
+}
