@@ -335,6 +335,62 @@ warm-ups. Compare median SUMO time with median warm inference time and report
 their ratio. Record startup, training and API overhead separately. Check the
 FR-SIM-2 warm API target of under 200 ms separately.
 
+### 9.2 RQ5 — SR-87 northbound flow (TT-041, TA-34)
+
+Hesara · v1 proposed 27 Dec 2026 · Yasith review pending
+
+How accurately can a planner forecast the count across all lanes at each
+station 15, 30 and 60 minutes ahead? At the latest available five-minute
+reading t, predict the single interval stamped t + 3, 6 or 12 grid steps.
+Units are vehicles per five minutes throughout. This is historical replay
+in `bay-area`. Use only [LargeST 2019](../../data/manifests/largest.md)
+(Xu Liu et al., CC BY-NC 4.0), dataset `largest-ca-2019-v1`. Keep 2017
+PEMS-BAY speed and the calibration experiment separate.
+
+#### Cohort and chronological split
+
+Keep all 11 TT-007 mainline stations, south to north, including low-coverage
+periods. IDs are 401129, 401957, 404451, 400178, 401567, 404452, 401597,
+400418, 400654, 400664 and 404453. Key observations by station and UTC
+timestamp. Assign the same window to every station without shuffling.
+Eight months cover multiple seasons for fitting. The next two complete
+months support selection and the final two measure later-season performance.
+
+| Partition | Pacific dates, inclusive | UTC start, inclusive | UTC end, exclusive | Expected slots per station |
+|---|---|---|---|---:|
+| Train and explore | Jan–Aug 2019 | 2019-01-01 08:00 | 2019-09-01 07:00 | 69,972 |
+| Validation | Sep–Oct 2019 | 2019-09-01 07:00 | 2019-11-01 07:00 | 17,568 |
+| Test once | Nov–Dec 2019 | 2019-11-01 07:00 | 2020-01-01 08:00 | 17,580 |
+
+The [manifest](../../data/manifests/largest.json) records the checksum and
+bounds. Follow [TT-040](../../ingestion/sensors/README.md) for the assumed
+America/Los_Angeles clock. Count elapsed time in UTC. Spring skips an hour
+and both unresolved autumn hours remain missing. Preserve suspect zeros
+as observed counts and report their runs separately. Never zero-fill gaps.
+
+#### Forecast and evaluation rules
+
+- Use only readings available through t, trailing lags and calendar features
+  known at t. Fit transforms and time-of-day means on training only. Require
+  both origin and target in the same partition, dropping its final 3, 6 or
+  12 origins respectively. Earlier observed history may cross the start
+  boundary in rolling replay. No additional embargo or future interpolation.
+- Compare persistence (last reading at t) and the training mean for that
+  station and target Pacific five-minute clock slot. Require nonmissing
+  origin, target, required history and mean. Use identical eligible rows for
+  all methods per horizon. Report coverage and exclusions by reason, station,
+  horizon and split. Flag unexpected prediction failures.
+- After TT-032 use shared features and evaluation. In TT-042 compare direct
+  random forest and gradient boosting regressors per horizon (seed 42).
+  Record the feature list, search budget and versions before tuning. Select
+  by lowest pooled validation MAE, then RMSE, then random forest. Keep the
+  training-only fit. Record the freeze commit and date before testing once.
+- Report sample-weighted MAE and RMSE overall and per station for each
+  horizon, labelled `forecast_replay`. Success at a horizon means lower
+  pooled test MAE than both baselines. Report losses too. Inspect errors
+  by station, weekday and suspect-zero status. Seasonal change and possible
+  detector outages limit generalisation beyond this corridor and year.
+
 ## 10. Error analysis
 
 Use the same frozen test predictions to inspect required groups, residual patterns,
