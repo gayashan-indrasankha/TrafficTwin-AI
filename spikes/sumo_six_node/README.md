@@ -1,7 +1,8 @@
 # TT-020 — six-node pilot (simulated)
 
-This pilot checks the RQ1 definitions proposed in PR #14. Reconcile them with
-the merged protocol before releasing v1 for TT-021. The pilot is separate from
+Frozen versions **six-node-v1** and **pilot-v1** implement the RQ1 protocol
+approved at `7a92834cc1acb5e1f1fe15c209076037ab0d8561` (PR #14, merged
+as `6c9e6ca`). The pilot is separate from
 the 240 benchmark runs. Never use these rows for training or scoring. Keep
 the December 9 CSV unchanged. Its journey time excludes entry wait.
 
@@ -63,5 +64,11 @@ a constant target or report a numeric R² for it. With the 1,200 s horizon,
 only the two 1,400 veh/h closures were partial (264/321 and 260/346
 arrivals). Seed 2 mean delay fell to 242.71 s among arrivals, excluding
 86 unfinished trips. Retain 1,800 s to avoid this censoring. The versioned
-settings above are the proposed v1 freeze pending TT-017 approval and merge.
+settings above are frozen for v1.
 These synthetic-network findings do not establish real-road performance.
+
+Report completion as a constant (1.0 in the base pilot). Do not train a
+completion model. Continue recording completion per run to detect departures
+from this pattern. TT-023 owns the 0% versus 20% truck comparison before v2
+generation. Match seeds, demand, speed limits and closures and check class
+speeds, insertion queues, counts and completion under §9.1.

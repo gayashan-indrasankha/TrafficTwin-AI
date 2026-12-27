@@ -1,8 +1,7 @@
-"""TT-020 exploratory re-pilot: six-node SUMO benchmark pilot.
+"""TT-020 six-node pilot. Frozen six-node-v1 and pilot-v1 settings.
 
-NOT the frozen benchmark. Purpose: prove SUMO runs headless on a team machine,
-closures are enforced, outputs parse, and check whether outcomes vary with
-demand/closure. Network geometry and parameters are provisional (PROJECT_CONTEXT §5).
+Approved RQ1 protocol 7a92834cc1acb5e1f1fe15c209076037ab0d8561 (PR #14).
+Only the default horizon is frozen. Other horizons are sensitivity checks.
 
 Usage:  python pilot.py --out <dir> [--demands 300 800 1400] [--seeds 1 2]
 Requires: pip install eclipse-sumo==1.29.0  (binaries resolved from the `sumo` package).

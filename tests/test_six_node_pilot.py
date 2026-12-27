@@ -132,3 +132,35 @@ def test_versioned_pilot_evidence():
         assert float(r["mean_total_delay_s"]) == pytest.approx(
             float(r["mean_entry_wait_s"]) + float(r["mean_time_loss_s"])
         )
+
+
+@pytest.mark.parametrize(
+    "loaded, inserted, running, waiting, teleports, length",
+    [
+        (1, 1, 0, 0, 1, 2100),  # teleport
+        (2, 1, 0, 0, 0, 2100),  # loaded != inserted + waiting
+        (1, 1, 1, 0, 0, 2100),  # inserted != arrived + running
+        (1, 1, 0, 0, 0, 1500),  # direct arrival despite closure
+    ],
+)
+def test_reject_unsafe_run(tmp_path, monkeypatch, loaded, inserted, running, waiting, teleports, length):
+    from subprocess import CompletedProcess
+
+    from spikes.sumo_six_node import pilot
+
+    def simulate(cmd, **kwargs):
+        (tmp_path / "d300_c1_s1.tripinfo.xml").write_text(
+            '<tripinfos><tripinfo arrival="112" duration="100" departDelay="12" '
+            f'timeLoss="7" routeLength="{length}"/></tripinfos>'
+        )
+        (tmp_path / "d300_c1_s1.stats.xml").write_text(
+            f'<statistics><vehicles loaded="{loaded}" inserted="{inserted}" '
+            f'running="{running}" waiting="{waiting}"/><teleports total="{teleports}"/></statistics>'
+        )
+        return CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setattr(pilot, "sumo_bin", lambda name: name)
+    monkeypatch.setattr(pilot.subprocess, "run", simulate)
+    row = pilot.run_one(tmp_path / "closed.net.xml", tmp_path, 300, 1, 1)
+    assert row["returncode"] == 0
+    assert row["run_status"] == "failed"
