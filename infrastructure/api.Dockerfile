@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir .
 COPY contracts ./contracts
 COPY data/manifests ./data/manifests
 COPY backend ./backend
+COPY ml ./ml
 
 # Run as a normal user, who can write only to /state.
 RUN useradd --create-home app && mkdir /state && chown app /state
