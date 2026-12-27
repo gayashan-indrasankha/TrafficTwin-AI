@@ -224,7 +224,7 @@ Owner: Lasal · Phase 2 · 3 h · Priority M · Req: RQ1, H1/H2 · Depends on: T
 3. Set goals relative to baselines and seed noise.
 
 **Done when:**
-- RQ1 protocol section merged and reviewed by Yasith.
+- RQ1 protocol §9.1 merged in PR #14. Yasith reviewed the draft and Gayashan reviewed and approved the final version.
 - Finding H1/H2 marked closed in APPROVAL_RECORD.md.
 
 #### TT-020 (TA-26) — Re-pilot the six-node network with the new metrics and freeze v1

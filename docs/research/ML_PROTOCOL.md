@@ -150,7 +150,7 @@ metrics, split membership or baseline alignment; owners verify these.
 | RQ1 / Lasal | Six-node benchmark v1: hold whole demand levels, both closures and all seeds together. v2: separate in-range and high-demand tests (§9.1). | Dummy mean, per-closure constant, training-only piecewise interpolation, v2 nearest neighbour; MAE/RMSE/R2 per target and closure, seed-noise floor, matched-hardware simulation and inference runtime. |
 | RQ2 / Yasith | PEMS-BAY corridor sensors; chronological 70/15/15 and standard 70/10/20, split by target timestamp. | Persistence and same time last week; direct RF/GBM per 15/30/60-minute horizon; MAE/RMSE by horizon, sensor, peak/off-peak, separate artifacts per split. |
 | RQ3 / Gayashan | Permitted team clips/manual counts; split by clip or separated intervals, prevent adjacent-frame leakage. | Pretrained RF-DETR default thresholds versus validation-tuned and fine-tuned variants; held-out count MAE by direction/class, relative error and measured processing FPS. |
-| RQ5 / Hesara | LargeST corridor flow; freeze chronological train/validation/test boundaries before tuning. Older December collector dates do not apply. | Persistence and training historical mean by time of day; MAE/RMSE by 15/30/60-minute horizon and station. |
+| RQ5 / Hesara | LargeST corridor flow. Freeze chronological boundaries before tuning. Older December collector dates do not apply. | Persistence and training time-of-day means with and without weekday/weekend grouping. Report MAE/RMSE by horizon and station with and without long zero runs (§9.2). |
 | RQ6 / Pasindu | Porto bounded subset; chronological/group splits with dependent trips kept together; features known at trip start. | Training mean by hour and distance / training median speed; which distance is available at trip start is **TO CONFIRM with Pasindu** before this baseline is implemented. MAE/RMSE by trip length and time of day. No realised trip distance, duration or future GPS features as inputs. |
 
 RQ4/calibration is not a sixth EvaluationArtifact experiment: the current enum
@@ -171,6 +171,21 @@ versa where a held-out role would be compromised. Freeze both experiment tracks
 before inspecting either test result; a test result must not influence the other
 track. Keep configurations, selection records and EvaluationArtifacts separate
 and include the scheme in their split identifiers.
+
+TT-032 baseline validation uses the fixed `ml.forecast_speed.validation.CONFIG`
+independently for each track. Persistence predicts the origin reading; weekly
+seasonal persistence uses the same sensor at target time minus exactly 2,016
+five-minute UTC steps (no Pacific DST adjustment). Rolling-origin replay permits
+earlier validation observations as history, with no values after each origin.
+Targets use start-inclusive, end-exclusive validation bounds, including origins
+just before validation starts. The common scoring mask requires finite truth,
+complete origin features and both baseline predictions; report per-sensor
+exclusions and scored-key checksums. The shared evaluator reports MAE/RMSE/R2 by
+horizon and sensor. Persistence is the artifact reference, seasonal its
+comparator; this representation is not trained-model performance or selection.
+Save separate `evaluation_baselines_validation.json`, `coverage_validation.json`
+and `validation.md` under `artifacts/forecast_speed/<scheme>/`. Keep test
+evaluation and peak/off-peak error analysis for TT-034.
 
 TT-031 EDA uses only the common training period, from `2017-01-01T08:00:00Z`
 through `2017-05-08T00:05:00Z` (end exclusive). Training-only exploration may be
@@ -232,9 +247,10 @@ evaluated as part of TT-031.
 
 ### 9.1 RQ1 — Six-node simulation surrogate (TT-017, TA-24)
 
-**Owner:** Lasal. **Reviewer:** Yasith. Record the approved commit in the split
-manifest before generation. Wait for PR #14 to merge before generating benchmark
-data. TT-020 freezes the network and horizon after a separate pilot.
+**Owner:** Lasal. Yasith reviewed the draft. Gayashan reviewed and approved
+the final version in [PR #14](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/14).
+Record the approved commit `7a92834` in the split manifest before generation.
+TT-020 freezes the network and horizon after a separate pilot.
 
 Can a surrogate predict **mean speed (km/h)** and **mean total delay (s)** on
 unseen scenarios more accurately than simple baselines and faster than SUMO?
@@ -347,7 +363,9 @@ together. Verify the counts and disjoint point IDs before running SUMO.
 
 Report the in-range and high-demand tests separately. High demand measures
 extrapolation. Across its 20 design points, detour speed and truck share have
-Pearson correlation ≈ 0.50, so their separate effects are difficult to isolate.
+Pearson correlation ≈ 0.50. Across the 20 in-range test points, the same
+factors have Pearson correlation ≈ −0.47. Both correlations limit how well
+we can isolate the separate effects of detour speed and truck share.
 Save point IDs, inputs, seeds, split labels, Python version, and network and
 configuration checksums in the manifest. Train and score v1 and v2 separately.
 Use only pre-run factors as predictors. Exclude seeds, identifiers and realised
@@ -405,6 +423,88 @@ matched validation scenario once in SUMO and 30 times in memory after five
 warm-ups. Compare median SUMO time with median warm inference time and report
 their ratio. Record startup, training and API overhead separately. Check the
 FR-SIM-2 warm API target of under 200 ms separately.
+
+### 9.2 RQ5 — SR-87 northbound flow (TT-041, TA-34)
+
+Hesara · v2 proposed 27 Dec 2026 · [Protocol approved by Yasith](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/28#issuecomment-8117881175)
+
+How accurately can a planner forecast the count across all lanes at each
+station 15, 30 and 60 minutes ahead? At the latest available five-minute
+reading t, predict the single interval stamped t + 3, 6 or 12 grid steps.
+Units are vehicles per five minutes throughout. This is historical replay
+in `bay-area`. Use only [LargeST 2019](../../data/manifests/largest.md)
+(Xu Liu et al., CC BY-NC 4.0), dataset `largest-ca-2019-v1`. Keep 2017
+PEMS-BAY speed and the calibration experiment separate.
+
+#### Cohort and chronological split
+
+Keep all 11 TT-007 mainline stations, south to north, including low-coverage
+periods. IDs are 401129, 401957, 404451, 400178, 401567, 404452, 401597,
+400418, 400654, 400664 and 404453. Key observations by station and UTC
+timestamp. Assign the same window to every station without shuffling.
+Eight months cover multiple seasons for fitting. The next two complete
+months support selection and the final two measure later-season performance.
+The test window includes Thanksgiving and Christmas. Neither occurs in
+validation, so validation errors may understate holiday schedule changes.
+Keep both holidays in the test set under the same eligibility rules.
+
+| Partition | Pacific dates, inclusive | UTC start, inclusive | UTC end, exclusive | Expected slots per station |
+|---|---|---|---|---:|
+| Train and explore | Jan–Aug 2019 | 2019-01-01 08:00 | 2019-09-01 07:00 | 69,972 |
+| Validation | Sep–Oct 2019 | 2019-09-01 07:00 | 2019-11-01 07:00 | 17,568 |
+| Test once | Nov–Dec 2019 | 2019-11-01 07:00 | 2020-01-01 08:00 | 17,580 |
+
+The [manifest](../../data/manifests/largest.json) records the checksum and
+bounds. Follow [TT-040](../../ingestion/sensors/README.md) for the assumed
+America/Los_Angeles clock. Count elapsed time in UTC. Spring skips an hour
+and both unresolved autumn hours remain missing. Preserve suspect zeros
+as observed counts and report their runs separately. Never zero-fill gaps.
+
+#### Forecast and evaluation rules
+
+- Use only readings available through t, trailing lags and calendar features
+  known at t. Fit transforms and time-of-day means on training only. Require
+  both origin and target in the same partition, dropping its final 3, 6 or
+  12 origins respectively. Earlier observed history may cross the start
+  boundary in rolling replay. No additional embargo or future interpolation.
+- Compare three baselines in this order. Persistence repeats the reading at t.
+  The all-days mean pools training counts for the station and target Pacific
+  five-minute clock slot. The third uses the same grouping plus the target's
+  local day type (Mon–Fri or Sat–Sun, including holidays by weekday). Drop
+  nulls when computing means and keep zeros. Require nonmissing
+  origin, target, required history and both means. Use identical eligible rows for
+  all methods per horizon. Report coverage and exclusions by reason, station,
+  horizon and split. Flag unexpected prediction failures.
+- Choose the strongest baseline per horizon by lowest pooled validation MAE
+  on all eligible rows, then lowest RMSE, then the order above. Freeze this
+  choice before testing. Publish all three scores even if persistence wins.
+- After TT-032 use shared features and evaluation. In TT-042 compare direct
+  random forest and gradient boosting regressors per horizon (seed 42).
+  Record the feature list, search budget and versions before tuning. Select
+  by lowest pooled validation MAE, then RMSE, then random forest. Keep the
+  training-only fit. Record the freeze commit and date before testing once.
+- Report sample-weighted MAE and RMSE overall and per station for each
+  horizon, labelled `forecast_replay`. Success at a horizon means lower
+  pooled test MAE on all eligible rows than the validation-selected baseline.
+  Report losses too. Inspect errors
+  by station, weekday and suspect-zero status. Seasonal change and possible
+  detector outages limit generalisation beyond this corridor and year.
+
+#### Sensitivity to sustained zeros
+
+Fix the threshold at **12 consecutive five-minute zeros** from the
+[training analysis](RQ5_EDA.md#missing-readings-and-zeros). On each station's
+complete UTC grid, within each partition separately, flag every slot in
+each qualifying run, including the first eleven. Missing or nonzero readings
+break a run. Compute flags before dropping ineligible rows. This retrospective
+flag uses later readings and must never enter features or training filters.
+
+For validation and the single final test pass, report MAE, RMSE and sample
+counts for every method by horizon, overall and per station. First use all
+eligible rows. Then reuse the same predictions excluding only rows whose
+**target** is flagged. Report removed counts and mark empty groups unavailable.
+Use this second view only to assess sensitivity. Do not refit, reselect
+or change the success criterion based on it.
 
 ## 10. Error analysis
 

@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 
 import { EmptyState } from "@/components/status/feedback";
 import { Button } from "@/components/ui/button";
+import { GpsPage } from "@/components/gps/gps-page";
 import { pages } from "@/lib/navigation";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return pages.filter((page) => page.href !== "/").map((page) => ({ slug: page.href.slice(1) }));
+  return pages.filter((page) => page.href !== "/" && page.href !== "/about").map((page) => ({ slug: page.href.slice(1) }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ModuleShellPage({ params }: PageProps) {
   const { slug } = await params;
   const page = pages.find((item) => item.href === `/${slug}`);
-  if (!page || page.href === "/") notFound();
+  if (!page || page.href === "/" || page.href === "/about") notFound();
+  if (slug === "gps-sensors") return <GpsPage />;
 
   return (
     <div className="space-y-8">

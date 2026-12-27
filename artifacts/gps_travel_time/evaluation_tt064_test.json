@@ -1,0 +1,878 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "experiment": "RQ6",
+  "dataset_id": "porto-taxi-clean-features-2013-07-08-v2",
+  "split": "test",
+  "model_id": "porto_travel_time_hgb_log_200_31",
+  "baselines": [
+    {
+      "model_id": "mean_by_hour_baseline",
+      "metrics": [
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 307.92220211481293,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 563.8340566303744,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.004319417301087869,
+          "unit": "1"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 208.49572662276208,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 287.8395512802902,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.3072909006412565,
+          "unit": "1",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 403.42967133436434,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 448.4491774280549,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -2.6777570901555583,
+          "unit": "1",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 390.4786364339789,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 828.7975784027044,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.18776533052516942,
+          "unit": "1",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 277.7270650504234,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 449.48516831111044,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.004086707146786384,
+          "unit": "1",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 338.541447597279,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 664.8171434445038,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.005912967270185421,
+          "unit": "1",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 332.37543838492894,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 619.858895785314,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.0014621804941441496,
+          "unit": "1",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 268.24134047303875,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 439.0977026933521,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.0034951421299816987,
+          "unit": "1",
+          "group": "departure_utc:18-23"
+        }
+      ]
+    },
+    {
+      "model_id": "cell_distance_over_median_speed_baseline",
+      "metrics": [
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 332.38081598360026,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 712.9650944577429,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.5920399622024208,
+          "unit": "1"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 187.802518453252,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 310.3638205699334,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.5198946248924117,
+          "unit": "1",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 159.0172175004782,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 284.6552078484186,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.48181793001401707,
+          "unit": "1",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 610.851037198713,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 1126.0538361735587,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -1.19256262400986,
+          "unit": "1",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 358.92521332676955,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 720.4165416507136,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -1.558339343990165,
+          "unit": "1",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 340.2479577417419,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 751.5097907130705,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.2853614563721474,
+          "unit": "1",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 349.34276541763364,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 756.6728463149682,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.492331050050566,
+          "unit": "1",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 283.3994286299562,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 601.6674507676954,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.8709842229024733,
+          "unit": "1",
+          "group": "departure_utc:18-23"
+        }
+      ]
+    },
+    {
+      "model_id": "mean_by_start_distance_range_baseline",
+      "metrics": [
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 262.7763777437579,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 533.9847890889788,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.1069511802923484,
+          "unit": "1"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 179.9487420816088,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 271.92793495152546,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.16675306278461677,
+          "unit": "1",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 249.56501675485805,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 319.2543412370369,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.863932586368336,
+          "unit": "1",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 378.6212913001771,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 810.1787954141748,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.13499890434234585,
+          "unit": "1",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 258.4733855769715,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 414.08016420515406,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.15479968326535298,
+          "unit": "1",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 279.94675813391353,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 638.4328689323881,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.0723450573727128,
+          "unit": "1",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 274.12791442679264,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 592.3889159654602,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.08533360258902334,
+          "unit": "1",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 234.02589676804354,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 400.93040127761407,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.16920271682999988,
+          "unit": "1",
+          "group": "departure_utc:18-23"
+        }
+      ]
+    },
+    {
+      "model_id": "median_by_start_distance_range_baseline",
+      "metrics": [
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 239.88045918851395,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 541.3723561647328,
+          "unit": "s"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.08206996489256702,
+          "unit": "1"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 161.783171740457,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 268.98105922986844,
+          "unit": "s",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.14160194309021068,
+          "unit": "1",
+          "group": "length:2-<5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 155.21130480718438,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 256.53186442300364,
+          "unit": "s",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.20348093006026668,
+          "unit": "1",
+          "group": "length:<2 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 385.7477887965693,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 836.2157382649557,
+          "unit": "s",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": -0.2091226919488165,
+          "unit": "1",
+          "group": "length:>=5 km"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 217.53201297592625,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 403.6261866066149,
+          "unit": "s",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.19693727716115061,
+          "unit": "1",
+          "group": "departure_utc:00-05"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 250.69468162966578,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 643.6017100170436,
+          "unit": "s",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.05726340570374111,
+          "unit": "1",
+          "group": "departure_utc:06-11"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 267.9674629324547,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 610.7926435529912,
+          "unit": "s",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.02761898267959384,
+          "unit": "1",
+          "group": "departure_utc:12-17"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "MAE",
+          "value": 210.52711993888465,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "RMSE",
+          "value": 405.9632604450418,
+          "unit": "s",
+          "group": "departure_utc:18-23"
+        },
+        {
+          "target": "travel_time_s",
+          "metric": "R2",
+          "value": 0.1482138896211621,
+          "unit": "1",
+          "group": "departure_utc:18-23"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 210.1117315998183,
+      "unit": "s"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 508.70684677746004,
+      "unit": "s"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": 0.18950079240319606,
+      "unit": "1"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 138.883466612255,
+      "unit": "s",
+      "group": "length:2-<5 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 252.41245872610565,
+      "unit": "s",
+      "group": "length:2-<5 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": -0.005293500881907498,
+      "unit": "1",
+      "group": "length:2-<5 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 143.09840887094984,
+      "unit": "s",
+      "group": "length:<2 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 245.8983755920767,
+      "unit": "s",
+      "group": "length:<2 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": -0.10577787860839627,
+      "unit": "1",
+      "group": "length:<2 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 337.9697089141054,
+      "unit": "s",
+      "group": "length:>=5 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 785.1413658107149,
+      "unit": "s",
+      "group": "length:>=5 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": -0.06593179298531249,
+      "unit": "1",
+      "group": "length:>=5 km"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 181.53274081782547,
+      "unit": "s",
+      "group": "departure_utc:00-05"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 375.3137061418458,
+      "unit": "s",
+      "group": "departure_utc:00-05"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": 0.30564807010210615,
+      "unit": "1",
+      "group": "departure_utc:00-05"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 228.97619132735102,
+      "unit": "s",
+      "group": "departure_utc:06-11"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 619.9957706049872,
+      "unit": "s",
+      "group": "departure_utc:06-11"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": 0.12515031333592463,
+      "unit": "1",
+      "group": "departure_utc:06-11"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 235.00994866893512,
+      "unit": "s",
+      "group": "departure_utc:12-17"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 570.4920789663482,
+      "unit": "s",
+      "group": "departure_utc:12-17"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": 0.15170264245140608,
+      "unit": "1",
+      "group": "departure_utc:12-17"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "MAE",
+      "value": 180.94504252273103,
+      "unit": "s",
+      "group": "departure_utc:18-23"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "RMSE",
+      "value": 364.9041425816089,
+      "unit": "s",
+      "group": "departure_utc:18-23"
+    },
+    {
+      "target": "travel_time_s",
+      "metric": "R2",
+      "value": 0.31179998495475214,
+      "unit": "1",
+      "group": "departure_utc:18-23"
+    }
+  ],
+  "environment": {
+    "workspace": "porto",
+    "python_version": "3.11.9",
+    "scikit_learn_version": "1.9.1",
+    "numpy_version": "2.4.6",
+    "seed": "42",
+    "model_version": "tt063-v1-04db03912833",
+    "model_checksum": "sha256:04db0391283373ad026ea743e1ff789e40bce29b88b0d6795726a08bfa412af1",
+    "source_checksum": "sha256:5c560395b65a881b50b9401c0e919a8731fabd9fa8eea62802e2db4c901c610c",
+    "test_rows": "31621",
+    "run_marker": "artifacts/gps_travel_time/tt064_test_run.json",
+    "split_manifest": "data/manifests/porto_rq6_split.json"
+  },
+  "limitations": [
+    "One-time held-out test evaluation of the train-only, validation-selected frozen model.",
+    "Porto taxi subset from July-August 2013 only; not a live or cross-city estimate.",
+    "Destination must be supplied before prediction; historical destination uses trip endpoint.",
+    "Realised GPS path distance is used only for retrospective test grouping, never prediction.",
+    "Duration inferred from 15-second GPS sampling; taxi identity and road-network conditions unavailable.",
+    "R2 omitted for singleton or constant-target groups; negative R2 retained."
+  ]
+}
