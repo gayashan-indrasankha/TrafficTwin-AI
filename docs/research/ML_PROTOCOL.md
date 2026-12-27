@@ -337,7 +337,7 @@ FR-SIM-2 warm API target of under 200 ms separately.
 
 ### 9.2 RQ5 — SR-87 northbound flow (TT-041, TA-34)
 
-Hesara · v2 proposed 27 Dec 2026 · Yasith review pending
+Hesara · v2 proposed 27 Dec 2026 · [Protocol approved by Yasith](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/28#issuecomment-8117881175)
 
 How accurately can a planner forecast the count across all lanes at each
 station 15, 30 and 60 minutes ahead? At the latest available five-minute
