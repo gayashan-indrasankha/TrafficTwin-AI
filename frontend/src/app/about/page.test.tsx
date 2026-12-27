@@ -6,7 +6,11 @@ afterEach(cleanup);
 
 it("links the committed model card and explains method and limits", () => {
   render(<AboutPage />);
-  expect(screen.getByText(/Gayashan: project coordination/)).toBeTruthy();
+  expect(screen.getByText(/Gayashan: backend skeleton, CI/)).toBeTruthy();
+  expect(screen.getByText(/Hesara: shared contracts, sensor ingestion, flow forecasting/)).toBeTruthy();
+  expect(screen.getByText(/Yasith: shared evaluation, speed forecasting/)).toBeTruthy();
+  expect(screen.getByText(/Lasal: SUMO simulation, benchmark data/)).toBeTruthy();
+  expect(screen.getByText(/Pasindu: GPS travel-time prediction/)).toBeTruthy();
   expect(screen.getByText(/Models are selected using validation data/)).toBeTruthy();
   const card = screen.getByRole("link", { name: "RQ6 Porto travel-time model card" });
   expect(card.getAttribute("href")).toContain("docs/research/RQ6_MODEL_CARD.md");

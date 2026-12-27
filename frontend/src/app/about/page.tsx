@@ -15,7 +15,7 @@ export default function AboutPage() {
       <p className="mt-2">Models are selected using validation data and evaluated on held-out test data after selection. Screens label recorded observations, simulations, ML estimates, forecast replays and synthetic examples separately.</p>
     </section>
     <section><h2 className="text-xl font-semibold">Team contributions</h2>
-      <ul className="mt-2 list-disc pl-6"><li>Gayashan: project coordination and video analytics.</li><li>Hesara: shared contracts, backend and sensor ingestion.</li><li>Yasith: shared evaluation and speed forecasting.</li><li>Lasal: corridor and scenario analysis.</li><li>Pasindu: Porto GPS, travel-time prediction and frontend.</li></ul>
+      <ul className="mt-2 list-disc pl-6"><li>Gayashan: backend skeleton, CI, vehicle detection and counting (RQ3), and project coordination.</li><li>Hesara: shared contracts, sensor ingestion, flow forecasting (RQ5), and calibration.</li><li>Yasith: shared evaluation, speed forecasting (RQ2), and the evaluation and dataset pages.</li><li>Lasal: SUMO simulation, benchmark data, and scenario prediction models (RQ1).</li><li>Pasindu: GPS travel-time prediction (RQ6) and the frontend.</li></ul>
     </section>
     <section><h2 className="text-xl font-semibold">Limits</h2>
       <p>Recorded data is historical. A model estimate is not a live traffic measurement. The Porto travel-time model applies only to supported cells and a user-supplied destination; its GPS-derived durations and missing road-network conditions limit accuracy. Dataset coverage and model quality vary by workspace. Read each model card before using a result.</p>
