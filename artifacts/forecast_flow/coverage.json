@@ -1,0 +1,472 @@
+{
+  "label": "forecast_replay",
+  "split": "validation",
+  "unit": "vehicles/interval",
+  "horizons_min": {
+    "15": {
+      "stations": {
+        "401129": {
+          "outside": 3,
+          "target": 6,
+          "origin": 4,
+          "history": 24,
+          "mean": 0,
+          "eligible": 17531,
+          "removed": 53,
+          "retained": 17478
+        },
+        "401957": {
+          "outside": 3,
+          "target": 7,
+          "origin": 5,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17517,
+          "removed": 167,
+          "retained": 17350
+        },
+        "404451": {
+          "outside": 3,
+          "target": 8,
+          "origin": 6,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17503,
+          "removed": 0,
+          "retained": 17503
+        },
+        "400178": {
+          "outside": 3,
+          "target": 8,
+          "origin": 6,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17503,
+          "removed": 467,
+          "retained": 17036
+        },
+        "401567": {
+          "outside": 3,
+          "target": 10,
+          "origin": 8,
+          "history": 72,
+          "mean": 0,
+          "eligible": 17475,
+          "removed": 0,
+          "retained": 17475
+        },
+        "404452": {
+          "outside": 3,
+          "target": 7,
+          "origin": 5,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17517,
+          "removed": 0,
+          "retained": 17517
+        },
+        "401597": {
+          "outside": 3,
+          "target": 7,
+          "origin": 5,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17517,
+          "removed": 0,
+          "retained": 17517
+        },
+        "400418": {
+          "outside": 3,
+          "target": 8,
+          "origin": 6,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17503,
+          "removed": 53,
+          "retained": 17450
+        },
+        "400654": {
+          "outside": 3,
+          "target": 7,
+          "origin": 5,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17517,
+          "removed": 823,
+          "retained": 16694
+        },
+        "400664": {
+          "outside": 3,
+          "target": 7,
+          "origin": 5,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17517,
+          "removed": 53,
+          "retained": 17464
+        },
+        "404453": {
+          "outside": 3,
+          "target": 8,
+          "origin": 6,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17503,
+          "removed": 900,
+          "retained": 16603
+        }
+      },
+      "selected": "persistence",
+      "all": {
+        "n": 192603,
+        "scores": {
+          "persistence": {
+            "MAE": 23.15890718213112,
+            "RMSE": 34.939133454876576,
+            "R2": 0.9191246441155012
+          },
+          "historical_mean": {
+            "MAE": 43.18402893183514,
+            "RMSE": 63.58659247199144,
+            "R2": 0.7321306337777003
+          },
+          "weekday_weekend_mean": {
+            "MAE": 35.8134608782817,
+            "RMSE": 54.89782354549714,
+            "R2": 0.8003348818642931
+          }
+        }
+      },
+      "without_long_zeros": {
+        "n": 190087,
+        "scores": {
+          "persistence": {
+            "MAE": 23.42423206216101,
+            "RMSE": 35.00456385314727,
+            "R2": 0.9170072228077943
+          },
+          "historical_mean": {
+            "MAE": 41.76081565093597,
+            "RMSE": 60.597033231935995,
+            "R2": 0.7512897522420099
+          },
+          "weekday_weekend_mean": {
+            "MAE": 34.215766336012784,
+            "RMSE": 50.757487623764675,
+            "R2": 0.8255017038361521
+          }
+        }
+      }
+    },
+    "30": {
+      "stations": {
+        "401129": {
+          "outside": 6,
+          "target": 6,
+          "origin": 6,
+          "history": 24,
+          "mean": 0,
+          "eligible": 17526,
+          "removed": 53,
+          "retained": 17473
+        },
+        "401957": {
+          "outside": 6,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17512,
+          "removed": 167,
+          "retained": 17345
+        },
+        "404451": {
+          "outside": 6,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17498,
+          "removed": 0,
+          "retained": 17498
+        },
+        "400178": {
+          "outside": 6,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17498,
+          "removed": 467,
+          "retained": 17031
+        },
+        "401567": {
+          "outside": 6,
+          "target": 10,
+          "origin": 10,
+          "history": 72,
+          "mean": 0,
+          "eligible": 17470,
+          "removed": 0,
+          "retained": 17470
+        },
+        "404452": {
+          "outside": 6,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17512,
+          "removed": 0,
+          "retained": 17512
+        },
+        "401597": {
+          "outside": 6,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17512,
+          "removed": 0,
+          "retained": 17512
+        },
+        "400418": {
+          "outside": 6,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17498,
+          "removed": 53,
+          "retained": 17445
+        },
+        "400654": {
+          "outside": 6,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17512,
+          "removed": 823,
+          "retained": 16689
+        },
+        "400664": {
+          "outside": 6,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17512,
+          "removed": 53,
+          "retained": 17459
+        },
+        "404453": {
+          "outside": 6,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17498,
+          "removed": 900,
+          "retained": 16598
+        }
+      },
+      "selected": "persistence",
+      "all": {
+        "n": 192548,
+        "scores": {
+          "persistence": {
+            "MAE": 27.494645490994454,
+            "RMSE": 41.83390133258241,
+            "R2": 0.8840403340778333
+          },
+          "historical_mean": {
+            "MAE": 43.18092417426397,
+            "RMSE": 63.58262547112443,
+            "R2": 0.7321281149579209
+          },
+          "weekday_weekend_mean": {
+            "MAE": 35.814204881679856,
+            "RMSE": 54.89717060855491,
+            "R2": 0.8003128387611275
+          }
+        }
+      },
+      "without_long_zeros": {
+        "n": 190032,
+        "scores": {
+          "persistence": {
+            "MAE": 27.76673402374337,
+            "RMSE": 41.79718561721486,
+            "R2": 0.8816546940034727
+          },
+          "historical_mean": {
+            "MAE": 41.7572578733445,
+            "RMSE": 60.59192872489003,
+            "R2": 0.7512938577942223
+          },
+          "weekday_weekend_mean": {
+            "MAE": 34.216057777277854,
+            "RMSE": 50.75552485210871,
+            "R2": 0.8254886800668898
+          }
+        }
+      }
+    },
+    "60": {
+      "stations": {
+        "401129": {
+          "outside": 12,
+          "target": 6,
+          "origin": 6,
+          "history": 24,
+          "mean": 0,
+          "eligible": 17520,
+          "removed": 53,
+          "retained": 17467
+        },
+        "401957": {
+          "outside": 12,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17506,
+          "removed": 167,
+          "retained": 17339
+        },
+        "404451": {
+          "outside": 12,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17492,
+          "removed": 0,
+          "retained": 17492
+        },
+        "400178": {
+          "outside": 12,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17492,
+          "removed": 467,
+          "retained": 17025
+        },
+        "401567": {
+          "outside": 12,
+          "target": 10,
+          "origin": 10,
+          "history": 72,
+          "mean": 0,
+          "eligible": 17464,
+          "removed": 0,
+          "retained": 17464
+        },
+        "404452": {
+          "outside": 12,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17506,
+          "removed": 0,
+          "retained": 17506
+        },
+        "401597": {
+          "outside": 12,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17506,
+          "removed": 0,
+          "retained": 17506
+        },
+        "400418": {
+          "outside": 12,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17492,
+          "removed": 53,
+          "retained": 17439
+        },
+        "400654": {
+          "outside": 12,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17506,
+          "removed": 823,
+          "retained": 16683
+        },
+        "400664": {
+          "outside": 12,
+          "target": 7,
+          "origin": 7,
+          "history": 36,
+          "mean": 0,
+          "eligible": 17506,
+          "removed": 53,
+          "retained": 17453
+        },
+        "404453": {
+          "outside": 12,
+          "target": 8,
+          "origin": 8,
+          "history": 48,
+          "mean": 0,
+          "eligible": 17492,
+          "removed": 900,
+          "retained": 16592
+        }
+      },
+      "selected": "weekday_weekend_mean",
+      "all": {
+        "n": 192482,
+        "scores": {
+          "persistence": {
+            "MAE": 38.240453652809094,
+            "RMSE": 56.43273098128946,
+            "R2": 0.7889045342036327
+          },
+          "historical_mean": {
+            "MAE": 43.17588034904472,
+            "RMSE": 63.57477786489954,
+            "R2": 0.7320915127481566
+          },
+          "weekday_weekend_mean": {
+            "MAE": 35.81462588301393,
+            "RMSE": 54.8918343292598,
+            "R2": 0.8002750794031879
+          }
+        }
+      },
+      "without_long_zeros": {
+        "n": 189966,
+        "scores": {
+          "persistence": {
+            "MAE": 38.55565206405357,
+            "RMSE": 56.3261950263757,
+            "R2": 0.7849913339504833
+          },
+          "historical_mean": {
+            "MAE": 41.75165262007964,
+            "RMSE": 60.58251979080483,
+            "R2": 0.7512690656125184
+          },
+          "weekday_weekend_mean": {
+            "MAE": 34.21592910935778,
+            "RMSE": 50.74817879929394,
+            "R2": 0.8254676009727168
+          }
+        }
+      }
+    }
+  }
+}
