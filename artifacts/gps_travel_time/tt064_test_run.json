@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "experiment": "RQ6",
+  "split": "test",
+  "started_utc": "2026-12-27T12:30:11.215125+00:00",
+  "dataset_id": "porto-taxi-clean-features-2013-07-08-v2",
+  "source_checksum": "sha256:5c560395b65a881b50b9401c0e919a8731fabd9fa8eea62802e2db4c901c610c",
+  "model_id": "porto_travel_time_hgb_log_200_31",
+  "model_version": "tt063-v1-04db03912833",
+  "model_checksum": "sha256:04db0391283373ad026ea743e1ff789e40bce29b88b0d6795726a08bfa412af1",
+  "test_rows": 31621,
+  "status": "completed; test scoring must not be repeated",
+  "artifact": "artifacts/gps_travel_time/evaluation_tt064_test.json"
+}
