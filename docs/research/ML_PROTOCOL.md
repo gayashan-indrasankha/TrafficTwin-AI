@@ -172,6 +172,21 @@ before inspecting either test result; a test result must not influence the other
 track. Keep configurations, selection records and EvaluationArtifacts separate
 and include the scheme in their split identifiers.
 
+TT-032 baseline validation uses the fixed `ml.forecast_speed.validation.CONFIG`
+independently for each track. Persistence predicts the origin reading; weekly
+seasonal persistence uses the same sensor at target time minus exactly 2,016
+five-minute UTC steps (no Pacific DST adjustment). Rolling-origin replay permits
+earlier validation observations as history, with no values after each origin.
+Targets use start-inclusive, end-exclusive validation bounds, including origins
+just before validation starts. The common scoring mask requires finite truth,
+complete origin features and both baseline predictions; report per-sensor
+exclusions and scored-key checksums. The shared evaluator reports MAE/RMSE/R2 by
+horizon and sensor. Persistence is the artifact reference, seasonal its
+comparator; this representation is not trained-model performance or selection.
+Save separate `evaluation_baselines_validation.json`, `coverage_validation.json`
+and `validation.md` under `artifacts/forecast_speed/<scheme>/`. Keep test
+evaluation and peak/off-peak error analysis for TT-034.
+
 TT-031 EDA uses only the common training period, from `2017-01-01T08:00:00Z`
 through `2017-05-08T00:05:00Z` (end exclusive). Training-only exploration may be
 shared because those rows are training in both schemes. Plot daily and day-type
@@ -232,9 +247,10 @@ evaluated as part of TT-031.
 
 ### 9.1 RQ1 — Six-node simulation surrogate (TT-017, TA-24)
 
-**Owner:** Lasal. **Reviewer:** Yasith. Record the approved commit in the split
-manifest before generation. Wait for PR #14 to merge before generating benchmark
-data. TT-020 freezes the network and horizon after a separate pilot.
+**Owner:** Lasal. Yasith reviewed the draft. Gayashan reviewed and approved
+the final version in [PR #14](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/14).
+Record the approved commit `7a92834` in the split manifest before generation.
+TT-020 freezes the network and horizon after a separate pilot.
 
 Can a surrogate predict **mean speed (km/h)** and **mean total delay (s)** on
 unseen scenarios more accurately than simple baselines and faster than SUMO?
@@ -347,7 +363,9 @@ together. Verify the counts and disjoint point IDs before running SUMO.
 
 Report the in-range and high-demand tests separately. High demand measures
 extrapolation. Across its 20 design points, detour speed and truck share have
-Pearson correlation ≈ 0.50, so their separate effects are difficult to isolate.
+Pearson correlation ≈ 0.50. Across the 20 in-range test points, the same
+factors have Pearson correlation ≈ −0.47. Both correlations limit how well
+we can isolate the separate effects of detour speed and truck share.
 Save point IDs, inputs, seeds, split labels, Python version, and network and
 configuration checksums in the manifest. Train and score v1 and v2 separately.
 Use only pre-run factors as predictors. Exclude seeds, identifiers and realised

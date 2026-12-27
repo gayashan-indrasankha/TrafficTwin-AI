@@ -1,0 +1,1754 @@
+{
+  "schema_version": "1.0",
+  "label": "forecast_replay",
+  "experiment": "RQ2",
+  "dataset_id": "pems-bay-sr87-northbound-prepared-v1",
+  "split": "70-10-20.validation",
+  "model_id": "persistence",
+  "environment": {
+    "workspace": "bay-area",
+    "scheme": "70-10-20",
+    "config": "{\"baseline_version\": \"speed-persistence-weekly-utc-v1\", \"feature_names\": [\"speed_lag_0_kmh\", \"speed_lag_1_kmh\", \"speed_lag_2_kmh\", \"speed_lag_3_kmh\", \"speed_lag_6_kmh\", \"speed_lag_12_kmh\", \"speed_mean_previous_3_kmh\", \"speed_mean_previous_6_kmh\", \"speed_mean_previous_12_kmh\", \"hour_sin\", \"hour_cos\", \"weekday_sin\", \"weekday_cos\"], \"feature_version\": \"speed-origin-features-v1\", \"horizons_steps\": [3, 6, 12], \"mask\": \"validation target + finite truth + complete origin features + both baselines finite\", \"seed\": \"not applicable; deterministic, no sampling\", \"selection\": \"none; persistence reference, seasonal comparator; no tuning or ranking\", \"week_steps_utc\": 2016}",
+    "protocol": "docs/research/ML_PROTOCOL.md",
+    "protocol_checksum": "sha256:9658a6c857577067a35f56d45fff4fbf55728667eec15adc1375adba15dc9517",
+    "split_manifest": "data/manifests/pems-bay-corridor.json",
+    "split_manifest_checksum": "sha256:3d9fb30bf9f5b09af2445fb68d968676fb5df1b35bb7833078a07b4efa56858d",
+    "train_file_checksum": "sha256:d38c8c7abf402483c5d734377c4cd31b4411df00c7e593047d3b1226883c98c2",
+    "validation_file_checksum": "sha256:c68a29df8f02f98ea9ecddc3f47ad596968e7ec04e810cd9a0e7c8999a4441ea",
+    "history_start_utc": "2017-05-01T00:05:00Z",
+    "target_start_utc": "2017-05-08T00:05:00Z",
+    "target_end_utc_exclusive": "2017-05-26T02:25:00Z",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "hardware": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "packages": "{\"jsonschema\": \"4.25.1\", \"numpy\": \"2.4.6\", \"pyarrow\": \"21.0.0\"}",
+    "code_checksums": "{\"baselines.py\": \"sha256:76c4b1c788a7faa187156ed8029aa90d661c9a9ac917c3ae649b4b7e3f6d99dc\", \"features.py\": \"sha256:a9f413285aac6e2682f7a7a9c290f01418064e2cf2424ab43afddf380eb98238\", \"validation.py\": \"sha256:55811b55e1d493208855791467b06f0c0452d3c1a44609130956bf044cb42c03\"}",
+    "coverage_report": "coverage_validation.json"
+  },
+  "metrics": [
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.527605183155248,
+      "unit": "km/h",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 6.177522594687258,
+      "unit": "km/h",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.879991820038287,
+      "unit": "1",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 1.9615096041450777,
+      "unit": "km/h",
+      "group": "sensor:401129",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 5.283087269365656,
+      "unit": "km/h",
+      "group": "sensor:401129",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.7704787528539194,
+      "unit": "1",
+      "group": "sensor:401129",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.8255398687392055,
+      "unit": "km/h",
+      "group": "sensor:401957",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 7.343868831301061,
+      "unit": "km/h",
+      "group": "sensor:401957",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.770281766338208,
+      "unit": "1",
+      "group": "sensor:401957",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.0973506217090065,
+      "unit": "km/h",
+      "group": "sensor:404451",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 5.657736303060839,
+      "unit": "km/h",
+      "group": "sensor:404451",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.8006743653388209,
+      "unit": "1",
+      "group": "sensor:404451",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.790147271848014,
+      "unit": "km/h",
+      "group": "sensor:400178",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 7.259504671930976,
+      "unit": "km/h",
+      "group": "sensor:400178",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.8692966894500229,
+      "unit": "1",
+      "group": "sensor:400178",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.1181203012089806,
+      "unit": "km/h",
+      "group": "sensor:401567",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 5.9532709560042845,
+      "unit": "km/h",
+      "group": "sensor:401567",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.859575141469875,
+      "unit": "1",
+      "group": "sensor:401567",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 0.642715499307159,
+      "unit": "km/h",
+      "group": "sensor:404452",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 1.1514095419321555,
+      "unit": "km/h",
+      "group": "sensor:404452",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.9406210842702434,
+      "unit": "1",
+      "group": "sensor:404452",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.4760611371329886,
+      "unit": "km/h",
+      "group": "sensor:401597",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 5.541486623559243,
+      "unit": "km/h",
+      "group": "sensor:401597",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.9068766842808182,
+      "unit": "1",
+      "group": "sensor:401597",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.8827671654576856,
+      "unit": "km/h",
+      "group": "sensor:400418",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 6.560641649733253,
+      "unit": "km/h",
+      "group": "sensor:400418",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.9197258347967012,
+      "unit": "1",
+      "group": "sensor:400418",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 3.113560251468048,
+      "unit": "km/h",
+      "group": "sensor:400654",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 7.524174617050962,
+      "unit": "km/h",
+      "group": "sensor:400654",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.901856603475177,
+      "unit": "1",
+      "group": "sensor:400654",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 3.3837916849740934,
+      "unit": "km/h",
+      "group": "sensor:400664",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 6.877459224711954,
+      "unit": "km/h",
+      "group": "sensor:400664",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.9033641978111859,
+      "unit": "1",
+      "group": "sensor:400664",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 3.508252223556582,
+      "unit": "km/h",
+      "group": "sensor:404453",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 6.218813524431579,
+      "unit": "km/h",
+      "group": "sensor:404453",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.7913343521298432,
+      "unit": "1",
+      "group": "sensor:404453",
+      "horizon_min": 15
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 3.7989886290383406,
+      "unit": "km/h",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 9.780065966081803,
+      "unit": "km/h",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.6992055709474942,
+      "unit": "1",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 2.913311038341969,
+      "unit": "km/h",
+      "group": "sensor:401129",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 8.263174864496525,
+      "unit": "km/h",
+      "group": "sensor:401129",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.4385110519035824,
+      "unit": "1",
+      "group": "sensor:401129",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 4.1481297132987915,
+      "unit": "km/h",
+      "group": "sensor:401957",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 11.621446511210012,
+      "unit": "km/h",
+      "group": "sensor:401957",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.4247375574699357,
+      "unit": "1",
+      "group": "sensor:401957",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 3.2275152332563506,
+      "unit": "km/h",
+      "group": "sensor:404451",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 9.246469450283968,
+      "unit": "km/h",
+      "group": "sensor:404451",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.46759416066270887,
+      "unit": "1",
+      "group": "sensor:404451",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 4.367310568566494,
+      "unit": "km/h",
+      "group": "sensor:400178",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 11.994998859821719,
+      "unit": "km/h",
+      "group": "sensor:400178",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.6431604099684205,
+      "unit": "1",
+      "group": "sensor:400178",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 3.3820622037996544,
+      "unit": "km/h",
+      "group": "sensor:401567",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 9.754006669474434,
+      "unit": "km/h",
+      "group": "sensor:401567",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.6230369413173615,
+      "unit": "1",
+      "group": "sensor:401567",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 1.0190963362586607,
+      "unit": "km/h",
+      "group": "sensor:404452",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 1.798532372701237,
+      "unit": "km/h",
+      "group": "sensor:404452",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.8550976023542407,
+      "unit": "1",
+      "group": "sensor:404452",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 3.7262907246977552,
+      "unit": "km/h",
+      "group": "sensor:401597",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 8.818542495522111,
+      "unit": "km/h",
+      "group": "sensor:401597",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.7641697689001226,
+      "unit": "1",
+      "group": "sensor:401597",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 4.345506752331606,
+      "unit": "km/h",
+      "group": "sensor:400418",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 10.634707908782067,
+      "unit": "km/h",
+      "group": "sensor:400418",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.7890719698788196,
+      "unit": "1",
+      "group": "sensor:400418",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 4.659839955785837,
+      "unit": "km/h",
+      "group": "sensor:400654",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 11.736374494331168,
+      "unit": "km/h",
+      "group": "sensor:400654",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.7612126752667877,
+      "unit": "1",
+      "group": "sensor:400654",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 5.08374814507772,
+      "unit": "km/h",
+      "group": "sensor:400664",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 10.649605309687397,
+      "unit": "km/h",
+      "group": "sensor:400664",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.768287729567868,
+      "unit": "1",
+      "group": "sensor:400664",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 4.909614218937644,
+      "unit": "km/h",
+      "group": "sensor:404453",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 8.870829427840189,
+      "unit": "km/h",
+      "group": "sensor:404453",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.5753647423169557,
+      "unit": "1",
+      "group": "sensor:404453",
+      "horizon_min": 30
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 5.868233107228159,
+      "unit": "km/h",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 14.699992160257228,
+      "unit": "km/h",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.3204467698867203,
+      "unit": "1",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 4.440288497409326,
+      "unit": "km/h",
+      "group": "sensor:401129",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 12.043848208429127,
+      "unit": "km/h",
+      "group": "sensor:401129",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": -0.19282813005265353,
+      "unit": "1",
+      "group": "sensor:401129",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 6.271407574438688,
+      "unit": "km/h",
+      "group": "sensor:401957",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 17.09110956488295,
+      "unit": "km/h",
+      "group": "sensor:401957",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": -0.2441884407456938,
+      "unit": "1",
+      "group": "sensor:401957",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 5.019381638799076,
+      "unit": "km/h",
+      "group": "sensor:404451",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 13.873161803647072,
+      "unit": "km/h",
+      "group": "sensor:404451",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": -0.1984249760719674,
+      "unit": "1",
+      "group": "sensor:404451",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 7.2552661775474965,
+      "unit": "km/h",
+      "group": "sensor:400178",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 18.93195609136812,
+      "unit": "km/h",
+      "group": "sensor:400178",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.11107813905145958,
+      "unit": "1",
+      "group": "sensor:400178",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 5.641289638687391,
+      "unit": "km/h",
+      "group": "sensor:401567",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 15.048178641331099,
+      "unit": "km/h",
+      "group": "sensor:401567",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.10277663926931502,
+      "unit": "1",
+      "group": "sensor:401567",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 1.6466351889145494,
+      "unit": "km/h",
+      "group": "sensor:404452",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 2.8393803366120167,
+      "unit": "km/h",
+      "group": "sensor:404452",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.6388065922712669,
+      "unit": "1",
+      "group": "sensor:404452",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 5.8843435108808295,
+      "unit": "km/h",
+      "group": "sensor:401597",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 13.587229546985276,
+      "unit": "km/h",
+      "group": "sensor:401597",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.4401551627608604,
+      "unit": "1",
+      "group": "sensor:401597",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 6.925182341968912,
+      "unit": "km/h",
+      "group": "sensor:400418",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 16.71393566485051,
+      "unit": "km/h",
+      "group": "sensor:400418",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.4789965288354676,
+      "unit": "1",
+      "group": "sensor:400418",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 7.2221589664939545,
+      "unit": "km/h",
+      "group": "sensor:400654",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 17.492913582337774,
+      "unit": "km/h",
+      "group": "sensor:400654",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.4695216629682215,
+      "unit": "1",
+      "group": "sensor:400654",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 7.640538992746114,
+      "unit": "km/h",
+      "group": "sensor:400664",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 15.866740520149952,
+      "unit": "km/h",
+      "group": "sensor:400664",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.485651536658536,
+      "unit": "1",
+      "group": "sensor:400664",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "MAE",
+      "value": 6.591558340877598,
+      "unit": "km/h",
+      "group": "sensor:404453",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "RMSE",
+      "value": 11.480437164426395,
+      "unit": "km/h",
+      "group": "sensor:404453",
+      "horizon_min": 60
+    },
+    {
+      "target": "speed_kmh",
+      "metric": "R2",
+      "value": 0.2886725708548895,
+      "unit": "1",
+      "group": "sensor:404453",
+      "horizon_min": 60
+    }
+  ],
+  "baselines": [
+    {
+      "model_id": "seasonal_week_utc",
+      "metrics": [
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.1878026217473288,
+          "unit": "km/h",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.838927510796484,
+          "unit": "km/h",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.754313491424852,
+          "unit": "1",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.4258135322970635,
+          "unit": "km/h",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 7.103362912284834,
+          "unit": "km/h",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.5850695256407726,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.3918831861830747,
+          "unit": "km/h",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.878419277536183,
+          "unit": "km/h",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.584356918221264,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.576994601385681,
+          "unit": "km/h",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 7.720639693998388,
+          "unit": "km/h",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6288202094167852,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.9079788987910193,
+          "unit": "km/h",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 11.838702338800264,
+          "unit": "km/h",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6523991641373634,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.9369678701208977,
+          "unit": "km/h",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.951964674563095,
+          "unit": "km/h",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6824812210854985,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 0.0,
+          "unit": "km/h",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 0.0,
+          "unit": "km/h",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 1.0,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.255501242141624,
+          "unit": "km/h",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.289395000601795,
+          "unit": "km/h",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7916221646999423,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.5686917526770294,
+          "unit": "km/h",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.201278195863594,
+          "unit": "km/h",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.8421009607144513,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.9434332628670123,
+          "unit": "km/h",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 11.15646013967266,
+          "unit": "km/h",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7842274528556465,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 4.849588747495682,
+          "unit": "km/h",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.29740637060206,
+          "unit": "km/h",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.8233939265838229,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 4.200957738568129,
+          "unit": "km/h",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.176471194926883,
+          "unit": "km/h",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6392820854133082,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.1878981551225642,
+          "unit": "km/h",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.83896547099636,
+          "unit": "km/h",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7543090865151649,
+          "unit": "1",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.4258135322970635,
+          "unit": "km/h",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 7.103362912284834,
+          "unit": "km/h",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.5850695256407726,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.3918831861830747,
+          "unit": "km/h",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.878419277536183,
+          "unit": "km/h",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.584356918221264,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.5773972471131636,
+          "unit": "km/h",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 7.720764619988003,
+          "unit": "km/h",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6287969321626847,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.9079788987910193,
+          "unit": "km/h",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 11.838702338800264,
+          "unit": "km/h",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6523991641373634,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.9369678701208977,
+          "unit": "km/h",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.951964674563095,
+          "unit": "km/h",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6824812210854985,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 0.0,
+          "unit": "km/h",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 0.0,
+          "unit": "km/h",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 1.0,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.255501242141624,
+          "unit": "km/h",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.289395000601795,
+          "unit": "km/h",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7916221646999423,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.5686917526770294,
+          "unit": "km/h",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.201278195863594,
+          "unit": "km/h",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.8421009607144513,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.9434332628670123,
+          "unit": "km/h",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 11.15646013967266,
+          "unit": "km/h",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7842274528556465,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 4.849588747495682,
+          "unit": "km/h",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.29740637060206,
+          "unit": "km/h",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.8233939265838229,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 4.201608166281755,
+          "unit": "km/h",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.176805567362587,
+          "unit": "km/h",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6392096309681063,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.1879908786926463,
+          "unit": "km/h",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.839004684427872,
+          "unit": "km/h",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7543051784807363,
+          "unit": "1",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.4258135322970635,
+          "unit": "km/h",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 7.103362912284834,
+          "unit": "km/h",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.5850695256407726,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.3918831861830747,
+          "unit": "km/h",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.878419277536183,
+          "unit": "km/h",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.584356918221264,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.5792865847575053,
+          "unit": "km/h",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 7.721625489097203,
+          "unit": "km/h",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6287406361959634,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.9079788987910193,
+          "unit": "km/h",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 11.838702338800264,
+          "unit": "km/h",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6523991641373634,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 2.9369678701208977,
+          "unit": "km/h",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.951964674563095,
+          "unit": "km/h",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6824812210854985,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 0.0,
+          "unit": "km/h",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 0.0,
+          "unit": "km/h",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 1.0,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.255501242141624,
+          "unit": "km/h",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.289395000601795,
+          "unit": "km/h",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7916221646999423,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.5686917526770294,
+          "unit": "km/h",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.201278195863594,
+          "unit": "km/h",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.8421009607144513,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 3.9434332628670123,
+          "unit": "km/h",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 11.15646013967266,
+          "unit": "km/h",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.7842274528556465,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 4.849588747495682,
+          "unit": "km/h",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 9.29740637060206,
+          "unit": "km/h",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.8233939265838229,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "MAE",
+          "value": 4.200740929330254,
+          "unit": "km/h",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "RMSE",
+          "value": 8.176459916857947,
+          "unit": "km/h",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        },
+        {
+          "target": "speed_kmh",
+          "metric": "R2",
+          "value": 0.6391860435172405,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Validation replay only; no trained candidate model, test evaluation, tuning or ranking. Persistence is the reference model for contract compatibility.",
+    "Common mask requires valid truth, complete model features and both predictions. Missing speeds/history are not imputed; disjoint exclusions and scored-key checksums are in coverage_validation.json.",
+    "Rolling-origin replay uses earlier validation observations as available history; this is not a fixed-origin multi-day forecast.",
+    "Weekly seasonal offsets are exactly 2016 UTC steps; local clock shifts are not corrected. Peak/off-peak error analysis remains for TT-034.",
+    "Schemes overlap across roles: results must not influence feature/model selection for the other scheme. Both baseline/feature configurations were fixed before scoring."
+  ]
+}
