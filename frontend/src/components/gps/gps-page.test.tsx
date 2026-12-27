@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { GpsPage } from "./gps-page";
 
@@ -32,6 +32,16 @@ it.each(["Origin cell", "Destination cell", "Departure UTC"])("clears a prior es
   fireEvent.click(screen.getByText("Estimate"));
   await waitFor(() => expect(screen.getByText(/Travel time: 123 seconds/)).toBeTruthy());
   fireEvent.change(screen.getByLabelText(field), { target: { value: "changed" } });
+  expect(screen.queryByText(/Travel time: 123 seconds/)).toBeNull();
+});
+
+it.each(["Origin cell", "Destination cell", "Departure UTC"])("ignores a pending estimate after %s changes", async (field) => {
+  let finish!: (value: unknown) => void;
+  predictTravelTime.mockImplementation(() => new Promise((resolve) => { finish = resolve; }));
+  render(<GpsPage />);
+  fireEvent.click(screen.getByText("Estimate"));
+  fireEvent.change(screen.getByLabelText(field), { target: { value: "changed" } });
+  await act(async () => { finish({ label: "ml_estimate", travel_time_s: 123, model_version: "stale" }); });
   expect(screen.queryByText(/Travel time: 123 seconds/)).toBeNull();
 });
 
