@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { EmptyState } from "@/components/status/feedback";
 import { Button } from "@/components/ui/button";
+import { GpsPage } from "@/components/gps/gps-page";
 import { pages } from "@/lib/navigation";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -22,6 +23,7 @@ export default async function ModuleShellPage({ params }: PageProps) {
   const { slug } = await params;
   const page = pages.find((item) => item.href === `/${slug}`);
   if (!page || page.href === "/") notFound();
+  if (slug === "gps-sensors") return <GpsPage />;
 
   return (
     <div className="space-y-8">

@@ -1,4 +1,6 @@
 import type { JobStatus } from "@/lib/contracts/JobStatus";
+import type { GpsAggregate } from "@/lib/contracts/GpsAggregate";
+import type { TravelTimePrediction } from "@/lib/contracts/TravelTimePrediction";
 
 type ApiErrorBody = {
   error?: { code?: string; message?: string; details?: Record<string, unknown> };
@@ -57,4 +59,17 @@ export async function getJobStatus(jobId: string, signal?: AbortSignal): Promise
     throw new ApiError("Unexpected job status response", 502, "invalid_job_response");
   }
   return job;
+}
+
+export async function getGpsAggregates(hourUtc: string): Promise<GpsAggregate[]> {
+  const response = await request<{ aggregates: GpsAggregate[] }>(`/api/v1/gps/aggregates?hour_utc=${encodeURIComponent(hourUtc)}`);
+  return response.aggregates;
+}
+
+export async function predictTravelTime(inputs: TravelTimePrediction["inputs"]): Promise<TravelTimePrediction> {
+  const response = await fetch("/api/v1/gps/predictions", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(inputs),
+  });
+  if (!response.ok) throw await responseError(response);
+  return (await response.json()) as TravelTimePrediction;
 }
