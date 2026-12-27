@@ -180,3 +180,26 @@ def test_frozen_six_node(six, tmp_path, closed):
         assert not contract_problems("SimulationResult", result)
         rows.append({k: v for k, v in result.items() if k not in ("run_id", "runtime_s")})
     assert rows[0] == rows[1]
+
+
+@pytest.mark.parametrize(
+    "closed_edges,second_length,status",
+    [(["AB"], 1500, "failed"), (["AB"], 2100, "partial"), ([], 1500, "partial")],
+)
+def test_detour_required_only_for_arrivals_with_ab_closed(six, tmp_path, monkeypatch, closed_edges, second_length, status):
+    six["closed_edges"] = closed_edges
+    trips = arrivals().replace('routeLength="100"', 'routeLength="2100"', 1)
+    trips = trips.replace('routeLength="100"', f'routeLength="{second_length}"')
+
+    def fake(cmd, **kw):
+        if "--tripinfo-output" in cmd:
+            write_outputs(kw["cwd"], trips=trips)
+        return subprocess.CompletedProcess(cmd, 0, "test version")
+
+    monkeypatch.setattr(runner, "sumo_binary", lambda name: name)
+    monkeypatch.setattr(runner.subprocess, "run", fake)
+    result = runner.run_scenario(six, output_root=tmp_path)
+    assert result["arrived"] == 2
+    assert result["trips_via_detour"] == (2 if second_length == 2100 else 1)
+    assert result["run_status"] == status
+    assert json.loads((tmp_path / result["run_id"] / "result.json").read_text()) == result

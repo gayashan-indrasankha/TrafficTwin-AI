@@ -144,6 +144,12 @@ def _run_prepared(
                 "sumo_version": version[0],
                 **read_metrics(work, is_detour),
             }
+            if (
+                scenario["network_id"] == "six-node"
+                and "AB" in scenario["closed_edges"]
+                and result["trips_via_detour"] != result["arrived"]
+            ):
+                result["run_status"] = "failed"
             if errors := contract_problems("SimulationResult", result):
                 raise ValueError(errors)
             (work / "result.json").write_text(json.dumps(result, allow_nan=False), encoding="utf-8")
