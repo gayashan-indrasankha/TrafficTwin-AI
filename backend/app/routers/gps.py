@@ -63,7 +63,7 @@ def list_gps_aggregates(settings: SettingsDep, hour_utc: str = Query(...)) -> di
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             item = json.loads(line)
-            if item["timestamp_utc"] == hour_utc and item["cell_id"] in cells:
+            if datetime.fromisoformat(item["timestamp_utc"]) == hour and item["cell_id"] in cells:
                 rows.append(item)
     return {"label": "observed", "workspace": "porto", "hour_utc": hour_utc, "aggregates": rows}
 

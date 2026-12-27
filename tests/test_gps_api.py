@@ -50,6 +50,9 @@ def test_gps_routes_with_synthetic_files(client, settings, tmp_path, monkeypatch
     response = client.get("/api/v1/gps/aggregates", params={"hour_utc": "2013-07-01T13:00:00Z"})
     assert response.status_code == 200
     assert response.json()["aggregates"] == [row]
+    short_hour = client.get("/api/v1/gps/aggregates", params={"hour_utc": "2013-07-01T13:00Z"})
+    assert short_hour.status_code == 200
+    assert short_hour.json()["aggregates"] == [row]
     request = {"origin_cell": cell_a, "destination_cell": cell_b, "departure_utc": "2013-08-24T13:00:00Z"}
     prediction = client.post("/api/v1/gps/predictions", json=request)
     assert prediction.status_code == 200
