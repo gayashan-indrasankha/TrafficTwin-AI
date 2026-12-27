@@ -150,7 +150,7 @@ metrics, split membership or baseline alignment; owners verify these.
 | RQ1 / Lasal | Six-node benchmark v1: hold whole demand levels, both closures and all seeds together. v2: separate in-range and high-demand tests (§9.1). | Dummy mean, per-closure constant, training-only piecewise interpolation, v2 nearest neighbour; MAE/RMSE/R2 per target and closure, seed-noise floor, matched-hardware simulation and inference runtime. |
 | RQ2 / Yasith | PEMS-BAY corridor sensors; chronological 70/15/15 and standard 70/10/20, split by target timestamp. | Persistence and same time last week; direct RF/GBM per 15/30/60-minute horizon; MAE/RMSE by horizon, sensor, peak/off-peak, separate artifacts per split. |
 | RQ3 / Gayashan | Permitted team clips/manual counts; split by clip or separated intervals, prevent adjacent-frame leakage. | Pretrained RF-DETR default thresholds versus validation-tuned and fine-tuned variants; held-out count MAE by direction/class, relative error and measured processing FPS. |
-| RQ5 / Hesara | LargeST corridor flow; freeze chronological train/validation/test boundaries before tuning. Older December collector dates do not apply. | Persistence and training historical mean by time of day; MAE/RMSE by 15/30/60-minute horizon and station. |
+| RQ5 / Hesara | LargeST corridor flow. Freeze chronological boundaries before tuning. Older December collector dates do not apply. | Persistence and training time-of-day means with and without weekday/weekend grouping. Report MAE/RMSE by horizon and station with and without long zero runs (§9.2). |
 | RQ6 / Pasindu | Porto bounded subset; chronological/group splits with dependent trips kept together; features known at trip start. | Training mean by hour and distance / training median speed; which distance is available at trip start is **TO CONFIRM with Pasindu** before this baseline is implemented. MAE/RMSE by trip length and time of day. No realised trip distance, duration or future GPS features as inputs. |
 
 RQ4/calibration is not a sixth EvaluationArtifact experiment: the current enum
@@ -337,7 +337,7 @@ FR-SIM-2 warm API target of under 200 ms separately.
 
 ### 9.2 RQ5 — SR-87 northbound flow (TT-041, TA-34)
 
-Hesara · v1 proposed 27 Dec 2026 · Yasith review pending
+Hesara · v2 proposed 27 Dec 2026 · Yasith review pending
 
 How accurately can a planner forecast the count across all lanes at each
 station 15, 30 and 60 minutes ahead? At the latest available five-minute
@@ -355,6 +355,9 @@ periods. IDs are 401129, 401957, 404451, 400178, 401567, 404452, 401597,
 timestamp. Assign the same window to every station without shuffling.
 Eight months cover multiple seasons for fitting. The next two complete
 months support selection and the final two measure later-season performance.
+The test window includes Thanksgiving and Christmas. Neither occurs in
+validation, so validation errors may understate holiday schedule changes.
+Keep both holidays in the test set under the same eligibility rules.
 
 | Partition | Pacific dates, inclusive | UTC start, inclusive | UTC end, exclusive | Expected slots per station |
 |---|---|---|---|---:|
@@ -375,11 +378,17 @@ as observed counts and report their runs separately. Never zero-fill gaps.
   both origin and target in the same partition, dropping its final 3, 6 or
   12 origins respectively. Earlier observed history may cross the start
   boundary in rolling replay. No additional embargo or future interpolation.
-- Compare persistence (last reading at t) and the training mean for that
-  station and target Pacific five-minute clock slot. Require nonmissing
-  origin, target, required history and mean. Use identical eligible rows for
+- Compare three baselines in this order. Persistence repeats the reading at t.
+  The all-days mean pools training counts for the station and target Pacific
+  five-minute clock slot. The third uses the same grouping plus the target's
+  local day type (Mon–Fri or Sat–Sun, including holidays by weekday). Drop
+  nulls when computing means and keep zeros. Require nonmissing
+  origin, target, required history and both means. Use identical eligible rows for
   all methods per horizon. Report coverage and exclusions by reason, station,
   horizon and split. Flag unexpected prediction failures.
+- Choose the strongest baseline per horizon by lowest pooled validation MAE
+  on all eligible rows, then lowest RMSE, then the order above. Freeze this
+  choice before testing. Publish all three scores even if persistence wins.
 - After TT-032 use shared features and evaluation. In TT-042 compare direct
   random forest and gradient boosting regressors per horizon (seed 42).
   Record the feature list, search budget and versions before tuning. Select
@@ -387,9 +396,26 @@ as observed counts and report their runs separately. Never zero-fill gaps.
   training-only fit. Record the freeze commit and date before testing once.
 - Report sample-weighted MAE and RMSE overall and per station for each
   horizon, labelled `forecast_replay`. Success at a horizon means lower
-  pooled test MAE than both baselines. Report losses too. Inspect errors
+  pooled test MAE on all eligible rows than the validation-selected baseline.
+  Report losses too. Inspect errors
   by station, weekday and suspect-zero status. Seasonal change and possible
   detector outages limit generalisation beyond this corridor and year.
+
+#### Sensitivity to sustained zeros
+
+Fix the threshold at **12 consecutive five-minute zeros** from the
+[training analysis](RQ5_EDA.md#missing-readings-and-zeros). On each station's
+complete UTC grid, within each partition separately, flag every slot in
+each qualifying run, including the first eleven. Missing or nonzero readings
+break a run. Compute flags before dropping ineligible rows. This retrospective
+flag uses later readings and must never enter features or training filters.
+
+For validation and the single final test pass, report MAE, RMSE and sample
+counts for every method by horizon, overall and per station. First use all
+eligible rows. Then reuse the same predictions excluding only rows whose
+**target** is flagged. Report removed counts and mark empty groups unavailable.
+Use this second view only to assess sensitivity. Do not refit, reselect
+or change the success criterion based on it.
 
 ## 10. Error analysis
 

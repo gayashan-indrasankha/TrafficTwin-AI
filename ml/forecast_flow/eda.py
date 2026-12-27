@@ -13,6 +13,7 @@ from ingestion.sensors.grid import STEP
 from ingestion.sensors.sources import FLOW, PACIFIC, SR87
 
 ROOT = Path(__file__).resolve().parents[2]
+LONG_ZERO_SLOTS = 12  # RQ5, fixed from Jan-Aug training data
 
 
 def training_grid(path, start, end, stations=SR87):
@@ -58,10 +59,28 @@ def training_grid(path, start, end, stations=SR87):
     return [t.astimezone(PACIFIC) for t in times], np.column_stack([columns[s] for s in stations])
 
 
+def run_bounds(mask):
+    """Return inclusive starts and exclusive ends on one station's UTC grid."""
+    if np.ndim(mask) != 1:
+        raise ValueError("Expected one station at a time")
+    edges = np.diff(np.r_[False, mask, False].astype(int))
+    return np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)
+
+
 def longest(mask):
     """Longest consecutive run in five-minute UTC slots."""
-    edges = np.diff(np.r_[False, mask, False].astype(int))
-    return int((np.flatnonzero(edges == -1) - np.flatnonzero(edges == 1)).max(initial=0))
+    starts, ends = run_bounds(mask)
+    return int((ends - starts).max(initial=0))
+
+
+def long_zero_mask(series):
+    """Retrospective target flag for one complete partition. Never use as a feature."""
+    starts, ends = run_bounds(np.asarray(series) == 0)
+    flagged = np.zeros(len(series), dtype=bool)
+    for start, end in zip(starts, ends, strict=True):
+        if end - start >= LONG_ZERO_SLOTS:
+            flagged[start:end] = True
+    return flagged
 
 
 def profiles(times, values):
@@ -77,9 +96,15 @@ def main():
     times, values = training_grid(path, start, end)
     print("observed | training station slots, missing, zero", values.size, np.isnan(values).sum(), (values == 0).sum())
     print("Station | Missing | Longest gap (slots) | Zeros | Longest zero run (slots)")
+    runs = long_runs = long_slots = 0
     for station, series in zip(SR87, values.T, strict=True):
         gaps, zeros = np.isnan(series), series == 0
         print(station, gaps.sum(), longest(gaps), zeros.sum(), longest(zeros), sep=" | ")
+        flagged = long_zero_mask(series)
+        runs += len(run_bounds(zeros)[0])
+        long_runs += len(run_bounds(flagged)[0])
+        long_slots += int(flagged.sum())
+    print(f"observed | {runs} zero runs, {long_runs} of at least {LONG_ZERO_SLOTS} slots covering {long_slots} zeros")
 
     fig = Figure(figsize=(9, 4.4), layout="constrained")
     ax = fig.subplots()

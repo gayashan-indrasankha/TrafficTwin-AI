@@ -27,6 +27,14 @@ distinguish the cause. These runs may depress training means and make
 persistence look unusually accurate within a run. Keep them flagged and
 check errors separately as specified in the [protocol](ML_PROTOCOL.md#92-rq5--sr-87-northbound-flow-tt-041-ta-34).
 
+In January–August alone, stations 404453, 404452 and 401957 accounted
+for 4,965 of 5,421 zeros (91.6%). Of 584 zero runs, 503 lasted less than
+an hour. The remaining 81 contained 3,799 zeros (70.1%). We chose 12 slots
+because one hour spans the longest forecast horizon and isolates a small
+share of runs containing most zero readings. This threshold measures how
+much these runs affect scores. It cannot establish a detector failure.
+No validation or test readings informed the choice.
+
 Observed counts below use five-minute slots. Runs follow elapsed UTC time.
 
 | Station | Missing | Longest gap | Zeros | Longest zero run |

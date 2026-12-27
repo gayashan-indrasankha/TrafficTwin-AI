@@ -9,7 +9,20 @@ import pytest
 
 from ingestion.sensors.grid import STEP
 from ingestion.sensors.sources import FLOW, PACIFIC
-from ml.forecast_flow.eda import longest, profiles, training_grid
+from ml.forecast_flow.eda import long_zero_mask, longest, profiles, training_grid
+
+
+def test_long_zero_mask_flags_whole_runs_and_breaks_at_gaps():
+    series = [0] * 12 + [1] + [0] * 11 + [np.nan] + [0] * 13
+    np.testing.assert_array_equal(long_zero_mask(series), [True] * 12 + [False] * 13 + [True] * 13)
+
+
+def test_zero_runs_do_not_combine_stations_or_partitions():
+    with pytest.raises(ValueError, match="one station"):
+        long_zero_mask(np.zeros((2, 6)))
+    for partition in np.split(np.zeros(12), 2):
+        assert not long_zero_mask(partition).any()
+    assert not long_zero_mask([1, np.nan, 2]).any()
 
 
 def reading(t, value, flag):
