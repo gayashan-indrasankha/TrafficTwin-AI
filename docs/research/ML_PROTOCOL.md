@@ -247,9 +247,10 @@ evaluated as part of TT-031.
 
 ### 9.1 RQ1 — Six-node simulation surrogate (TT-017, TA-24)
 
-**Owner:** Lasal. **Reviewer:** Yasith. Record the approved commit in the split
-manifest before generation. Wait for PR #14 to merge before generating benchmark
-data. TT-020 freezes the network and horizon after a separate pilot.
+**Owner:** Lasal. Yasith reviewed the draft. Gayashan reviewed and approved
+the final version in [PR #14](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/14).
+Record the approved commit `7a92834` in the split manifest before generation.
+TT-020 freezes the network and horizon after a separate pilot.
 
 Can a surrogate predict **mean speed (km/h)** and **mean total delay (s)** on
 unseen scenarios more accurately than simple baselines and faster than SUMO?
@@ -362,7 +363,9 @@ together. Verify the counts and disjoint point IDs before running SUMO.
 
 Report the in-range and high-demand tests separately. High demand measures
 extrapolation. Across its 20 design points, detour speed and truck share have
-Pearson correlation ≈ 0.50, so their separate effects are difficult to isolate.
+Pearson correlation ≈ 0.50. Across the 20 in-range test points, the same
+factors have Pearson correlation ≈ −0.47. Both correlations limit how well
+we can isolate the separate effects of detour speed and truck share.
 Save point IDs, inputs, seeds, split labels, Python version, and network and
 configuration checksums in the manifest. Train and score v1 and v2 separately.
 Use only pre-run factors as predictors. Exclude seeds, identifiers and realised
