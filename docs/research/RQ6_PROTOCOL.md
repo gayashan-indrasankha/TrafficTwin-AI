@@ -4,6 +4,8 @@ Owner: Pasindu. TT-062 protocol reviewer: Gayashan (review reported by the
 team after PR #21 merged). Protocol version: 2, updated 25 December 2026
 before TT-063 model training. Workspace: `porto` only.
 
+TT-064 scored the frozen model on the test split once on 27 December 2026; see [the final RQ6 model card](RQ6_MODEL_CARD.md). Earlier references to an unscored test set describe the pre-TT-064 protocol state.
+
 ## Question and supported request
 
 Can a taxi trip's duration in seconds be estimated from its origin cell,

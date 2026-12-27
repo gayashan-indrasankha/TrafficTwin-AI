@@ -116,3 +116,145 @@ The schemes must remain independent during TT-032–TT-034. The
 summarise the training-only daily/day-type patterns, sensor differences,
 correlations and quality limits. The notebook includes a reproducible numeric
 summary. No model or additional data-cleaning choices are made by these checks.
+
+## TT-032 step 1: origin-time features
+
+Run each experiment track separately with the external TT_DATA_DIR set:
+
+```powershell
+.venv\Scripts\python -m ml.forecast_speed.features 70-15-15
+.venv\Scripts\python -m ml.forecast_speed.features 70-10-20
+```
+
+Only the selected scheme's `train.parquet` is read. Features are stateless:
+there are no fitted encoders, scaling, learned means, imputation or selected
+features. Any learned preprocessing added later must be fitted on training
+only, independently per scheme. The configuration is fixed before validation.
+
+- `speed_lag_0_kmh` is the latest reading available at origin t. Lags 1, 2, 3,
+  6 and 12 refer to exact five-minute UTC offsets before t, per station.
+- `speed_mean_previous_3_kmh`, `..._6_kmh`, and `..._12_kmh` use strict past
+  windows [t-w, t). They exclude the current reading and require every reading
+  in the window; any missing history leaves the mean null.
+- `hour_sin`, `hour_cos`, `weekday_sin`, `weekday_cos` encode the origin's
+  Pacific fractional hour and weekday cyclically, with periods 24 hours and
+  seven days. Monday is weekday zero. These dimensionless calendar values are
+  known at prediction time, including across daylight-saving transitions.
+
+Every origin remains in the internal ML feature table, with `feature_eligible`
+false when required speed history is incomplete. Values stay null; no rows are
+silently dropped and no gap is imputed. The first 12 origins per station are
+warm-up. The audit separately counts warm-up, missing origins after warm-up and
+missing history after warm-up; these categories are disjoint. These are feature
+origin counts, not horizon-specific supervised sample counts.
+
+Outputs are `TT_DATA_DIR/forecast_speed/features/<scheme>/train.parquet` and
+`feature_audit.json`. The audit records source/licence, training bounds, source
+and feature-file checksums, version, configuration and per-station eligibility.
+The table is an internal ML representation, not an Observation API payload;
+no shared contract is changed. Raw speeds retain km/h units. No targets,
+forecast horizons, baselines or validation scores are created in this step.
+
+## TT-032 step 2: direct horizon targets
+
+The same feature commands now also write `train_h3.parquet`, `train_h6.parquet`
+and `train_h12.parquet` beside the unchanged training feature table. These are
+internal supervised tables for +3/+6/+12 five-minute UTC steps (15/30/60 minutes),
+not forecast API responses. They contain observed truth, not predictions.
+Run each scheme separately; only its training Observation file is opened.
+
+`build_horizons` pairs each origin with the same station's reading at exactly
+`origin_utc + horizon_steps * 5 minutes`. Target membership uses the explicit
+half-open partition `[start, end)`: start is included, end excluded. Earlier
+history and origins may precede a target partition when those observations were
+available at the origin. No training target crosses the training end. Missing,
+out-of-partition or unavailable future truth remains null. Origins are retained,
+including the final horizon-length tail and feature warm-up rows.
+
+`sample_eligible` requires both complete origin features and a finite in-partition
+target. Each horizon is independent; a missing 60-minute target cannot exclude a
+valid 15-minute pair. Select model inputs using `FEATURE_NAMES` only: target
+values, target partition membership and sample eligibility are never inputs.
+Calendar encoding and lag features remain tied to the origin, not the target.
+
+`feature_audit.json` now also records each horizon's minutes, file checksum and
+disjoint per-sensor counts: eligible, target outside partition, target missing or
+unavailable within partition, and ineligible features with valid target. Source,
+licence, version and scheme-specific training bounds remain in the same audit.
+No baselines, validation/test reads, predictions or scores are added in step 2.
+
+## TT-032 step 3: persistence and weekly seasonal baselines
+
+`ml.forecast_speed.baselines.build_baselines(times, speeds, stations=...,
+scheme=..., label=...)` returns one internal prediction table per horizon
+(3/6/12 steps), aligned to the origin/station order used by the feature builder.
+Pass the selected scheme's available history only. No fitting or randomness is
+involved, and the helper reads no files and accesses no target truth.
+
+- Persistence predicts the origin's speed `y(t)` at every horizon.
+- Seasonal persistence predicts `y(t + h - 2016)` for horizon h: the same
+  station's reading exactly seven days before the **target**, not before the
+  origin. A week is 2,016 five-minute UTC steps, including across Pacific DST.
+  This fixed UTC definition does not perform a local-wall-clock week lookup.
+- Missing origin/seasonal readings and insufficient history remain null; there
+  is no fallback, interpolation or zero filling. All origins remain present.
+  The earliest seasonal prediction is at origin step `2016 - h`.
+
+Columns `persistence_speed_kmh` and `seasonal_speed_kmh` contain predictions.
+`both_baselines_available` describes only prediction availability; it does not
+require future truth or complete model features. A prediction can exist even
+when its target lies beyond the supplied history. Step 4 must explicitly join
+on scheme, station, origin and horizon, apply target partition membership, and
+form one common finite target/model/baseline eligibility mask before scoring.
+Report exclusions rather than filling missing baseline predictions.
+
+Predictions from observed inputs carry `forecast_replay`; synthetic tests carry
+`synthetic`. Tables include the scheme, source dataset version, baseline version,
+UTC origin/target and horizon. They are internal tables, not ForecastResult API
+payloads. Step 3 adds no validation/test reads, persisted outputs, metrics,
+EvaluationArtifacts or baseline ranking; scoring remains step 4.
+
+## TT-032 step 4: validation scoring
+
+With the external `TT_DATA_DIR` set, run each experiment independently:
+
+```powershell
+.venv\Scripts\python -m ml.forecast_speed.validation 70-10-20
+.venv\Scripts\python -m ml.forecast_speed.validation 70-15-15
+```
+
+Configuration is fixed in `validation.CONFIG` before running either command.
+No choices are made using the other scheme's validation results. The runner
+reads only the selected scheme's `train.parquet` (up to one week of context)
+and `validation.parquet`. Test partitions and the other scheme are not opened.
+The Observation reader verifies a complete five-minute station grid and
+zero-masked missing values. Its shared `read_training` name is historical;
+the caller passes the explicit validation window when reading validation.
+
+This is rolling-origin replay. Earlier validation readings can be history at
+later origins. Targets belong to the half-open validation interval, including
+the first targets whose origins precede validation; all horizons cover the full
+target interval before missingness exclusions. Features and baseline predictions
+use only observations available at the origin. There is no fitted preprocessing.
+
+For each horizon, form one common mask requiring a validation target, finite
+truth, complete model features and finite persistence/seasonal predictions.
+The shared `evaluate_regression` computes MAE, RMSE and R2 overall and per sensor
+on identical pairs. Every required sensor must have common pairs; otherwise
+the runner fails rather than silently omitting it. There is no ranking or trained
+candidate model: persistence is the artifact reference, seasonal its comparator.
+
+Aggregate outputs under `artifacts/forecast_speed/<scheme>/` are:
+
+- `evaluation_baselines_validation.json`: contract-validated EvaluationArtifact,
+  labelled `forecast_replay` for observed inputs and `synthetic` for tests.
+- `coverage_validation.json`: common-mask counts/checksums, exact configuration,
+  source/licence, input/code/protocol hashes and runtime environment. Exclusions
+  are disjoint: missing target, then invalid features with valid target, then
+  missing baseline with valid target/features. Counts sum to candidates.
+- `validation.md`: both baselines for each horizon, overall and every sensor,
+  with sample counts and units. No raw observations or per-row predictions.
+
+The mask checksum covers station/origin/target identifiers in scoring order;
+later models must disclose any changes in coverage. Peak/off-peak error analysis
+remains for TT-034. No test evaluation or model fitting is performed.
