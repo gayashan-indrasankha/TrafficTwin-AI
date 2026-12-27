@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "label": "synthetic",
+  "dataset_id": "pems-bay-corridor-synthetic-v1",
+  "source_url": "https://github.com/gayashan-indrasankha/TrafficTwin-AI",
+  "licence": "Apache-2.0",
+  "geography": "Synthetic readings using the SR-87 station identifiers; bay-area test workspace",
+  "time_zone": "America/Los_Angeles",
+  "period": {
+    "start_utc": "2017-03-12T09:30:00Z",
+    "end_utc": "2017-03-12T11:10:00Z"
+  },
+  "interval_s": 300,
+  "checksum": "sha256:520a89cb219d8e3891174e4d54cbccc5164eb811459e4b478a0138c1e055d9b7",
+  "splits": {
+    "70-15-15.train": "2017-03-12T09:30:00Z/2017-03-12T10:40:00Z",
+    "70-15-15.validation": "2017-03-12T10:40:00Z/2017-03-12T10:55:00Z",
+    "70-15-15.test": "2017-03-12T10:55:00Z/2017-03-12T11:10:00Z",
+    "70-10-20.train": "2017-03-12T09:30:00Z/2017-03-12T10:40:00Z",
+    "70-10-20.validation": "2017-03-12T10:40:00Z/2017-03-12T10:50:00Z",
+    "70-10-20.test": "2017-03-12T10:50:00Z/2017-03-12T11:10:00Z"
+  },
+  "limitations": [
+    "All speeds and anomalies in data/fixtures/pems_bay_corridor_synthetic.csv are invented; no observations are copied from PEMS-BAY. TrafficTwin AI contributors, Apache-2.0.",
+    "Checksum covers exact LF-terminated UTF-8 fixture CSV bytes; .gitattributes fixes its line endings. Source values use mph and naive Pacific timestamps to exercise the existing reader.",
+    "Twenty time slots, eleven selected stations and one ignored column; includes three zeros, a blank, a negative and a nan. Reversed columns test ID-based selection. No random seed is needed.",
+    "For tests only, not evidence of observed data quality or forecast accuracy. Helpers shorten the source window and explicitly label every prepared observation synthetic."
+  ]
+}

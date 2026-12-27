@@ -159,6 +159,77 @@ FR-CAL-1, compare uncalibrated/calibrated MAE/RMSE and hourly GEH on held-out
 same-site observations, and write `CalibrationResult`. Synthetic recovery must be
 labelled synthetic; it is not evidence of real-world calibration.
 
+### RQ2 — Split-scheme isolation and training EDA (TT-031)
+
+The two RQ2 schemes overlap across roles: the interval
+`2017-05-26T02:25:00Z` to `2017-06-04T03:35:00Z` (end exclusive) is validation
+in 70/15/15 but test in 70/10/20. Treat the schemes as separate experiments.
+Choose features, baselines, preprocessing, hyperparameters and models separately
+using only each scheme's training and validation partitions. Never use 70/15/15
+validation results, plots or errors to choose anything for 70/10/20, or vice
+versa where a held-out role would be compromised. Freeze both experiment tracks
+before inspecting either test result; a test result must not influence the other
+track. Keep configurations, selection records and EvaluationArtifacts separate
+and include the scheme in their split identifiers.
+
+TT-031 EDA uses only the common training period, from `2017-01-01T08:00:00Z`
+through `2017-05-08T00:05:00Z` (end exclusive). Training-only exploration may be
+shared because those rows are training in both schemes. Plot daily and day-type
+profiles in Pacific local time, pairwise sensor correlations on aligned UTC
+readings and a weekday/hour speed heatmap. Retain missing values and show units
+and the observed label. A low-speed period is not evidence of a traffic-volume
+peak. The [executed EDA notebook](RQ2_EDA.ipynb),
+[four figures and provenance](figures/rq2/plot_metadata.json), and
+[anomaly/gap notes](RQ2_ANOMALIES.md) support the following summary.
+
+#### Observed training-only findings
+
+All results here are **observed**, from the common training window only:
+401,291 station slots across the approved sensors, with 11 masked-zero nulls.
+Clock groups use America/Los_Angeles. Means give equal weight to each available
+station reading and exclude nulls without filling them. Mon–Fri includes
+weekday holidays; this is a calendar grouping, not a working-day classification.
+
+| Training descriptor | Observed result |
+|---|---|
+| Overall weekday mean speed | 97.30 km/h |
+| Overall weekend mean speed | 102.68 km/h |
+| Lowest weekday five-minute mean profile | 58.85 km/h at 07:40 Pacific; weekend mean at that same slot is 105.52 km/h |
+| Lowest weekend five-minute mean profile | 97.99 km/h at 14:55 Pacific; weekday mean at that same slot is 101.45 km/h |
+| Range of per-sensor daily-profile minima | 54.97 km/h (400418) to 96.08 km/h (404452); these are minima of averaged curves, not individual readings |
+| Lowest cross-sensor Pearson correlation | 0.336, stations 404451 and 404452 |
+| Highest cross-sensor Pearson correlation | 0.981, stations 400178 and 401567 |
+
+The weekday profile has a pronounced morning low-speed period; the weekend
+profile lacks an equivalent morning trough. The contrast changes by time of
+day, so an overall day-type mean alone does not describe the daily pattern.
+The sensor curves also differ materially. These observations support evaluating
+the already planned calendar and historical-speed features in TT-032; they do
+not select a feature set, peak-period scoring rule, baseline or model, and do
+not establish that any model will beat persistence or seasonal persistence.
+
+Correlations use aligned, pairwise-complete five-minute observations. Every
+sensor pair has 36,480 paired timestamps in this training window. Common daily
+cycles and temporal dependence can contribute to these correlations; they are
+not causal evidence or proof of additional predictive value from nearby sensors.
+Any feature/model choice must still be validated separately for each scheme.
+
+The prepared UTC grid is complete. All masked values occur at
+`2017-05-06T02:55:00Z`, one slot per sensor, matching zeros in the source.
+The spring Pacific clock jump is not a missing UTC hour. Positive flat runs
+and sharp changes also occur in the source: station 401957 has a longest exact
+run of 155 slots, and station 400178 has an adjacent change of 94.15 km/h.
+Their causes are **TO CONFIRM**. These quality descriptors are not fault
+diagnoses; retain the existing zero mask without new clipping or exclusions.
+See the anomaly notes for exact run bounds and the source cross-check.
+
+This training sample covers winter and spring on one corridor. It does not
+establish later-season, holiday or other-road performance. No validation/test
+distribution plots, baseline scores, tuning or model performance informed this
+EDA. Preserve the independent experiment tracks above, and freeze their
+choices before either test result is inspected. No model has been fitted or
+evaluated as part of TT-031.
+
 ### 9.1 RQ1 — Six-node simulation surrogate (TT-017, TA-24)
 
 **Owner:** Lasal. **Reviewer:** Yasith. Record the approved commit in the split
