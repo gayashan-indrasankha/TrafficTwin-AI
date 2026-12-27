@@ -19,6 +19,6 @@
     "Only the 2019 CA flow file and station metadata were acquired. No adjacency matrix or other years.",
     "Source timestamps have no time zone. Period bounds assume Pacific local calendar dates. Verify DST handling before aligning intervals.",
     "A complete timestamp index does not establish nonmissing flow at every station. See largest.md for metadata digest and sources.",
-    "Final corridor selection depends on TT-007."
+    "See largest.md for the 11 SR-87 northbound stations verified against the TT-007 proposal. Column presence does not establish interval completeness."
   ]
 }

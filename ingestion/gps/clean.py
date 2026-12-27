@@ -25,7 +25,8 @@ FEATURE_COLUMNS = [
     "workspace",
     "trip_id",
     "start_utc",
-    "origin_cell_id",
+    "origin_cell",
+    "destination_cell",
     "hour_utc",
     "weekday_utc",
     "call_type",
@@ -79,7 +80,7 @@ def haversine_km(first: tuple[float, float], second: tuple[float, float]) -> flo
     return 2 * EARTH_RADIUS_KM * math.asin(math.sqrt(min(1.0, a)))
 
 
-def origin_cell_id(lon: float, lat: float) -> str:
+def cell_id(lon: float, lat: float) -> str:
     return f"porto-g01-{math.floor(lon / CELL_SIZE_DEGREES)}-{math.floor(lat / CELL_SIZE_DEGREES)}"
 
 
@@ -114,7 +115,8 @@ def clean_trip(row: dict[str, str]) -> dict[str, str | int | float]:
         "workspace": "porto",
         "trip_id": row["TRIP_ID"],
         "start_utc": start.isoformat().replace("+00:00", "Z"),
-        "origin_cell_id": origin_cell_id(lon, lat),
+        "origin_cell": cell_id(lon, lat),
+        "destination_cell": cell_id(*points[-1]),
         "hour_utc": start.hour,
         "weekday_utc": start.weekday(),
         "call_type": call_type,
@@ -170,7 +172,7 @@ def clean_file(source_csv: Path, features_csv: Path, aggregates_jsonl: Path, min
                 kept_rows += 1
                 start = datetime.fromisoformat(str(clean["start_utc"]))
                 bucket = start.replace(minute=0, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
-                key = (str(clean["origin_cell_id"]), bucket)
+                key = (str(clean["origin_cell"]), bucket)
                 speed_sum, count = groups[key]
                 groups[key] = (speed_sum + float(clean["mean_speed_kmh"]), count + 1)
 

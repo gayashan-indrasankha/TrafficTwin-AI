@@ -1,0 +1,374 @@
+# Shared ML protocol (TT-012)
+
+Owner: Yasith. Applies to RQ1, RQ2, RQ3, RQ5 and RQ6 and their
+EvaluationArtifact outputs (FR-PLT-2). This is a template and procedure, not
+evidence that experiments have run. Copy the sections below into each experiment's
+protocol and replace every **TO CONFIRM** before freezing its final evaluation.
+The approved PRD and implementation plan take precedence over older context dates.
+
+## 1. Question
+
+- Experiment ID, owner, reviewer and protocol version: **TO CONFIRM**.
+- State the question, prediction-time inputs, target with units, intended use,
+  supported domain and criteria for success relative to the required baselines.
+- Record the freeze commit/date before final testing. Report a baseline win or
+  unmet criterion without changing the criterion after seeing test results.
+
+## 2. Data
+
+- Dataset ID, manifest path, source, licence/permission, version/checksum,
+  geography, period, UTC timestamps, cadence, quality rules: **TO CONFIRM**.
+- Record the model manifest with source, licence, version/checksum and split.
+- Choose exactly one workspace: `six-node`, `bay-area`, `team-cctv` or `porto`.
+  Keep sources separate; shared geography does not establish aligned observations.
+- Keep raw data outside the repository under `TT_DATA_DIR`. Publish only permitted
+  small fixtures, manifests and aggregate evidence; no raw GPS, faces or plates.
+- Record missingness and exclusion counts/reasons by split and group. Missing
+  values stay missing, never zero-filled. Any learned imputation is fitted on
+  training only and documented. Do not silently exclude difficult model rows.
+- Choose exactly one artifact `label`: `observed`, `simulated`, `ml_estimate`,
+  `forecast_replay` or `synthetic`. The label covers its numeric results; label
+  figures/tables too. Recorded data is never called live. Tests are synthetic.
+
+## 3. Split
+
+- Record immutable row/group identifiers or their manifest checksums, chronological
+  bounds, sample counts, timezone conversions and split algorithm: **TO CONFIRM**.
+- Group dependent rows together and keep test untouched. Fit preprocessing,
+  encoders, feature selection and baseline statistics on training only.
+- Define temporal purge/gap and target-time boundaries. Earlier history may be
+  used only when actually available at the forecast origin. Prevent targets and
+  future rolling-window values from crossing a partition boundary.
+- Fix and record data sampling, splitting, model and simulator random seeds,
+  library versions and hardware. Do not retry seeds to improve test scores.
+
+## 4. Leakage checks
+
+Record checks and evidence, including failures:
+
+- No duplicate samples or dependent scenario/clip/trip groups across splits.
+- Features existed at prediction time; no target-derived or post-outcome features.
+- Every fitted transform and baseline statistic used training data only.
+- Tuning, early stopping and thresholds used validation only.
+- Test labels remained unavailable for model selection. Freeze models, features,
+  metrics, exclusion rules and baselines before evaluating test once. A bug fix
+  requiring re-evaluation must be disclosed; never present it as untouched testing.
+
+## 5. Baselines
+
+Use the required baselines in the experiment table below. Record fitted parameters,
+training scope, version and any unavailable baseline with a reason. Score each on
+the same target timestamps/rows, units, horizons and groups as the candidate.
+Define one explicit common eligibility mask before evaluation; report exclusions
+and coverage. Do not improve a model's score by evaluating fewer hard samples.
+
+## 6. Models
+
+Record candidate model families, features, preprocessing pipeline, support limits,
+versions/licences and fixed seeds: **TO CONFIRM**. Document why each model fits the
+question and available compute. No AGPL dependencies; use RF-DETR without `[plus]`.
+Trusted local model files only; never commit model binaries.
+
+## 7. Tuning
+
+Specify search space, budget, validation criterion, tie-breaking rule, seeds and
+selected configuration: **TO CONFIRM**. Preserve validation trial results, including
+weak results. Final refit policy is fixed in advance; no test-based selection.
+
+## 8. Metrics and outputs
+
+For aligned finite pairs, with residual `e = predicted - actual`, the shared module
+computes `MAE = mean(abs(e))`, `RMSE = sqrt(mean(e**2))` and
+`R2 = 1 - sum(e**2)/sum((actual - mean(actual))**2)`. RMSE uses the population
+denominator. Negative R2 is retained. Singleton/constant truth makes R2 undefined:
+the in-memory value is `None`; artifact records omit it and explain why in
+`limitations`. No zero/one substitution or nonstandard JSON NaN/Infinity.
+
+Evaluate each target and horizon separately; report overall scores and the required
+groups. Overall scores weight samples equally, not groups equally. Use meaningful
+dimension-prefixed group names such as `sensor:A` or `peak:off`. Do not average
+R2 across groups. MAE/RMSE use target units; R2 uses `unit: "1"`.
+
+`ml/common/evaluation.py` provides:
+
+- `regression_metrics(actual, predicted)` and `per_group_metrics(..., groups)`.
+- `baseline_comparison(actual, predictions, model_id=...)`: ordered table rows
+  containing model ID, role and MAE/RMSE/R2. No automatic ranking hides weak results.
+- `evaluate_regression(...)`: contract metric records, baselines and limitations
+  for one target/horizon. It rejects empty/mismatched/nonfinite data and never
+  imputes or silently drops missing pairs. Call on an explicitly filtered common mask.
+- `regression_plots(...)`: labelled predicted-versus-actual with identity line and
+  residual-versus-predicted PNGs. Positive residual means overprediction. Use a
+  separate directory per workspace, model, split, target and horizon.
+- `write_evaluation_artifact(path, artifact)`: validates against the unchanged
+  `contracts/EvaluationArtifact.schema.json`, rejects nonfinite JSON numbers and
+  atomically writes UTF-8 JSON. Invalid payloads leave an existing file untouched.
+
+Illustrative integration (caller supplies real aligned arrays and metadata; no
+experiment metrics are implied):
+
+```python
+from ml.common.evaluation import evaluate_regression, write_evaluation_artifact
+
+output_path = "artifacts/forecast_speed/evaluation_speed_validation_15min.json"
+scores = evaluate_regression(
+    actual, {model_id: predicted, "persistence": baseline}, model_id=model_id,
+    target="speed_kmh", unit="km/h", groups=sensor_groups, horizon_min=15,
+)
+artifact = {
+    "schema_version": "1.0", "label": "forecast_replay", "experiment": "RQ2",
+    "dataset_id": dataset_id, "split": split_id, "model_id": model_id,
+    "environment": environment, **scores,
+}
+write_evaluation_artifact(output_path, artifact)
+```
+
+Save results as `artifacts/<module>/evaluation*.json`, for example
+`artifacts/forecast_speed/evaluation_speed_validation_15min.json`. The backend
+discovers evaluation files recursively under `artifacts/` only when their names
+match `evaluation*.json`; other JSON filenames will not appear in `/evaluations`.
+
+Supply actual version strings, seed, workspace, protocol/config/split-manifest
+references and hardware in `environment` (string values). Include limitations and
+coverage/exclusion evidence, either in limitations or a referenced report. The
+contract has no plot/workspace fields; keep plot paths and workspace references in
+the report/environment rather than adding unapproved fields. For multiple targets
+or horizons, concatenate `metrics`, merge baselines by model ID and concatenate
+limitations. All records in an artifact refer to its one dataset, split and model.
+
+RQ3 may supply custom count relative-error and processing-FPS metric records to
+the same writer. Define relative error explicitly (e.g. absolute count error divided
+by manual count); omit undefined zero-reference ratios with a limitation. Measure
+processing FPS from processed frames / elapsed wall-clock seconds; recording FPS
+is separate. The writer validates shape, not the scientific validity of custom
+metrics, split membership or baseline alignment; owners verify these.
+
+## 9. Experiment requirements
+
+| Experiment / owner | Data and split | Required comparison and analysis |
+|---|---|---|
+| RQ1 / Lasal | Six-node benchmark v1: hold whole demand levels, both closures and all seeds together. v2: separate in-range and high-demand tests (§9.1). | Dummy mean, per-closure constant, training-only piecewise interpolation, v2 nearest neighbour; MAE/RMSE/R2 per target and closure, seed-noise floor, matched-hardware simulation and inference runtime. |
+| RQ2 / Yasith | PEMS-BAY corridor sensors; chronological 70/15/15 and standard 70/10/20, split by target timestamp. | Persistence and same time last week; direct RF/GBM per 15/30/60-minute horizon; MAE/RMSE by horizon, sensor, peak/off-peak, separate artifacts per split. |
+| RQ3 / Gayashan | Permitted team clips/manual counts; split by clip or separated intervals, prevent adjacent-frame leakage. | Pretrained RF-DETR default thresholds versus validation-tuned and fine-tuned variants; held-out count MAE by direction/class, relative error and measured processing FPS. |
+| RQ5 / Hesara | LargeST corridor flow; freeze chronological train/validation/test boundaries before tuning. Older December collector dates do not apply. | Persistence and training historical mean by time of day; MAE/RMSE by 15/30/60-minute horizon and station. |
+| RQ6 / Pasindu | Porto bounded subset; chronological/group splits with dependent trips kept together; features known at trip start. | Training mean by hour and distance / training median speed; which distance is available at trip start is **TO CONFIRM with Pasindu** before this baseline is implemented. MAE/RMSE by trip length and time of day. No realised trip distance, duration or future GPS features as inputs. |
+
+RQ4/calibration is not a sixth EvaluationArtifact experiment: the current enum
+accepts RQ1/RQ2/RQ3/RQ5/RQ6 only. Reuse this split/leakage/baseline procedure for
+FR-CAL-1, compare uncalibrated/calibrated MAE/RMSE and hourly GEH on held-out
+same-site observations, and write `CalibrationResult`. Synthetic recovery must be
+labelled synthetic; it is not evidence of real-world calibration.
+
+### 9.1 RQ1 — Six-node simulation surrogate (TT-017, TA-24)
+
+**Owner:** Lasal. **Reviewer:** Yasith. Record the approved commit in the split
+manifest before generation. Wait for PR #14 to merge before generating benchmark
+data. TT-020 freezes the network and horizon after a separate pilot.
+
+Can a surrogate predict **mean speed (km/h)** and **mean total delay (s)** on
+unseen scenarios more accurately than simple baselines and faster than SUMO?
+Secondary outcomes are mean journey time (s) and completion (fraction). Use only
+the `six-node` workspace. These models cannot estimate OSM closures. Label SUMO
+outcomes `simulated` and surrogate estimates `ml_estimate`.
+
+#### Run accounting and targets (H1)
+
+Use SUMO tripinfo and run counters from a single versioned configuration. Write
+unfinished trips with `--tripinfo-output.write-unfinished`. Compute each trip
+metric before averaging over arrivals, with one vote per arrived vehicle.
+
+| Trip quantity | Definition | SimulationResult field |
+|---|---|---|
+| Entry wait | `entry_wait_s = departDelay` | `mean_entry_wait_s` |
+| In-network loss | `time_loss_s = timeLoss` | `mean_time_loss_s` |
+| Total delay | `total_delay_s = entry_wait_s + time_loss_s` | `mean_total_delay_s` |
+| Total journey time | `total_journey_time_s = entry_wait_s + duration` | `mean_journey_time_s` |
+| Speed | `3.6 × routeLength / duration` in km/h, for positive duration | `mean_speed_kmh` |
+
+Entry wait occurs before insertion. Adding it once captures queuing outside the
+network. Keep the contract name `mean_journey_time_s` for the full journey. An
+illustrative trip with 12 s entry wait, 7 s loss and 100 s duration contributes
+19 s delay and 112 s journey time. These are arithmetic examples.
+
+**Completion** (`completion_rate`) is `arrived / loaded` per run, a fraction in
+[0, 1]. Keep nominal demand in veh/h separate from the realised loaded count.
+With zero loaded, completion is null. With vehicles loaded and none arrived,
+completion is zero and trip means are null. Flag invalid durations and
+inconsistent counts for investigation. Never replace missing values with zero.
+
+Count actual arrivals (`arrival >= 0`). An unfinished trip with `arrival = -1`
+contributes to no trip mean. Read running and waiting counts separately from
+SUMO statistics because vehicles waiting for insertion may have no tripinfo row.
+Record `unfinished = loaded - arrived` and reconcile it against running plus
+waiting. Investigate removals, teleports and discrepancies before scoring. Keep
+requested, loaded, departed, arrived, unfinished, teleport count, run status,
+seed, runtime, network/config versions and SUMO version for audit. Always report
+completion alongside arrival-only means, which can favour short trips.
+
+For each split and target, build one mask before calling TT-012. Include
+completed and partial runs with valid finite truth for that target. Exclude
+failed and no-route runs from regression and retain their audit counts. Report
+all exclusions and coverage by closure. Use identical rows for every model and
+baseline. If a prediction is missing or nonfinite, flag the evaluation failure
+instead of dropping the row for that model.
+
+In TT-020 compare matched demand, closure and seed combinations. If completion
+is flat, vary the bottleneck or run horizon in the pilot and inspect waiting,
+teleports and arrival bias before freezing the configuration. If completion
+remains constant, report its value and coverage and skip fitting a completion
+model. Make this decision before inspecting either test set.
+
+#### v1 — reproducible fallback
+
+Use the frozen TT-020 network. Pair AB open and closed at each demand and seed.
+Use SUMO seeds 1–10 inclusive. Keep every demand level in exactly one split.
+
+| Split | Demand (veh/h) | Runs |
+|---|---|---:|
+| Train | 300, 400, 700, 800, 900, 1200, 1300, 1400 | 160 |
+| Validation | 500, 1000 | 40 |
+| Test | 600, 1100 | 40 |
+
+The 240 runs represent 24 distinct scenarios. The two test demands measure
+interpolation only. Report this limitation even if test scores are strong.
+
+#### v2 — paired Latin hypercube design, subject to the 3 January gate
+
+| Factor | Range or levels | Implementation |
+|---|---|---|
+| `demand_vph` | [300, 1500) veh/h | Total nominal inflow |
+| `detour_speed_kmh` | [20, 50) km/h | Divide by 3.6 for AC, CD and DB in m/s |
+| `heavy_vehicle_share` | [0, 0.20) | Fraction of the total inflow assigned to trucks |
+| `closed_edges` | [] or ["AB"] | Pair both closure states at every point |
+
+Use the same nominal arrival process and route policy across vehicle mixes.
+Assign the truck type with probability `heavy_vehicle_share`, recording the
+realised counts for audit only. Use the pilot passenger car as the reference.
+Define the truck explicitly in SUMO with `vClass="truck"`, `length="12"` m,
+`minGap="2.5"` m, `accel="1.0"` m/s², `decel="4.0"` m/s², `maxSpeed="13.89"`
+m/s, `speedFactor="0.9"` and `speedDev="0"`. These are synthetic assumptions.
+Before v2 generation, compare 0% and 20% truck pilot cases at matched seeds,
+demand, speeds and closures. Inspect class speeds, insertion queues, counts and
+completion. Investigate any systematic speed increase, including selection bias
+from unfinished trips. Record the rationale and freeze both vehicle types before
+sampling. Do not adjust parameters to force a particular effect.
+
+Draw 120 Latin hypercube points over the first three factors. Use independent
+permutations of integers 0–119, one per column in table order, using one Python
+3.11 `random.Random(17)` instance. Call `rng.sample(range(120), 120)` once per
+column. For each column use stratum midpoints `u = (i + 0.5) / 120` and scale
+linearly to its range. Keep full precision. Cross with both closure states and
+SUMO seeds 1–5, giving **1,200 planned runs**. Freeze vehicle type parameters,
+routing, time horizon and network version before sampling. Use the ScenarioSpec
+`factors` object for all three numeric inputs and `closed_edges` for AB. Omit
+the top-level `demand_vph` when factors are supplied.
+
+Apply the following rules in order to the zero-based demand stratum `i`. Freeze
+both test partitions with all seeds and both closure states of each point
+together. Verify the counts and disjoint point IDs before running SUMO.
+
+| Partition | First matching rule | Points | Planned runs |
+|---|---|---:|---:|
+| High-demand test | `i >= 100` (≥ 1300 veh/h) | 20 | 200 |
+| In-range test | `i % 5 == 4` | 20 | 200 |
+| Validation | `i % 5 == 2` | 20 | 200 |
+| Train | Remaining points | 60 | 600 |
+
+Report the in-range and high-demand tests separately. High demand measures
+extrapolation. Across its 20 design points, detour speed and truck share have
+Pearson correlation ≈ 0.50, so their separate effects are difficult to isolate.
+Save point IDs, inputs, seeds, split labels, Python version, and network and
+configuration checksums in the manifest. Train and score v1 and v2 separately.
+Use only pre-run factors as predictors. Exclude seeds, identifiers and realised
+counts. Evaluation outside the training range does not extend the supported API
+domain.
+
+#### Baselines, selection and evaluation
+
+Fit baselines per target on eligible training rows only, in this order:
+
+1. Global training mean.
+2. Mean for the given closure state.
+3. Piecewise linear interpolation of training means by demand within the
+   closure state. Clamp outside the training range to the nearest endpoint.
+4. For v2, nearest training point with the same closure state. Standardise
+   all three numeric inputs using training-point means and population standard
+   deviations fitted once on distinct eligible training points. Ignore zero-spread
+   dimensions. Minimise Euclidean distance, break ties by lowest demand stratum
+   and predict that point's mean across eligible training seeds.
+
+Fit one model per target using all numeric inputs and the closure flag. Try
+linear regression with demand × closure interaction, then random forests with
+(trees, minimum leaf size) in order (100, 1), (100, 5), (300, 1), (300, 5), seed
+17. Select model and baseline separately by lowest overall validation MAE,
+breaking ties by listed order. Preserve all trials and use the selected training
+fits without refitting. Freeze before scoring each test partition once.
+
+Use TT-012 for MAE, RMSE and R² overall and by closure on the common mask. Omit
+undefined R² for constant or singleton truth and explain it in limitations. Aim
+for lower MAE than the selected baseline on each primary target. Report baseline
+minus model MAE, including ties and losses. Inspect residuals by demand and
+closure. In the caller, compare predicted and simulated changes (closed minus
+open) for matching numeric inputs and seed with both outcomes eligible. Report
+unmatched counts. Estimate 95% percentile intervals for MAE differences using
+1,000 paired bootstrap replicates (seed 17). Resample whole demand levels (v1)
+or points (v2), keeping pairs and seeds together. Flag the limited precision of
+v1 with just two test levels.
+
+Compute seed noise in the caller by split, target and full scenario (all inputs
+including closure). Let `n_g` be the eligible seed count and `s_g²` the sample
+variance of outcomes with denominator `n_g - 1`. For groups with at least two
+eligible seeds, use `sqrt(sum(n_g * s_g²) / sum(n_g))`. Recompute run-level RMSE
+on exactly those rows with equal weight per run, overall and by closure. Report
+excluded groups and rows separately. Keep singleton rows in the primary scores.
+Aim for RMSE close to the noise reference. Report `RMSE / noise` when noise is
+positive. Seed noise is not a guaranteed lower bound. If noise is zero, report
+RMSE and zero noise separately. If no groups qualify, report the comparison
+unavailable. Omit undefined ratios.
+
+Save separate TT-012 artifacts under `artifacts/surrogate/evaluation*.json`, one
+per dataset, split, target and model, including distinct `v2_in_range` and
+`v2_high_demand` files. Record custom summaries using the existing metric format
+and record coverage and limitations as in §8. On the same hardware, time each
+matched validation scenario once in SUMO and 30 times in memory after five
+warm-ups. Compare median SUMO time with median warm inference time and report
+their ratio. Record startup, training and API overhead separately. Check the
+FR-SIM-2 warm API target of under 200 ms separately.
+
+## 10. Error analysis
+
+Use the same frozen test predictions to inspect required groups, residual patterns,
+coverage, outliers and failures; no retuning after inspection. Record peak/closure,
+occlusion/class confusion, trip-length or station-specific weaknesses as appropriate.
+For runtime, state warm/cold conditions, repeats, hardware and what elapsed time
+includes. Estimate uncertainty with a documented time/group-respecting procedure;
+do not treat repeated seeds or overlapping windows as independent observations.
+
+## 11. Limitations
+
+Record missing coverage, small groups/undefined metrics, excluded data, licence
+restrictions, geographic and temporal shift, unsupported inputs, negative findings,
+measurement uncertainty and any unmet requirement. Link artifacts, manifests,
+protocol freeze commit, configuration, figures and model card. Do not claim results,
+live operation, superiority or speedup without measured evidence.
+
+## 12. Reading confirmation
+
+Each member must confirm in team chat that they read this template. A person may
+record dated chat references below after the confirmations exist. Approval of the
+task or of an earlier specification is not reading confirmation.
+
+| Member | Confirmation / chat reference |
+|---|---|
+| Gayashan | Confirmed in team chat, 25 Dec 2026 |
+| Lasal | Confirmed in team chat, 25 Dec 2026 |
+| Yasith | Confirmed in team chat, 25 Dec 2026 |
+| Hesara | Confirmed in team chat, 25 Dec 2026 |
+| Pasindu | Confirmed in team chat, 25 Dec 2026 |
+
+## Dependencies for PR review
+
+- `jsonschema[format-nongpl]==4.25.1` (MIT): existing dev dependency also declared
+  at runtime because artifact writing validates contracts outside tests.
+- `matplotlib==3.10.8` (PSF-based Matplotlib licence): headless report figures,
+  following the architecture's report-figure stack. No AGPL dependency added.

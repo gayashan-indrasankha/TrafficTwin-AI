@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "porto-taxi-clean-features-2013-07-08-v2",
+  "source_url": "https://archive.ics.uci.edu/dataset/339/taxi+service+trajectory+prediction+challenge+ecml+pkdd+2015",
+  "licence": "CC BY 4.0",
+  "geography": "Porto, Portugal",
+  "time_zone": "UTC (trip-start timestamps)",
+  "period": {
+    "start_utc": "2013-07-01T00:00:00Z",
+    "end_utc": "2013-09-01T00:00:00Z"
+  },
+  "interval_s": null,
+  "checksum": "sha256:5c560395b65a881b50b9401c0e919a8731fabd9fa8eea62802e2db4c901c610c",
+  "splits": {
+    "status": "Unsplit cleaned trips. TT-062 will define chronological train/validation/test windows before model fitting."
+  },
+  "limitations": [
+    "Derived from the TT-060 bounded Porto subset; cleaning rules and row counts are documented in porto_cleaning.md.",
+    "origin_cell and destination_cell match the prediction contract. Destination is derived from the last GPS point of a completed historical trip; use it as a model input only when the destination cell is supplied before prediction in the product.",
+    "call_type and taxi_stand_id are retained as recorded metadata but are outside the current prediction contract and must not be model inputs unless the contract changes.",
+    "The external feature CSV includes trip IDs and post-trip distance, duration and speed. It must not be published; post-trip diagnostic fields must not be used as model predictors.",
+    "Taxi traces are sampled every 15 seconds; duration is inferred from point count, not independent arrival timestamps.",
+    "Speed and distance quality thresholds are heuristic; retained trips can still contain GPS error."
+  ]
+}

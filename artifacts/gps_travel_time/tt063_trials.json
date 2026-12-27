@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "experiment": "RQ6",
+  "source_checksum": "sha256:5c560395b65a881b50b9401c0e919a8731fabd9fa8eea62802e2db4c901c610c",
+  "train_rows": 176175,
+  "validation_rows": 31742,
+  "test_scored": false,
+  "selection_metric": "overall validation MAE_s",
+  "selected_candidate": "hgb_log_200_31",
+  "trials": [
+    {
+      "candidate_id": "linear_raw",
+      "target_transform": "raw",
+      "validation": {
+        "MAE": 246.34913822080122,
+        "RMSE": 603.8970057417856,
+        "R2": 0.1252393596967769
+      },
+      "parameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false,
+        "tol": 1e-06
+      }
+    },
+    {
+      "candidate_id": "linear_log",
+      "target_transform": "log1p",
+      "validation": {
+        "MAE": 441.477436681315,
+        "RMSE": 26115.425684034875,
+        "R2": -1634.9035685884724
+      },
+      "parameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false,
+        "tol": 1e-06
+      }
+    },
+    {
+      "candidate_id": "hgb_log_100_15",
+      "target_transform": "log1p",
+      "validation": {
+        "MAE": 210.1571385693962,
+        "RMSE": 602.0834908723948,
+        "R2": 0.1304853186287942
+      },
+      "parameters": {
+        "categorical_features": "from_dtype",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.05,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "quantile": null,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "candidate_id": "hgb_log_200_31",
+      "target_transform": "log1p",
+      "validation": {
+        "MAE": 206.95201938897839,
+        "RMSE": 598.6053269267101,
+        "R2": 0.14050246445566994
+      },
+      "parameters": {
+        "categorical_features": "from_dtype",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.05,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "quantile": null,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  ],
+  "baseline_overall": {
+    "mean_by_hour": {
+      "MAE": 305.7708058527134,
+      "RMSE": 643.7107225518434,
+      "R2": 0.006094787942500957
+    },
+    "cell_distance_over_median_speed": {
+      "MAE": 329.3238346219901,
+      "RMSE": 746.5295506323278,
+      "R2": -0.33677245559812485
+    },
+    "mean_by_start_distance_range": {
+      "MAE": 258.88172553378485,
+      "RMSE": 617.1818542859517,
+      "R2": 0.08632912939227977
+    },
+    "median_by_start_distance_range": {
+      "MAE": 237.13108814819483,
+      "RMSE": 624.0912421690246,
+      "R2": 0.06575741918539502
+    }
+  }
+}

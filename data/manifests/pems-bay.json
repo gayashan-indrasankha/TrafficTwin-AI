@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "pems-bay-2017-v5",
+  "source_url": "https://zenodo.org/records/5146275",
+  "licence": "CC BY 4.0",
+  "geography": "San Francisco Bay Area, California, USA",
+  "time_zone": "America/Los_Angeles",
+  "period": {"start_utc": "2017-01-01T08:00:00Z", "end_utc": "2017-07-01T07:00:00Z"},
+  "interval_s": 300,
+  "checksum": "sha256:c39dc8f5f3a7f1e9e9deeab1f3fdfa7b87d2b4e45b4075d4c3bd3c62c3051ef2",
+  "splits": {"status": "Unsplit source for ingestion. Forecast splits belong to TT-030."},
+  "limitations": [
+    "Semin Kwak, PEMS-BAY and METR-LA in csv, v5, Zenodo. Checksum covers PEMS-BAY.csv only.",
+    "Selected SR-87 speed columns converted from mph to km/h. No flow data. Zero speeds retained as suspect."
+  ]
+}

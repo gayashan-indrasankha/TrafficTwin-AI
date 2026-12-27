@@ -1,0 +1,37 @@
+# Backend (FastAPI)
+
+## Run it
+
+From the repository root, with Docker: `docker compose up api`
+
+Or without Docker, after the Python setup in the main README (on macOS use `.venv/bin/python`):
+
+```powershell
+.venv\Scripts\python -m uvicorn backend.app.main:create_app --factory --reload
+```
+
+Then open <http://127.0.0.1:8000/docs> to see and try every route.
+
+Run only one server at a time: at startup it marks unfinished jobs in its database as failed.
+
+## Build your route
+
+Your routes are already in `app/routers/` and answer 501 `not_built_yet`. Replace that line with your code.
+
+```python
+@router.post("/simulations", status_code=202)
+def start_simulation(scenario: Scenario, runner: JobRunnerDep, database: DatabaseDep) -> JobStatus:
+    # Scenario is your own Pydantic model of contracts/ScenarioSpec.schema.json.
+    def work(job: JobContext) -> str:
+        result = run_sumo(scenario, job.report_progress)  # your slow function
+        database.save_run(job.job_id, job.job_id, scenario.model_dump(), result)
+        return job.job_id  # becomes result_ref in the job status
+
+    return runner.submit("simulation", "simulated", work)
+```
+
+- **Shared objects:** `app/dependencies.py` has `JobRunnerDep`, `DatabaseDep`, `ArtifactsDep` and `SettingsDep`.
+- **Errors:** raise `ApiError(422, "unsupported_domain", "...")` in a route and `JobFailed("code", "...")` in a job. Never put file paths in a message.
+- **Contracts:** test your responses with `contract_problems("SimulationResult", response.json()) == []`.
+- **Evaluation results:** save them as `artifacts/<module>/evaluation*.json`. Files that do not match the contract are left out and logged.
+- **Not finished yet?** Keep the 501 answer. Never return example data.
