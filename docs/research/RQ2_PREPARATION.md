@@ -24,7 +24,7 @@ missing, and create chronological partitions. This is recorded data, not live.
 From the repository root, using pinned dependencies:
 
 ```powershell
-$env:TT_DATA_DIR = 'D:\AML proj\TrafficTwin-data'
+$env:TT_DATA_DIR = 'C:\path\to\TrafficTwin-data'
 .venv\Scripts\python -m ml.forecast_speed.prepare
 .venv\Scripts\python -m ml.forecast_speed.splits
 ```
@@ -94,4 +94,5 @@ available at the forecast origin may be used, with training-only preprocessing.
 - No EDA of speed distributions, feature construction, baseline fitting, tuning
   or model/test performance evaluation is part of TT-030. Missing source slots
   are not horizon-specific excluded-target counts; those depend on later rules.
-- Human review and PR merge are pending. No approval is asserted by these checks.
+- TT-030 was reviewed and merged through [PR #29](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/29).
+  This page records data preparation only; later EDA and modelling have separate evidence.
