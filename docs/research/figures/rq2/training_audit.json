@@ -1,0 +1,306 @@
+{
+  "label": "observed",
+  "interval_s": 300,
+  "expected_slots_per_station": 36481,
+  "utc_grid_complete": true,
+  "stations": {
+    "401129": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 33.957158400000004,
+      "maximum_speed_kmh": 114.26342400000001,
+      "longest_exact_flat_run": {
+        "slots": 108,
+        "start_utc": "2017-01-04T20:50:00Z",
+        "end_utc_exclusive": "2017-01-05T05:50:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 29.45099520000001,
+        "signed_change_kmh": 29.45099520000001,
+        "from_utc": "2017-04-13T15:00:00Z",
+        "to_utc": "2017-04-13T15:05:00Z"
+      }
+    },
+    "401957": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 12.5528832,
+      "maximum_speed_kmh": 118.60865280000002,
+      "longest_exact_flat_run": {
+        "slots": 155,
+        "start_utc": "2017-01-07T19:05:00Z",
+        "end_utc_exclusive": "2017-01-08T08:00:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 39.5898624,
+        "signed_change_kmh": 39.5898624,
+        "from_utc": "2017-03-08T17:00:00Z",
+        "to_utc": "2017-03-08T17:05:00Z"
+      }
+    },
+    "404451": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 18.185587200000004,
+      "maximum_speed_kmh": 112.17127680000002,
+      "longest_exact_flat_run": {
+        "slots": 31,
+        "start_utc": "2017-02-17T17:10:00Z",
+        "end_utc_exclusive": "2017-02-17T19:45:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 44.9006976,
+        "signed_change_kmh": 44.9006976,
+        "from_utc": "2017-02-16T15:30:00Z",
+        "to_utc": "2017-02-16T15:35:00Z"
+      }
+    },
+    "400178": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 4.828032,
+      "maximum_speed_kmh": 114.10248960000001,
+      "longest_exact_flat_run": {
+        "slots": 31,
+        "start_utc": "2017-02-17T17:10:00Z",
+        "end_utc_exclusive": "2017-02-17T19:45:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 94.14662400000002,
+        "signed_change_kmh": 94.14662400000002,
+        "from_utc": "2017-02-16T15:40:00Z",
+        "to_utc": "2017-02-16T15:45:00Z"
+      }
+    },
+    "401567": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 29.933798400000004,
+      "maximum_speed_kmh": 109.5963264,
+      "longest_exact_flat_run": {
+        "slots": 31,
+        "start_utc": "2017-02-17T17:10:00Z",
+        "end_utc_exclusive": "2017-02-17T19:45:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 68.5580544,
+        "signed_change_kmh": 68.5580544,
+        "from_utc": "2017-02-16T15:30:00Z",
+        "to_utc": "2017-02-16T15:35:00Z"
+      }
+    },
+    "404452": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 79.01879040000001,
+      "maximum_speed_kmh": 112.17127680000002,
+      "longest_exact_flat_run": {
+        "slots": 6,
+        "start_utc": "2017-01-05T05:05:00Z",
+        "end_utc_exclusive": "2017-01-05T05:35:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 15.449702400000007,
+        "signed_change_kmh": -15.449702400000007,
+        "from_utc": "2017-01-05T01:20:00Z",
+        "to_utc": "2017-01-05T01:25:00Z"
+      }
+    },
+    "401597": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 21.0824064,
+      "maximum_speed_kmh": 114.58529280000002,
+      "longest_exact_flat_run": {
+        "slots": 29,
+        "start_utc": "2017-02-13T09:00:00Z",
+        "end_utc_exclusive": "2017-02-13T11:25:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 65.6612352,
+        "signed_change_kmh": 65.6612352,
+        "from_utc": "2017-04-03T16:40:00Z",
+        "to_utc": "2017-04-03T16:45:00Z"
+      }
+    },
+    "400418": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 6.2764416,
+      "maximum_speed_kmh": 127.94284800000001,
+      "longest_exact_flat_run": {
+        "slots": 28,
+        "start_utc": "2017-02-13T09:05:00Z",
+        "end_utc_exclusive": "2017-02-13T11:25:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 53.752089600000005,
+        "signed_change_kmh": 53.752089600000005,
+        "from_utc": "2017-02-16T15:40:00Z",
+        "to_utc": "2017-02-16T15:45:00Z"
+      }
+    },
+    "400654": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 4.828032,
+      "maximum_speed_kmh": 126.333504,
+      "longest_exact_flat_run": {
+        "slots": 4,
+        "start_utc": "2017-01-04T11:30:00Z",
+        "end_utc_exclusive": "2017-01-04T11:50:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 73.70795520000001,
+        "signed_change_kmh": -73.70795520000001,
+        "from_utc": "2017-01-03T13:35:00Z",
+        "to_utc": "2017-01-03T13:40:00Z"
+      }
+    },
+    "400664": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 6.759244800000001,
+      "maximum_speed_kmh": 121.6664064,
+      "longest_exact_flat_run": {
+        "slots": 9,
+        "start_utc": "2017-01-03T05:00:00Z",
+        "end_utc_exclusive": "2017-01-03T05:45:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 59.223859200000014,
+        "signed_change_kmh": -59.223859200000014,
+        "from_utc": "2017-01-03T13:35:00Z",
+        "to_utc": "2017-01-03T13:40:00Z"
+      }
+    },
+    "404453": {
+      "valid": 36480,
+      "missing": 1,
+      "missing_runs": 1,
+      "longest_missing_run": {
+        "slots": 1,
+        "start_utc": "2017-05-06T02:55:00Z",
+        "end_utc_exclusive": "2017-05-06T03:00:00Z"
+      },
+      "minimum_speed_kmh": 4.828032,
+      "maximum_speed_kmh": 123.75855360000001,
+      "longest_exact_flat_run": {
+        "slots": 21,
+        "start_utc": "2017-04-03T07:20:00Z",
+        "end_utc_exclusive": "2017-04-03T09:05:00Z"
+      },
+      "adjacent_valid_pairs": 36478,
+      "largest_adjacent_change": {
+        "absolute_change_kmh": 42.64761600000001,
+        "signed_change_kmh": 42.64761600000001,
+        "from_utc": "2017-03-01T07:25:00Z",
+        "to_utc": "2017-03-01T07:30:00Z"
+      }
+    }
+  },
+  "missing_events": [
+    {
+      "timestamp_utc": "2017-05-06T02:55:00Z",
+      "stations": [
+        "401129",
+        "401957",
+        "404451",
+        "400178",
+        "401567",
+        "404452",
+        "401597",
+        "400418",
+        "400654",
+        "400664",
+        "404453"
+      ]
+    }
+  ],
+  "local_clock_changes": [
+    {
+      "previous_utc": "2017-03-12T09:55:00Z",
+      "current_utc": "2017-03-12T10:00:00Z",
+      "previous_local": "2017-03-12T01:55:00-08:00",
+      "current_local": "2017-03-12T03:00:00-07:00",
+      "wall_clock_delta_min": 65.0,
+      "utc_delta_s": 300.0
+    }
+  ],
+  "dataset_id": "pems-bay-sr87-northbound-prepared-v1",
+  "source_url": "https://zenodo.org/records/5146275",
+  "licence": "CC BY 4.0",
+  "training_start_utc": "2017-01-01T08:00:00Z",
+  "training_end_utc_exclusive": "2017-05-08T00:05:00Z",
+  "training_input_checksum": "sha256:d38c8c7abf402483c5d734377c4cd31b4411df00c7e593047d3b1226883c98c2"
+}
