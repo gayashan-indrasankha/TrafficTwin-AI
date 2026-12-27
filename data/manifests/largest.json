@@ -13,7 +13,10 @@
   "interval_s": 300,
   "checksum": "sha256:6f93dfdc54614179300eb0c974367fda8a34d2d63ebe1d9f134864c1d288072a",
   "splits": {
-    "status": "Unsplit source. Reserve chronological windows under the agreed RQ5 protocol before fitting."
+    "scope": "RQ5 only, SR-87 northbound. UTC intervals include start and exclude end.",
+    "train": "2019-01-01T08:00:00Z/2019-09-01T07:00:00Z",
+    "validation": "2019-09-01T07:00:00Z/2019-11-01T07:00:00Z",
+    "test": "2019-11-01T07:00:00Z/2020-01-01T08:00:00Z"
   },
   "limitations": [
     "Only the 2019 CA flow file and station metadata were acquired. No adjacency matrix or other years.",

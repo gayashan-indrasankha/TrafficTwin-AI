@@ -1,0 +1,2604 @@
+{
+  "schema_version": "1.0",
+  "label": "forecast_replay",
+  "experiment": "RQ5",
+  "dataset_id": "largest-ca-2019-v1",
+  "split": "validation",
+  "model_id": "persistence",
+  "metrics": [
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 23.15890718213112,
+      "unit": "vehicles/interval",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 34.939133454876576,
+      "unit": "vehicles/interval",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.9191246441155012,
+      "unit": "1",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 25.55125206776567,
+      "unit": "vehicles/interval",
+      "group": "sensor:401129",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 35.44432229409185,
+      "unit": "vehicles/interval",
+      "group": "sensor:401129",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.913346405719559,
+      "unit": "1",
+      "group": "sensor:401129",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 30.18867385967917,
+      "unit": "vehicles/interval",
+      "group": "sensor:401957",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 42.48559524715602,
+      "unit": "vehicles/interval",
+      "group": "sensor:401957",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8709706488671617,
+      "unit": "1",
+      "group": "sensor:401957",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 23.007598697366166,
+      "unit": "vehicles/interval",
+      "group": "sensor:404451",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 32.33972561632977,
+      "unit": "vehicles/interval",
+      "group": "sensor:404451",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8885964877677697,
+      "unit": "1",
+      "group": "sensor:404451",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 16.05119122436154,
+      "unit": "vehicles/interval",
+      "group": "sensor:400178",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 23.31288243321762,
+      "unit": "vehicles/interval",
+      "group": "sensor:400178",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8975373136226451,
+      "unit": "1",
+      "group": "sensor:400178",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 25.574706723891275,
+      "unit": "vehicles/interval",
+      "group": "sensor:401567",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 37.14920001179638,
+      "unit": "vehicles/interval",
+      "group": "sensor:401567",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.9274235251873021,
+      "unit": "1",
+      "group": "sensor:401567",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 15.923731232516984,
+      "unit": "vehicles/interval",
+      "group": "sensor:404452",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 24.776700987015317,
+      "unit": "vehicles/interval",
+      "group": "sensor:404452",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8922540707846784,
+      "unit": "1",
+      "group": "sensor:404452",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 17.934235314266143,
+      "unit": "vehicles/interval",
+      "group": "sensor:401597",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 25.386401332395756,
+      "unit": "vehicles/interval",
+      "group": "sensor:401597",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.9284624087215618,
+      "unit": "1",
+      "group": "sensor:401597",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 20.92921213506256,
+      "unit": "vehicles/interval",
+      "group": "sensor:400418",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 30.76872424749758,
+      "unit": "vehicles/interval",
+      "group": "sensor:400418",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.919115099199811,
+      "unit": "1",
+      "group": "sensor:400418",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 20.722612319461096,
+      "unit": "vehicles/interval",
+      "group": "sensor:400654",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 31.51658971556401,
+      "unit": "vehicles/interval",
+      "group": "sensor:400654",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.9343011801406842,
+      "unit": "1",
+      "group": "sensor:400654",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 25.50402466175715,
+      "unit": "vehicles/interval",
+      "group": "sensor:400664",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 37.0112437381077,
+      "unit": "vehicles/interval",
+      "group": "sensor:400664",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.9188199530599703,
+      "unit": "1",
+      "group": "sensor:400664",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 33.36519453807919,
+      "unit": "vehicles/interval",
+      "group": "sensor:404453",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 53.19755368212592,
+      "unit": "vehicles/interval",
+      "group": "sensor:404453",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8882940048908884,
+      "unit": "1",
+      "group": "sensor:404453",
+      "horizon_min": 15
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 27.494645490994454,
+      "unit": "vehicles/interval",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 41.83390133258241,
+      "unit": "vehicles/interval",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8840403340778333,
+      "unit": "1",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 29.989957777017004,
+      "unit": "vehicles/interval",
+      "group": "sensor:401129",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 41.74925422366657,
+      "unit": "vehicles/interval",
+      "group": "sensor:401129",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8797525947795645,
+      "unit": "1",
+      "group": "sensor:401129",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 34.41497259022385,
+      "unit": "vehicles/interval",
+      "group": "sensor:401957",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 48.336893650736904,
+      "unit": "vehicles/interval",
+      "group": "sensor:401957",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8329476475448281,
+      "unit": "1",
+      "group": "sensor:401957",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 26.751685906960795,
+      "unit": "vehicles/interval",
+      "group": "sensor:404451",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 37.7932795718737,
+      "unit": "vehicles/interval",
+      "group": "sensor:404451",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.847901766569597,
+      "unit": "1",
+      "group": "sensor:404451",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 18.82855183449537,
+      "unit": "vehicles/interval",
+      "group": "sensor:400178",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 27.348600269090145,
+      "unit": "vehicles/interval",
+      "group": "sensor:400178",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8589805109958508,
+      "unit": "1",
+      "group": "sensor:400178",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 31.887635947338293,
+      "unit": "vehicles/interval",
+      "group": "sensor:401567",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 45.437910610678344,
+      "unit": "vehicles/interval",
+      "group": "sensor:401567",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.891393309693547,
+      "unit": "1",
+      "group": "sensor:401567",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 19.56772498857926,
+      "unit": "vehicles/interval",
+      "group": "sensor:404452",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 30.350824822109306,
+      "unit": "vehicles/interval",
+      "group": "sensor:404452",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8383354914954441,
+      "unit": "1",
+      "group": "sensor:404452",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 21.20854271356784,
+      "unit": "vehicles/interval",
+      "group": "sensor:401597",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 30.358855689496874,
+      "unit": "vehicles/interval",
+      "group": "sensor:401597",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8976900604360563,
+      "unit": "1",
+      "group": "sensor:401597",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 24.89193050634358,
+      "unit": "vehicles/interval",
+      "group": "sensor:400418",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 36.90678235862279,
+      "unit": "vehicles/interval",
+      "group": "sensor:400418",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8836129580904214,
+      "unit": "1",
+      "group": "sensor:400418",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 25.533405664687074,
+      "unit": "vehicles/interval",
+      "group": "sensor:400654",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 39.38828669574177,
+      "unit": "vehicles/interval",
+      "group": "sensor:400654",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8973476440490977,
+      "unit": "1",
+      "group": "sensor:400654",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 30.084513476473276,
+      "unit": "vehicles/interval",
+      "group": "sensor:400664",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 44.552322425787104,
+      "unit": "vehicles/interval",
+      "group": "sensor:400664",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8823433946947435,
+      "unit": "1",
+      "group": "sensor:400664",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 39.290547491141844,
+      "unit": "vehicles/interval",
+      "group": "sensor:404453",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 64.73440996549657,
+      "unit": "vehicles/interval",
+      "group": "sensor:404453",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8345549260634778,
+      "unit": "1",
+      "group": "sensor:404453",
+      "horizon_min": 30
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 38.240453652809094,
+      "unit": "vehicles/interval",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 56.43273098128946,
+      "unit": "vehicles/interval",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7889045342036327,
+      "unit": "1",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 41.99634703196347,
+      "unit": "vehicles/interval",
+      "group": "sensor:401129",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 57.146226559989614,
+      "unit": "vehicles/interval",
+      "group": "sensor:401129",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7746630942893353,
+      "unit": "1",
+      "group": "sensor:401129",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 45.8578772992117,
+      "unit": "vehicles/interval",
+      "group": "sensor:401957",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 62.20778598406095,
+      "unit": "vehicles/interval",
+      "group": "sensor:401957",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7232827457825421,
+      "unit": "1",
+      "group": "sensor:401957",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 36.67619483192316,
+      "unit": "vehicles/interval",
+      "group": "sensor:404451",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 50.65766990082027,
+      "unit": "vehicles/interval",
+      "group": "sensor:404451",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7267954650204681,
+      "unit": "1",
+      "group": "sensor:404451",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 25.746912874456896,
+      "unit": "vehicles/interval",
+      "group": "sensor:400178",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 36.55450322357982,
+      "unit": "vehicles/interval",
+      "group": "sensor:400178",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.748028318955474,
+      "unit": "1",
+      "group": "sensor:400178",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 45.92384333486029,
+      "unit": "vehicles/interval",
+      "group": "sensor:401567",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 61.80530548113264,
+      "unit": "vehicles/interval",
+      "group": "sensor:401567",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7990166266442721,
+      "unit": "1",
+      "group": "sensor:401567",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 27.065634639552155,
+      "unit": "vehicles/interval",
+      "group": "sensor:404452",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 39.56769344937182,
+      "unit": "vehicles/interval",
+      "group": "sensor:404452",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7252444478849158,
+      "unit": "1",
+      "group": "sensor:404452",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 30.114246544042043,
+      "unit": "vehicles/interval",
+      "group": "sensor:401597",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 42.32741248945057,
+      "unit": "vehicles/interval",
+      "group": "sensor:401597",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.8010369674877931,
+      "unit": "1",
+      "group": "sensor:401597",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 35.14166476103362,
+      "unit": "vehicles/interval",
+      "group": "sensor:400418",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 51.11515518776848,
+      "unit": "vehicles/interval",
+      "group": "sensor:400418",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7766579494771939,
+      "unit": "1",
+      "group": "sensor:400418",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 36.73414829201417,
+      "unit": "vehicles/interval",
+      "group": "sensor:400654",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 55.79189269739336,
+      "unit": "vehicles/interval",
+      "group": "sensor:400654",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7937893114020361,
+      "unit": "1",
+      "group": "sensor:400654",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 41.747972123843255,
+      "unit": "vehicles/interval",
+      "group": "sensor:400664",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 61.55053820699056,
+      "unit": "vehicles/interval",
+      "group": "sensor:400664",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7753032992807423,
+      "unit": "1",
+      "group": "sensor:400664",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "MAE",
+      "value": 53.654184770180656,
+      "unit": "vehicles/interval",
+      "group": "sensor:404453",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "RMSE",
+      "value": 85.46640277175652,
+      "unit": "vehicles/interval",
+      "group": "sensor:404453",
+      "horizon_min": 60
+    },
+    {
+      "target": "flow",
+      "metric": "R2",
+      "value": 0.7113769002043535,
+      "unit": "1",
+      "group": "sensor:404453",
+      "horizon_min": 60
+    }
+  ],
+  "baselines": [
+    {
+      "model_id": "historical_mean",
+      "metrics": [
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 43.18402893183514,
+          "unit": "vehicles/interval",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 63.58659247199144,
+          "unit": "vehicles/interval",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7321306337777003,
+          "unit": "1",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 32.7083682283306,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 47.78641804934826,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.842492157111209,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 39.551637242211136,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 56.12991464925858,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7747867891853754,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 33.685969756952396,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 48.460302087155156,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7498511817401476,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.595115922282197,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 42.71711059004241,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.655984881387403,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 49.12550951905974,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 69.27330747105138,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7476351964319267,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.762860961231617,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 39.86210264542158,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.721109116664484,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 37.04106444354197,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 48.00758478012297,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7441698384271456,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 32.929898760138244,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 49.57576546716634,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7900154532738699,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 49.44549203807889,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 73.48313231318572,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.642846876144515,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 46.15970732807043,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 63.000829290198304,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7647798777082822,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 97.05692242903488,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 119.81847963186044,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.4333162386384526,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 43.18092417426397,
+          "unit": "vehicles/interval",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 63.58262547112443,
+          "unit": "vehicles/interval",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7321281149579209,
+          "unit": "1",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 32.71447346916178,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 47.79278355678548,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8424193379681268,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 39.54380245537016,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 56.12088327032741,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7748125844191753,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 33.68375466147218,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 48.459945318832695,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7499304289719386,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.596325248022374,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 42.720257628176476,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.655906351948914,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 49.122944109037284,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 69.27572054916082,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7475461624430577,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.76698810821503,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 39.86671035486454,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7210704720696874,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 37.047453492866495,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 48.013629633647824,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7440965689326656,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 32.925743123327315,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 49.57354569308476,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7900130876895853,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 49.43156208632554,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 73.46699378430861,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.6428758013463821,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 46.15193470881919,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 62.9937661605561,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.764781884684077,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 97.04341268026603,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 119.80522320548627,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.4333238193021932,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 43.17588034904472,
+          "unit": "vehicles/interval",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 63.57477786489954,
+          "unit": "vehicles/interval",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7320915127481566,
+          "unit": "1",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 32.718867415949234,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 47.79939744843037,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8423470676435408,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 39.513728957618035,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 56.08298290176928,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7750898997700933,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 33.67333948037013,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 48.448823671127,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.750101322094429,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.59259281913874,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 42.72332277473394,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.655808607355016,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 49.12150726222101,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 69.27562424856808,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.747495273137339,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.769602835831304,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 39.87117972629666,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7210135052058118,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 37.052719529988856,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 48.019745657242844,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7439241272636172,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 32.91937972514149,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 49.565479955169344,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7899949377859237,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 49.44403338949111,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 73.47459910454033,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.6423621847257708,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 46.14781562354124,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 62.99132452695212,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7646606948771826,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 97.0193196984067,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 119.77399448136714,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.4331537165238657,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        }
+      ]
+    },
+    {
+      "model_id": "weekday_weekend_mean",
+      "metrics": [
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 35.8134608782817,
+          "unit": "vehicles/interval",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 54.89782354549714,
+          "unit": "vehicles/interval",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8003348818642931,
+          "unit": "1",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 23.146854898227183,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 33.768750677046526,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.9213455651812604,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 31.258455341807988,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 46.65376943877143,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8444111122731128,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.552655469603366,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 40.66029202336127,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.823896815981008,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 24.799369525561836,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 39.43028130028974,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7068880384958105,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 44.935994470614766,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 65.73223006004315,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.772776277085075,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 27.19750207447453,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 37.48953066889303,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7533200119887322,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 29.410032474165934,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 36.60858140487503,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8512360057966082,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 23.00473122560058,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 34.4573224829745,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8985594645816252,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 38.664706956809226,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 62.659278724388535,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7403131759454633,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 33.73156669381226,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 45.35903058464457,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8780703105952852,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 89.29609863245676,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 111.34485447803671,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.5106343713192223,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 15
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 35.814204881679856,
+          "unit": "vehicles/interval",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 54.89717060855491,
+          "unit": "vehicles/interval",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8003128387611275,
+          "unit": "1",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 23.15186279319873,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 33.77348878544832,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.9213080838706212,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 31.258114584414148,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 46.654203916078586,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8443759591239983,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.54888195255181,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 40.655634665739925,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8239903416815026,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 24.799700574807567,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 39.43127935493813,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7068494822085938,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 44.93389194622942,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 65.73384324647506,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7727007916477779,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 27.2034498488815,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 37.494783995478365,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7532737249024056,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 29.410268105405365,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 36.6076262932454,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8512386293194687,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 22.999773775645483,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 34.43664403808422,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8986709652463194,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 38.661687420811546,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 62.657912305603,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7402314431631356,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 33.73792217940807,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 45.37046716291593,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8779825006977366,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 89.30059713205547,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 111.34114513088588,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.5105652284304238,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 30
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 35.81462588301393,
+          "unit": "vehicles/interval",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 54.8918343292598,
+          "unit": "vehicles/interval",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8002750794031879,
+          "unit": "1",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 23.161943093098955,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 33.78072639145444,
+          "unit": "vehicles/interval",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.9212600423039432,
+          "unit": "1",
+          "group": "sensor:401129",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 31.24167745097199,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 46.62809973979643,
+          "unit": "vehicles/interval",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8445315804648511,
+          "unit": "1",
+          "group": "sensor:401957",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 28.54343185781293,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 40.64631503457637,
+          "unit": "vehicles/interval",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8241105291238533,
+          "unit": "1",
+          "group": "sensor:404451",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 24.79462341000123,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 39.42305503143549,
+          "unit": "vehicles/interval",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.706930574146456,
+          "unit": "1",
+          "group": "sensor:400178",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 44.92719369547717,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 65.73053799032411,
+          "unit": "vehicles/interval",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7726772033109051,
+          "unit": "1",
+          "group": "sensor:401567",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 27.21400262373416,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 37.50197195440367,
+          "unit": "vehicles/interval",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7531840521583208,
+          "unit": "1",
+          "group": "sensor:404452",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 29.398810596831616,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 36.59514442299488,
+          "unit": "vehicles/interval",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8512777724833358,
+          "unit": "1",
+          "group": "sensor:401597",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 22.981133314999617,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 34.36071035215576,
+          "unit": "vehicles/interval",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8990757806192041,
+          "unit": "1",
+          "group": "sensor:400418",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 38.688910554837534,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 62.68390977220005,
+          "unit": "vehicles/interval",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.7396958233290523,
+          "unit": "1",
+          "group": "sensor:400654",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 33.75031539205739,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 45.39137116696952,
+          "unit": "vehicles/interval",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.8777976409270936,
+          "unit": "1",
+          "group": "sensor:400664",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "MAE",
+          "value": 89.30871345257944,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "RMSE",
+          "value": 111.331185956582,
+          "unit": "vehicles/interval",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        },
+        {
+          "target": "flow",
+          "metric": "R2",
+          "value": 0.5102506060948768,
+          "unit": "1",
+          "group": "sensor:404453",
+          "horizon_min": 60
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "workspace": "bay-area",
+    "protocol": "docs/research/ML_PROTOCOL.md \u00a79.2 v2",
+    "manifest": "data/manifests/largest.json",
+    "config": "TT-041 v1 / all",
+    "seed": "deterministic, no sampling",
+    "hardware": "AMD64 CPU",
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pyarrow": "21.0.0"
+  },
+  "limitations": [
+    "Validation only. Persistence is the reference field. See coverage.json for counts and selection.",
+    "Pacific timezone assumed. Suspect zeros can reflect real traffic or sensor faults.",
+    "All eligible targets.",
+    "Groups with no eligible targets are unavailable and omitted."
+  ]
+}
