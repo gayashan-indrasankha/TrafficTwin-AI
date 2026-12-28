@@ -1,0 +1,15 @@
+{
+  "commit": "0a887f8430e8c6d38a65558c49ec3d5a3e31015f",
+  "date": "2026-12-28",
+  "files": {
+    "artifacts/forecast_flow/selection.json": "be026433d5fea170f2cb4daa4ba16543f94e210c36d5336baaf6be4b95cc56e1",
+    "data/manifests/largest.json": "5342517e7885b6618bc71a9e98e5f720444701df352ee14918e31dc19e83d3d7",
+    "ml/forecast_flow/train.py": "435b56da27abe1e1ce81187ef41d2cc8b08ee1abb2da59cf95aef669b61ee138",
+    "ml/forecast_flow/validation.py": "0c320ae5f153fb5f959a6734acdbdbb41061bec82c0e9dcba59707cafde5ca35",
+    "ml/forecast_flow/eda.py": "5363b52ed06044c49a6b8180326317fe5a73fee94b3bb4389a2fcf55fd976c4a",
+    "ml/forecast_flow/final.py": "d319baa40282522e454a48a5c4dc1d6854d6cd420f9519deed0d557631262014",
+    "ml/forecast_speed/features.py": "493351b0c6cc3040dc3d4b4ebec791def1018562aa3937bdd3a52655438a4136",
+    "ml/common/evaluation.py": "f82d36aba98b4867d02d66d01426f5069eca3547d110f267a189b6b5f1a6679a",
+    "docs/research/RQ5_TRAINING.md": "adb6fbf1abc072208fd7a2c538e224e3b7fb6835923bfd1b47293716d64e4536"
+  }
+}
