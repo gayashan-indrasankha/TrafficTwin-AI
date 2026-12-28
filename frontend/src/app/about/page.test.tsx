@@ -12,6 +12,8 @@ it("links the committed model card and explains method and limits", () => {
   expect(screen.getByText(/Lasal: SUMO simulation, benchmark data/)).toBeTruthy();
   expect(screen.getByText(/Pasindu: GPS travel-time prediction/)).toBeTruthy();
   expect(screen.getByText(/Models are selected using validation data/)).toBeTruthy();
+  expect(screen.getByRole("link", { name: "RQ5 SR-87 flow model card" }).getAttribute("href"))
+    .toContain("docs/research/RQ5_MODEL_CARD.md");
   const card = screen.getByRole("link", { name: "RQ6 Porto travel-time model card" });
   expect(card.getAttribute("href")).toContain("docs/research/RQ6_MODEL_CARD.md");
   expect(screen.getByText(/Recorded data is historical/)).toBeTruthy();

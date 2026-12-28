@@ -32,12 +32,13 @@ def historical_means(times, train):
     return results
 
 
-def samples(times, train, validation):
+def samples(times, train, validation, *, prior=None):
     """Align on origin rows. Count each exclusion once in the order below."""
     if len(train) < LOOKBACK_STEPS or len(validation) <= max(HORIZONS_STEPS):
         raise ValueError("Insufficient history or validation period")
     means = historical_means(times, train)
-    history = np.vstack([train[-LOOKBACK_STEPS:], validation])
+    # Test replay uses the end of validation for lags, never for fitting means.
+    history = np.vstack([(train if prior is None else prior)[-LOOKBACK_STEPS:], validation])
     features, complete = history_features(history)
     origins = features[0][LOOKBACK_STEPS:]
     flagged = np.column_stack([long_zero_mask(column) for column in validation.T])
