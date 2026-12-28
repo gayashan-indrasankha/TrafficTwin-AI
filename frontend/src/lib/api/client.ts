@@ -1,3 +1,4 @@
+import type { ScenarioSpec, SimulationResult } from "@/lib/contracts/SimulationResult";
 import type { JobStatus } from "@/lib/contracts/JobStatus";
 import type { GpsAggregate } from "@/lib/contracts/GpsAggregate";
 import type { TravelTimePrediction } from "@/lib/contracts/TravelTimePrediction";
@@ -40,6 +41,22 @@ export async function checkHealth(signal?: AbortSignal): Promise<void> {
 
 const jobStates = new Set<JobStatus["state"]>(["queued", "running", "succeeded", "failed", "canceled"]);
 const jobLabels = new Set<JobStatus["label"]>(["observed", "simulated", "ml_estimate", "synthetic"]);
+
+export async function startSimulation(scenario: ScenarioSpec): Promise<JobStatus> {
+  const response = await fetch("/api/v1/simulations", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(scenario),
+  });
+  if (!response.ok) throw await responseError(response);
+  const job: JobStatus = await response.json();
+  if (!job?.job_id || job.type !== "simulation") throw new Error("Invalid simulation job.");
+  return job;
+}
+
+export async function getSimulation(id: string, signal: AbortSignal) {
+  const result = await request<SimulationResult>(`/api/v1/simulations/${encodeURIComponent(id)}`, signal);
+  if (result?.run_id !== id || result.label !== "simulated") throw new Error("Unexpected simulation result.");
+  return result;
+}
 
 export async function getJobStatus(jobId: string, signal?: AbortSignal): Promise<JobStatus> {
   if (!jobId.trim()) {

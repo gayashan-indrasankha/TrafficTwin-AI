@@ -15,11 +15,12 @@ class Settings(BaseSettings):
     )
 
     data_dir: Path | None = None
+    simulation_dir: Path | None = None
     artifacts_dir: Path = REPO_ROOT / "artifacts"
     manifests_dir: Path = REPO_ROOT / "data" / "manifests"
     database_path: Path = REPO_ROOT / "artifacts" / "app.sqlite3"
 
-    @field_validator("data_dir", "artifacts_dir", "manifests_dir", "database_path")
+    @field_validator("data_dir", "simulation_dir", "artifacts_dir", "manifests_dir", "database_path")
     @classmethod
     def make_absolute(cls, value: Path | None) -> Path | None:
         """Read relative paths from the repository root, wherever the server was started."""

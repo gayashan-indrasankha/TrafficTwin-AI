@@ -10,7 +10,7 @@ import { ErrorState, LoadingState } from "@/components/status/feedback";
 const TERMINAL_STATES = new Set<JobStatus["state"]>(["succeeded", "failed", "canceled"]);
 const POLL_INTERVAL_MS = 2000;
 
-export function JobStatusPoller({ jobId }: { jobId: string }) {
+export function JobStatusPoller({ jobId, onTerminal }: { jobId: string; onTerminal?: (job: JobStatus) => void }) {
   const [job, setJob] = useState<JobStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
@@ -26,6 +26,7 @@ export function JobStatusPoller({ jobId }: { jobId: string }) {
         setJob(result);
         setError(null);
         if (!TERMINAL_STATES.has(result.state)) timer = setTimeout(poll, POLL_INTERVAL_MS);
+        else onTerminal?.(result);
       } catch (cause) {
         if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Job status is unavailable");
       }
@@ -36,7 +37,7 @@ export function JobStatusPoller({ jobId }: { jobId: string }) {
       controller.abort();
       if (timer) clearTimeout(timer);
     };
-  }, [jobId, retry]);
+  }, [jobId, retry, onTerminal]);
 
   if (error) return <ErrorState message={error} onRetry={() => setRetry((value) => value + 1)} />;
   if (!job) return <LoadingState message="Checking job status…" />;
