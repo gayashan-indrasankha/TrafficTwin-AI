@@ -5,12 +5,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 # Packages change rarely, so they are installed first and Docker can reuse this step.
 COPY pyproject.toml ./
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . eclipse-sumo==1.29.0
 
 COPY contracts ./contracts
 COPY data/manifests ./data/manifests
 COPY backend ./backend
 COPY ml ./ml
+COPY simulation ./simulation
 
 # Run as a normal user, who can write only to /state.
 RUN useradd --create-home app && mkdir /state && chown app /state

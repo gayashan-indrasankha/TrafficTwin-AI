@@ -1,8 +1,19 @@
 """Road networks, SUMO simulations and surrogate estimates. Owner: Lasal (TT-027)."""
 
+import json
+import re
+from pathlib import Path
+
 from fastapi import APIRouter
 
-from backend.app.errors import not_built_yet
+from backend.app.dependencies import JobRunnerDep, SettingsDep
+from backend.app.errors import ApiError, not_built_yet
+from backend.app.jobs.models import JobStatus
+from backend.app.jobs.runner import JobContext, JobFailed
+from backend.app.services.contracts import contract_problems
+from backend.app.settings import REPO_ROOT
+from simulation import six_node
+from simulation.runner import RunFailed, run_scenario
 
 router = APIRouter(tags=["scenarios"])
 
@@ -17,14 +28,54 @@ def get_network(network_id: str) -> None:
     raise not_built_yet("TT-027")
 
 
-@router.post("/simulations")
-def start_simulation() -> None:
-    raise not_built_yet("TT-027")
+def _storage(settings: SettingsDep) -> Path:
+    base = settings.simulation_dir or settings.data_dir or Path.home() / ".traffictwin"
+    root = (base / "simulations").resolve()
+    if root.is_relative_to(REPO_ROOT) or not root.is_relative_to(base.resolve()):
+        raise ApiError(503, "storage_unavailable", "Simulation storage is unavailable.")
+    return root
+
+
+@router.post("/simulations", status_code=202)
+def start_simulation(scenario: dict, runner: JobRunnerDep, settings: SettingsDep) -> JobStatus:
+    """TT-090 supports the existing six-node-v1 adapter only."""
+    if contract_problems("ScenarioSpec", scenario):
+        raise ApiError(400, "invalid_input", "Expected a valid ScenarioSpec.")
+    try:
+        six_node.validate(scenario)
+        if scenario["seed"] > 2147483647:
+            raise ValueError
+    except ValueError as exc:
+        raise ApiError(422, "unsupported_domain", "Use a supported six-node-v1 scenario.") from exc
+    root = _storage(settings)
+
+    def work(context: JobContext) -> str:
+        context.report_progress(0.1)
+        try:
+            result = run_scenario(scenario, output_root=root)
+        except (RunFailed, OSError, ValueError) as exc:
+            raise JobFailed("simulation_failed", "Check SUMO, netconvert and writable simulation storage.") from exc
+        return result["run_id"]
+
+    return runner.submit("simulation", "simulated", work)
 
 
 @router.get("/simulations/{run_id}")
-def get_simulation(run_id: str) -> None:
-    raise not_built_yet("TT-027")
+def get_simulation(run_id: str, settings: SettingsDep) -> dict:
+    root = _storage(settings)
+    missing = ApiError(404, "run_not_found", "No simulation result has this ID.")
+    if not re.fullmatch(r"sumo-[a-z0-9_]{8}", run_id):
+        raise missing
+    path = root / run_id / "result.json"
+    if path.resolve() != path or not path.is_file():
+        raise missing
+    try:
+        result = json.loads(path.read_text(encoding="utf8"))
+        if contract_problems("SimulationResult", result) or result["run_id"] != run_id:
+            raise ValueError
+    except (OSError, ValueError) as exc:
+        raise ApiError(500, "invalid_result", "The simulation result could not be verified.") from exc
+    return result
 
 
 @router.post("/predictions/scenario")

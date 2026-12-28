@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/status/feedback";
 import { Button } from "@/components/ui/button";
 import { GpsPage } from "@/components/gps/gps-page";
+import { SixNodeDemo } from "@/components/six-node-demo";
 import { pages } from "@/lib/navigation";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -24,6 +25,7 @@ export default async function ModuleShellPage({ params }: PageProps) {
   const page = pages.find((item) => item.href === `/${slug}`);
   if (!page || page.href === "/" || page.href === "/about") notFound();
   if (slug === "gps-sensors") return <GpsPage />;
+  if (slug === "scenario") return <SixNodeDemo />;
 
   return (
     <div className="space-y-8">
