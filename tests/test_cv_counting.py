@@ -38,6 +38,24 @@ def test_shaking_or_stopping_on_the_line_is_not_a_crossing():
     assert counter.crossings == []
 
 
+def test_a_return_to_the_margin_restarts_the_confirmation():
+    counter = LineCounter([ROAD], margin_px=4, confirm_frames=3)
+    ys = [80, 110, 100, 110, 100, 110]
+    drive(counter, 1, ys)
+    assert counter.crossings == []  # never two readings in a row beyond the margin
+    drive(counter, 1, [110, 110], start_s=len(ys) / 10)
+    assert [(c.direction, c.time_s) for c in counter.crossings] == [("down", pytest.approx(0.5))]
+
+
+def test_a_missed_frame_neither_confirms_nor_restarts():
+    counter = LineCounter([ROAD], margin_px=4, confirm_frames=3)
+    for time_s, y in [(0.0, 80), (0.1, 110), (0.3, 112)]:  # not seen at 0.2
+        counter.add(time_s, 1, (100, y), "car", 0.9)
+    assert counter.crossings == []  # the missed frame is not a third reading
+    counter.add(0.6, 1, (100, 114), "car", 0.9)  # not seen at 0.4 and 0.5
+    assert [c.time_s for c in counter.crossings] == [0.1]
+
+
 def test_a_gap_in_the_track_does_not_lose_or_double_the_crossing():
     counter = LineCounter([ROAD])
     counter.add(0.0, 1, (100, 60), "bus", 0.8)

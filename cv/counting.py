@@ -62,7 +62,10 @@ class LineCounter:
     """Feed it every tracked position in time order, then ask for the counts.
 
     A crossing needs `confirm_frames` readings in a row on the far side, at least `margin_px` from the line,
-    so a shaking box or a vehicle stopped on the line is not counted. Each track counts once per line.
+    so a shaking box or a vehicle stopped on the line is not counted. A reading back at the line or on the
+    first side starts the run again. A frame where the vehicle was not seen gives no reading: it does not
+    confirm the crossing and does not restart the run, because its position is not known.
+    The crossing has the time of the first reading of the run. Each track counts once per line.
     """
 
     def __init__(self, lines, *, margin_px: float = 4, confirm_frames: int = 3):
@@ -86,10 +89,13 @@ class LineCounter:
         for line in self.lines:
             key = (track_id, line.id)
             offset = line.offset(point)
-            if key in self._counted or abs(offset) <= self.margin_px:
+            if key in self._counted:
                 continue
             side = self._sides.get(key)
-            if side is None:
+            if abs(offset) <= self.margin_px:  # too close to tell the side, so the run is broken
+                if side is not None:
+                    side.pending.clear()
+            elif side is None:
                 self._sides[key] = _Side(point, offset > 0)
             elif side.left == (offset > 0):
                 side.point = point
