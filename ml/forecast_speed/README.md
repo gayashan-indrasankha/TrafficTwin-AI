@@ -379,3 +379,30 @@ versions, local path bounds, checksum, estimator type and parameters. Use only
 our trusted local pickle files; checksum validation detects file changes but
 does not make an untrusted pickle safe. Save/load prediction equality is
 verified on finite training probes; only the probe checksum is recorded.
+
+### Rebuild from the committed frozen selections
+
+The initial packaging commands above are first-build commands. A checkout
+already contains tracked model manifests, so rebuilds must use fresh metadata
+and binary destinations. With external prepared data in `TT_DATA_DIR`, run:
+
+```powershell
+$env:OMP_NUM_THREADS='2'
+.venv\Scripts\python -m ml.forecast_speed.package 70-10-20 --output-dir artifacts/forecast_speed/rebuild-tt033/70-10-20 --model-subdir forecast_speed/models/rebuild-tt033/70-10-20
+.venv\Scripts\python -m ml.forecast_speed.package 70-15-15 --output-dir artifacts/forecast_speed/rebuild-tt033/70-15-15 --model-subdir forecast_speed/models/rebuild-tt033/70-15-15
+```
+
+`--output-dir` controls new manifests/evaluation metadata. `--model-subdir` is
+relative to external `TT_DATA_DIR`, and cannot escape it. Both destinations
+must be unused; choose a new suffix for another rebuild. Frozen selections are
+always read from the original scheme's repository `tt033/` directory, regardless
+of the output paths. Original manifests, selections and weights are not changed.
+No retuning or validation/test Observation reads occur.
+
+Text provenance normalizes **only CRLF to LF**. Historical frozen source hashes
+are checked against the equivalent LF/CRLF byte representations, allowing the
+mixed historical snapshots without rewriting the records. Other byte changes,
+including whitespace or code edits, still fail. New text provenance fields use
+canonical LF hashes and declare their checksum mode; legacy training hashes
+are retained separately. Parquet, pickle and prediction-array hashes remain
+exact byte checksums. Existing published manifests remain historical records.

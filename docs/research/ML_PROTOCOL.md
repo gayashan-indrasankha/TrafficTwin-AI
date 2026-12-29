@@ -238,6 +238,30 @@ Their causes are **TO CONFIRM**. These quality descriptors are not fault
 diagnoses; retain the existing zero mask without new clipping or exclusions.
 See the anomaly notes for exact run bounds and the source cross-check.
 
+#### RQ2 quality and peak-rule status before TT-034
+
+The committed training-only decision is to **retain positive unchanged-speed
+runs**, without an exclusion duration cutoff, clipping or imputation. See
+[the training anomaly decisions](RQ2_ANOMALIES.md#repeated-readings-and-sharp-changes-to-review).
+This decision and the existing PEMS-BAY zero-as-missing convention were carried
+into TT-032/TT-033. The scoring mask additionally requires complete origin
+features, finite truth and both baseline predictions. No positive flat-run
+threshold was used to remove training or validation rows.
+
+No numeric peak-hour window was fixed or used for TT-033 tuning. The
+[training-only daily profiles](RQ2_EDA.ipynb) describe a weekday morning
+low-speed period; they do not define peak scoring groups. TT-033 results are
+overall/per-sensor validation results, not peak/off-peak comparisons.
+
+Before opening TT-034 test outcomes, record the diagnostic peak-hour bounds,
+Pacific timezone/day-type convention and whether grouping uses target or origin
+time. If a long-unchanged-speed sensitivity analysis is required, also freeze
+its threshold, run definition and handling of boundary/history availability.
+These are diagnostic decisions, not permission to change the frozen primary
+eligibility mask or retune models. Specific hours or thresholds reportedly
+agreed outside the committed documents are **TO CONFIRM**; no retrospective
+claim of a pre-tuning numerical agreement is made here.
+
 This training sample covers winter and spring on one corridor. It does not
 establish later-season, holiday or other-road performance. No validation/test
 distribution plots, baseline scores, tuning or model performance informed this

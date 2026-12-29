@@ -150,6 +150,32 @@ $env:OMP_NUM_THREADS='2'
 .venv\Scripts\python -m ml.forecast_speed.package 70-15-15
 ```
 
+Those are the initial-build commands; the tracked model manifests now make
+them refuse overwrite on a fresh checkout. To rebuild from the frozen
+selection into unused locations, use these commands instead:
+
+```powershell
+$env:OMP_NUM_THREADS='2'
+.venv\Scripts\python -m ml.forecast_speed.package 70-10-20 --output-dir artifacts/forecast_speed/rebuild-tt033/70-10-20 --model-subdir forecast_speed/models/rebuild-tt033/70-10-20
+.venv\Scripts\python -m ml.forecast_speed.package 70-15-15 --output-dir artifacts/forecast_speed/rebuild-tt033/70-15-15 --model-subdir forecast_speed/models/rebuild-tt033/70-15-15
+```
+
+Metadata goes to `--output-dir`; binary paths are relative to external
+`TT_DATA_DIR` under `--model-subdir`. Use new suffixes if these already exist.
+The original scheme's committed selections are read separately and remain
+unchanged. Text provenance normalizes only CRLF to LF; the mixed historical
+LF/CRLF digests remain valid, but genuine content changes fail. New text hashes
+are canonical LF, with legacy hashes explicitly identified. Binary data,
+weights and prediction-array checks remain byte-exact. No retuning or test
+evaluation is required. See the [rebuild instructions](../../ml/forecast_speed/README.md#rebuild-from-the-committed-frozen-selections).
+
+The pre-tuning quality decision was to retain positive flat-speed runs without
+an exclusion cutoff, as recorded in the [training-only anomaly notes](RQ2_ANOMALIES.md#repeated-readings-and-sharp-changes-to-review).
+No numeric peak-hour scoring window was fixed or used for these validation
+results. The [RQ2 rule-status clarification](ML_PROTOCOL.md#rq2-quality-and-peak-rule-status-before-tt-034)
+distinguishes those historical decisions from peak/flat-run diagnostic choices
+that must be confirmed and frozen before TT-034 test outcomes are inspected.
+
 Model binaries are stored only under
 `TT_DATA_DIR/forecast_speed/models/tt033/<scheme>/`. Each scheme has six binary
 files: selected RF and GBM at every horizon. Each filename contains its scheme,
@@ -215,3 +241,30 @@ TO CONFIRM pending human review.
 
 Both implementation criteria are met locally. Human review and merge remain
 pending. No further tuning or test-set evaluation was performed.
+
+## PR reproducibility follow-up
+
+The original frozen text digests used different per-file newline conventions.
+Rebuild verification now accepts LF/CRLF-equivalent text only, without editing
+either frozen selection record. Tests use both committed records and simulate
+uniform LF and CRLF checkouts, rejecting genuine code/manifest edits. An
+end-to-end synthetic rebuild succeeds into fresh destinations despite existing
+manifests/weights; source records remain unchanged. Binary line-ending changes
+and destination escapes are rejected.
+
+```text
+.venv\Scripts\python -m ruff check .
+All checks passed!
+
+.venv\Scripts\python -m pytest -q tests/test_speed_package.py
+20 passed in 6.99s
+
+.venv\Scripts\python -m pytest
+402 passed, 7 skipped in 48.96s
+```
+
+The skips require SUMO. Only synthetic fit/save/load tests were run for this
+follow-up; the real-data rebuild commands above were not run. No real-data
+refits, existing external-weight loads, retuning or test-set evaluation were
+performed. Existing frozen metrics, model manifests and external weights were
+not modified.

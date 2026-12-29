@@ -31,6 +31,34 @@ from ml.forecast_speed.validation import checksum
 MODEL_VERSION = "speed-direct-selected-v1"
 
 
+def text_checksum(path):
+    """SHA-256 of UTF-8 text bytes with CRLF converted to LF only."""
+    payload = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    payload.decode("utf-8")
+    return "sha256:" + hashlib.sha256(payload).hexdigest()
+
+
+def matches_frozen_text(path, digest):
+    """Accept historical LF or CRLF digests; preserve all other text bytes.
+
+    Frozen TT-033 records predate canonical text hashes and mix both styles.
+    Never use this function for Parquet, pickle or prediction-array hashes.
+    """
+    payload = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    payload.decode("utf-8")
+    variants = (payload, payload.replace(b"\n", b"\r\n"))
+    return any("sha256:" + hashlib.sha256(value).hexdigest() == digest for value in variants)
+
+
+def verify_frozen_text(selection, manifest_path, *, code_dir=None):
+    code_dir = Path(code_dir) if code_dir is not None else Path(__file__).parent
+    for name, digest in selection["environment"]["code_checksums"].items():
+        if not matches_frozen_text(code_dir / name, digest):
+            raise ValueError("Training code differs from frozen selection")
+    if not matches_frozen_text(manifest_path, selection["environment"]["manifest_checksum"]):
+        raise ValueError("Dataset manifest differs from frozen selection")
+
+
 def feature_schema():
     return {
         "version": FEATURE_VERSION,
@@ -87,7 +115,7 @@ def load_model(data_dir, manifest, model_id, *, sensor=None, feature_names=FEATU
     return model
 
 
-def evaluation_from_rows(selection, entry, manifest_checksum):
+def evaluation_from_rows(selection, entry, manifest_checksum, selection_record="trials_validation.json"):
     """Export existing validation metrics; do not recompute or select anything."""
 
     def records(name):
@@ -127,7 +155,8 @@ def evaluation_from_rows(selection, entry, manifest_checksum):
             "model_checksum": entry["checksum"],
             "model_manifest": "model_manifest.json",
             "model_manifest_checksum": manifest_checksum,
-            "selection_record": "trials_validation.json",
+            "selection_record": selection_record,
+            "text_checksum_mode": "sha256 UTF-8 bytes, CRLF normalized to LF only",
             "metric_origin": "frozen step-2 validation results; no validation/test reread",
         },
         "limitations": [
@@ -138,20 +167,26 @@ def evaluation_from_rows(selection, entry, manifest_checksum):
     }
 
 
-def run(data_dir, scheme, *, output_dir=None, label="observed", progress=False):
+def run(data_dir, scheme, *, output_dir=None, model_subdir=None, selection_dir=None, label="observed", progress=False):
     if scheme not in SCHEMES:
         raise ValueError("Unknown scheme")
     base = _external(data_dir)
-    output = Path(output_dir) if output_dir is not None else ROOT / "artifacts/forecast_speed" / scheme / "tt033"
-    binary_dir = (base / "forecast_speed/models/tt033" / scheme).resolve()
+    frozen_dir = (
+        Path(selection_dir) if selection_dir is not None else ROOT / "artifacts/forecast_speed" / scheme / "tt033"
+    )
+    output = Path(output_dir) if output_dir is not None else frozen_dir
+    relative_models = Path(model_subdir) if model_subdir is not None else Path("forecast_speed/models/tt033") / scheme
+    if relative_models.is_absolute():
+        raise ValueError("Model subdirectory must be relative to TT_DATA_DIR")
+    binary_dir = (base / relative_models).resolve()
     source = (base / "forecast_speed/splits" / scheme / "train.parquet").resolve()
     if any(not path.is_relative_to(base) for path in (source, binary_dir)):
         raise ValueError("Inputs/outputs must stay inside TT_DATA_DIR")
     if (output / "model_manifest.json").exists() or binary_dir.exists():
         raise ValueError("Model package already exists; refusing overwrite")
-    selection_path = output / "trials_validation.json"
+    selection_path = frozen_dir / "trials_validation.json"
     selection = json.loads(selection_path.read_text(encoding="utf-8"))
-    space = json.loads((output / "search_space.json").read_text(encoding="utf-8"))
+    space = json.loads((frozen_dir / "search_space.json").read_text(encoding="utf-8"))
     if (
         selection["scheme"] != scheme
         or selection["split"] != f"{scheme}.validation"
@@ -163,14 +198,9 @@ def run(data_dir, scheme, *, output_dir=None, label="observed", progress=False):
     packages = {name: version(name) for name in ("numpy", "scikit-learn", "pyarrow")}
     if packages != selection["environment"]["packages"]:
         raise ValueError("Library versions differ from selection")
-    for name, digest in selection["environment"]["code_checksums"].items():
-        if checksum(Path(__file__).with_name(name)) != digest:
-            raise ValueError("Training code differs from frozen selection")
     manifest_path = ROOT / "data/manifests/pems-bay-corridor.json"
-    if (
-        checksum(manifest_path) != selection["environment"]["manifest_checksum"]
-        or checksum(source) != selection["environment"]["train_checksum"]
-    ):
+    verify_frozen_text(selection, manifest_path)
+    if checksum(source) != selection["environment"]["train_checksum"]:
         raise ValueError("Training source/manifest differs from frozen selection")
     source_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if any(selection[key] != source_manifest[key] for key in ("dataset_id", "source_url", "licence")):
@@ -178,6 +208,9 @@ def run(data_dir, scheme, *, output_dir=None, label="observed", progress=False):
     start, end = map(datetime.fromisoformat, source_manifest["splits"][f"{scheme}.train"].split("/"))
     times, speeds = read_training(source, start, end, label=label)
     tables = training_tables(times, speeds, start=start, end=end, scheme=scheme, label=label)
+    record_dir = frozen_dir.resolve()
+    if record_dir.is_relative_to(ROOT.resolve()):
+        record_dir = record_dir.relative_to(ROOT.resolve())
     manifest = {
         "schema_version": "1.0",
         "label": selection["label"],
@@ -196,12 +229,19 @@ def run(data_dir, scheme, *, output_dir=None, label="observed", progress=False):
         "training_window": source_manifest["splits"][f"{scheme}.train"],
         "validation_split": selection["split"],
         "validation_window": source_manifest["splits"][selection["split"]],
-        "selection_checksum": checksum(selection_path),
-        "search_checksum": checksum(output / "search_space.json"),
+        "selection_record": (record_dir / "trials_validation.json").as_posix(),
+        "search_record": (record_dir / "search_space.json").as_posix(),
+        "text_checksum_mode": "sha256 UTF-8 bytes, CRLF normalized to LF only; binary checks remain exact",
+        "selection_checksum": text_checksum(selection_path),
+        "search_checksum": text_checksum(frozen_dir / "search_space.json"),
         "training_checksum": checksum(source),
-        "dataset_manifest_checksum": checksum(manifest_path),
+        "dataset_manifest_checksum": text_checksum(manifest_path),
         "training_code_checksums": selection["environment"]["code_checksums"],
-        "packaging_code_checksum": checksum(__file__),
+        "training_code_checksum_mode": "legacy frozen byte hashes (LF or CRLF); see canonical_training_code_checksums",
+        "canonical_training_code_checksums": {
+            name: text_checksum(Path(__file__).with_name(name)) for name in selection["environment"]["code_checksums"]
+        },
+        "packaging_code_checksum": text_checksum(__file__),
         "python": platform.python_version(),
         "refit": "training only, frozen parameters; validation/test files not opened",
         "models": [],
@@ -273,13 +313,14 @@ def run(data_dir, scheme, *, output_dir=None, label="observed", progress=False):
         if set(manifest["primary_models"]) != {"15", "30", "60"}:
             raise ValueError("Incomplete frozen primary selections")
         frozen_manifest = Path(tmp) / "model_manifest.json"
-        frozen_manifest.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        frozen_manifest.write_bytes((json.dumps(manifest, indent=2, allow_nan=False) + "\n").encode("utf-8"))
         for entry in manifest["models"]:
             write_evaluation_artifact(
                 Path(tmp) / f"evaluation_{entry['family']}_{entry['horizon_min']}min_validation.json",
-                evaluation_from_rows(selection, entry, checksum(frozen_manifest)),
+                evaluation_from_rows(selection, entry, text_checksum(frozen_manifest), manifest["selection_record"]),
             )
         staging.replace(binary_dir)
+        output.mkdir(parents=True, exist_ok=True)
         for file in Path(tmp).glob("evaluation_*.json"):
             file.replace(output / file.name)
         frozen_manifest.replace(output / frozen_manifest.name)
@@ -289,7 +330,17 @@ def run(data_dir, scheme, *, output_dir=None, label="observed", progress=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scheme", choices=SCHEMES)
+    parser.add_argument(
+        "--output-dir", type=Path, help="New metadata output directory; frozen selections stay in the repository"
+    )
+    parser.add_argument("--model-subdir", type=Path, help="New binary output directory relative to TT_DATA_DIR")
     args = parser.parse_args()
     if not os.environ.get("TT_DATA_DIR"):
         parser.error("Set external TT_DATA_DIR (the CLI does not load .env)")
-    run(os.environ["TT_DATA_DIR"], args.scheme, progress=True)
+    run(
+        os.environ["TT_DATA_DIR"],
+        args.scheme,
+        output_dir=args.output_dir,
+        model_subdir=args.model_subdir,
+        progress=True,
+    )
