@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "label": "simulated",
+  "dataset_id": "six-node-benchmark-v1",
+  "source_url": "https://github.com/gayashan-indrasankha/TrafficTwin-AI/commit/7a92834cc1acb5e1f1fe15c209076037ab0d8561",
+  "licence": "Apache-2.0 (project-generated simulation)",
+  "geography": "six-node synthetic network",
+  "time_zone": "simulation seconds",
+  "period": null,
+  "interval_s": null,
+  "checksum": "sha256:ea75160634126a11b19ec5dbf13c8af449fc6fdc8d0e3097436a16726fe9165b",
+  "splits": {
+    "train": "160 runs at [300, 400, 700, 800, 900, 1200, 1300, 1400] veh/h",
+    "val": "40 runs at [500, 1000] veh/h",
+    "test": "40 runs at [600, 1100] veh/h"
+  },
+  "limitations": [
+    "24 scenarios with 10 paired seeds each. Test demands measure interpolation only.",
+    "Trip means include arrivals only. Run IDs and runtime vary between executions.",
+    "Six-node simulation only. Not calibrated for real roads."
+  ]
+}
