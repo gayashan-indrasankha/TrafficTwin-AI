@@ -1,5 +1,6 @@
 """Synthetic model packaging and frozen metric export; no experimental claims."""
 
+import errno
 import hashlib
 import json
 import shutil
@@ -250,9 +251,21 @@ def test_committed_frozen_provenance_accepts_uniform_checkouts_and_rejects_edits
         package.verify_frozen_text(selection, manifest, code_dir=code)
 
 
-def test_rebuild_to_new_locations_ignores_existing_package_and_preserves_frozen_records(saved, tmp_path):
+def test_rebuild_to_new_locations_ignores_existing_package_and_preserves_frozen_records(saved, tmp_path, monkeypatch):
     base, frozen_dir, old_manifest, _, _, original_hash = saved
     output = tmp_path / "rebuilt-metadata"
+    replace = Path.replace
+
+    def same_volume_only(source, destination):
+        # Emulate separate data/output devices. The old data-staged metadata
+        # publish raises EXDEV here; same-device binary and metadata moves work.
+        if source.resolve().is_relative_to(base.resolve()) != Path(destination).resolve().is_relative_to(
+            base.resolve()
+        ):
+            raise OSError(errno.EXDEV, "simulated cross-device rename")
+        return replace(source, destination)
+
+    monkeypatch.setattr(Path, "replace", same_volume_only)
     manifest = package.run(
         base, "70-10-20", output_dir=output, model_subdir="forecast_speed/models/rebuilt/70-10-20", label="synthetic"
     )
@@ -296,3 +309,59 @@ def test_rebuild_binary_destination_cannot_escape_external_data(saved, tmp_path,
     destination = tmp_path / "outside" if absolute else Path("../outside")
     with pytest.raises(ValueError, match="relative|inside"):
         package.run(base, "70-10-20", output_dir=tmp_path / "metadata", model_subdir=destination)
+
+
+def publication_paths(tmp_path):
+    data = tmp_path / "data-volume"
+    output = tmp_path / "output-volume"
+    staging = data / "staging/models"
+    metadata = output / ".metadata-staging"
+    staging.mkdir(parents=True)
+    metadata.mkdir(parents=True)
+    (staging / "model.pkl").write_bytes(b"synthetic model bytes")
+    for name in ("evaluation_a.json", "evaluation_b.json", "model_manifest.json"):
+        (metadata / name).write_bytes(b'{"label":"synthetic"}')
+    return staging, data / "models", metadata, output
+
+
+@pytest.mark.parametrize("failure", ["evaluation_b.json", "model_manifest.json"])
+def test_failed_metadata_publish_rolls_back_binaries_and_allows_same_destination_retry(tmp_path, monkeypatch, failure):
+    staging, binary_dir, metadata, output = publication_paths(tmp_path)
+    replace = Path.replace
+    injected = False
+
+    def fail_once(source, destination):
+        nonlocal injected
+        if source.parent == metadata and Path(destination).parent == output and source.name == failure and not injected:
+            assert binary_dir.is_dir()  # Exercise failure after binary publish.
+            injected = True
+            raise OSError(errno.EACCES, "simulated metadata publish failure")
+        return replace(source, destination)
+
+    monkeypatch.setattr(Path, "replace", fail_once)
+    with pytest.raises(OSError, match="simulated metadata publish failure"):
+        package.publish_package(staging, binary_dir, metadata, output)
+    assert injected and not binary_dir.exists()
+    assert (staging / "model.pkl").read_bytes() == b"synthetic model bytes"
+    assert not list(output.glob("*.json"))
+    assert {p.name for p in metadata.iterdir()} == {"evaluation_a.json", "evaluation_b.json", "model_manifest.json"}
+    package.publish_package(staging, binary_dir, metadata, output)
+    assert (binary_dir / "model.pkl").is_file()
+    assert len(list(output.glob("*.json"))) == 3
+    with pytest.raises(ValueError, match="already exists"):
+        package.publish_package(staging, binary_dir, metadata, output)
+
+
+@pytest.mark.parametrize("existing", ["binary", "evaluation_a.json", "model_manifest.json"])
+def test_publication_refuses_existing_destinations_without_changing_them(tmp_path, existing):
+    staging, binary_dir, metadata, output = publication_paths(tmp_path)
+    if existing == "binary":
+        binary_dir.mkdir()
+        sentinel = binary_dir / "keep.txt"
+    else:
+        sentinel = output / existing
+    sentinel.write_bytes(b"keep existing contents")
+    with pytest.raises(ValueError, match="already exists"):
+        package.publish_package(staging, binary_dir, metadata, output)
+    assert sentinel.read_bytes() == b"keep existing contents"
+    assert (staging / "model.pkl").exists()

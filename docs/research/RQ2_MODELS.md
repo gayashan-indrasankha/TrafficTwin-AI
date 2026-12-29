@@ -268,3 +268,31 @@ follow-up; the real-data rebuild commands above were not run. No real-data
 refits, existing external-weight loads, retuning or test-set evaluation were
 performed. Existing frozen metrics, model manifests and external weights were
 not modified.
+
+## Cross-filesystem publication follow-up
+
+Binary staging stays on the external data filesystem; metadata staging now
+lives inside the output directory on its own filesystem. All publication and
+rollback renames remain on their respective filesystems. The manifest is
+published last. Metadata publication errors roll back files from that attempt
+and the published binary directory, allowing retry with the same destinations.
+Pre-existing binaries, manifests and evaluation files remain protected.
+
+Regression tests emulate cross-device rename rejection during an end-to-end
+synthetic rebuild. They also inject failures after partial evaluation-file
+publication and during final manifest publication, verify rollback, retry the
+same destinations successfully and check existing-content preservation.
+
+```text
+.venv\Scripts\python -m ruff check .
+All checks passed!
+.venv\Scripts\python -m pytest -q tests/test_speed_package.py
+25 passed in 6.91s
+.venv\Scripts\python -m pytest
+407 passed, 7 skipped in 51.54s
+```
+
+The skips require SUMO. No physical two-drive test, real-data refit, retuning,
+existing external-weight load or test-set evaluation was run for this fix.
+Peak-hour diagnostic definitions must still be frozen before any TT-034 test
+outcomes are viewed; no new hours or scoring rules were selected here.

@@ -399,6 +399,16 @@ always read from the original scheme's repository `tt033/` directory, regardless
 of the output paths. Original manifests, selections and weights are not changed.
 No retuning or validation/test Observation reads occur.
 
+Binary staging is on the external model filesystem; metadata staging is inside
+`--output-dir` on its filesystem. Publication uses only same-filesystem renames,
+so the data and repository/output may be on different drives. If a metadata
+publish raises an error, files published by that attempt and its binary directory
+are moved back into their staging locations for cleanup. The manifest is
+published last. A failed publish can be retried with the same unused destinations
+after rollback; pre-existing manifests, evaluation files and binary directories
+are never overwritten. Regression tests simulate cross-device rename rejection
+and partial metadata publication failures; they do not require two real drives.
+
 Text provenance normalizes **only CRLF to LF**. Historical frozen source hashes
 are checked against the equivalent LF/CRLF byte representations, allowing the
 mixed historical snapshots without rewriting the records. Other byte changes,

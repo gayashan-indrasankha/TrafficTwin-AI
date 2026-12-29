@@ -59,6 +59,30 @@ def verify_frozen_text(selection, manifest_path, *, code_dir=None):
         raise ValueError("Dataset manifest differs from frozen selection")
 
 
+def publish_package(staging, binary_dir, metadata_staging, output):
+    """Publish using same-filesystem moves; undo this attempt on failure."""
+    files = sorted(metadata_staging.glob("evaluation_*.json")) + [metadata_staging / "model_manifest.json"]
+    if binary_dir.exists() or any((output / file.name).exists() for file in files):
+        raise ValueError("Model package already exists; refusing overwrite")
+    published = []
+    binary_published = False
+    try:
+        staging.replace(binary_dir)
+        binary_published = True
+        for file in files:
+            destination = output / file.name
+            file.replace(destination)
+            published.append(destination)
+    except BaseException:
+        try:
+            for destination in reversed(published):
+                destination.replace(metadata_staging / destination.name)
+        finally:
+            if binary_published:
+                binary_dir.replace(staging)
+        raise
+
+
 def feature_schema():
     return {
         "version": FEATURE_VERSION,
@@ -174,7 +198,7 @@ def run(data_dir, scheme, *, output_dir=None, model_subdir=None, selection_dir=N
     frozen_dir = (
         Path(selection_dir) if selection_dir is not None else ROOT / "artifacts/forecast_speed" / scheme / "tt033"
     )
-    output = Path(output_dir) if output_dir is not None else frozen_dir
+    output = (Path(output_dir) if output_dir is not None else frozen_dir).resolve()
     relative_models = Path(model_subdir) if model_subdir is not None else Path("forecast_speed/models/tt033") / scheme
     if relative_models.is_absolute():
         raise ValueError("Model subdirectory must be relative to TT_DATA_DIR")
@@ -182,7 +206,10 @@ def run(data_dir, scheme, *, output_dir=None, model_subdir=None, selection_dir=N
     source = (base / "forecast_speed/splits" / scheme / "train.parquet").resolve()
     if any(not path.is_relative_to(base) for path in (source, binary_dir)):
         raise ValueError("Inputs/outputs must stay inside TT_DATA_DIR")
-    if (output / "model_manifest.json").exists() or binary_dir.exists():
+    metadata_names = ["model_manifest.json"] + [
+        f"evaluation_{family}_{h * 5}min_validation.json" for family in ("rf", "gbm") for h in HORIZONS_STEPS
+    ]
+    if any((output / name).exists() for name in metadata_names) or binary_dir.exists():
         raise ValueError("Model package already exists; refusing overwrite")
     selection_path = frozen_dir / "trials_validation.json"
     selection = json.loads(selection_path.read_text(encoding="utf-8"))
@@ -248,7 +275,11 @@ def run(data_dir, scheme, *, output_dir=None, model_subdir=None, selection_dir=N
         "primary_models": {},
     }
     binary_dir.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=binary_dir.parent, prefix=f"{scheme}-staging-") as tmp:
+    output.mkdir(parents=True, exist_ok=True)
+    with (
+        TemporaryDirectory(dir=binary_dir.parent, prefix=f"{scheme}-staging-") as tmp,
+        TemporaryDirectory(dir=output, prefix=".metadata-staging-") as metadata_tmp,
+    ):
         staging = Path(tmp) / "models"
         staging.mkdir()
         for h in HORIZONS_STEPS:
@@ -312,18 +343,14 @@ def run(data_dir, scheme, *, output_dir=None, model_subdir=None, selection_dir=N
                     )
         if set(manifest["primary_models"]) != {"15", "30", "60"}:
             raise ValueError("Incomplete frozen primary selections")
-        frozen_manifest = Path(tmp) / "model_manifest.json"
+        frozen_manifest = Path(metadata_tmp) / "model_manifest.json"
         frozen_manifest.write_bytes((json.dumps(manifest, indent=2, allow_nan=False) + "\n").encode("utf-8"))
         for entry in manifest["models"]:
             write_evaluation_artifact(
-                Path(tmp) / f"evaluation_{entry['family']}_{entry['horizon_min']}min_validation.json",
+                Path(metadata_tmp) / f"evaluation_{entry['family']}_{entry['horizon_min']}min_validation.json",
                 evaluation_from_rows(selection, entry, text_checksum(frozen_manifest), manifest["selection_record"]),
             )
-        staging.replace(binary_dir)
-        output.mkdir(parents=True, exist_ok=True)
-        for file in Path(tmp).glob("evaluation_*.json"):
-            file.replace(output / file.name)
-        frozen_manifest.replace(output / frozen_manifest.name)
+        publish_package(staging, binary_dir, Path(metadata_tmp), output)
     return manifest
 
 
