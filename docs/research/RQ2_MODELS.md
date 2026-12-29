@@ -1,0 +1,217 @@
+# RQ2 — TT-033 validation tuning protocol
+
+This search specification is recorded before either scheme's tuning run.
+No new model/feature choices may be transferred between the overlapping split
+schemes. Fit and select each experiment independently; test files stay unopened.
+
+## Fixed search space
+
+Order is fixed: `rf_d8`, `rf_d12`, `gbm_l15`, `gbm_l31`. The same search is
+declared in advance for each horizon and scheme; there is no adaptive expansion.
+
+- RF maximum depth: 8 or 12. Other step-1 settings remain: 64 trees,
+  minimum leaf size 5, 20% bootstrap per tree, one worker, random seed 42.
+- Histogram GBM maximum leaves: 15 or 31. Other step-1 settings remain:
+  100 iterations, learning rate 0.1, minimum leaf size 20, no early stopping,
+  random seed 42.
+- Full estimator parameters, including pinned-library defaults, are written
+  to each scheme's `tt033/search_space.json` before fitting any trials.
+
+For each 15/30/60-minute horizon, select the best RF and GBM independently by
+minimum aggregate validation MAE, then RMSE, then recorded search order. Also
+record the best model across the four trials by the same rule. Baselines are
+reported regardless of whether they beat the selected models. Retain all trial
+scores and settings. No train+validation refit is permitted in this protocol.
+
+## Data and scoring
+
+Fit only on the selected scheme's training window using the existing ordered
+feature schema and eligible training pairs. All approved sensors are pooled;
+there is no new encoding, imputation, scaling or feature selection. Validation
+is rolling-origin replay with prior observed history available at each origin.
+Target-time membership is half-open and history may precede validation start.
+
+Every candidate and baseline uses the same finite target/complete-feature/
+both-baselines mask. Match TT-032 input checksums, per-sensor exclusion counts
+and scored-key hashes before fitting. A mismatch stops selection; it must not
+silently change the comparison cohort. The shared evaluator supplies MAE/RMSE/R2
+overall and per sensor. Nonfinite model predictions fail instead of changing
+the mask. Validation selection scores are not unbiased test estimates.
+
+Outputs under `artifacts/forecast_speed/<scheme>/tt033/` are the declared search,
+all trial results/selections/provenance and the model-versus-baseline table.
+These are aggregate tuning records, not saved model packages. Model binaries,
+feature-schema packages and model manifests remain step 3; test evaluation
+remains TT-034. No contracts or dependencies are changed.
+
+## Reproduction
+
+Set external `TT_DATA_DIR`, then run each track separately from the repository
+root. Real-data runs use two OpenMP threads for GBM compute; RF remains serial.
+
+```powershell
+$env:OMP_NUM_THREADS='2'
+.venv\Scripts\python -m ml.forecast_speed.tune 70-10-20
+.venv\Scripts\python -m ml.forecast_speed.tune 70-15-15
+```
+
+Each command emits labelled per-trial progress. Selection records are not
+silently overwritten. CLI models are discarded on exit; step 3 will refit only
+the frozen selected configurations on the original training data for packaging.
+
+## Completed validation search
+
+Label: `forecast_replay`. These are validation selection estimates on recorded
+PEMS-BAY speeds, not live data or final test results. Each scheme fitted its
+own trials and made its own selections with the preregistered configuration;
+no settings were changed after viewing either scheme's results.
+
+All four candidates were fitted at each horizon: twelve trials per scheme.
+Each independently selected `rf_d12` and `gbm_l31` at every horizon. The RF
+candidate also has the lowest model MAE at every horizon, so it is recorded
+as the overall model winner under the declared rule. This does not select a
+model over a better baseline: baseline losses remain visible below.
+
+Aggregate MAE, in km/h:
+
+| Scheme | Horizon (min) | Selected RF | Selected GBM | Persistence | Seasonal |
+|---|---:|---:|---:|---:|---:|
+| 70/10/20 | 15 | 2.084758 | 2.102402 | 2.527605 | 3.187803 |
+| 70/10/20 | 30 | 2.893983 | 2.962011 | 3.798989 | 3.187898 |
+| 70/10/20 | 60 | 3.747804 | 3.827061 | 5.868233 | 3.187991 |
+| 70/15/15 | 15 | 2.057890 | 2.073153 | 2.461194 | 3.549783 |
+| 70/15/15 | 30 | 2.818662 | 2.882143 | 3.614608 | 3.549847 |
+| 70/15/15 | 60 | 3.590666 | 3.668137 | 5.378975 | 3.549909 |
+
+Both selected model families have lower aggregate MAE/RMSE than both baselines
+at 15 and 30 minutes in each scheme. Seasonal persistence has lower MAE than
+both selected models at 60 minutes in both schemes; those models have lower
+RMSE. The MAE-based selection rule is retained. No additional search was run
+to reverse a baseline win, and no claim is made that every sensor improves.
+
+The full comparison tables include MAE/RMSE/R2 and sample counts for both
+selected families, both baselines, all horizons and all 11 sensors:
+
+- [70/10/20 validation table](../../artifacts/forecast_speed/70-10-20/tt033/validation_models.md)
+- [70/15/15 validation table](../../artifacts/forecast_speed/70-15-15/tt033/validation_models.md)
+
+Each table has 144 rows including overall summaries. Every model/baseline uses
+57,276 common pairs per horizon in 70/10/20, and 85,942 in 70/15/15. Cohort
+counts and scored-key hashes match TT-032 exactly. Counts can match across
+horizons even when excluded target timestamps differ.
+
+Complete trial settings, scores, family/overall selections and provenance are
+in the [70/10/20 selection record](../../artifacts/forecast_speed/70-10-20/tt033/trials_validation.json)
+and [70/15/15 selection record](../../artifacts/forecast_speed/70-15-15/tt033/trials_validation.json).
+The adjacent `search_space.json` files preserve full parameters written before
+trial fitting. Source/licence and input/code/library hashes are retained; raw
+data and per-row predictions are not committed.
+
+## Verification and scope
+
+```text
+.venv\Scripts\python -m ruff check .
+All checks passed!
+
+.venv\Scripts\python -m pytest -q tests/test_speed_tune.py tests/test_speed_train.py
+14 passed in 21.85s
+
+.venv\Scripts\python -m pytest
+382 passed, 7 skipped in 42.95s
+```
+
+All skipped tests require SUMO, which is unavailable. Tests cover training-only
+fit matrices/targets, hand-computed selection tie-breaks, shared validation
+cohorts, retained baseline wins, pre-fit search records, overwrite guards and
+rejection of test/other-scheme reads. Independent real-data checks verified
+source-based scoring masks and hashes, TT-032 baseline scores, selected trial
+minima, model per-sensor/overall aggregation, R2 identities and input/code hashes.
+Those checks validate metric consistency; they do not constitute a test-set
+evaluation or a second model-performance experiment.
+
+Step 2 produced the required validation tables for both schemes, all three
+horizons and all 11 sensors. Its immutable trial records retain the original
+scope statement that model packaging was pending. Step 3 is documented below.
+
+## Step 3 — model packaging
+
+The step-2 CLI discarded fitted weights. Packaging refits only the already
+selected configurations, using the original training window, seed and library
+versions. It verifies source, code, search and selection provenance and counts
+before saving. There is no train+validation refit, new search, validation-data
+reread or test-data read. Frozen validation metrics are exported without being
+recalculated, so these remain selection results rather than new evaluations.
+
+Reproduction with external `TT_DATA_DIR` set:
+
+```powershell
+$env:OMP_NUM_THREADS='2'
+.venv\Scripts\python -m ml.forecast_speed.package 70-10-20
+.venv\Scripts\python -m ml.forecast_speed.package 70-15-15
+```
+
+Model binaries are stored only under
+`TT_DATA_DIR/forecast_speed/models/tt033/<scheme>/`. Each scheme has six binary
+files: selected RF and GBM at every horizon. Each filename contains its scheme,
+family and horizon. Existing packages are not silently overwritten.
+
+The repository contains a [70/10/20 model manifest](../../artifacts/forecast_speed/70-10-20/tt033/model_manifest.json)
+and [70/15/15 model manifest](../../artifacts/forecast_speed/70-15-15/tt033/model_manifest.json).
+Each manifest describes all six models and records source/licence, version,
+input and binary checksums, split windows, parameters, seed, runtime versions,
+per-sensor training counts and relative binary paths. It also records the
+13-feature input schema in exact order, float64 dtype, units, missing-value
+policy, lag/window definitions, UTC cadence, Pacific calendar convention and
+all 11 supported sensor IDs. This internal model format changes no shared
+contract. The recorded primary models are the validation-selected RF models;
+selected GBM models remain available for comparison.
+
+Save/load predictions are checked for exact equality on finite training probes.
+Only the probe prediction checksum is published. The loader checks features,
+supported sensors, runtime versions, path containment, binary checksum,
+estimator type and parameters. Only trusted local pickles are supported.
+
+Each scheme also contains six `evaluation_<family>_<minutes>min_validation.json`
+files, written through the shared EvaluationArtifact validator. They preserve
+the frozen model and both baseline metrics, including the seasonal baseline's
+lower aggregate MAE at 60 minutes. They reference their binary checksum and
+model manifest. No model refit score is invented or described as test evidence.
+
+Packaging checks:
+
+```text
+.venv\Scripts\python -m ruff check .
+All checks passed!
+
+.venv\Scripts\python -m pytest -q tests/test_speed_package.py
+12 passed in 3.91s
+
+.venv\Scripts\python -m pytest
+394 passed, 7 skipped in 47.37s
+```
+
+Skipped tests require unavailable SUMO. Packaging tests cover external storage,
+train-only reads, save/load checks, frozen score export, source/parameter drift,
+feature/sensor/version/path/checksum rejection and overwrite prevention. An
+initial negative-test fixture shared parameter dictionaries unlike real JSON;
+the fixture was corrected without changing the rejection assertion.
+
+Test evaluation remains TT-034. Human verification of AI assistance is
+TO CONFIRM pending human review.
+
+## TT-033 completion evidence
+
+- **Validation table: models vs baselines, three horizons, at least five sensors.**
+  Both linked validation tables cover selected RF/GBM models, persistence and
+  seasonal persistence at 15/30/60 minutes for all 11 sensors, using the same
+  TT-032 cohorts. The seasonal baseline's 60-minute MAE wins are retained.
+- **Artifacts and manifests saved.** Both schemes have six external model
+  binaries, a repository model manifest with the exact feature schema and
+  supported sensors, and six contract-valid validation EvaluationArtifacts.
+  Final read-back audits loaded all twelve binaries, matched all probe hashes,
+  verified source/selection/manifest checksums and compared every exported
+  model/baseline metric with the unchanged frozen validation rows. No pickle
+  files are present under repository `artifacts/forecast_speed/`.
+
+Both implementation criteria are met locally. Human review and merge remain
+pending. No further tuning or test-set evaluation was performed.

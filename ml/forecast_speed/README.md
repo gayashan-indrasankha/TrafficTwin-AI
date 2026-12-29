@@ -258,3 +258,124 @@ Aggregate outputs under `artifacts/forecast_speed/<scheme>/` are:
 The mask checksum covers station/origin/target identifiers in scoring order;
 later models must disclose any changes in coverage. Peak/off-peak error analysis
 remains for TT-034. No test evaluation or model fitting is performed.
+
+## TT-033 step 1: initial direct RF/GBM training
+
+With external `TT_DATA_DIR` set, run each scheme independently:
+
+```powershell
+.venv\Scripts\python -m ml.forecast_speed.train 70-10-20
+.venv\Scripts\python -m ml.forecast_speed.train 70-15-15
+```
+
+`train.run` reads only that scheme's prepared training Observation file. It
+builds the existing TT-032 feature/target tables in memory and calls `fit_direct`.
+That helper restricts supplied observations to the training interval before
+building either features or targets. The existing half-open target boundaries
+prevent any fit target from crossing the training end.
+
+Each scheme gets six fresh scalar-output estimators: one Random Forest and one
+histogram gradient-boosting regressor per 15/30/60-minute horizon. Each model
+pools all approved corridor sensors, using only the 13 ordered `FEATURE_NAMES`.
+Sensor IDs, horizon metadata, eligibility flags and future truth are not feature
+columns; no new station encoding or preprocessing is introduced. Direct models
+predict their own targets, without feeding shorter-horizon predictions forward.
+
+Initial settings are fixed, not selected on validation:
+
+- RF: 64 trees, maximum depth 12, minimum leaf size 5, fixed 20% bootstrap
+  sample per tree to bound initial training cost, one worker for deterministic
+  prediction accumulation order. All eligible pairs are supplied to `.fit`;
+  bootstrap sampling is internal to RF and uses the fixed seed.
+- GBM: 100 boosting iterations, 31 maximum leaves, minimum leaf size 20,
+  learning rate 0.1. Automatic early stopping is disabled, so no internal
+  random validation split is created.
+- Both use random seed 42; other parameters retain the pinned scikit-learn
+  defaults, and complete `get_params()` values are returned in metadata.
+
+Only finite, `sample_eligible` training pairs are supplied to fitting. No
+imputation or upstream row sampling is applied. Metadata reports input-pair
+counts/exclusions per horizon and counts
+per sensor; training fails if any required sensor has no eligible pairs.
+It also records the feature schema, supported sensors, scheme, source/licence,
+input checksum and seed. This metadata describes training inputs, labelled
+`observed` for PEMS-BAY or `synthetic` for tests; it contains no accuracy claims.
+
+`run` returns `(models, metadata)` for subsequent steps. The CLI prints metadata
+and discards in-memory models on exit. Step 1 intentionally writes no models or
+manifests: persistent artifact packaging is step 3. Validation/test reads,
+hyperparameter search, model selection, scores and baseline comparisons are
+not run by this entry point; validation tuning remains step 2.
+
+## TT-033 step 2: fixed validation search
+
+```powershell
+.venv\Scripts\python -m ml.forecast_speed.tune 70-10-20
+.venv\Scripts\python -m ml.forecast_speed.tune 70-15-15
+```
+
+Set external `TT_DATA_DIR` first. The search and tie-breaks were recorded in
+[RQ2_MODELS.md](../../docs/research/RQ2_MODELS.md) before either run. Each horizon
+tries RF depths 8/12 and GBM leaves 15/31 with step-1 settings and seed unchanged.
+Select separately per family, scheme and horizon by validation MAE, then RMSE,
+then search order; also record the overall model winner. All trials remain in
+the report, including losses to either required baseline. No adaptive search
+or cross-scheme transfer of selected settings is allowed.
+
+Only the selected scheme's train/validation files are opened. Models fit only
+on training pairs, using shared `training_tables`; no train+validation refit or
+automatic early stopping occurs. Validation uses rolling-origin histories.
+Source hashes, every station's exclusion counts and scored-key hashes must
+match TT-032 before fitting; changed cohorts stop the run. All candidate and
+baseline scores use the same mask and shared evaluator.
+
+`artifacts/forecast_speed/<scheme>/tt033/` contains `search_space.json` (written
+before trials), `trials_validation.json` (all parameters, scores, winners,
+coverage and provenance), and `validation_models.md` (best RF/GBM and both
+baselines at every horizon and sensor). Results from observed data are labelled
+`forecast_replay`. Existing selection records are never silently overwritten.
+The helper returns the best RF/GBM models in memory; the CLI discards them on
+exit. These aggregate tuning records do not save model binaries, inference
+schema packages or model manifests. That packaging remains step 3, and test
+evaluation remains TT-034.
+
+## TT-033 step 3: frozen model packages
+
+```powershell
+$env:OMP_NUM_THREADS='2'
+.venv\Scripts\python -m ml.forecast_speed.package 70-10-20
+.venv\Scripts\python -m ml.forecast_speed.package 70-15-15
+```
+
+Set external `TT_DATA_DIR` first. Packaging verifies the frozen search,
+selected parameters, training/code/library checksums and training-pair counts,
+then refits only the selected RF/GBM configurations on the original training
+window. It reads no validation/test Observation files and makes no new selection.
+No train+validation refit, new feature processing or score calculation occurs.
+
+Six binaries per scheme are saved under
+`TT_DATA_DIR/forecast_speed/models/tt033/<scheme>/`. Each binary uses a unique
+scheme/family/horizon model ID. Binaries stay outside Git. A staging directory
+is used until all fits, round-trip checks and metadata validation succeed;
+existing packages are never silently overwritten.
+
+Each scheme's repository `tt033/model_manifest.json` records source/licence,
+model version, source and selection hashes, runtime versions, seed, fitted
+parameters, per-sensor training counts, primary model IDs and binary checksums
+with portable paths relative to `TT_DATA_DIR`. Its input schema records the
+ordered feature names, float64 input matrix, units, missing-value policy,
+lags/rolling windows, five-minute cadence and Pacific origin-time encoding.
+All supported sensor IDs are explicit. This is internal model metadata, not a
+new or modified shared API contract.
+
+For each selected family/horizon, `evaluation_<family>_<minutes>min_validation.json`
+exports the existing step-2 metrics and both baselines through the shared
+contract-validating writer. These are frozen validation selection results,
+associated with deterministic training-only refits; they are not fresh scores
+of a test set. Step-2 files retain their original historical scope statements.
+
+`package.load_model` checks feature order/schema, supported sensors, library
+versions, local path bounds, checksum, estimator type and parameters. Use only
+our trusted local pickle files; checksum validation detects file changes but
+does not make an untrusted pickle safe. Save/load prediction equality is
+verified on finite training probes; only the probe checksum is recorded.

@@ -1,0 +1,221 @@
+"""Synthetic model packaging and frozen metric export; no experimental claims."""
+
+import json
+import shutil
+from copy import deepcopy
+from importlib.metadata import version
+from pathlib import Path
+
+import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+import pytest
+from jsonschema import Draft202012Validator
+
+from ingestion.sensors.grid import STEP
+from ingestion.sensors.run import SCHEMA
+from ingestion.sensors.sources import SPEED, SR87
+from ml.common.evaluation import SCHEMA_PATH
+from ml.forecast_speed import package
+from ml.forecast_speed.features import FEATURE_NAMES
+from ml.forecast_speed.tune import search_space
+from ml.forecast_speed.validation import checksum
+
+
+@pytest.fixture(scope="module")
+def saved(tmp_path_factory):
+    parent = tmp_path_factory.mktemp("speed-package")
+    repo, base = parent / "repo", parent / "external"
+    output = repo / "artifacts/forecast_speed/70-10-20/tt033"
+    output.mkdir(parents=True)
+    (repo / "data/manifests").mkdir(parents=True)
+    folder = base / "forecast_speed/splits/70-10-20"
+    folder.mkdir(parents=True)
+    start, end = SPEED.start, SPEED.start + 80 * STEP
+    source_manifest = {
+        "dataset_id": "synthetic-package",
+        "source_url": "https://example.com/synthetic",
+        "licence": "CC0-1.0",
+        "splits": {
+            "70-10-20.train": f"{start.isoformat()}/{end.isoformat()}",
+            "70-10-20.validation": f"{end.isoformat()}/{(end + 20 * STEP).isoformat()}",
+        },
+    }
+    manifest_path = repo / "data/manifests/pems-bay-corridor.json"
+    manifest_path.write_text(json.dumps(source_manifest))
+    rows = [
+        SPEED.observation(s, start + i * STEP, float(i + 10), "valid", "synthetic") for i in range(80) for s in SR87
+    ]
+    train_path = folder / "train.parquet"
+    pq.write_table(pa.Table.from_pylist(rows, schema=SCHEMA), train_path)
+    for name in ("validation", "test"):
+        (folder / f"{name}.parquet").write_bytes(b"Must not be opened")
+    space = search_space()
+    # Fictional, labelled synthetic validation records exercise export/lineage.
+    selection = {
+        "label": "synthetic",
+        "scheme": "70-10-20",
+        "split": "70-10-20.validation",
+        **{k: source_manifest[k] for k in ("dataset_id", "source_url", "licence")},
+        "search_space": space,
+        "horizons": {},
+        "rows": [],
+        "environment": {
+            "packages": {name: version(name) for name in ("numpy", "scikit-learn", "pyarrow")},
+            "train_checksum": checksum(train_path),
+            "manifest_checksum": checksum(manifest_path),
+            "code_checksums": {
+                name: checksum(Path(package.__file__).with_name(name))
+                for name in ("train.py", "tune.py", "features.py", "baselines.py")
+            },
+        },
+    }
+    for h in (3, 6, 12):
+        trial_rows = []
+        for order, spec in enumerate(space["trials"]):
+            trial_rows.append(
+                {
+                    "id": spec["id"],
+                    "family": spec["family"],
+                    "order": order,
+                    "params": spec["full_params"],
+                    "train_pairs": (80 - 12 - h) * 11,
+                    "MAE_kmh": (2, 1, 3, 1.5)[order],
+                    "RMSE_kmh": (3, 2, 4, 2.5)[order],
+                }
+            )
+        selection["horizons"][str(h)] = {
+            "trials": trial_rows,
+            "selected_by_family": {"rf": "rf_d12", "gbm": "gbm_l31"},
+            "selected_overall": "rf_d12",
+        }
+        for name in ("rf_d12", "gbm_l31", "persistence", "seasonal_week_utc"):
+            for station in ("overall", *SR87):
+                selection["rows"].append(
+                    {
+                        "model_id": name,
+                        "horizon_min": h * 5,
+                        "sensor": station,
+                        "MAE_kmh": 1.0,
+                        "RMSE_kmh": 2.0,
+                        "R2": 0.5,
+                        "n": 3,
+                    }
+                )
+    (output / "search_space.json").write_text(json.dumps(space))
+    selection_path = output / "trials_validation.json"
+    selection_path.write_text(json.dumps(selection))
+    original_hash = checksum(selection_path)
+    reader, opened = pq.read_table, []
+
+    def guarded(path, *args, **kwargs):
+        assert Path(path) == train_path
+        opened.append(Path(path))
+        return reader(path, *args, **kwargs)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(package, "ROOT", repo)
+        patch.setattr(pq, "read_table", guarded)
+        manifest = package.run(base, "70-10-20", label="synthetic")
+        patch.setattr(pq, "read_table", reader)
+        yield base, output, manifest, selection, opened, original_hash
+
+
+def test_six_models_are_saved_externally_with_schema_and_supported_sensors(saved):
+    base, output, manifest, _, opened, original_hash = saved
+    assert len(opened) == 1 and opened[0].name == "train.parquet"
+    assert checksum(output / "trials_validation.json") == original_hash
+    assert manifest["feature_schema"]["names"] == list(FEATURE_NAMES)
+    assert manifest["supported_sensors"] == list(SR87)
+    assert manifest["seed"] == 42 and manifest["label"] == "synthetic"
+    assert len(manifest["models"]) == 6 and set(manifest["primary_models"]) == {"15", "30", "60"}
+    assert not list(output.glob("*.pkl"))
+    for entry in manifest["models"]:
+        path = base / entry["relative_path"]
+        assert path.is_file() and checksum(path) == entry["checksum"]
+        assert entry["roundtrip_verified"] and entry["probe_rows"] == 32
+        assert entry["training_pairs"] == sum(entry["training_pairs_per_sensor"].values())
+        model = package.load_model(base, manifest, entry["model_id"], sensor=SR87[0])
+        probe = np.ones((3, len(FEATURE_NAMES)))
+        assert np.isfinite(model.predict(probe)).all()
+
+
+def test_exported_evaluation_artifacts_validate_and_retain_frozen_values(saved):
+    _, output, manifest, selection, _, _ = saved
+    schema = json.loads(SCHEMA_PATH.read_text())
+    files = list(output.glob("evaluation_*_validation.json"))
+    assert len(files) == 6
+    for path in files:
+        data = json.loads(path.read_text())
+        Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER).validate(data)
+        assert data["label"] == "synthetic"
+        assert len(data["metrics"]) == 36 and len(data["baselines"]) == 2
+        assert {m["value"] for m in data["metrics"] if m["metric"] == "MAE"} == {1.0}
+        assert data["environment"]["model_manifest_checksum"] == checksum(output / "model_manifest.json")
+    altered = deepcopy(selection)
+    target = manifest["models"][0]
+    row = next(
+        r
+        for r in altered["rows"]
+        if r["model_id"] == target["selected_trial"] and r["horizon_min"] == target["horizon_min"]
+    )
+    row["R2"] = None
+    assert len(package.evaluation_from_rows(altered, target, "synthetic-checksum")["metrics"]) == 35
+
+
+@pytest.mark.parametrize("fault", ["feature_order", "sensor", "versions", "path", "checksum", "unknown"])
+def test_loader_rejects_incompatible_metadata_before_unpickling(saved, monkeypatch, fault):
+    base, _, manifest, _, _, _ = saved
+    bad = deepcopy(manifest)
+    model_id = bad["models"][0]["model_id"]
+    kwargs = {}
+    if fault == "feature_order":
+        kwargs["feature_names"] = tuple(reversed(FEATURE_NAMES))
+    elif fault == "sensor":
+        kwargs["sensor"] = "not-supported"
+    elif fault == "versions":
+        bad["packages"]["scikit-learn"] = "incompatible"
+    elif fault == "path":
+        bad["models"][0]["relative_path"] = "../../outside.pkl"
+    elif fault == "checksum":
+        bad["models"][0]["checksum"] = "wrong"
+    else:
+        model_id = "unknown"
+    monkeypatch.setattr(package.pickle, "loads", lambda _: pytest.fail("Must reject before unpickling"))
+    with pytest.raises(ValueError):
+        package.load_model(base, bad, model_id, **kwargs)
+
+
+def test_package_cannot_silently_overwrite_saved_models(saved):
+    base, _, _, _, _, _ = saved
+    with pytest.raises(ValueError, match="already exists"):
+        package.run(base, "70-10-20", label="synthetic")
+
+
+def test_unknown_scheme_is_rejected():
+    with pytest.raises(ValueError, match="scheme"):
+        package.run("unused", "unknown")
+
+
+@pytest.mark.parametrize("fault", ["source", "parameters"])
+def test_frozen_source_or_parameter_drift_prevents_model_fits(saved, tmp_path, monkeypatch, fault):
+    original_base, original_output, _, original_selection, _, _ = saved
+    base, output = tmp_path / "external", tmp_path / "metadata"
+    source = base / "forecast_speed/splits/70-10-20/train.parquet"
+    source.parent.mkdir(parents=True)
+    shutil.copyfile(original_base / "forecast_speed/splits/70-10-20/train.parquet", source)
+    output.mkdir()
+    shutil.copyfile(original_output / "search_space.json", output / "search_space.json")
+    # Match JSON-loaded records: trial parameters and declared search entries
+    # must be independent objects, even when this fixture reused dictionaries.
+    selection = json.loads(json.dumps(original_selection))
+    if fault == "source":
+        selection["environment"]["train_checksum"] = "changed"
+    else:
+        selected = next(t for t in selection["horizons"]["3"]["trials"] if t["id"] == "rf_d12")
+        selected["params"]["max_depth"] = 99
+    (output / "trials_validation.json").write_text(json.dumps(selection))
+    monkeypatch.setattr(package, "estimators", lambda: pytest.fail("Drift must be rejected before fitting"))
+    with pytest.raises(ValueError, match="differs|differ"):
+        package.run(base, "70-10-20", output_dir=output, label="synthetic")
+    assert not (output / "model_manifest.json").exists()
