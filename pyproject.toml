@@ -24,6 +24,18 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Vehicle counting (TT-050): tracking and video. GitHub installs it to run the tests.
+cv = [
+    "opencv-python==5.1.0.95", # Apache-2.0; video reading and writing, camera movement.
+    "supervision==0.34.3", # MIT; detection boxes, duplicate removal and drawing.
+    "trackers==2.7.1", # Apache-2.0; ByteTrack, which supervision no longer includes.
+]
+# The detector itself. Large, so only for the computer that runs or trains it. See README for the GPU version.
+cv-model = [
+    "rfdetr==1.14.2", # Apache-2.0 sizes only: never add [plus].
+    "torch==2.16.0", # BSD-3-Clause and other permissive licences; runs RF-DETR.
+    "torchvision==0.29.2", # BSD-3-Clause; required by rfdetr.
+]
 dev = [
     "httpx2==2.18.2",
     "pytest==9.2.0",

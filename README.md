@@ -14,7 +14,7 @@ You need Git, **Python 3.11** (other versions are refused) and **Node 24** for t
 git clone https://github.com/gayashan-indrasankha/TrafficTwin-AI.git
 cd TrafficTwin-AI
 py -3.11 -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\python -m pip install -e ".[dev,cv]"
 .venv\Scripts\python -m pytest
 ```
 
@@ -24,11 +24,18 @@ py -3.11 -m venv .venv
 git clone https://github.com/gayashan-indrasankha/TrafficTwin-AI.git
 cd TrafficTwin-AI
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -e ".[dev]"
+.venv/bin/python -m pip install -e ".[dev,cv]"
 .venv/bin/python -m pytest
 ```
 
 All tests should pass. Tests that need SUMO are skipped when it is not installed. To run them too, install it with `.venv\Scripts\python -m pip install eclipse-sumo==1.29.0`, and put `@pytest.mark.sumo` above every new test that starts SUMO. GitHub skips these tests, so run them yourself before a pull request that changes the simulation.
+
+To run vehicle counting with the real detector (Gayashan's laptop, NVIDIA GPU, several GB of disk space), also install:
+
+```powershell
+.venv\Scripts\python -m pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu135
+.venv\Scripts\python -m pip install -e ".[dev,cv,cv-model]"
+```
 
 Then copy `.env.example` to `.env` and set `TT_DATA_DIR` to a folder outside the repository. Raw data never goes into Git.
 

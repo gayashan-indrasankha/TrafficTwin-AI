@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "label": "observed",
+  "dataset_id": "team-cctv-v1",
+  "source_url": "https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/data/manifests/team-cctv.md",
+  "licence": "Team recording, not published. The repository licence does not cover the clips.",
+  "geography": "Pettah, Colombo, Sri Lanka",
+  "time_zone": "Asia/Colombo",
+  "period": {
+    "start_utc": "2026-12-28T02:36:06Z",
+    "end_utc": "2026-12-28T02:43:52Z"
+  },
+  "interval_s": null,
+  "checksum": "sha256:44524d302d8104dd039413b61535009d5db69d4ff5ff8ed6dbcc7033cd860bab (IMG_7933), sha256:32f2336260b66d0a4bf8f72c88967665950ddd4bd8ec0d5a87f1571f58031ec4 (IMG_7935)",
+  "splits": {
+    "scope": "RQ3 only. Seconds in the prepared clip, start included and end excluded. The 15 s between sections are not used.",
+    "train": "pettah-a 0-75 and pettah-b (all)",
+    "validation": "pettah-a 90-165",
+    "test": "pettah-a 180-300"
+  },
+  "limitations": [
+    "Two clips instead of the planned three, from one place and one sunny morning. Results do not show how counting works at night, in rain or at other places.",
+    "Validation and test come from the same clip and the same view. Vehicles parked for a long time can appear in more than one section.",
+    "The phone was handheld, so the picture moves slightly.",
+    "pettah-b is 98 s long, looks the other way and shows the road small, so it is used for training frames only.",
+    "The clips show people and vehicles. They stay outside the repository."
+  ]
+}

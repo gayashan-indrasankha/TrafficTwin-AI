@@ -1,0 +1,43 @@
+{
+  "clip_id": "pettah-a",
+  "file": "pettah-a-1080p.mp4",
+  "sha256": "e6ce276897caca55f9783f2624f8546a3217b8433574ca184f0a1c4c9408559c",
+  "reference_s": 120,
+  "interval_s": 15,
+  "gap_s": 15,
+  "sections": {
+    "train": [0, 75],
+    "validation": [90, 165],
+    "test": [180, 300]
+  },
+  "lines": [
+    {
+      "id": "left-road",
+      "start_px": [370, 850],
+      "end_px": [760, 850],
+      "to_left": "away",
+      "to_right": "towards"
+    },
+    {
+      "id": "right-road",
+      "start_px": [800, 850],
+      "end_px": [1600, 850],
+      "to_left": "away",
+      "to_right": "towards"
+    }
+  ],
+  "detector": "nano",
+  "thresholds": {
+    "confidence": 0.5,
+    "nms_iou": 0.7,
+    "track_activation": 0.7,
+    "track_high_confidence": 0.6,
+    "track_iou": 0.1
+  },
+  "tracker_settings": {
+    "lost_track_buffer": 30,
+    "minimum_consecutive_frames": 2,
+    "confirm_frames": 3,
+    "margin_px": 4
+  }
+}

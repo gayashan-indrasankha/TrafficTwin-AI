@@ -629,6 +629,8 @@ Owner: Gayashan · Phase 1 · 3 h · Priority M · Req: RQ3, FR-CV-1 · Depends 
 - >=3 clips stored with manifest.
 - Clip split decided: validation clip and test clip are different clips.
 
+**Change on 29 Dec 2026 (team agreement: TO CONFIRM):** two clips were recorded. Validation and test are separate sections of the longer clip with a 15 s gap, as `ML_PROTOCOL.md` allows. See `data/manifests/team-cctv.md`.
+
 #### TT-050 (TA-35) — Build the counting pipeline (RF-DETR + ByteTrack)
 
 Owner: Gayashan · Phase 3 · 6 h · Priority M · Req: FR-CV-1 · Depends on: TT-006, TT-011
@@ -653,7 +655,7 @@ Owner: Gayashan · Phase 3 · 4 h · Priority M · Req: RQ3, FR-CV-2 · Depends 
 **Goal:** Honest labels to evaluate counting.
 
 **Steps:**
-1. Write a counting protocol (what counts as a crossing, classes, intervals of 1 minute).
+1. Write a counting protocol (what counts as a crossing, classes, intervals of 15 seconds because the test section is 2 minutes).
 2. Count the validation clip and the test clip; Pasindu counts the test clip independently.
 3. Compare the two counters and resolve differences; record agreement.
 
