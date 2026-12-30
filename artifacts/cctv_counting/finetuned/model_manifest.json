@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "model_id": "rf-detr-nano-pettah-A",
+  "file_relative_to_TT_DATA_DIR": "models/rfdetr/finetuned/A.pth",
+  "checksum": "sha256:8fa057a9abf04c86ad996d84fa4188ca52e0d048d76352001985f6c58ff2dfc5",
+  "base_model": "RF-DETR nano pretrained on COCO (Apache-2.0)",
+  "source_dataset_id": "team-cctv-v1",
+  "source_labels": {
+    "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+    "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+  },
+  "source_licence": "Team recording. Frames and weights are not published",
+  "split": "train: pettah-a 0-75 s and pettah-b; validation: pettah-a 90-165 s; test: pettah-a 180-300 s",
+  "types": [
+    "car",
+    "three_wheeler",
+    "motorcycle",
+    "bus",
+    "truck",
+    "other"
+  ],
+  "training": {
+    "size": "nano",
+    "epochs": 30,
+    "lr": 0.0001,
+    "lr_encoder": 0.00015,
+    "batch_size": 4,
+    "changed_copies": false,
+    "frame_step": 1,
+    "seed": 1
+  },
+  "selection": "lowest validation count error by type, then F1 (docs/research/RQ3_FINETUNING.md)"
+}

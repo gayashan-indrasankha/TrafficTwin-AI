@@ -1,0 +1,1135 @@
+{
+  "schema_version": "1.0",
+  "label": "ml_estimate",
+  "experiment": "RQ3",
+  "dataset_id": "team-cctv-v1",
+  "split": "pettah-a test 180-300 s",
+  "model_id": "rf-detr-nano-pettah-A",
+  "baselines": [
+    {
+      "model_id": "rf-detr-nano-default",
+      "metrics": [
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 4.1875,
+          "unit": "vehicles per 15 s"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 2.09375,
+          "unit": "vehicles per 15 s",
+          "group": "all cells"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 155,
+          "unit": "vehicles"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 88,
+          "unit": "vehicles"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.432258064516129,
+          "unit": "fraction"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 3.125,
+          "unit": "vehicles per 15 s",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 67,
+          "unit": "vehicles",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 42,
+          "unit": "vehicles",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.373134328358209,
+          "unit": "fraction",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 5.25,
+          "unit": "vehicles per 15 s",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 88,
+          "unit": "vehicles",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 46,
+          "unit": "vehicles",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.4772727272727273,
+          "unit": "fraction",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 1.0625,
+          "unit": "vehicles per 15 s",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 32,
+          "unit": "vehicles",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 47,
+          "unit": "vehicles",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.46875,
+          "unit": "fraction",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 4.25,
+          "unit": "vehicles per 15 s",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 68,
+          "unit": "vehicles",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 1.0,
+          "unit": "fraction",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 1.125,
+          "unit": "vehicles per 15 s",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 32,
+          "unit": "vehicles",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 14,
+          "unit": "vehicles",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.5625,
+          "unit": "fraction",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.5,
+          "unit": "vehicles per 15 s",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 22,
+          "unit": "vehicles",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 22,
+          "unit": "vehicles",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.0,
+          "unit": "fraction",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.375,
+          "unit": "vehicles per 15 s",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 1,
+          "unit": "vehicles",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 5,
+          "unit": "vehicles",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 4.0,
+          "unit": "fraction",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.0,
+          "unit": "vehicles per 15 s",
+          "group": "type:other"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:other"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:other"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "precision",
+          "value": 0.8636363636363636,
+          "unit": "fraction"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "recall",
+          "value": 0.49032258064516127,
+          "unit": "fraction"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "f1",
+          "value": 0.6255144032921811,
+          "unit": "fraction"
+        },
+        {
+          "target": "speed",
+          "metric": "processing_fps",
+          "value": 18.09,
+          "unit": "frames/s"
+        }
+      ]
+    },
+    {
+      "model_id": "rf-detr-small-default",
+      "metrics": [
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 2.5,
+          "unit": "vehicles per 15 s"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 1.25,
+          "unit": "vehicles per 15 s",
+          "group": "all cells"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 155,
+          "unit": "vehicles"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 115,
+          "unit": "vehicles"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.25806451612903225,
+          "unit": "fraction"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 2.0,
+          "unit": "vehicles per 15 s",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 67,
+          "unit": "vehicles",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 51,
+          "unit": "vehicles",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.23880597014925373,
+          "unit": "fraction",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 3.0,
+          "unit": "vehicles per 15 s",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 88,
+          "unit": "vehicles",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 64,
+          "unit": "vehicles",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.2727272727272727,
+          "unit": "fraction",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 2.4375,
+          "unit": "vehicles per 15 s",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 32,
+          "unit": "vehicles",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 71,
+          "unit": "vehicles",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 1.21875,
+          "unit": "fraction",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 4.25,
+          "unit": "vehicles per 15 s",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 68,
+          "unit": "vehicles",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 1.0,
+          "unit": "fraction",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.875,
+          "unit": "vehicles per 15 s",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 32,
+          "unit": "vehicles",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 18,
+          "unit": "vehicles",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.4375,
+          "unit": "fraction",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.4375,
+          "unit": "vehicles per 15 s",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 22,
+          "unit": "vehicles",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 23,
+          "unit": "vehicles",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.045454545454545456,
+          "unit": "fraction",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.25,
+          "unit": "vehicles per 15 s",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 1,
+          "unit": "vehicles",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 3,
+          "unit": "vehicles",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 2.0,
+          "unit": "fraction",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.0,
+          "unit": "vehicles per 15 s",
+          "group": "type:other"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:other"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:other"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "precision",
+          "value": 0.8434782608695652,
+          "unit": "fraction"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "recall",
+          "value": 0.6258064516129033,
+          "unit": "fraction"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "f1",
+          "value": 0.7185185185185186,
+          "unit": "fraction"
+        },
+        {
+          "target": "speed",
+          "metric": "processing_fps",
+          "value": 17.98,
+          "unit": "frames/s"
+        }
+      ]
+    },
+    {
+      "model_id": "rf-detr-small-tuned",
+      "metrics": [
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.875,
+          "unit": "vehicles per 15 s"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.4375,
+          "unit": "vehicles per 15 s",
+          "group": "all cells"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 155,
+          "unit": "vehicles"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 153,
+          "unit": "vehicles"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.012903225806451613,
+          "unit": "fraction"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.75,
+          "unit": "vehicles per 15 s",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 67,
+          "unit": "vehicles",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 67,
+          "unit": "vehicles",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.0,
+          "unit": "fraction",
+          "group": "direction:left-road away"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 1.0,
+          "unit": "vehicles per 15 s",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 88,
+          "unit": "vehicles",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 86,
+          "unit": "vehicles",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.022727272727272728,
+          "unit": "fraction",
+          "group": "direction:right-road towards"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 3.875,
+          "unit": "vehicles per 15 s",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 32,
+          "unit": "vehicles",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 94,
+          "unit": "vehicles",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 1.9375,
+          "unit": "fraction",
+          "group": "type:car"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 4.25,
+          "unit": "vehicles per 15 s",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 68,
+          "unit": "vehicles",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 1.0,
+          "unit": "fraction",
+          "group": "type:three_wheeler"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.0,
+          "unit": "vehicles per 15 s",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 32,
+          "unit": "vehicles",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 32,
+          "unit": "vehicles",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.0,
+          "unit": "fraction",
+          "group": "type:motorcycle"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.5,
+          "unit": "vehicles per 15 s",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 22,
+          "unit": "vehicles",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 24,
+          "unit": "vehicles",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 0.09090909090909091,
+          "unit": "fraction",
+          "group": "type:bus"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.25,
+          "unit": "vehicles per 15 s",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 1,
+          "unit": "vehicles",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 3,
+          "unit": "vehicles",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "relative_error",
+          "value": 2.0,
+          "unit": "fraction",
+          "group": "type:truck"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "MAE",
+          "value": 0.0,
+          "unit": "vehicles per 15 s",
+          "group": "type:other"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "manual_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:other"
+        },
+        {
+          "target": "vehicle_count",
+          "metric": "detector_total",
+          "value": 0,
+          "unit": "vehicles",
+          "group": "type:other"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "precision",
+          "value": 0.8366013071895425,
+          "unit": "fraction"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "recall",
+          "value": 0.8258064516129032,
+          "unit": "fraction"
+        },
+        {
+          "target": "same_vehicles",
+          "metric": "f1",
+          "value": 0.8311688311688312,
+          "unit": "fraction"
+        },
+        {
+          "target": "speed",
+          "metric": "processing_fps",
+          "value": 17.42,
+          "unit": "frames/s"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.875,
+      "unit": "vehicles per 15 s"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.4375,
+      "unit": "vehicles per 15 s",
+      "group": "all cells"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 155,
+      "unit": "vehicles"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 155,
+      "unit": "vehicles"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 0.0,
+      "unit": "fraction"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.625,
+      "unit": "vehicles per 15 s",
+      "group": "direction:left-road away"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 67,
+      "unit": "vehicles",
+      "group": "direction:left-road away"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 68,
+      "unit": "vehicles",
+      "group": "direction:left-road away"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 0.014925373134328358,
+      "unit": "fraction",
+      "group": "direction:left-road away"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 1.125,
+      "unit": "vehicles per 15 s",
+      "group": "direction:right-road towards"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 88,
+      "unit": "vehicles",
+      "group": "direction:right-road towards"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 87,
+      "unit": "vehicles",
+      "group": "direction:right-road towards"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 0.011363636363636364,
+      "unit": "fraction",
+      "group": "direction:right-road towards"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.4375,
+      "unit": "vehicles per 15 s",
+      "group": "type:car"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 32,
+      "unit": "vehicles",
+      "group": "type:car"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 29,
+      "unit": "vehicles",
+      "group": "type:car"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 0.09375,
+      "unit": "fraction",
+      "group": "type:car"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.625,
+      "unit": "vehicles per 15 s",
+      "group": "type:three_wheeler"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 68,
+      "unit": "vehicles",
+      "group": "type:three_wheeler"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 70,
+      "unit": "vehicles",
+      "group": "type:three_wheeler"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 0.029411764705882353,
+      "unit": "fraction",
+      "group": "type:three_wheeler"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.125,
+      "unit": "vehicles per 15 s",
+      "group": "type:motorcycle"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 32,
+      "unit": "vehicles",
+      "group": "type:motorcycle"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 32,
+      "unit": "vehicles",
+      "group": "type:motorcycle"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 0.0,
+      "unit": "fraction",
+      "group": "type:motorcycle"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.5,
+      "unit": "vehicles per 15 s",
+      "group": "type:bus"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 22,
+      "unit": "vehicles",
+      "group": "type:bus"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 24,
+      "unit": "vehicles",
+      "group": "type:bus"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 0.09090909090909091,
+      "unit": "fraction",
+      "group": "type:bus"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.0625,
+      "unit": "vehicles per 15 s",
+      "group": "type:truck"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 1,
+      "unit": "vehicles",
+      "group": "type:truck"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 0,
+      "unit": "vehicles",
+      "group": "type:truck"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "relative_error",
+      "value": 1.0,
+      "unit": "fraction",
+      "group": "type:truck"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "MAE",
+      "value": 0.0,
+      "unit": "vehicles per 15 s",
+      "group": "type:other"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "manual_total",
+      "value": 0,
+      "unit": "vehicles",
+      "group": "type:other"
+    },
+    {
+      "target": "vehicle_count",
+      "metric": "detector_total",
+      "value": 0,
+      "unit": "vehicles",
+      "group": "type:other"
+    },
+    {
+      "target": "same_vehicles",
+      "metric": "precision",
+      "value": 0.8387096774193549,
+      "unit": "fraction"
+    },
+    {
+      "target": "same_vehicles",
+      "metric": "recall",
+      "value": 0.8387096774193549,
+      "unit": "fraction"
+    },
+    {
+      "target": "same_vehicles",
+      "metric": "f1",
+      "value": 0.8387096774193549,
+      "unit": "fraction"
+    },
+    {
+      "target": "speed",
+      "metric": "processing_fps",
+      "value": 18.35,
+      "unit": "frames/s"
+    }
+  ],
+  "environment": {
+    "python": "3.11.9",
+    "rfdetr": "1.14.2",
+    "trackers": "2.7.1",
+    "supervision": "0.34.3",
+    "opencv-python": "5.1.0.95",
+    "torch": "2.16.0+cu135",
+    "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU, plugged in",
+    "workspace": "team-cctv",
+    "protocol": "docs/research/RQ3_FINETUNING.md"
+  },
+  "limitations": [
+    "Manual totals (manual_total) are observed. All other values compare detector estimates with them.",
+    "The baselines are the saved results of the single TT-052 test. They were not run again.",
+    "The pretrained baselines have no three_wheeler type. The fine-tuned model has.",
+    "Most training frames show the same road, camera view and morning as the test section, but other seconds.",
+    "One handheld clip of one road in morning daylight. No night, rain or other places.",
+    "The test section has 8 intervals, 1 truck and no 'other' vehicle.",
+    "MAE without a group uses the usual direction of each line; 'all cells' adds the opposite directions."
+  ]
+}
