@@ -85,7 +85,20 @@ these boxes and types, not a person.** It changed 112 frames:
 | Box moved or resized | 12 |
 
 These frames have `"corrected_by": "AI assistant"` in the label files. The 34 unfinished frames also have
-`"checked_by": "AI assistant"`, because nobody of the team finished checking them. No person has reviewed the corrections yet.
+`"checked_by": "AI assistant"`, because nobody of the team finished checking them.
+
+**Check by a person after the test.** On 31 Dec 2026 Pasindu checked 11 frames with these labels: `pettah-a-026s` and `pettah-b-010s`, `024s`, `038s`,
+`052s`, `060s` and `072s` from training, and `pettah-a-095s`, `115s`, `125s` and `145s` from validation. Pasindu had labelled the four validation frames
+before the AI corrected them.
+
+- Pasindu found no wrong type and no missing vehicle of the labelled size.
+- Pasindu first took five boxes for duplicates: `pettah-b-010s` box 16, `024s` box 10, `038s` box 14, `052s` box 15 and `060s` box 17. Close-ups show a
+  second vehicle, partly hidden behind the first one, in all five. Pasindu agreed (reported by Gayashan, 31 Dec 2026).
+- One small mistake: box 17 of `pettah-b-060s` leaves out a part of the left side of its bus.
+
+No label was changed after this check, because the model was already trained and tested. The corrections in the other 101
+frames have not been reviewed by a person. These include 27 of the 34 frames that only the AI checked, and 11 of the 15 validation frames.
+The 11 checked frames were not chosen at random, so they do not give an error rate for all labels.
 
 Gayashan then joins the five checked files, once for each section:
 
@@ -153,8 +166,9 @@ if it beats 7.31, the best of the three.
 - Neighbouring frames show the same vehicles, so 124 frames are far fewer than 124 independent examples.
 - Five people label, so small differences in how they draw boxes are possible. The guide and the check reduce them.
 - The person who labels sees the detector's boxes first, which can influence the labels.
-- An AI assistant made the last corrections, and 34 training frames were checked only by it. It searched partly with the detector that is
-  trained here, so the labels can agree with that detector too much. The test section is not affected: people counted it.
+- An AI assistant made the last corrections, and 34 training frames were checked only by it before the
+  training. Pasindu checked 7 of them after the test (section 3). The AI searched partly with the detector that is trained here, so the
+  labels can agree with that detector too much. The test section is not affected: people counted it.
 - Some labels are still incomplete: small, pale buses far away can have no box, and most handcarts have no box.
 - The validation section is used for three choices: the moment in a run, the counting settings and the best run. Its results are
   therefore too optimistic. Only the test result is a fair measurement.
