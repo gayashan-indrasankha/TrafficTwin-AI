@@ -216,8 +216,8 @@
    ],
    "done": [
     "Permission note recorded.",
-    ">=3 clips stored with manifest.",
-    "Clip split decided: validation clip and test clip are different clips."
+    "2 clips stored with manifest (changed from 3 by team agreement, 29 Dec 2026).",
+    "Clip split decided: validation and test are separate sections of one clip with a 15 s gap."
    ],
    "jira": "TA-15"
   },
@@ -714,11 +714,11 @@
    "deps": [
     "TT-006"
    ],
-   "title": "Manual ground-truth counts (with Pasindu as second counter)",
+   "title": "Manual ground-truth counts (test section by Hesara and Yasith)",
    "goal": "Honest labels to evaluate counting.",
    "steps": [
-    "Write a counting protocol (what counts as a crossing, classes, intervals of 1 minute).",
-    "Count the validation clip and the test clip; Pasindu counts the test clip independently.",
+    "Write a counting protocol (what counts as a crossing, classes, intervals of 15 seconds because the test section is 2 minutes).",
+    "Gayashan counts the validation section; Hesara and Yasith count the test section independently (counters changed on 29 Dec 2026).",
     "Compare the two counters and resolve differences; record agreement."
    ],
    "done": [

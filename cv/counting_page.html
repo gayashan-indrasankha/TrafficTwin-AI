@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count vehicles by hand</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 12px; }
+  video { width: 100%; max-height: 74vh; background: #000; }
+  button, input, select { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #64748b; background: #1e293b; color: inherit; }
+  button[aria-pressed="true"] { background: #facc15; color: #0f172a; font-weight: 600; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #38bdf8; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  #list { list-style: none; margin: 0; padding: 0; max-height: 52vh; overflow: auto; }
+  #list li { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; border-bottom: 1px solid #334155; }
+  #list button { padding: 0 8px; }
+  #message { min-height: 1.4em; color: #fde68a; }
+  .flash { outline: 6px solid #22c55e; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <video id="video" preload="auto" playsinline muted></video>
+    <div class="row">
+      <button id="play">Play / pause (Space)</button>
+      <button id="back">Back 2 s (&larr;)</button>
+      <button id="next">Forward 2 s (&rarr;)</button>
+      <button id="frameBack">Frame back (,)</button>
+      <button id="frameNext">Frame forward (.)</button>
+      <span id="speeds" class="row" role="group" aria-label="Speed"></span>
+      <strong id="clock"></strong>
+    </div>
+    <div class="row" id="roads" role="group" aria-label="Road to count"></div>
+    <div class="row" id="types" role="group" aria-label="Vehicle types"></div>
+    <label class="row"><input type="checkbox" id="wrong"> The next vehicle goes the wrong way</label>
+  </section>
+  <aside>
+    <h1 id="title" style="font-size:1.2rem;margin:0"></h1>
+    <div class="row"><label>Your name <input id="name" autocomplete="off" size="14"></label></div>
+    <p id="progress"></p>
+    <div class="row"><button id="undo">Undo last (Z)</button><button id="save">Save CSV</button></div>
+    <p id="message" role="status"></p>
+    <ul id="list"></ul>
+  </aside>
+</main>
+<script>
+const S = /*SETTINGS*/ null;
+const $ = id => document.getElementById(id);
+const video = $("video");
+const length = S.end_s - S.start_s;
+const lastName = `manual-count-${S.clip_id}-${S.section}-name`;
+let state;
+let road = 0;
+
+// Each person has their own saved count, so a second counter on the same computer starts empty.
+const key = name => `manual-count-${S.clip_id}-${S.section}-by-${name.trim().toLowerCase()}`;
+function load(name) {
+  state = { events: [], watched: {} };
+  try { state = { ...state, ...JSON.parse((name.trim() && localStorage.getItem(key(name))) || "{}") }; } catch { /* start empty */ }
+  state.name = name;
+}
+load(localStorage.getItem(lastName) || "");
+
+const clipTime = () => Math.min(S.first_frame_s + video.currentTime, S.end_s - 0.01);
+const line = () => S.lines[road];
+const say = text => { $("message").textContent = text; };
+const named = () => {
+  if (state.name.trim()) return true;
+  say("Enter your name first."); $("name").focus();
+  return false;
+};
+const store = () => { if (state.name.trim()) localStorage.setItem(key(state.name), JSON.stringify(state)); };
+
+function show() {
+  $("roads").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === road));
+  const mine = state.events.filter(e => e.line_id === line().id);
+  $("progress").textContent = S.lines.map(l =>
+    `${l.id}: ${state.events.filter(e => e.line_id === l.id).length} counted, ` +
+    `${Math.min(100, Math.floor(100 * (state.watched[l.id] || 0) / length))}% watched`).join(" | ");
+  $("list").replaceChildren(...mine.slice().sort((a, b) => b.time_s - a.time_s).map(e => {
+    const li = document.createElement("li");
+    const go = document.createElement("button");
+    go.textContent = `${e.time_s.toFixed(1)} s  ${e.class}${e.direction === line().usual ? "" : " (wrong way)"}`;
+    go.title = "Go to this moment";
+    go.onclick = () => { video.pause(); video.currentTime = Math.max(0, e.time_s - S.first_frame_s - 0.7); go.blur(); };
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.setAttribute("aria-label", `Delete ${go.textContent}`);
+    del.onclick = () => { state.events = state.events.filter(x => x !== e); store(); show(); };
+    li.append(go, del);
+    return li;
+  }));
+}
+
+function add(type) {
+  if (!named()) return;
+  const wrong = $("wrong").checked;
+  state.events.push({ time_s: +clipTime().toFixed(2), line_id: line().id, direction: wrong ? line().wrong : line().usual, class: type });
+  $("wrong").checked = false;
+  store(); show(); say(`Added ${type} at ${clipTime().toFixed(1)} s`);
+  video.classList.add("flash"); setTimeout(() => video.classList.remove("flash"), 120);
+}
+
+function undo() {
+  const last = state.events.pop();
+  if (last) say(`Removed ${last.class} at ${last.time_s.toFixed(1)} s`);
+  store(); show();
+}
+
+function save() {
+  if (!/^[\p{L} .'-]+$/u.test(state.name.trim())) { say("Enter your name first, letters only."); return; }
+  const short = S.lines.filter(l => (state.watched[l.id] || 0) < length - 0.5).map(l => l.id);
+  if (short.length) { say(`Watch to the end first: ${short.join(", ")}`); return; }
+  const columns = ["clip_id", "section", "counter", "time_s", "line_id", "direction", "class"];
+  const rows = state.events.slice().sort((a, b) => a.time_s - b.time_s)
+    .map(e => [S.clip_id, S.section, state.name.trim(), e.time_s.toFixed(2), e.line_id, e.direction, e.class].join(","));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([[columns.join(","), ...rows].join("\n") + "\n"], { type: "text/csv" }));
+  link.download = `${S.section}_${state.name.trim().toLowerCase().replace(/[^\p{L}]+/gu, "_")}.csv`;
+  link.click();
+  say(`Saved ${rows.length} vehicles to ${link.download}`);
+}
+
+const step = seconds => { video.currentTime = Math.max(0, Math.min(video.duration || length, video.currentTime + seconds)); };
+const toggle = () => (video.paused ? named() && video.play().catch(() => say("The video could not be played.")) : video.pause());
+const frame = direction => { video.pause(); step(direction * 1001 / 30000); };
+const button = (parent, text, action) => {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.onclick = () => { action(b); b.blur(); };
+  $(parent).append(b);
+  return b;
+};
+
+$("title").textContent = `Count: ${S.clip_id}, ${S.section} section`;
+video.src = S.video;
+$("name").value = state.name;
+$("name").onchange = e => {
+  video.pause(); video.currentTime = 0; road = 0;
+  load(e.target.value); localStorage.setItem(lastName, state.name); show();
+  say(state.events.length ? `Opened the saved count of ${state.name}.` : `New count for ${state.name}.`);
+};
+S.lines.forEach((l, i) => button("roads", `Count ${l.id} (${l.usual})`, () => {
+  road = i; video.pause(); video.currentTime = 0; show(); say(`Now counting ${l.id} from the start.`);
+}));
+S.classes.forEach((c, i) => button("types", `${i + 1} ${c}`, () => add(c)));
+[0.25, 0.5, 1].forEach(v => button("speeds", `${v}x`, b => {
+  video.defaultPlaybackRate = video.playbackRate = v;
+  $("speeds").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+}));
+$("speeds").children[1].click();
+for (const [id, action] of [["play", toggle], ["back", () => step(-2)], ["next", () => step(2)],
+  ["frameBack", () => frame(-1)], ["frameNext", () => frame(1)], ["undo", undo], ["save", save]]) {
+  $(id).onclick = () => { action(); $(id).blur(); };
+}
+video.ontimeupdate = () => {
+  $("clock").textContent = `${clipTime().toFixed(1)} s`;
+  // Only watching counts as progress. Jumping forward does not.
+  const seen = state.watched[line().id] || 0;
+  if (video.currentTime > seen && video.currentTime - seen < 1.5) { state.watched[line().id] = video.currentTime; store(); show(); }
+};
+video.onended = () => { state.watched[line().id] = Math.max(state.watched[line().id] || 0, video.currentTime); store(); show(); say(`End of ${line().id}.`); };
+video.onerror = () => say(`Cannot open ${S.video}. Keep it in the same folder as this page.`);
+document.onkeydown = e => {
+  if (e.target === $("name") || e.ctrlKey || e.metaKey || e.altKey || (e.repeat && !e.key.startsWith("Arrow"))) return;
+  const actions = { " ": toggle, ArrowLeft: () => step(-2), ArrowRight: () => step(2), ",": () => frame(-1), ".": () => frame(1), z: undo, Z: undo };
+  const type = S.classes[Number(e.key) - 1];
+  if (type) add(type); else if (actions[e.key]) actions[e.key](); else return;
+  e.preventDefault();
+};
+show();
+</script>
+</body>
+</html>

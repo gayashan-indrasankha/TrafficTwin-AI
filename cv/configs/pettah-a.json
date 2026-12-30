@@ -16,14 +16,16 @@
       "start_px": [370, 850],
       "end_px": [760, 850],
       "to_left": "away",
-      "to_right": "towards"
+      "to_right": "towards",
+      "usual": "away"
     },
     {
       "id": "right-road",
       "start_px": [800, 850],
       "end_px": [1600, 850],
       "to_left": "away",
-      "to_right": "towards"
+      "to_right": "towards",
+      "usual": "towards"
     }
   ],
   "detector": "nano",
