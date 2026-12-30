@@ -2,10 +2,12 @@
 
     .venv\\Scripts\\python -m cv.pipeline cv/configs/pettah-a.json --section validation
 
-Writes a VideoAnalysis JSON and an annotated video to TT_DATA_DIR/team-cctv/analyses, outside the repository.
+Writes a VideoAnalysis JSON, a list of the crossings and an annotated video to TT_DATA_DIR/team-cctv/analyses,
+outside the repository.
 """
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -151,18 +153,22 @@ class Drawing:
         self._video.release()
 
 
-def analyse(config: dict, clip: Path, section: Section, output: Path, detect) -> dict:
-    """Count one section. `detect(frame, confidence)` returns Detections with COCO class IDs."""
-    output = Path(output).resolve()
-    if output.is_relative_to(ROOT):
-        raise ValueError("Write annotated videos outside the repository: they can show faces and number plates")
-    limits, settings = config["thresholds"], config["tracker_settings"]
-    fps = clip_fps(clip)
+def analysis_id(config: dict, section: Section) -> str:
+    settings_id = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:8]
+    return f"{config['clip_id']}-{section.name}-{config['detector']}-{settings_id}"
+
+
+def make_counter(config: dict) -> LineCounter:
+    settings = config["tracker_settings"]
     lines = [
         Line(z["id"], tuple(z["start_px"]), tuple(z["end_px"]), z["to_left"], z["to_right"]) for z in config["lines"]
     ]
-    counter = LineCounter(lines, margin_px=settings["margin_px"], confirm_frames=settings["confirm_frames"])
-    tracker = ByteTrackTracker(
+    return LineCounter(lines, margin_px=settings["margin_px"], confirm_frames=settings["confirm_frames"])
+
+
+def make_tracker(config: dict, fps: float) -> ByteTrackTracker:
+    limits, settings = config["thresholds"], config["tracker_settings"]
+    return ByteTrackTracker(
         lost_track_buffer=settings["lost_track_buffer"],
         frame_rate=fps,
         track_activation_threshold=limits["track_activation"],
@@ -170,14 +176,49 @@ def analyse(config: dict, clip: Path, section: Section, output: Path, detect) ->
         minimum_iou_threshold=limits["track_iou"],
         high_conf_det_threshold=limits["track_high_confidence"],
     )
+
+
+def follow(tracker: ByteTrackTracker, found: sv.Detections, nms_iou: float) -> sv.Detections:
+    """Give the vehicles of the next frame their track numbers. Boxes without a track are left out."""
+    tracked = tracker.update(keep_vehicles(found, nms_iou))
+    return tracked[tracked.tracker_id >= 0] if len(tracked) else tracked
+
+
+def count_frame(counter: LineCounter, time_s: float, tracked: sv.Detections, matrix: np.ndarray) -> None:
+    """Give the counter the place where each tracked vehicle touches the road, corrected for camera movement."""
+    if len(tracked):
+        road_points = move(matrix, tracked.get_anchors_coordinates(sv.Position.BOTTOM_CENTER))
+        for point, track, kind, score in zip(
+            road_points, tracked.tracker_id, tracked.class_id, tracked.confidence, strict=True
+        ):
+            counter.add(time_s, int(track), tuple(point), COCO_CLASSES[int(kind)], float(score))
+
+
+def write_crossings(path: Path, config: dict, section: Section, counter: LineCounter, model_id: str) -> None:
+    """One row per counted vehicle, in the format of the manual counts (cv/ground_truth.py)."""
+    with path.open("w", encoding="utf-8", newline="") as file:
+        rows = csv.writer(file)
+        rows.writerow(("clip_id", "section", "counter", "time_s", "line_id", "direction", "class"))
+        for c in counter.crossings:
+            kind = counter.vehicle_class(c.track_id)
+            rows.writerow((config["clip_id"], section.name, model_id, c.time_s, c.line_id, c.direction, kind))
+
+
+def analyse(config: dict, clip: Path, section: Section, output: Path, detect) -> dict:
+    """Count one section. `detect(frame, confidence)` returns Detections with COCO class IDs."""
+    output = Path(output).resolve()
+    if output.is_relative_to(ROOT):
+        raise ValueError("Write annotated videos outside the repository: they can show faces and number plates")
+    limits, settings = config["thresholds"], config["tracker_settings"]
+    fps = clip_fps(clip)
+    counter, tracker = make_counter(config), make_tracker(config, fps)
     reference_s = config["reference_s"]
     _, reference = next(read_frames(clip, reference_s, reference_s + 1))
     steadier = Steadier(reference)
 
-    settings_id = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:8]
-    analysis_id = f"{config['clip_id']}-{section.name}-{config['detector']}-{settings_id}"
+    name = analysis_id(config, section)
     output.mkdir(parents=True, exist_ok=True)
-    drawing = Drawing(output / f"{analysis_id}.mp4", fps)
+    drawing = Drawing(output / f"{name}.mp4", fps)
     frames = unmatched = 0
     matrix = None
     drawing_s = 0.0
@@ -187,20 +228,14 @@ def analyse(config: dict, clip: Path, section: Section, output: Path, detect) ->
         for time_s, frame in read_frames(clip, section.start_s, section.end_s):
             frames += 1
             camera = helper.submit(steadier.to_reference, frame)  # runs while the detector works
-            tracked = tracker.update(keep_vehicles(detect(frame, limits["confidence"]), limits["nms_iou"]))
-            tracked = tracked[tracked.tracker_id >= 0] if len(tracked) else tracked
+            tracked = follow(tracker, detect(frame, limits["confidence"]), limits["nms_iou"])
             try:
                 matrix = camera.result()
             except CameraMotionError:
                 unmatched += 1  # keep the last known position for this frame
                 if matrix is None:
                     raise
-            if len(tracked):
-                road_points = move(matrix, tracked.get_anchors_coordinates(sv.Position.BOTTOM_CENTER))
-                for point, track, kind, score in zip(
-                    road_points, tracked.tracker_id, tracked.class_id, tracked.confidence, strict=True
-                ):
-                    counter.add(time_s, int(track), tuple(point), COCO_CLASSES[int(kind)], float(score))
+            count_frame(counter, time_s, tracked, matrix)
             pause = time.perf_counter()
             drawing.add(frame, tracked, matrix, counter)
             drawing_s += time.perf_counter() - pause
@@ -210,24 +245,26 @@ def analyse(config: dict, clip: Path, section: Section, output: Path, detect) ->
     if unmatched > MAX_UNMATCHED_SHARE * frames:
         raise CameraMotionError(f"The camera position is unknown in {unmatched} of {frames} frames")
 
+    model_id = f"rf-detr-{config['detector']}-coco"
     result = {
         "schema_version": "1.0",
         "label": "ml_estimate",
-        "analysis_id": analysis_id,
+        "analysis_id": name,
         "clip_id": config["clip_id"],
-        "line_zones": [{"id": ln.id, "start_px": list(ln.start_px), "end_px": list(ln.end_px)} for ln in lines],
+        "line_zones": [{"id": ln.id, "start_px": list(ln.start_px), "end_px": list(ln.end_px)} for ln in counter.lines],
         "counts": counter.counts(section.start_s, section.end_s, config["interval_s"]),
         "clip_fps": round(fps, 3),
         # Reading, detecting, tracking, steadying and counting. Drawing the replay is left out.
         "processing_fps": round(frames / (time.perf_counter() - began - drawing_s), 2),
-        "model_id": f"rf-detr-{config['detector']}-coco",
+        "model_id": model_id,
         "thresholds": limits,
         "tracker_settings": settings,
-        "annotated_video_ref": f"{analysis_id}.mp4",
+        "annotated_video_ref": f"{name}.mp4",
     }
     schema = json.loads((ROOT / "contracts/VideoAnalysis.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(result)
-    (output / f"{analysis_id}.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    (output / f"{name}.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    write_crossings(output / f"{name}-crossings.csv", config, section, counter, model_id)
     return result
 
 

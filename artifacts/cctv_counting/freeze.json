@@ -1,0 +1,21 @@
+{
+  "default": "cv/configs/pettah-a.json",
+  "tuned": "cv/configs/pettah-a-tuned.json",
+  "runs": [
+    "rf-detr-nano-default",
+    "rf-detr-small-default",
+    "rf-detr-small-tuned"
+  ],
+  "files": {
+    "ml/common/evaluation.py": "f82d36aba98b4867d02d66d01426f5069eca3547d110f267a189b6b5f1a6679a",
+    "cv/pipeline.py": "c9c31806370555ffa4de54ec032b0d447a6bd229da3a59cc9ea0123e3afec3e5",
+    "cv/counting.py": "6172bc243c4ddf54da78e67023f2c6f62d8b9c3bb944d3113c4df571b7ee7f42",
+    "cv/steady.py": "fad29746a815484baef41482b6b1a7a471e2bc396a9fd2ca789d08020969038b",
+    "cv/ground_truth.py": "5e0e7b760e9a2c4a38144c34bfdd56f9edc053360428102021c80d0222331be8",
+    "cv/evaluate.py": "6e5073f7aadf6328120cffe744908cb955baf3f87da96627669a889a1a53823f",
+    "docs/research/RQ3_COUNTING.md": "2041820452119b6d863fc11f559eb6afbcf9c3c8b54946695aa25798c670b1d4",
+    "data/ground_truth/team-cctv/test_final.csv": "1176bce9796f5abbc6b2a0b8e0b70162f49b9407ceb72bfa7965b429f39b403a",
+    "cv/configs/pettah-a.json": "a23bb175b9bc1ce3b06bec43b7d165e6061f35e3f2c0fbf16318dc875e11b240",
+    "cv/configs/pettah-a-tuned.json": "1a5f14fbdbeb5e517f277efc5f36006e96d4010a82c4981ae3452cbe3343a2f3"
+  }
+}
