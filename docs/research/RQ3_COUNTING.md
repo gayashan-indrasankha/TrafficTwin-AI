@@ -75,7 +75,8 @@ and type, and nothing that identifies a person or vehicle.
 ### Agreement on the test section, before settling differences
 
 Counted by hand on 29 December 2026. Two key presses are the same vehicle when they are on the same line and
-direction and at most 1 second apart.
+direction and at most 1 second apart. When several could match, pairs of the same type come first, then the
+closest times.
 
 | Type | Hesara | Yasith |
 |---|---:|---:|
@@ -89,7 +90,9 @@ direction and at most 1 second apart.
 
 - Vehicles seen by both: 144 of 163 (88.3%).
 - Same type when seen by both: 141 of 144 (97.9%).
-- Mean difference per 15-second interval, direction and type: 0.057 vehicles.
+- Mean difference per 15-second interval, direction and type: 0.057 vehicles (11 / 192). The 192 cells are
+  8 intervals x 2 lines x 2 directions x 6 types, including the opposite directions, where nobody counted a vehicle.
+  Over the 96 cells of the two usual directions it is 0.115.
 - 22 differences to settle. Some look like one vehicle with key presses more than 1 second apart.
 
 ### Agreed count of the test section
