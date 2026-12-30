@@ -203,29 +203,51 @@ def export(prepared: Path, output: Path, via_html: str, detect, samples=SAMPLES,
     return {section: sum(map(len, frames.values())) for section, frames in sections.items()}
 
 
-def split(labels: Path, via_html: str) -> dict[str, tuple[int, int]]:
-    """One folder and zip per person, made from the exported pages. Returns the frames and drawn boxes of each."""
-    labels, drawn, sizes = Path(labels).resolve(), {}, {}
+def write_parts(labels: Path, via_html: str, regions: dict, folder: str, prefix: str) -> dict[str, tuple[int, int]]:
+    """One folder and zip per person with the page and images. Returns the frames and boxes of each."""
+    labels, sizes = Path(labels).resolve(), {}
     if labels.is_relative_to(ROOT):
         raise ValueError("Write frames outside the repository: they can show faces and number plates")
-    if (labels / "parts").exists():
-        raise FileExistsError("The parts already exist. Move them away first")
+    if (labels / folder).exists():
+        raise FileExistsError(f"{folder} already exists. Move it away first")
+    for name in SHARES:
+        files, target = share_frames(name), labels / folder / f"{prefix}-{name}"
+        (target / "images").mkdir(parents=True)
+        for section, file in files:
+            shutil.copy(labels / section / "images" / file, target / "images")
+        own = {file: regions[file] for _, file in files}
+        (target / "label.html").write_text(page(via_html, project(f"{prefix}-{name}", own)), encoding="utf-8")
+        shutil.make_archive(str(target), "zip", labels / folder, target.name)
+        sizes[name] = (len(files), sum(map(len, own.values())))
+    return sizes
+
+
+def split(labels: Path, via_html: str) -> dict[str, tuple[int, int]]:
+    """The labelling round: every person gets their own frames with the boxes the detector has drawn."""
+    drawn = {}
     for section in ("train", "validation"):
-        html = (labels / section / "label.html").read_text(encoding="utf-8")
+        html = (Path(labels) / section / "label.html").read_text(encoding="utf-8")
         values = json.loads(re.search(r"^const TT = (.*);$", html, re.MULTILINE)[1])
         for item in values["project"]["_via_img_metadata"].values():
             drawn[Path(item["filename"]).name] = item["regions"]
-    for name in SHARES:
-        files = share_frames(name)
-        folder = labels / "parts" / name
-        (folder / "images").mkdir(parents=True)
-        for section, file in files:
-            shutil.copy(labels / section / "images" / file, folder / "images")
-        regions = {file: drawn[file] for _, file in files}
-        (folder / "label.html").write_text(page(via_html, project(f"labels-{name}", regions)), encoding="utf-8")
-        shutil.make_archive(str(folder), "zip", labels / "parts", name)
-        sizes[name] = (len(files), sum(map(len, regions.values())))
-    return sizes
+    return write_parts(labels, via_html, drawn, "parts", "labels")
+
+
+def recheck(labels: Path, via_html: str, saved: list[dict], doubtful: dict[str, list]) -> dict[str, tuple[int, int]]:
+    """The checking round: the returned labels, with no frame finished yet.
+
+    `doubtful` holds [x, y, width, height] boxes per file. They lose their type, or are added when nobody drew them.
+    The checker must then choose a type or delete the box, and does not see what was there before."""
+    regions = {Path(i["filename"]).name: i["regions"] for part in saved for i in part["_via_img_metadata"].values()}
+    missing = [file for name in SHARES for _, file in share_frames(name) if file not in regions]
+    if missing:
+        raise ValueError(f"Nobody returned {', '.join(missing)}")
+    for file, boxes in doubtful.items():
+        for x, y, width, height in boxes:
+            shape = {"name": "rect", "x": x, "y": y, "width": width, "height": height}
+            kept = [region for region in regions[file] if region["shape_attributes"] != shape]
+            regions[file] = [*kept, {"shape_attributes": shape, "region_attributes": {}}]
+    return write_parts(labels, via_html, regions, "checking", "checked")
 
 
 def join(parts: list[dict], section: str) -> tuple[dict, dict[str, int], list[str]]:
@@ -320,6 +342,9 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("export")
     commands.add_parser("split", help="one folder per person")
+    command = commands.add_parser("recheck", help="one folder per person for the checking round")
+    command.add_argument("saved", type=Path, nargs="+")
+    command.add_argument("--doubtful", type=Path, required=True, help="JSON: file name -> [x, y, width, height] boxes")
     command = commands.add_parser("check")
     command.add_argument("--section", choices=("train", "validation"), required=True)
     command.add_argument(
@@ -357,6 +382,10 @@ def main():
     html = ZipFile(via).read("via-2.0.12/via.html").decode("utf-8")
     if args.command == "split":
         print(split(folder / "labels", html))
+        return
+    if args.command == "recheck":
+        saved = [json.loads(file.read_text(encoding="utf-8")) for file in args.saved]
+        print(recheck(folder / "labels", html, saved, json.loads(args.doubtful.read_text(encoding="utf-8"))))
         return
     print(export(folder / "prepared", folder / "labels", html, pipeline.RfDetr("small")))
 

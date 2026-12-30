@@ -210,15 +210,17 @@ def test_split_gives_each_person_only_their_own_frames(tmp_path):
     }
     for name in annotate.SHARES:
         files = sorted(file for _, file in annotate.share_frames(name))
-        assert sorted(path.name for path in (tmp_path / "parts" / name / "images").iterdir()) == files
-        with ZipFile(tmp_path / "parts" / f"{name}.zip") as archive:
-            assert {f"{name}/label.html", *(f"{name}/images/{file}" for file in files)} <= set(archive.namelist())
-    html = (tmp_path / "parts/pasindu/label.html").read_text(encoding="utf-8")
+        assert sorted(path.name for path in (tmp_path / "parts" / f"labels-{name}" / "images").iterdir()) == files
+        with ZipFile(tmp_path / "parts" / f"labels-{name}.zip") as archive:
+            assert {f"labels-{name}/label.html", *(f"labels-{name}/images/{file}" for file in files)} <= set(
+                archive.namelist()
+            )
+    html = (tmp_path / "parts/labels-pasindu/label.html").read_text(encoding="utf-8")
     assert '"name": "labels-pasindu"' in html and "google-analytics" not in html
     with pytest.raises(FileExistsError):  # never overwrite pages people are working with
         annotate.split(tmp_path, VIA)
     with pytest.raises(ValueError, match="outside the repository"):
-        annotate.split(annotate.ROOT / "data", VIA)
+        annotate.write_parts(annotate.ROOT / "data", VIA, {}, "parts", "labels")
 
 
 def test_finished_frames_win_and_a_frame_finished_twice_is_reported(saved):
@@ -232,3 +234,27 @@ def test_finished_frames_win_and_a_frame_finished_twice_is_reported(saved):
         assert set(source.values()) == {order.index(saved)}
     assert len(annotate.join([saved, saved], "validation")[2]) == 15
     assert annotate.join([saved], "train")[0]["_via_img_metadata"] == {}  # validation frames never reach training
+
+
+def test_the_checking_round_hides_doubtful_types_and_starts_with_no_finished_frame(tmp_path):
+    returned = []
+    for name in annotate.SHARES:
+        frames = {file: [box(), box(x=400, kind="bus")] for _, file in annotate.share_frames(name)}
+        part = annotate.project(f"labels-{name}", frames)
+        for item in part["_via_img_metadata"].values():
+            item["file_attributes"]["finished"] = "yes"
+        returned.append(part)
+    for section in ("train", "validation"):
+        (tmp_path / section / "images").mkdir(parents=True)
+        for file in annotate.expected_frames(section):
+            (tmp_path / section / "images" / file).write_bytes(b"made-up")
+    doubtful = {"pettah-a-000s.jpg": [[100, 100, 80, 60], [900, 500, 40, 40]]}  # one labelled as car, one not drawn
+    with pytest.raises(ValueError, match="Nobody returned pettah-b-074s.jpg"):
+        annotate.recheck(tmp_path, VIA, returned[:-1], doubtful)
+    assert annotate.recheck(tmp_path, VIA, returned, doubtful)["gayashan"] == (21, 43)
+    html = (tmp_path / "checking/checked-gayashan/label.html").read_text(encoding="utf-8")
+    items = json.loads(html.split("const TT = ")[1].split(";\n")[0])["project"]["_via_img_metadata"]
+    assert not any(item["file_attributes"] for item in items.values())
+    first_frame, second_frame, *_ = items.values()
+    assert [r["region_attributes"].get("type") for r in first_frame["regions"]] == ["bus", None, None]
+    assert [r["region_attributes"].get("type") for r in second_frame["regions"]] == ["car", "bus"]

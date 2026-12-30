@@ -63,11 +63,19 @@ Rules for the boxes:
 - For a motorcycle, draw the box around the motorcycle and not around the rider.
 - One vehicle has one box. If you cannot see what a vehicle is, choose the most likely type.
 
-The person who checks opens the `label.html` of the part to check, loads the saved file with **Project > Load**, goes through
-every frame, corrects mistakes and saves the file again. Gayashan then joins the five checked files, once for each section:
+The person who checks gets a new page with the labels of the other member, for example `checked-lasal.zip`. In this page no frame
+is finished yet and doubtful boxes are red: they lost their type. The checker looks at **every box of every frame** and for missing
+vehicles, gives each red box a type or deletes it, presses **F** in each frame and sends the saved file `checked-lasal.json`.
+
+The doubtful boxes were found on 30 Dec 2026 by an AI assistant (Claude Code), which compared the labels with the detector's boxes
+and with the next frame, and looked at pictures of the differences. It chose no type. It made 49 boxes in 37 frames
+red: 40 labelled boxes lost their type, and 9 detector boxes that a member had deleted were put back. Five more boxes are red
+because their labeller gave them no type. People decide, and the page does not show them the earlier type.
+
+Gayashan then joins the five checked files, once for each section:
 
 ```
-.venv\Scripts\python -m cv.annotate check --section train --part labels-lasal.json Lasal Gayashan --part ... --part ...
+.venv\Scripts\python -m cv.annotate check --section train --part checked-lasal.json Lasal Gayashan --part ... --part ...
 ```
 
 It refuses the files when a frame is missing, not finished or finished by two people, a box has no type or is outside the picture, or one
