@@ -19,24 +19,29 @@ def validate(spec: dict) -> None:
         raise ValueError("The simulation must cover the 900 s demand period")
 
 
-def prepare(spec: dict, work: Path, netconvert: str) -> int:
+def prepare(spec: dict, work: Path, netconvert: str, *, detour_kmh: float | None = None) -> int:
     nodes = ET.Element("nodes")
     for node, (x, y) in NODES.items():
         ET.SubElement(nodes, "node", id=node, x=str(x), y=str(y), type="priority")
     ET.ElementTree(nodes).write(work / "nodes.xml")
     edges = ET.Element("edges")
     for edge, speed in SPEEDS.items():
+        if detour_kmh is not None and edge in ("AC", "CD", "DB"):
+            speed = detour_kmh / 3.6
         ET.SubElement(edges, "edge", {"id": edge, "from": edge[0], "to": edge[1], "numLanes": "1", "speed": str(speed)})
     ET.ElementTree(edges).write(work / "edges.xml")
     cmd = [netconvert, "-n", "nodes.xml", "-e", "edges.xml", "-o", "network.net.xml", "--no-turnarounds", "true"]
+    if detour_kmh is not None:
+        cmd.extend(["--precision", "12"])
     if spec["closed_edges"]:
         cmd.extend(["--remove-edges.explicit", "AB"])
     with (work / "netconvert.log").open("w") as log:
         subprocess.run(cmd, cwd=work, check=True, timeout=30, stdout=log, stderr=subprocess.STDOUT)
     demand = spec["demand_vph"]
+    rate = str(demand / 3600) if detour_kmh is not None else f"{demand / 3600:.6f}"
     (work / "routes.rou.xml").write_text(
         '<routes><vType id="car" vClass="passenger"/>'
-        f'<flow id="f" type="car" begin="0" end="900" period="exp({demand / 3600:.6f})" '
+        f'<flow id="f" type="car" begin="0" end="900" period="exp({rate})" '
         'from="SA" to="BT" departLane="best" departSpeed="max"/></routes>'
     )
     # Nominal expected vehicles rounded to the nearest integer. The Poisson draw is loaded.

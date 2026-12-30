@@ -44,3 +44,58 @@ traffic metrics rather than by file checksum.
    states and every seed for each demand in one split. Train has 160 rows,
    validation 40 and test 40. The held-out demands only test interpolation.
    Never use seed, run ID, runtime or outcome counters as predictors.
+
+## TT-023 · Six-node v2 (simulated)
+
+See the [truck comparison and freeze decision](TRUCK_PILOT.md). The
+[split manifest](results/split.json) records protocol 7a92834, configuration
+source hashes and all points before the batch. The generator used for the
+published data is 0355d88. The subsequent Ruff edit replaces dict constructors
+with literals. Use LF source files to compare file hashes.
+
+With Python 3.11, SUMO 1.29.0 and TT_DATA_DIR set outside Git, run from
+the repository root using fresh output directories.
+
+```sh
+python -m simulation.benchmark.truck_pilot
+python -m simulation.benchmark.v2
+python -m simulation.benchmark.report_v2
+```
+
+The exploratory pilot uses tt023-truck-pilot. The other commands write to
+six-node-benchmark-v2. Generation refuses an existing directory. The report
+checks every raw result against its planned inputs and CSV record, including
+arrival counts by vehicle type, paired loads and closed-road detours.
+Raw XML, simulator logs and the detailed runs.csv stay outside Git.
+
+The [derived dataset](results/benchmark_v2.csv) has one row per simulation.
+The [dataset manifest](../../data/manifests/six_node_benchmark_v2.json)
+checksums the published CSV (UTF-8, LF). Run IDs and runtimes change on
+regeneration. Compare factors and outcomes by point, closure and seed.
+For TT-024 use only demand_vph, detour_speed_kmh, heavy_vehicle_share and
+ab_closed as inputs. Never train with realised counts, identifiers or seeds.
+
+Each of 120 midpoint Latin hypercube points has both closures and seeds 1–5.
+All 1,200 runs completed without teleports. All 600 pairs matched on loaded
+count. Training completion is constant at 1.0, so omit the completion model.
+Completion was 1.0 throughout. No models were trained or scored.
+
+### Simulated seed noise
+
+| Split | Runs | Speed (km/h) | Total delay (s) | Journey (s) | Completion |
+|---|---:|---:|---:|---:|---:|
+| Train | 600 | 0.9345 | 12.0207 | 12.0120 | 0 |
+| Validation | 200 | 0.7844 | 12.1323 | 12.0899 | 0 |
+| In-range test | 200 | 0.8013 | 11.6134 | 11.4794 | 0 |
+| High-demand test | 200 | 0.5653 | 20.1839 | 20.6594 | 0 |
+
+[Full results by closure](results/noise.json) include coverage. For each
+target, group by point and closure within each split. Take the square root
+of the seed-count-weighted mean of sample variances. All groups have five
+eligible seeds and no rows were excluded. This is a noise reference, not a
+guaranteed error bound. Report high demand separately as extrapolation.
+Speed limit and truck share correlate in the two test partitions (about
+−0.47 in-range and +0.50 high-demand), limiting interpretation of individual
+effects. This synthetic network does not represent observed Colombo traffic.
+
+![Simulated training runs by demand and closure](results/training.png)
