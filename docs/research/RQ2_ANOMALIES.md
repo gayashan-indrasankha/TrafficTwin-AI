@@ -82,3 +82,57 @@ Synthetic tests cover exact counts, all-missing stations, singleton windows,
 flat-run ties, breaks at nulls, adjacency and the DST distinction. No source or
 prepared observations were modified. Feature/baseline/model selection and
 forecast-performance evaluation remain for later tasks.
+
+## Weekly repetition audit — PR #40 follow-up
+
+**Observed, training only; checked 30 December 2026.** Exact same-sensor
+comparisons use a lag of 2,016 five-minute UTC slots. The common training window
+has 34,465 candidate pairs per station; one pair is missing, leaving 34,464
+finite pairs. Missing pairs are excluded, not filled; equality is exact rather
+than a rounded or approximate comparison.
+
+| Sensor | Exact weekly matches | Finite weekly pairs | Exact matches (%) |
+|---|---:|---:|---:|
+| 401129 | 15102 | 34464 | 43.82 |
+| 401957 | 11236 | 34464 | 32.60 |
+| 404451 | 1247 | 34464 | 3.62 |
+| 400178 | 988 | 34464 | 2.87 |
+| 401567 | 1813 | 34464 | 5.26 |
+| 404452 | 32585 | 34464 | 94.55 |
+| 401597 | 1101 | 34464 | 3.19 |
+| 400418 | 840 | 34464 | 2.44 |
+| 400654 | 800 | 34464 | 2.32 |
+| 400664 | 774 | 34464 | 2.25 |
+| 404453 | 723 | 34464 | 2.10 |
+
+Sensor 404452 is unusually repetitive, but it is not perfectly weekly across
+the entire training period. Its last unequal weekly target is
+`2017-03-19T09:50:00Z`. All 14,281 subsequent finite training pairs match
+exactly; missing pairs remain excluded. Other sensors also repeat, especially
+401129 and 401957, so exact repetition alone is not a fault diagnosis.
+
+The checksum-matched raw CSV training prefix was cross-checked against all
+36,481 prepared training slots per sensor, after the existing mph-to-km/h
+conversion and zero mask; they match exactly. The cause of the repetition is
+**TO CONFIRM**: these checks cannot distinguish physical behaviour, detector
+processing, imputation or release preparation. No source values are changed.
+Only the training prefix was parsed; the full raw file was hashed for source
+provenance without analysing later periods. No model weights were loaded and
+no test outcomes were evaluated.
+
+**Forecast_replay (existing frozen validation records):** zero seasonal
+MAE/RMSE for 404452 is recorded
+at each horizon in both schemes. The [secondary comparison](../../artifacts/forecast_speed/tt033_validation_without_404452.md)
+excludes its scoring targets using frozen per-sensor sufficient statistics;
+the original model selection and all-sensor tables remain unchanged. See the
+[TT-034 handling rule](ML_PROTOCOL.md#rq2-sensor-404452-pre-test-handling)
+fixed before opening test outcomes.
+
+Reproduce with external `TT_DATA_DIR` set:
+
+```powershell
+.venv\Scripts\python -m ml.forecast_speed.sensitivity
+```
+
+The [machine-readable audit](../../artifacts/forecast_speed/tt033_sensor_sensitivity.json)
+records exact counts, source/selection checksums and the raw-prefix verification.
