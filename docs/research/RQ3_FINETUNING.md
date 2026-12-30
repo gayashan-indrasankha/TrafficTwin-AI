@@ -92,9 +92,10 @@ These frames have `"corrected_by": "AI assistant"` in the label files. The 34 un
 before the AI corrected them.
 
 - Pasindu found no wrong type and no missing vehicle of the labelled size.
-- Pasindu first took five boxes for duplicates: `pettah-b-010s` box 16, `024s` box 10, `038s` box 14, `052s` box 15 and `060s` box 17. Close-ups show a
-  second vehicle, partly hidden behind the first one, in all five. Pasindu agreed (reported by Gayashan, 31 Dec 2026).
-- One small mistake: box 17 of `pettah-b-060s` leaves out a part of the left side of its bus.
+- Pasindu first took five boxes for duplicates: `pettah-b-010s` box 16, `024s` box 10, `038s` box 14, `052s` box 15 and `060s` box 17. In
+  close-ups, the AI assistant saw a second vehicle, partly hidden behind the first one, in all five. Pasindu looked at the original pictures
+  again, found this plausible and withdrew the five (comment in pull request 49, 31 Dec 2026).
+- One small mistake, seen by the AI assistant: box 17 of `pettah-b-060s` leaves out a part of the left side of its bus.
 
 No label was changed after this check, because the model was already trained and tested. The corrections in the other 101
 frames have not been reviewed by a person. These include 27 of the 34 frames that only the AI checked, and 11 of the 15 validation frames.
