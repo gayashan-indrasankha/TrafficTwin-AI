@@ -1,0 +1,18 @@
+{
+  "config": "cv/configs/pettah-a-finetuned.json",
+  "files": {
+    "ml/common/evaluation.py": "f82d36aba98b4867d02d66d01426f5069eca3547d110f267a189b6b5f1a6679a",
+    "cv/pipeline.py": "1c0f18f3da8b998ab3edff009d75dc6f9119a61fd732763b81c896fb04b3d0b8",
+    "cv/counting.py": "b7c02a61609581d12f0b29802a5ff1c2ea65677f13a0479cd97a8bdc70e6b449",
+    "cv/steady.py": "fad29746a815484baef41482b6b1a7a471e2bc396a9fd2ca789d08020969038b",
+    "cv/ground_truth.py": "5e0e7b760e9a2c4a38144c34bfdd56f9edc053360428102021c80d0222331be8",
+    "cv/evaluate.py": "6e5073f7aadf6328120cffe744908cb955baf3f87da96627669a889a1a53823f",
+    "cv/finetune.py": "44ea97e4bcd9ab94287340d185c11ec0529a9540b255319566e4808ba49dff92",
+    "cv/tune.py": "30966a78b245d8cc231c84a2c6d494ff377e3a74e8376fc4e33916f8cd1cbfad",
+    "docs/research/RQ3_COUNTING.md": "2041820452119b6d863fc11f559eb6afbcf9c3c8b54946695aa25798c670b1d4",
+    "data/ground_truth/team-cctv/test_final.csv": "1176bce9796f5abbc6b2a0b8e0b70162f49b9407ceb72bfa7965b429f39b403a",
+    "data/ground_truth/team-cctv/boxes_train.json": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+    "data/ground_truth/team-cctv/boxes_validation.json": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5",
+    "cv/configs/pettah-a-finetuned.json": "81d2fa765307ec9da691acf95af2088e771d222222db6c440eaac5a9985cc021"
+  }
+}
