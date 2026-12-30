@@ -63,7 +63,6 @@ pettah-a,test,Agreed,232.60,right-road,towards,motorcycle
 pettah-a,test,Agreed,232.61,right-road,towards,bus
 pettah-a,test,Agreed,233.43,right-road,towards,three_wheeler
 pettah-a,test,Agreed,233.48,left-road,away,three_wheeler
-pettah-a,test,Agreed,233.66,right-road,towards,three_wheeler
 pettah-a,test,Agreed,234.77,left-road,away,car
 pettah-a,test,Agreed,235.53,right-road,towards,bus
 pettah-a,test,Agreed,236.25,right-road,towards,three_wheeler
@@ -104,10 +103,10 @@ pettah-a,test,Agreed,264.50,right-road,towards,three_wheeler
 pettah-a,test,Agreed,265.17,right-road,towards,car
 pettah-a,test,Agreed,265.64,right-road,towards,car
 pettah-a,test,Agreed,266.27,left-road,away,car
+pettah-a,test,Agreed,266.35,right-road,towards,motorcycle
 pettah-a,test,Agreed,266.60,right-road,towards,three_wheeler
-pettah-a,test,Agreed,266.67,right-road,towards,three_wheeler
+pettah-a,test,Agreed,266.99,right-road,towards,car
 pettah-a,test,Agreed,267.08,left-road,away,bus
-pettah-a,test,Agreed,267.42,right-road,towards,three_wheeler
 pettah-a,test,Agreed,267.82,right-road,towards,car
 pettah-a,test,Agreed,268.11,left-road,away,motorcycle
 pettah-a,test,Agreed,268.99,right-road,towards,three_wheeler

@@ -144,7 +144,9 @@ def test_the_agreed_test_count_comes_from_the_two_separate_counts():
     settled = Counter((*key(c, c.time_s), c.vehicle_class) for c in final.crossings)
     assert not same - settled  # nothing that both people saw was changed or lost
     questions = Counter(key(c, c.time_s) for c in only_first + only_second)
-    questions += Counter(key(a, (a.time_s + b.time_s) / 2) for a, b in pairs if a.vehicle_class != b.vehicle_class)
+    for a, b in pairs:
+        if a.vehicle_class != b.vehicle_class:  # one vehicle at the middle time, or two at their own times
+            questions += Counter([key(a, (a.time_s + b.time_s) / 2), key(a, a.time_s), key(b, b.time_s)])
     extra = Counter()
     for (*where, _), number in (settled - same).items():
         extra[tuple(where)] += number

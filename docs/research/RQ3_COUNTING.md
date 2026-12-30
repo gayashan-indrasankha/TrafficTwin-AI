@@ -95,22 +95,30 @@ direction and at most 1 second apart.
 ### Agreed count of the test section
 
 Hesara and Yasith settled the 22 differences together (reported by Gayashan on 30 December 2026).
-15 were counted and 7 were dropped. The other 141 vehicles are the ones both had already counted with
-the same type, at the middle of the two times. `test_final.csv` is the truth for the test section in TT-052.
+12 were counted as one vehicle, 1 was two different vehicles and 9 were dropped. The other 141 vehicles are
+the ones both had already counted with the same type, at the middle of the two times. `test_final.csv` is the
+truth for the test section in TT-052.
+
+On 30 December they looked again at three vehicles on the right road, before any detector result for this section
+existed. Their answers, reported by Gayashan, were put into `test_final.csv` by hand:
+
+- 233.66 s and 267.42 s: no vehicle there, so both were removed.
+- 266.67 s: two vehicles in different lanes. Now a motorcycle at 266.35 s (Hesara's key press) and a car at
+  266.99 s (Yasith's key press). The three-wheeler that both had counted at 266.60 s stays.
+
+The agreement figures above come from the first counts and did not change.
 
 | Type | Left road, away | Right road, towards | Total |
 |---|---:|---:|---:|
-| `car` | 14 | 17 | 31 |
-| `three_wheeler` | 28 | 43 | 71 |
-| `motorcycle` | 12 | 19 | 31 |
+| `car` | 14 | 18 | 32 |
+| `three_wheeler` | 28 | 40 | 68 |
+| `motorcycle` | 12 | 20 | 32 |
 | `bus` | 12 | 10 | 22 |
 | `truck` | 1 | 0 | 1 |
 | `other` | 0 | 0 | 0 |
-| **Total** | **67** | **89** | **156** |
+| **Total** | **67** | **88** | **155** |
 
 - All numbers are `observed`: people counted them from the recorded clip.
-- For three vehicles (233.66 s, 266.67 s and 267.42 s, all on the right road) the agreed type is
-  `three_wheeler`, which neither counter had chosen for that key press. Second look: TO CONFIRM.
 - There is only 1 truck and no `other`, so the test section says almost nothing about those types.
 - A vehicle that both people missed is not in the count.
 
