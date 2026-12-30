@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did the detector get it wrong?</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; padding: 12px; }
+  video { width: 100%; max-height: 80vh; background: #000; }
+  button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #64748b; background: #1e293b; color: inherit; text-align: left; }
+  button[aria-pressed="true"] { background: #facc15; color: #0f172a; font-weight: 600; }
+  button:focus-visible { outline: 3px solid #38bdf8; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  #list { list-style: none; margin: 0; padding: 0; max-height: 78vh; overflow: auto; }
+  #list li { padding: 8px; border-bottom: 1px solid #334155; }
+  #list li.current { background: #1e3a5f; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <video id="video" controls muted playsinline preload="auto"></video>
+    <p><b>Missed</b>: you counted it, the detector did not. <b>Extra</b>: the detector counted it, you did not.
+      Press <b>Watch</b>, look at the yellow lines and the boxes, then choose the main reason.</p>
+  </section>
+  <aside>
+    <div class="row"><strong id="progress"></strong><button id="save">Save CSV</button></div>
+    <p id="message" role="status"></p>
+    <ul id="list"></ul>
+  </aside>
+</main>
+<script>
+const S = /*SETTINGS*/ null;
+const $ = id => document.getElementById(id);
+const video = $("video");
+const key = `errors-${S.video}`;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(key) || "{}"); } catch { /* start empty */ }
+let stop;
+
+function show() {
+  $("progress").textContent = `${Object.keys(answers).length} of ${S.items.length} done`;
+  document.querySelectorAll("#list button[data-answer]").forEach(b =>
+    b.setAttribute("aria-pressed", answers[b.dataset.item] === b.dataset.answer));
+}
+
+S.items.forEach((item, i) => {
+  const li = document.createElement("li");
+  const text = document.createElement("div");
+  const who = item.error === "missed" ? "Missed: you counted" : "Extra: the detector counted";
+  text.textContent = `${i + 1}. ${item.time_s.toFixed(1)} s, ${item.line_id}. ${who} a ${item.class}`;
+  const row = document.createElement("div");
+  row.className = "row";
+  const watch = document.createElement("button");
+  watch.textContent = "Watch";
+  watch.onclick = () => {
+    document.querySelectorAll("#list li").forEach(x => x.classList.toggle("current", x === li));
+    stop = item.time_s - S.first_frame_s + 1.5;
+    video.currentTime = Math.max(0, stop - 3.5);
+    video.playbackRate = 0.5;
+    video.play().catch(() => { $("message").textContent = "The video could not be played."; });
+  };
+  row.append(watch);
+  for (const [answer, label] of Object.entries(S.reasons[item.error])) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.dataset.item = i;
+    b.dataset.answer = answer;
+    b.onclick = () => { answers[i] = answer; localStorage.setItem(key, JSON.stringify(answers)); show(); };
+    row.append(b);
+  }
+  li.append(text, row);
+  $("list").append(li);
+});
+
+$("save").onclick = () => {
+  if (Object.keys(answers).length < S.items.length) { $("message").textContent = "Choose a reason for every one first."; return; }
+  const rows = S.items.map((e, i) => [e.error, e.time_s.toFixed(2), e.line_id, e.class, answers[i]].join(","));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([["error,time_s,line_id,class,reason", ...rows].join("\n") + "\n"], { type: "text/csv" }));
+  link.download = "validation_errors.csv";
+  link.click();
+  $("message").textContent = `Saved ${rows.length} rows to ${link.download}`;
+};
+video.src = S.video;
+video.onerror = () => { $("message").textContent = `Cannot open ${S.video}. Keep it in the same folder as this page.`; };
+video.ontimeupdate = () => { if (stop !== undefined && video.currentTime >= stop) { video.pause(); stop = undefined; } };
+show();
+</script>
+</body>
+</html>

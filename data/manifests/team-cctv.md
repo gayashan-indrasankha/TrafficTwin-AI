@@ -8,7 +8,7 @@ vehicle counting (RQ3) only and are never joined with data from other places.
 | `pettah-a` | `2026_12_28_08_06_IMG_7933.MOV` | 08:06:06 | 301.8 s | 3840 x 2160, 29.98 fps | iPhone 14, handheld |
 | `pettah-b` | `IMG_7935.MOV` | 08:12:14 | 97.8 s | 3840 x 2160, 29.98 fps | iPhone 14, handheld |
 
-Time, length, size and phone were read from the files. Filmed by: TO CONFIRM.
+Time, length, size and phone were read from the files. Filmed by Lasal.
 The originals hold the exact GPS position, so they stay in `TT_DATA_DIR/team-cctv/`
 and are not shared.
 
@@ -40,4 +40,5 @@ The 15 seconds between sections are not used, so neighbouring frames never fall 
 sections. Counts are made for every 15 seconds, which gives 5 validation and 8 test intervals.
 
 The plan asked for three clips, with validation and test in different clips. Gayashan chose
-on 29 December 2026 to continue with these two. Agreement of the other members: TO CONFIRM.
+on 29 December 2026 to continue with these two. All members agreed
+(reported by Gayashan on 29 December 2026).

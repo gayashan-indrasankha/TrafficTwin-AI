@@ -2,6 +2,7 @@
 
 import copy
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +12,7 @@ cv2 = pytest.importorskip("cv2", reason="needs the cv packages")
 sv = pytest.importorskip("supervision", reason="needs the cv packages")
 pytest.importorskip("trackers", reason="needs the cv packages")
 
-from cv import pipeline
+from cv import counting_page, pipeline
 from cv.steady import CameraMotionError, Steadier, move
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -171,3 +172,21 @@ def test_people_are_dropped_and_double_boxes_merged():
         boxes(((0, 0, 50, 50), 1, 0.9), ((0, 0, 100, 60), 3, 0.6), ((1, 0, 100, 60), 8, 0.8)), 0.7
     )
     assert kept.class_id.tolist() == [8]
+
+
+def test_the_counting_page_has_the_section_settings_and_no_detections(clip, tmp_path, monkeypatch):
+    if shutil.which("ffmpeg") is None:
+        pytest.skip("needs FFmpeg")
+    config = copy.deepcopy(CONFIG)
+    config["lines"][0]["usual"] = "towards"
+    monkeypatch.setattr(pipeline, "RfDetr", None)  # any use of the detector would fail
+    page = counting_page.make(config, clip, "validation", tmp_path)
+    text = page.read_text(encoding="utf-8")
+    settings = json.loads(text.split("const S = ", 1)[1].split(";\n", 1)[0])
+    assert (settings["start_s"], settings["end_s"], settings["first_frame_s"]) == (6, 11, 6)
+    assert settings["lines"] == [{"id": "road", "usual": "towards", "wrong": "away"}]
+    video = cv2.VideoCapture(str(tmp_path / settings["video"]))
+    assert video.get(cv2.CAP_PROP_FRAME_COUNT) == 5 * FPS
+    video.release()
+    with pytest.raises(ValueError, match="outside the repository"):
+        counting_page.make(config, clip, "validation", ROOT / "artifacts")
