@@ -557,6 +557,62 @@ eligible rows. Then reuse the same predictions excluding only rows whose
 Use this second view only to assess sensitivity. Do not refit, reselect
 or change the success criterion based on it.
 
+### 9.3 RQ4 — SR-87 hourly calibration (TT-028, TA-43)
+
+**Proposed for Hesara's review before TT-043.** Lasal owns the hooks,
+Hesara owns fitting and evaluation. Follow PRD D2 using LargeST 2019
+northbound mainline counts, never PEMS-BAY speeds or six-node runs.
+Use the [hourly interface](../../simulation/calibration/README.md) and
+[station mapping](../../simulation/calibration/stations.json) for sr87-n-v1.
+
+Project the 11 ADR-006 station coordinates onto the ordered open SR-87 route
+in a local metric plane. Require increasing positions and offsets within
+50 m. Use fractional distance along each lane, one E1 loop per lane, sum
+nVehContrib for [0,3600). Stations 400178 and 404452 report two lanes
+versus three mapped. Review direction, lane coverage and edge positions
+before fitting. Preserve separate loops when two sensors share an edge.
+The OSM snapshot postdates the observations. Geometry, lane and signal
+differences limit transfer.
+
+**Proposed fixed windows.** Use America/Los_Angeles weekdays, 07:00–09:00
+and 16:00–18:00, each as two hourly bins. Fit June 3–7, 2019. Hold out
+June 10–14, 2019. Use half-open UTC windows and record the local hour
+filter separately. Reserve 400654 for spatial evaluation throughout.
+Require 95% day coverage and 90% station coverage, at least four fit
+and two hold-out days. Sum all twelve five-minute observations per hour.
+Exclude incomplete bins for every candidate equally, retain observed zeros
+and report sustained zeros per §9.2. Log coverage and exclusions. If mapping
+or completeness fails, report the unmet gate and only synthetic recovery.
+
+**Parameters.** Run independent empty-start hours with base 3000 veh/h,
+one multiplier per clock hour from [0.5, 0.75, 1, 1.25, 1.5] and one
+shared bypass fraction from [0, 0.05, 0.10]. Base and grid are design
+assumptions. Use the open mainline and the bypass around 28379297 with
+all roads available. No ramp demand or previous-hour carry-over.
+Use seeds 17, 18, 19 and average station counts across seeds. Cache by
+full configuration and seed. Preserve every candidate, seed and failure.
+Check requested versus loaded counts, waiting and unfinished trips.
+Trips still running at 3600 s are expected. Never score failed runs,
+teleports or missing loop intervals. Investigate before selection.
+
+First recover a known synthetic multiplier (e.g. 1.25) with fixed zero
+bypass. Label synthetic evidence separately. Fit on eligible station-hours
+excluding 400654. For each split fraction independently select the minimum
+fit MAE multiplier at each hour. Select the fraction by pooled fit MAE.
+Break ties by listed order. Freeze parameters, mapping and exclusions
+before opening hold-out outcomes. Never derive demand from evaluation
+counts. Compare against multiplier 1 and fraction 0 on identical held-out
+bins. Report temporal hold-out on fit stations and the unseen station
+separately. No refitting.
+
+For simulated count M and observed count C, compute hourly
+GEH = sqrt(2 (M − C)² / (M + C)), with zero for two zeros. Report mean
+GEH, count MAE and RMSE over matched station-hours, plus coverage.
+Use CalibrationResult with the temporal metrics, edge IDs, UTC windows
+and numeric parameters. Keep the spatial breakdown in the report.
+Set label/data_label to simulated/observed for real evaluation and
+synthetic/synthetic for recovery. A worse calibrated score must be reported.
+
 ## 10. Error analysis
 
 Use the same frozen test predictions to inspect required groups, residual patterns,
