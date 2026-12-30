@@ -15,7 +15,7 @@
 | Jobs | In-process worker thread pool (max 2 concurrent) with job state in SQLite | No Redis/Celery. |
 | Simulation | Eclipse SUMO 1.29 headless via `subprocess` argument lists; `netconvert` for OSM | TraCI not needed. |
 | ML | pandas, NumPy, scikit-learn, optional XGBoost; joblib artifacts (trusted, our own only) | |
-| CV | OpenCV, `rfdetr` (Apache-2.0, **without** `[plus]`), `supervision` (ByteTrack, LineZone) | No Ultralytics (AGPL). |
+| CV | OpenCV, `rfdetr` (Apache-2.0, **without** `[plus]`), `trackers` (ByteTrack, Apache-2.0), `supervision` (boxes and drawing); own line counter in `cv/` | No Ultralytics (AGPL). |
 | Tests | pytest, Vitest, Playwright | |
 | Delivery | Docker Compose (`api`, `web`), GitHub Actions CI | Local demo; hosting is stretch. |
 

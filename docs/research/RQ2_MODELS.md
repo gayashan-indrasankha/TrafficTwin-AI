@@ -296,3 +296,88 @@ The skips require SUMO. No physical two-drive test, real-data refit, retuning,
 existing external-weight load or test-set evaluation was run for this fix.
 Peak-hour diagnostic definitions must still be frozen before any TT-034 test
 outcomes are viewed; no new hours or scoring rules were selected here.
+
+## Sensor 404452 validation sensitivity
+
+**`forecast_replay`; post-selection sensitivity, fixed 30 December 2026 before
+TT-034 test outcomes are opened.** The primary all-sensor table above and all
+frozen trial/model/evaluation files remain unchanged. No models were retrained,
+loaded or reselected for this follow-up.
+
+**Forecast_replay:** the frozen records show exactly zero seasonal MAE/RMSE for 404452 at every
+horizon in both schemes: 5,196 scored pairs per horizon in 70/10/20 and 7,802
+in 70/15/15.
+
+**Observed:** the [training-only audit](RQ2_ANOMALIES.md#weekly-repetition-audit--pr-40-follow-up)
+found 32,585 exact weekly matches out of 34,464 finite pairs (94.55%) for this
+sensor, with all 14,281 finite pairs after its last training mismatch matching.
+It is unusually repetitive, not perfectly weekly across all training data.
+Other sensors also repeat; see the full comparison in the audit. Cause is
+**TO CONFIRM**; no detector-fault or synthetic-origin diagnosis is established.
+
+**Forecast_replay — second table:** MAE in km/h, excluding only 404452's scoring targets. The same
+frozen predictions and per-sensor cohorts are used, leaving 10 sensors:
+
+| Scheme | Horizon (min) | Pairs | Selected RF | Selected GBM | Persistence | Seasonal |
+|---|---:|---:|---:|---:|---:|---:|
+| 70/10/20 | 15 | 52080 | 2.232520 | 2.246913 | 2.715660 | 3.505848 |
+| 70/10/20 | 30 | 52080 | 3.094978 | 3.154521 | 4.076337 | 3.505953 |
+| 70/10/20 | 60 | 52080 | 4.002825 | 4.053730 | 6.289420 | 3.506055 |
+| 70/15/15 | 15 | 78140 | 2.204381 | 2.216286 | 2.644176 | 3.904216 |
+| 70/15/15 | 30 | 78140 | 3.014761 | 3.069390 | 3.876006 | 3.904286 |
+| 70/15/15 | 60 | 78140 | 3.833484 | 3.883093 | 5.754393 | 3.904354 |
+
+Without this sensor, both selected model families have lower 60-minute MAE than
+seasonal persistence for 70/15/15, reversing the all-sensor comparison. Seasonal
+still has lower 60-minute MAE for 70/10/20. This demonstrates sensitivity of the
+aggregate conclusion; it does not change the frozen model selection.
+
+[The complete secondary table](../../artifacts/forecast_speed/tt033_validation_without_404452.md)
+also reports RMSE. It is reconstructed from sufficient statistics:
+`MAE = sum(n_s * MAE_s) / sum(n_s)` and
+`RMSE = sqrt(sum(n_s * RMSE_s**2) / sum(n_s))`. Per-sensor R2 is not averaged;
+aggregate R2 is omitted because the frozen rows lack target moments. This is a
+scoring sensitivity: models were still trained with all 11 sensors, including
+404452, so it is not a clean-data retraining experiment or a new selection set.
+
+Reproduce using external `TT_DATA_DIR`:
+
+```powershell
+.venv\Scripts\python -m ml.forecast_speed.sensitivity
+```
+
+The [machine-readable report](../../artifacts/forecast_speed/tt033_sensor_sensitivity.json)
+contains training/raw-source checksums, finite pair counts, the training-prefix
+cross-check and frozen validation record checksums. No raw validation/test
+observations are used to construct the secondary table.
+
+The [pre-test handling rule](ML_PROTOCOL.md#rq2-sensor-404452-pre-test-handling)
+preserves the primary benchmark, requires this fixed 10-sensor sensitivity and
+separate 404452 reporting in TT-034, and prohibits further selection or adaptive
+sensor exclusions from test outcomes. Test evaluation is not started here.
+Peak-hour diagnostics still need their definition frozen before test access.
+
+Search limitation: `rf_d12` and `gbm_l31` are the largest settings explored and
+won each within-family comparison. Better settings may exist outside this
+bounded search. No broader search was declared or run in response to this
+sensitivity, and no global optimality is claimed.
+
+Verification of this follow-up:
+
+```text
+.venv\Scripts\python -m ruff check .
+All checks passed!
+.venv\Scripts\python -m pytest -q tests/test_speed_sensitivity.py
+7 passed in 0.59s
+.venv\Scripts\python -m pytest
+452 passed, 10 skipped in 40.91s
+```
+
+The audit command above was run with external `TT_DATA_DIR`; its labelled JSON
+and Markdown outputs are linked above. Skips are seven SUMO tests
+and three optional-CV test modules because the local CV packages are absent;
+merged CI installs the pinned `cv` extra. Source-based weekly counts were
+cross-checked, and all secondary MAE/RMSE rows were independently recomputed
+from the frozen sensor rows. No original model, selection or evaluation record
+changed. Main was merged into the task branch with every AI-use table row from
+both parent histories retained. No TT-034 evaluation was started.

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle the differences</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 12px; }
+  video { width: 100%; max-height: 80vh; background: #000; }
+  button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #64748b; background: #1e293b; color: inherit; }
+  button[aria-pressed="true"] { background: #facc15; color: #0f172a; font-weight: 600; }
+  button:focus-visible { outline: 3px solid #38bdf8; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  #list { list-style: none; margin: 0; padding: 0; max-height: 74vh; overflow: auto; }
+  #list li { padding: 8px; border-bottom: 1px solid #334155; }
+  #list li.current { background: #1e3a5f; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <video id="video" controls muted playsinline preload="auto"></video>
+    <p>Press <b>Watch</b>, look at the yellow line, then choose. One vehicle may be listed twice when the two
+      key presses were more than a second apart: keep one and drop the other.</p>
+  </section>
+  <aside>
+    <div class="row"><strong id="progress"></strong><button id="save">Save final CSV</button></div>
+    <p id="message" role="status"></p>
+    <ul id="list"></ul>
+  </aside>
+</main>
+<script>
+const S = /*SETTINGS*/ null;
+const $ = id => document.getElementById(id);
+const video = $("video");
+const key = `review-${S.review_id}`;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(key) || "{}"); } catch { /* start empty */ }
+let stop;
+
+function show() {
+  $("progress").textContent = `${Object.keys(answers).length} of ${S.questions.length} settled`;
+  document.querySelectorAll("#list button[data-answer]").forEach(b =>
+    b.setAttribute("aria-pressed", answers[b.dataset.question] === b.dataset.answer));
+}
+
+S.questions.forEach((q, i) => {
+  const li = document.createElement("li");
+  const text = document.createElement("div");
+  text.textContent = `${i + 1}. ${q.time_s.toFixed(1)} s, ${q.line_id}: ` +
+    (q.classes.length === 1 ? `only one person counted a ${q.classes[0]}` : `${q.classes.join(" or ")}?`);
+  const row = document.createElement("div");
+  row.className = "row";
+  const watch = document.createElement("button");
+  watch.textContent = "Watch";
+  watch.onclick = () => {
+    document.querySelectorAll("#list li").forEach(x => x.classList.toggle("current", x === li));
+    stop = q.time_s - S.first_frame_s + 1.5;
+    video.currentTime = Math.max(0, stop - 3.5);
+    video.playbackRate = 0.5;
+    video.play().catch(() => { $("message").textContent = "The video could not be played."; });
+  };
+  row.append(watch);
+  // The suggested types come first, then the others, because both people may have the type wrong.
+  for (const answer of [...q.classes, ...S.classes.filter(c => !q.classes.includes(c)), "drop"]) {
+    const b = document.createElement("button");
+    b.textContent = answer === "drop" ? "Drop it" : answer;
+    b.dataset.question = i;
+    b.dataset.answer = answer;
+    b.onclick = () => { answers[i] = answer; localStorage.setItem(key, JSON.stringify(answers)); show(); };
+    row.append(b);
+  }
+  li.append(text, row);
+  $("list").append(li);
+});
+
+function finalRows() {
+  const settled = S.questions.map((q, i) => ({ ...q, class: answers[i] })).filter(q => q.class !== "drop");
+  return [...S.agreed, ...settled].sort((a, b) => a.time_s - b.time_s);
+}
+
+$("save").onclick = () => {
+  if (Object.keys(answers).length < S.questions.length) { $("message").textContent = "Settle every difference first."; return; }
+  const rows = finalRows().map(e => [S.clip_id, S.section, "Agreed", e.time_s.toFixed(2), e.line_id, e.direction, e.class].join(","));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([[S.columns.join(","), ...rows].join("\n") + "\n"], { type: "text/csv" }));
+  link.download = `${S.section}_final.csv`;
+  link.click();
+  $("message").textContent = `Saved ${rows.length} vehicles to ${link.download}`;
+};
+video.src = S.video;
+video.onerror = () => { $("message").textContent = `Cannot open ${S.video}. Keep it in the same folder as this page.`; };
+video.ontimeupdate = () => { if (stop !== undefined && video.currentTime >= stop) { video.pause(); stop = undefined; } };
+show();
+</script>
+</body>
+</html>

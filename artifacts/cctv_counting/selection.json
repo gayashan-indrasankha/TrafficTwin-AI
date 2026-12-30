@@ -1,0 +1,380 @@
+{
+  "label": "ml_estimate",
+  "combinations": 1056,
+  "chosen": {
+    "detector": "small",
+    "confidence": 0.3,
+    "track_high_confidence": 0.3,
+    "track_activation": 0.4,
+    "margin_px": 2,
+    "confirm_frames": 1
+  },
+  "leave_one_out": [
+    {
+      "interval": 0,
+      "settings": {
+        "detector": "small",
+        "confidence": 0.3,
+        "track_high_confidence": 0.3,
+        "track_activation": 0.4,
+        "margin_px": 2,
+        "confirm_frames": 1
+      },
+      "error_chosen": 1,
+      "error_default": 6
+    },
+    {
+      "interval": 1,
+      "settings": {
+        "detector": "small",
+        "confidence": 0.3,
+        "track_high_confidence": 0.3,
+        "track_activation": 0.4,
+        "margin_px": 4,
+        "confirm_frames": 1
+      },
+      "error_chosen": 1,
+      "error_default": 10
+    },
+    {
+      "interval": 2,
+      "settings": {
+        "detector": "nano",
+        "confidence": 0.2,
+        "track_high_confidence": 0.4,
+        "track_activation": 0.4,
+        "margin_px": 4,
+        "confirm_frames": 1
+      },
+      "error_chosen": 2,
+      "error_default": 7
+    },
+    {
+      "interval": 3,
+      "settings": {
+        "detector": "nano",
+        "confidence": 0.3,
+        "track_high_confidence": 0.3,
+        "track_activation": 0.3,
+        "margin_px": 8,
+        "confirm_frames": 5
+      },
+      "error_chosen": 3,
+      "error_default": 7
+    },
+    {
+      "interval": 4,
+      "settings": {
+        "detector": "small",
+        "confidence": 0.2,
+        "track_high_confidence": 0.3,
+        "track_activation": 0.5,
+        "margin_px": 4,
+        "confirm_frames": 5
+      },
+      "error_chosen": 4,
+      "error_default": 18
+    }
+  ],
+  "results": {
+    "rf-detr-nano-default": {
+      "manual": 111,
+      "detector": 63,
+      "relative_error": 0.43243243243243246,
+      "mae": 4.8,
+      "mae_all_cells": 2.4,
+      "opposite_direction": 0,
+      "found_both": 56,
+      "precision": 0.8888888888888888,
+      "recall": 0.5045045045045045,
+      "f1": 0.6436781609195402,
+      "routes": {
+        "left-road away": {
+          "manual": 49,
+          "detector": 33,
+          "mae": 3.1999999999999997,
+          "relative_error": 0.32653061224489793
+        },
+        "right-road towards": {
+          "manual": 62,
+          "detector": 30,
+          "mae": 6.4,
+          "relative_error": 0.5161290322580645
+        }
+      },
+      "types": {
+        "car": {
+          "manual": 17,
+          "detector": 32,
+          "mae": 1.5,
+          "relative_error": 0.8823529411764706,
+          "missed": 3,
+          "extra": 3
+        },
+        "three_wheeler": {
+          "manual": 51,
+          "detector": 0,
+          "mae": 5.1,
+          "relative_error": 1.0,
+          "missed": 32,
+          "extra": 0
+        },
+        "motorcycle": {
+          "manual": 18,
+          "detector": 1,
+          "mae": 1.7000000000000002,
+          "relative_error": 0.9444444444444444,
+          "missed": 12,
+          "extra": 0
+        },
+        "bus": {
+          "manual": 23,
+          "detector": 24,
+          "mae": 0.5,
+          "relative_error": 0.043478260869565216,
+          "missed": 7,
+          "extra": 3
+        },
+        "truck": {
+          "manual": 0,
+          "detector": 6,
+          "mae": 0.6000000000000001,
+          "relative_error": null,
+          "missed": 0,
+          "extra": 1
+        },
+        "other": {
+          "manual": 2,
+          "detector": 0,
+          "mae": 0.2,
+          "relative_error": 1.0,
+          "missed": 1,
+          "extra": 0
+        }
+      },
+      "called": {
+        "car": {
+          "bus": 1,
+          "car": 13
+        },
+        "three_wheeler": {
+          "bus": 3,
+          "car": 13,
+          "truck": 3
+        },
+        "motorcycle": {
+          "bus": 2,
+          "car": 2,
+          "motorcycle": 1,
+          "truck": 1
+        },
+        "bus": {
+          "bus": 15,
+          "car": 1
+        },
+        "other": {
+          "truck": 1
+        }
+      }
+    },
+    "rf-detr-small-default": {
+      "manual": 111,
+      "detector": 79,
+      "relative_error": 0.2882882882882883,
+      "mae": 3.2,
+      "mae_all_cells": 1.6,
+      "opposite_direction": 0,
+      "found_both": 72,
+      "precision": 0.9113924050632911,
+      "recall": 0.6486486486486487,
+      "f1": 0.7578947368421053,
+      "routes": {
+        "left-road away": {
+          "manual": 49,
+          "detector": 37,
+          "mae": 2.4,
+          "relative_error": 0.24489795918367346
+        },
+        "right-road towards": {
+          "manual": 62,
+          "detector": 42,
+          "mae": 4.0,
+          "relative_error": 0.3225806451612903
+        }
+      },
+      "types": {
+        "car": {
+          "manual": 17,
+          "detector": 48,
+          "mae": 3.1,
+          "relative_error": 1.8235294117647058,
+          "missed": 2,
+          "extra": 3
+        },
+        "three_wheeler": {
+          "manual": 51,
+          "detector": 0,
+          "mae": 5.1,
+          "relative_error": 1.0,
+          "missed": 23,
+          "extra": 0
+        },
+        "motorcycle": {
+          "manual": 18,
+          "detector": 6,
+          "mae": 1.2,
+          "relative_error": 0.6666666666666666,
+          "missed": 8,
+          "extra": 0
+        },
+        "bus": {
+          "manual": 23,
+          "detector": 24,
+          "mae": 0.30000000000000004,
+          "relative_error": 0.043478260869565216,
+          "missed": 5,
+          "extra": 4
+        },
+        "truck": {
+          "manual": 0,
+          "detector": 1,
+          "mae": 0.1,
+          "relative_error": null,
+          "missed": 0,
+          "extra": 0
+        },
+        "other": {
+          "manual": 2,
+          "detector": 0,
+          "mae": 0.2,
+          "relative_error": 1.0,
+          "missed": 1,
+          "extra": 0
+        }
+      },
+      "called": {
+        "car": {
+          "bus": 1,
+          "car": 14
+        },
+        "three_wheeler": {
+          "bus": 3,
+          "car": 24,
+          "motorcycle": 1
+        },
+        "motorcycle": {
+          "bus": 1,
+          "car": 4,
+          "motorcycle": 5
+        },
+        "bus": {
+          "bus": 15,
+          "car": 3
+        },
+        "other": {
+          "truck": 1
+        }
+      }
+    },
+    "rf-detr-small-tuned": {
+      "manual": 111,
+      "detector": 112,
+      "relative_error": 0.009009009009009009,
+      "mae": 0.5,
+      "mae_all_cells": 0.25,
+      "opposite_direction": 0,
+      "found_both": 96,
+      "precision": 0.8571428571428571,
+      "recall": 0.8648648648648649,
+      "f1": 0.8609865470852018,
+      "routes": {
+        "left-road away": {
+          "manual": 49,
+          "detector": 50,
+          "mae": 0.2,
+          "relative_error": 0.02040816326530612
+        },
+        "right-road towards": {
+          "manual": 62,
+          "detector": 62,
+          "mae": 0.8,
+          "relative_error": 0.0
+        }
+      },
+      "types": {
+        "car": {
+          "manual": 17,
+          "detector": 66,
+          "mae": 4.9,
+          "relative_error": 2.8823529411764706,
+          "missed": 0,
+          "extra": 9
+        },
+        "three_wheeler": {
+          "manual": 51,
+          "detector": 0,
+          "mae": 5.1,
+          "relative_error": 1.0,
+          "missed": 8,
+          "extra": 0
+        },
+        "motorcycle": {
+          "manual": 18,
+          "detector": 19,
+          "mae": 0.30000000000000004,
+          "relative_error": 0.05555555555555555,
+          "missed": 1,
+          "extra": 0
+        },
+        "bus": {
+          "manual": 23,
+          "detector": 24,
+          "mae": 0.5,
+          "relative_error": 0.043478260869565216,
+          "missed": 5,
+          "extra": 5
+        },
+        "truck": {
+          "manual": 0,
+          "detector": 2,
+          "mae": 0.2,
+          "relative_error": null,
+          "missed": 0,
+          "extra": 1
+        },
+        "other": {
+          "manual": 2,
+          "detector": 1,
+          "mae": 0.1,
+          "relative_error": 0.5,
+          "missed": 1,
+          "extra": 1
+        }
+      },
+      "called": {
+        "car": {
+          "car": 15,
+          "motorcycle": 2
+        },
+        "three_wheeler": {
+          "bus": 3,
+          "car": 36,
+          "motorcycle": 4
+        },
+        "motorcycle": {
+          "bus": 1,
+          "car": 4,
+          "motorcycle": 12
+        },
+        "bus": {
+          "bus": 15,
+          "car": 2,
+          "motorcycle": 1
+        },
+        "other": {
+          "truck": 1
+        }
+      }
+    }
+  }
+}

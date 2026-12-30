@@ -211,13 +211,13 @@
    "steps": [
     "Check rules for filming a public road from a public place in Sri Lanka; record the source.",
     "Pick a safe spot with a clear two-direction view, no faces or plates close up.",
-    "Record at least 3 clips of 3-5 minutes (different times of day), fixed phone on a stand, 1080p.",
+    "Record 2 clips in 1080p or higher (filmed 28 Dec 2026, handheld, one morning). Changed from 3 clips on a stand by team agreement, 30 Dec 2026.",
     "Store raw clips outside the repo; write a clip manifest (place, time, length, resolution)."
    ],
    "done": [
     "Permission note recorded.",
-    ">=3 clips stored with manifest.",
-    "Clip split decided: validation clip and test clip are different clips."
+    "2 clips stored with manifest (changed from 3 by team agreement, 29 Dec 2026).",
+    "Clip split decided: validation and test are separate sections of one clip with a 15 s gap."
    ],
    "jira": "TA-15"
   },
@@ -714,11 +714,11 @@
    "deps": [
     "TT-006"
    ],
-   "title": "Manual ground-truth counts (with Pasindu as second counter)",
+   "title": "Manual ground-truth counts (test section by Hesara and Yasith)",
    "goal": "Honest labels to evaluate counting.",
    "steps": [
-    "Write a counting protocol (what counts as a crossing, classes, intervals of 1 minute).",
-    "Count the validation clip and the test clip; Pasindu counts the test clip independently.",
+    "Write a counting protocol (what counts as a crossing, classes, intervals of 15 seconds because the test section is 2 minutes).",
+    "Gayashan counts the validation section; Hesara and Yasith count the test section independently (counters changed on 29 Dec 2026).",
     "Compare the two counters and resolve differences; record agreement."
    ],
    "done": [

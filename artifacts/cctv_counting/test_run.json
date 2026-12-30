@@ -1,0 +1,299 @@
+{
+  "status": "finished",
+  "results": {
+    "rf-detr-nano-default": {
+      "manual": 155,
+      "detector": 88,
+      "relative_error": 0.432258064516129,
+      "mae": 4.1875,
+      "mae_all_cells": 2.09375,
+      "opposite_direction": 0,
+      "found_both": 76,
+      "precision": 0.8636363636363636,
+      "recall": 0.49032258064516127,
+      "f1": 0.6255144032921811,
+      "routes": {
+        "left-road away": {
+          "manual": 67,
+          "detector": 42,
+          "mae": 3.125,
+          "relative_error": 0.373134328358209
+        },
+        "right-road towards": {
+          "manual": 88,
+          "detector": 46,
+          "mae": 5.25,
+          "relative_error": 0.4772727272727273
+        }
+      },
+      "types": {
+        "car": {
+          "manual": 32,
+          "detector": 47,
+          "mae": 1.0625,
+          "relative_error": 0.46875,
+          "missed": 5,
+          "extra": 1
+        },
+        "three_wheeler": {
+          "manual": 68,
+          "detector": 0,
+          "mae": 4.25,
+          "relative_error": 1.0,
+          "missed": 40,
+          "extra": 0
+        },
+        "motorcycle": {
+          "manual": 32,
+          "detector": 14,
+          "mae": 1.125,
+          "relative_error": 0.5625,
+          "missed": 17,
+          "extra": 0
+        },
+        "bus": {
+          "manual": 22,
+          "detector": 22,
+          "mae": 0.5,
+          "relative_error": 0.0,
+          "missed": 17,
+          "extra": 11
+        },
+        "truck": {
+          "manual": 1,
+          "detector": 5,
+          "mae": 0.375,
+          "relative_error": 4.0,
+          "missed": 0,
+          "extra": 0
+        },
+        "other": {
+          "manual": 0,
+          "detector": 0,
+          "mae": 0.0,
+          "relative_error": null,
+          "missed": 0,
+          "extra": 0
+        }
+      },
+      "called": {
+        "car": {
+          "car": 27
+        },
+        "three_wheeler": {
+          "bus": 5,
+          "car": 18,
+          "truck": 5
+        },
+        "motorcycle": {
+          "bus": 1,
+          "motorcycle": 14
+        },
+        "bus": {
+          "bus": 5
+        },
+        "truck": {
+          "car": 1
+        }
+      },
+      "analysis_id": "pettah-a-test-nano-bc75924e",
+      "processing_fps": 18.09
+    },
+    "rf-detr-small-default": {
+      "manual": 155,
+      "detector": 115,
+      "relative_error": 0.25806451612903225,
+      "mae": 2.5,
+      "mae_all_cells": 1.25,
+      "opposite_direction": 0,
+      "found_both": 97,
+      "precision": 0.8434782608695652,
+      "recall": 0.6258064516129033,
+      "f1": 0.7185185185185186,
+      "routes": {
+        "left-road away": {
+          "manual": 67,
+          "detector": 51,
+          "mae": 2.0,
+          "relative_error": 0.23880597014925373
+        },
+        "right-road towards": {
+          "manual": 88,
+          "detector": 64,
+          "mae": 3.0,
+          "relative_error": 0.2727272727272727
+        }
+      },
+      "types": {
+        "car": {
+          "manual": 32,
+          "detector": 71,
+          "mae": 2.4375,
+          "relative_error": 1.21875,
+          "missed": 1,
+          "extra": 4
+        },
+        "three_wheeler": {
+          "manual": 68,
+          "detector": 0,
+          "mae": 4.25,
+          "relative_error": 1.0,
+          "missed": 31,
+          "extra": 0
+        },
+        "motorcycle": {
+          "manual": 32,
+          "detector": 18,
+          "mae": 0.875,
+          "relative_error": 0.4375,
+          "missed": 14,
+          "extra": 0
+        },
+        "bus": {
+          "manual": 22,
+          "detector": 23,
+          "mae": 0.4375,
+          "relative_error": 0.045454545454545456,
+          "missed": 12,
+          "extra": 14
+        },
+        "truck": {
+          "manual": 1,
+          "detector": 3,
+          "mae": 0.25,
+          "relative_error": 2.0,
+          "missed": 0,
+          "extra": 0
+        },
+        "other": {
+          "manual": 0,
+          "detector": 0,
+          "mae": 0.0,
+          "relative_error": null,
+          "missed": 0,
+          "extra": 0
+        }
+      },
+      "called": {
+        "car": {
+          "car": 31
+        },
+        "three_wheeler": {
+          "bus": 3,
+          "car": 31,
+          "truck": 3
+        },
+        "motorcycle": {
+          "motorcycle": 18
+        },
+        "bus": {
+          "bus": 6,
+          "car": 4
+        },
+        "truck": {
+          "car": 1
+        }
+      },
+      "analysis_id": "pettah-a-test-small-1cd48b72",
+      "processing_fps": 17.98
+    },
+    "rf-detr-small-tuned": {
+      "manual": 155,
+      "detector": 153,
+      "relative_error": 0.012903225806451613,
+      "mae": 0.875,
+      "mae_all_cells": 0.4375,
+      "opposite_direction": 0,
+      "found_both": 128,
+      "precision": 0.8366013071895425,
+      "recall": 0.8258064516129032,
+      "f1": 0.8311688311688312,
+      "routes": {
+        "left-road away": {
+          "manual": 67,
+          "detector": 67,
+          "mae": 0.75,
+          "relative_error": 0.0
+        },
+        "right-road towards": {
+          "manual": 88,
+          "detector": 86,
+          "mae": 1.0,
+          "relative_error": 0.022727272727272728
+        }
+      },
+      "types": {
+        "car": {
+          "manual": 32,
+          "detector": 94,
+          "mae": 3.875,
+          "relative_error": 1.9375,
+          "missed": 1,
+          "extra": 9
+        },
+        "three_wheeler": {
+          "manual": 68,
+          "detector": 0,
+          "mae": 4.25,
+          "relative_error": 1.0,
+          "missed": 14,
+          "extra": 0
+        },
+        "motorcycle": {
+          "manual": 32,
+          "detector": 32,
+          "mae": 0.0,
+          "relative_error": 0.0,
+          "missed": 0,
+          "extra": 0
+        },
+        "bus": {
+          "manual": 22,
+          "detector": 24,
+          "mae": 0.5,
+          "relative_error": 0.09090909090909091,
+          "missed": 12,
+          "extra": 15
+        },
+        "truck": {
+          "manual": 1,
+          "detector": 3,
+          "mae": 0.25,
+          "relative_error": 2.0,
+          "missed": 0,
+          "extra": 1
+        },
+        "other": {
+          "manual": 0,
+          "detector": 0,
+          "mae": 0.0,
+          "relative_error": null,
+          "missed": 0,
+          "extra": 0
+        }
+      },
+      "called": {
+        "car": {
+          "car": 31
+        },
+        "three_wheeler": {
+          "bus": 4,
+          "car": 48,
+          "truck": 2
+        },
+        "motorcycle": {
+          "motorcycle": 32
+        },
+        "bus": {
+          "bus": 5,
+          "car": 5
+        },
+        "truck": {
+          "car": 1
+        }
+      },
+      "analysis_id": "pettah-a-test-small-3f34f9ae",
+      "processing_fps": 17.42
+    }
+  }
+}

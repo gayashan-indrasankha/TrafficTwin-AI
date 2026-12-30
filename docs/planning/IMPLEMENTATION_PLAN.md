@@ -68,7 +68,7 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 | TT-040 | TA-33 | 3 | Hesara | Build the sensor ingestion adapter | 4 | M | TT-005, TT-011 | FR-SEN-1 |
 | TT-041 | TA-34 | 3 | Hesara | Flow EDA and baselines (RQ5) | 4 | M | TT-040, TT-032 | RQ5 |
 | TT-050 | TA-35 | 3 | Gayashan | Build the counting pipeline (RF-DETR + ByteTrack) | 6 | M | TT-006, TT-011 | FR-CV-1 |
-| TT-051 | TA-36 | 3 | Gayashan | Manual ground-truth counts (with Pasindu as second counter) | 4 | M | TT-006 | RQ3, FR-CV-2 |
+| TT-051 | TA-36 | 3 | Gayashan | Manual ground-truth counts (test section by Hesara and Yasith) | 4 | M | TT-006 | RQ3, FR-CV-2 |
 | TT-060 | TA-37 | 3 | Pasindu | Get the Porto taxi data and make a bounded subset | 3 | M | — | RQ6, FR-GPS-1 |
 | TT-061 | TA-38 | 3 | Pasindu | Clean trajectories and build GPS features | 5 | M | TT-060 | FR-GPS-1 |
 | TT-062 | TA-39 | 3 | Pasindu | GPS EDA and travel-time baselines | 4 | M | TT-061, TT-012 | RQ6 |
@@ -621,13 +621,15 @@ Owner: Gayashan · Phase 1 · 3 h · Priority M · Req: RQ3, FR-CV-1 · Depends 
 **Steps:**
 1. Check rules for filming a public road from a public place in Sri Lanka; record the source.
 2. Pick a safe spot with a clear two-direction view, no faces or plates close up.
-3. Record at least 3 clips of 3-5 minutes (different times of day), fixed phone on a stand, 1080p.
+3. Record 2 clips in 1080p or higher (filmed 28 Dec 2026, handheld, one morning). Changed from 3 clips on a stand by team agreement, 30 Dec 2026.
 4. Store raw clips outside the repo; write a clip manifest (place, time, length, resolution).
 
 **Done when:**
 - Permission note recorded.
-- >=3 clips stored with manifest.
-- Clip split decided: validation clip and test clip are different clips.
+- 2 clips stored with manifest (changed from 3 by team agreement, 29 Dec 2026).
+- Clip split decided: validation and test are separate sections of one clip with a 15 s gap.
+
+**Change on 29 Dec 2026 (agreed by all members, reported by Gayashan):** two clips were recorded. Validation and test are separate sections of the longer clip with a 15 s gap, as `ML_PROTOCOL.md` allows. See `data/manifests/team-cctv.md`.
 
 #### TT-050 (TA-35) — Build the counting pipeline (RF-DETR + ByteTrack)
 
@@ -646,15 +648,15 @@ Owner: Gayashan · Phase 3 · 6 h · Priority M · Req: FR-CV-1 · Depends on: T
 - Pipeline runs on a team clip and outputs a VideoAnalysis JSON.
 - FPS measured on Gayashan's laptop.
 
-#### TT-051 (TA-36) — Manual ground-truth counts (with Pasindu as second counter)
+#### TT-051 (TA-36) — Manual ground-truth counts (test section by Hesara and Yasith)
 
 Owner: Gayashan · Phase 3 · 4 h · Priority M · Req: RQ3, FR-CV-2 · Depends on: TT-006
 
 **Goal:** Honest labels to evaluate counting.
 
 **Steps:**
-1. Write a counting protocol (what counts as a crossing, classes, intervals of 1 minute).
-2. Count the validation clip and the test clip; Pasindu counts the test clip independently.
+1. Write a counting protocol (what counts as a crossing, classes, intervals of 15 seconds because the test section is 2 minutes).
+2. Gayashan counts the validation section; Hesara and Yasith count the test section independently (counters changed on 29 Dec 2026).
 3. Compare the two counters and resolve differences; record agreement.
 
 **Done when:**

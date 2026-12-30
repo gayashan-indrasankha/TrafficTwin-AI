@@ -416,3 +416,17 @@ including whitespace or code edits, still fail. New text provenance fields use
 canonical LF hashes and declare their checksum mode; legacy training hashes
 are retained separately. Parquet, pickle and prediction-array hashes remain
 exact byte checksums. Existing published manifests remain historical records.
+
+### Training repetition and fixed validation sensitivity
+
+With external `TT_DATA_DIR`, run
+`.venv\Scripts\python -m ml.forecast_speed.sensitivity` to compare exact UTC-week
+pairs across all training sensors and aggregate frozen validation rows without
+sensor 404452. Only the common training observations are parsed. If the raw CSV
+is available, its checksum is verified and its training prefix is cross-checked.
+No models are fit/loaded and no raw validation/test observations are analysed.
+Outputs are `artifacts/forecast_speed/tt033_sensor_sensitivity.json` and
+`tt033_validation_without_404452.md`. The primary frozen records are not edited.
+MAE is pair-weighted and RMSE combines squared errors; group R2 is not averaged.
+See [the model report](../../docs/research/RQ2_MODELS.md#sensor-404452-validation-sensitivity)
+and the pre-test sensor-handling rule in the RQ2 protocol.

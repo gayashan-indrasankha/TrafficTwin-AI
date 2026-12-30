@@ -262,6 +262,33 @@ eligibility mask or retune models. Specific hours or thresholds reportedly
 agreed outside the committed documents are **TO CONFIRM**; no retrospective
 claim of a pre-tuning numerical agreement is made here.
 
+#### RQ2 sensor 404452 pre-test handling
+
+Fixed on 30 December 2026 from the training-only repetition audit and the
+existing frozen validation records, **before TT-034 test outcomes are opened**:
+
+- Preserve the frozen all-11-sensor primary benchmark, model parameters,
+  training data, supported sensors and common eligibility masks. Do not retune
+  or retrain after inspecting the sensitivity results.
+- Report a mandatory secondary table excluding **only sensor 404452's scoring
+  targets**, alongside the unchanged primary and per-sensor results, for both
+  schemes and all horizons. Derive it from the same predictions and primary
+  eligible pairs; do not create a model-specific mask. This is not training
+  without that sensor: the frozen models included its training observations.
+- Report 404452 separately and disclose its unusually repetitive training
+  series and perfect seasonal scores in the frozen validation record. Cause is
+  **TO CONFIRM**; do not claim confirmed detector failure or synthetic origin.
+  Qualify real-world generalisation claims accordingly.
+- Do not identify more exclusions or change parameters from TT-034 outcomes.
+  Any later quality observations are descriptive limitations, not permission
+  to rescore a newly selected cohort or choose new models. Report baseline
+  wins and any reversal between primary and sensitivity comparisons.
+
+See [the training audit](RQ2_ANOMALIES.md#weekly-repetition-audit--pr-40-follow-up)
+and [validation sensitivity](RQ2_MODELS.md#sensor-404452-validation-sensitivity).
+This rule fixes sensor handling, not peak hours: the peak-hour definition must
+still be confirmed and frozen before any TT-034 test results are viewed.
+
 This training sample covers winter and spring on one corridor. It does not
 establish later-season, holiday or other-road performance. No validation/test
 distribution plots, baseline scores, tuning or model performance informed this
