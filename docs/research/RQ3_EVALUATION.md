@@ -207,6 +207,7 @@ versions were not run again. Detector values are `ml_estimate`, against the same
 
 - **Fine-tuning solves most of the type problem.** Three-wheelers get their own type, and the car count is close to the manual one.
 - **The total is not better** than with the tuned pretrained Small model.
-- Most training frames show the same road, view and morning, so this says nothing about other places.
+- **This holds only for a later section of the same clip.** 75 of the 124 training frames are from `pettah-a` 0-75 s, and the test is `pettah-a`
+  180-300 s. The plan asked for a split by clip, so this is a deviation from it. A new clip or another place was not tested.
 
 Training, labels, all runs and limits: [RQ3_FINETUNING.md](RQ3_FINETUNING.md).

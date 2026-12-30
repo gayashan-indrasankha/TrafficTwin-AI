@@ -224,3 +224,9 @@ By type:
 - **Trucks and `other` stay unknown.** The one truck was called a car, and there is no `other` vehicle.
 - The seeds in section 7 changed the validation error by type from 1.6 to 2.1, so small differences mean nothing. The gain over 7.31 is much larger than that.
 - Only run A was tested. The other runs, and other places, light and weather, were not.
+
+**Deviation from the plan (found by Pasindu in the review of this result).** TT-053 step 1 says to split by clip and never use frames from the
+test clip. That was not possible as planned, because the team filmed two clips instead of three. 75 of the 124 training frames are from
+`pettah-a` 0-75 s, and the test is `pettah-a` 180-300 s. No frame is in both, and 105 seconds lie between them, but it is the same clip. The split by
+time was fixed on 29 Dec 2026, before any training ([team-cctv.md](../../data/manifests/team-cctv.md)). So the conclusion is limited:
+**fine-tuning improved the counts by type on a later section of the same clip.** It is not a result for a new clip or another road.
