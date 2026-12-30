@@ -40,16 +40,16 @@ def design():
     points = []
     for pid, (i, j, k) in enumerate(zip(*columns)):
         points.append(
-            dict(
-                point_id=pid,
-                split=partition(i),
-                demand_stratum=i,
-                factors=dict(
-                    demand_vph=305 + 10 * i,
-                    detour_speed_kmh=20 + (j + 0.5) / 4,
-                    heavy_vehicle_share=(k + 0.5) / 120 * 0.2,
-                ),
-            )
+            {
+                "point_id": pid,
+                "split": partition(i),
+                "demand_stratum": i,
+                "factors": {
+                    "demand_vph": 305 + 10 * i,
+                    "detour_speed_kmh": 20 + (j + 0.5) / 4,
+                    "heavy_vehicle_share": (k + 0.5) / 120 * 0.2,
+                },
+            }
         )
     return points
 
@@ -67,17 +67,17 @@ def jobs(points):
                 yield (
                     p["point_id"],
                     p["split"],
-                    dict(
-                        schema_version="1.0",
-                        label="synthetic",
-                        network_id="six-node",
-                        network_version=NETWORK,
-                        sim_end_s=1800,
-                        route_policy="shortest",
-                        factors=p["factors"],
-                        seed=seed,
-                        closed_edges=["AB"] if closed else [],
-                    ),
+                    {
+                        "schema_version": "1.0",
+                        "label": "synthetic",
+                        "network_id": "six-node",
+                        "network_version": NETWORK,
+                        "sim_end_s": 1800,
+                        "route_policy": "shortest",
+                        "factors": p["factors"],
+                        "seed": seed,
+                        "closed_edges": ["AB"] if closed else [],
+                    },
                 )
 
 
@@ -103,23 +103,23 @@ def generate(out: Path):
     points = design()
     batch = list(jobs(points))
     out.mkdir(parents=True, exist_ok=False)
-    plan = dict(
-        protocol_commit=PROTOCOL,
-        python=platform.python_version(),
-        sumo="1.29.0",
-        config_version=CONFIG,
-        network_version=NETWORK,
-        seeds=SEEDS,
-        ab_closed=[False, True],
-        route_policy="shortest",
-        sim_end_s=1800,
-        inflow_s=900,
-        design_seed=17,
-        network_sha256=checksum(Path(six_node.__file__)),
-        vehicle_config_sha256=checksum(Path(truck_pilot.__file__)),
-        generator_sha256=checksum(Path(__file__)),
-        points=points,
-    )
+    plan = {
+        "protocol_commit": PROTOCOL,
+        "python": platform.python_version(),
+        "sumo": "1.29.0",
+        "config_version": CONFIG,
+        "network_version": NETWORK,
+        "seeds": SEEDS,
+        "ab_closed": [False, True],
+        "route_policy": "shortest",
+        "sim_end_s": 1800,
+        "inflow_s": 900,
+        "design_seed": 17,
+        "network_sha256": checksum(Path(six_node.__file__)),
+        "vehicle_config_sha256": checksum(Path(truck_pilot.__file__)),
+        "generator_sha256": checksum(Path(__file__)),
+        "points": points,
+    }
     (out / "split.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
     with (out / "runs.csv").open("x", newline="", encoding="utf-8") as f, ThreadPoolExecutor(max_workers=2) as pool:
         for i, row in enumerate(pool.map(partial(run, root=out / "runs"), batch), 1):

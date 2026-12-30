@@ -1,0 +1,1227 @@
+{
+  "protocol_commit": "7a92834cc1acb5e1f1fe15c209076037ab0d8561",
+  "python": "3.11.17",
+  "sumo": "1.29.0",
+  "config_version": "benchmark-v2",
+  "network_version": "six-node-v2",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ab_closed": [
+    false,
+    true
+  ],
+  "route_policy": "shortest",
+  "sim_end_s": 1800,
+  "inflow_s": 900,
+  "design_seed": 17,
+  "network_sha256": "sha256:844017abab671253488ad4ec5181f618012706aff85dbcb97501990c6b7657ae",
+  "vehicle_config_sha256": "sha256:6517d22dacb8f965ac5dc290c0566be70a82eb68761e40ded8acc096bda84e2d",
+  "generator_sha256": "sha256:7632bc69e35b0ac35d5e479aed3c25f5979ff3e8278a1fb50c45b05bd598bf4e",
+  "points": [
+    {
+      "point_id": 0,
+      "split": "train",
+      "demand_stratum": 66,
+      "factors": {
+        "demand_vph": 965,
+        "detour_speed_kmh": 21.625,
+        "heavy_vehicle_share": 0.1575
+      }
+    },
+    {
+      "point_id": 1,
+      "split": "train",
+      "demand_stratum": 53,
+      "factors": {
+        "demand_vph": 835,
+        "detour_speed_kmh": 46.875,
+        "heavy_vehicle_share": 0.11583333333333334
+      }
+    },
+    {
+      "point_id": 2,
+      "split": "v2_high_demand",
+      "demand_stratum": 103,
+      "factors": {
+        "demand_vph": 1335,
+        "detour_speed_kmh": 37.125,
+        "heavy_vehicle_share": 0.0125
+      }
+    },
+    {
+      "point_id": 3,
+      "split": "train",
+      "demand_stratum": 38,
+      "factors": {
+        "demand_vph": 685,
+        "detour_speed_kmh": 29.875,
+        "heavy_vehicle_share": 0.04083333333333333
+      }
+    },
+    {
+      "point_id": 4,
+      "split": "train",
+      "demand_stratum": 46,
+      "factors": {
+        "demand_vph": 765,
+        "detour_speed_kmh": 45.875,
+        "heavy_vehicle_share": 0.11416666666666667
+      }
+    },
+    {
+      "point_id": 5,
+      "split": "val",
+      "demand_stratum": 37,
+      "factors": {
+        "demand_vph": 675,
+        "detour_speed_kmh": 48.375,
+        "heavy_vehicle_share": 0.05583333333333334
+      }
+    },
+    {
+      "point_id": 6,
+      "split": "val",
+      "demand_stratum": 22,
+      "factors": {
+        "demand_vph": 525,
+        "detour_speed_kmh": 30.125,
+        "heavy_vehicle_share": 0.057499999999999996
+      }
+    },
+    {
+      "point_id": 7,
+      "split": "train",
+      "demand_stratum": 98,
+      "factors": {
+        "demand_vph": 1285,
+        "detour_speed_kmh": 48.875,
+        "heavy_vehicle_share": 0.07583333333333334
+      }
+    },
+    {
+      "point_id": 8,
+      "split": "train",
+      "demand_stratum": 90,
+      "factors": {
+        "demand_vph": 1205,
+        "detour_speed_kmh": 48.625,
+        "heavy_vehicle_share": 0.07416666666666667
+      }
+    },
+    {
+      "point_id": 9,
+      "split": "v2_high_demand",
+      "demand_stratum": 111,
+      "factors": {
+        "demand_vph": 1415,
+        "detour_speed_kmh": 49.875,
+        "heavy_vehicle_share": 0.1975
+      }
+    },
+    {
+      "point_id": 10,
+      "split": "v2_in_range",
+      "demand_stratum": 69,
+      "factors": {
+        "demand_vph": 995,
+        "detour_speed_kmh": 25.125,
+        "heavy_vehicle_share": 0.12416666666666668
+      }
+    },
+    {
+      "point_id": 11,
+      "split": "v2_in_range",
+      "demand_stratum": 84,
+      "factors": {
+        "demand_vph": 1145,
+        "detour_speed_kmh": 33.375,
+        "heavy_vehicle_share": 0.1741666666666667
+      }
+    },
+    {
+      "point_id": 12,
+      "split": "train",
+      "demand_stratum": 35,
+      "factors": {
+        "demand_vph": 655,
+        "detour_speed_kmh": 22.875,
+        "heavy_vehicle_share": 0.08916666666666667
+      }
+    },
+    {
+      "point_id": 13,
+      "split": "v2_in_range",
+      "demand_stratum": 14,
+      "factors": {
+        "demand_vph": 445,
+        "detour_speed_kmh": 42.125,
+        "heavy_vehicle_share": 0.08583333333333333
+      }
+    },
+    {
+      "point_id": 14,
+      "split": "train",
+      "demand_stratum": 3,
+      "factors": {
+        "demand_vph": 335,
+        "detour_speed_kmh": 44.625,
+        "heavy_vehicle_share": 0.0008333333333333334
+      }
+    },
+    {
+      "point_id": 15,
+      "split": "train",
+      "demand_stratum": 31,
+      "factors": {
+        "demand_vph": 615,
+        "detour_speed_kmh": 49.125,
+        "heavy_vehicle_share": 0.1125
+      }
+    },
+    {
+      "point_id": 16,
+      "split": "v2_in_range",
+      "demand_stratum": 49,
+      "factors": {
+        "demand_vph": 795,
+        "detour_speed_kmh": 28.125,
+        "heavy_vehicle_share": 0.16083333333333336
+      }
+    },
+    {
+      "point_id": 17,
+      "split": "train",
+      "demand_stratum": 95,
+      "factors": {
+        "demand_vph": 1255,
+        "detour_speed_kmh": 41.125,
+        "heavy_vehicle_share": 0.0725
+      }
+    },
+    {
+      "point_id": 18,
+      "split": "v2_high_demand",
+      "demand_stratum": 118,
+      "factors": {
+        "demand_vph": 1485,
+        "detour_speed_kmh": 32.875,
+        "heavy_vehicle_share": 0.017499999999999998
+      }
+    },
+    {
+      "point_id": 19,
+      "split": "val",
+      "demand_stratum": 32,
+      "factors": {
+        "demand_vph": 625,
+        "detour_speed_kmh": 35.375,
+        "heavy_vehicle_share": 0.17250000000000001
+      }
+    },
+    {
+      "point_id": 20,
+      "split": "v2_in_range",
+      "demand_stratum": 64,
+      "factors": {
+        "demand_vph": 945,
+        "detour_speed_kmh": 22.375,
+        "heavy_vehicle_share": 0.15916666666666668
+      }
+    },
+    {
+      "point_id": 21,
+      "split": "train",
+      "demand_stratum": 40,
+      "factors": {
+        "demand_vph": 705,
+        "detour_speed_kmh": 37.375,
+        "heavy_vehicle_share": 0.0075
+      }
+    },
+    {
+      "point_id": 22,
+      "split": "train",
+      "demand_stratum": 81,
+      "factors": {
+        "demand_vph": 1115,
+        "detour_speed_kmh": 22.625,
+        "heavy_vehicle_share": 0.13416666666666666
+      }
+    },
+    {
+      "point_id": 23,
+      "split": "val",
+      "demand_stratum": 87,
+      "factors": {
+        "demand_vph": 1175,
+        "detour_speed_kmh": 46.375,
+        "heavy_vehicle_share": 0.15583333333333335
+      }
+    },
+    {
+      "point_id": 24,
+      "split": "val",
+      "demand_stratum": 92,
+      "factors": {
+        "demand_vph": 1225,
+        "detour_speed_kmh": 40.375,
+        "heavy_vehicle_share": 0.06083333333333333
+      }
+    },
+    {
+      "point_id": 25,
+      "split": "train",
+      "demand_stratum": 51,
+      "factors": {
+        "demand_vph": 815,
+        "detour_speed_kmh": 27.625,
+        "heavy_vehicle_share": 0.06916666666666667
+      }
+    },
+    {
+      "point_id": 26,
+      "split": "val",
+      "demand_stratum": 17,
+      "factors": {
+        "demand_vph": 475,
+        "detour_speed_kmh": 27.125,
+        "heavy_vehicle_share": 0.1991666666666667
+      }
+    },
+    {
+      "point_id": 27,
+      "split": "train",
+      "demand_stratum": 70,
+      "factors": {
+        "demand_vph": 1005,
+        "detour_speed_kmh": 49.375,
+        "heavy_vehicle_share": 0.025833333333333337
+      }
+    },
+    {
+      "point_id": 28,
+      "split": "val",
+      "demand_stratum": 7,
+      "factors": {
+        "demand_vph": 375,
+        "detour_speed_kmh": 28.375,
+        "heavy_vehicle_share": 0.07083333333333335
+      }
+    },
+    {
+      "point_id": 29,
+      "split": "train",
+      "demand_stratum": 93,
+      "factors": {
+        "demand_vph": 1235,
+        "detour_speed_kmh": 38.375,
+        "heavy_vehicle_share": 0.027500000000000004
+      }
+    },
+    {
+      "point_id": 30,
+      "split": "train",
+      "demand_stratum": 25,
+      "factors": {
+        "demand_vph": 555,
+        "detour_speed_kmh": 47.375,
+        "heavy_vehicle_share": 0.1925
+      }
+    },
+    {
+      "point_id": 31,
+      "split": "v2_in_range",
+      "demand_stratum": 19,
+      "factors": {
+        "demand_vph": 495,
+        "detour_speed_kmh": 29.375,
+        "heavy_vehicle_share": 0.052500000000000005
+      }
+    },
+    {
+      "point_id": 32,
+      "split": "train",
+      "demand_stratum": 68,
+      "factors": {
+        "demand_vph": 985,
+        "detour_speed_kmh": 47.625,
+        "heavy_vehicle_share": 0.10583333333333333
+      }
+    },
+    {
+      "point_id": 33,
+      "split": "train",
+      "demand_stratum": 71,
+      "factors": {
+        "demand_vph": 1015,
+        "detour_speed_kmh": 35.625,
+        "heavy_vehicle_share": 0.16583333333333336
+      }
+    },
+    {
+      "point_id": 34,
+      "split": "train",
+      "demand_stratum": 26,
+      "factors": {
+        "demand_vph": 565,
+        "detour_speed_kmh": 38.875,
+        "heavy_vehicle_share": 0.09416666666666668
+      }
+    },
+    {
+      "point_id": 35,
+      "split": "val",
+      "demand_stratum": 42,
+      "factors": {
+        "demand_vph": 725,
+        "detour_speed_kmh": 32.625,
+        "heavy_vehicle_share": 0.15416666666666667
+      }
+    },
+    {
+      "point_id": 36,
+      "split": "v2_high_demand",
+      "demand_stratum": 109,
+      "factors": {
+        "demand_vph": 1395,
+        "detour_speed_kmh": 41.625,
+        "heavy_vehicle_share": 0.05416666666666667
+      }
+    },
+    {
+      "point_id": 37,
+      "split": "train",
+      "demand_stratum": 15,
+      "factors": {
+        "demand_vph": 455,
+        "detour_speed_kmh": 43.375,
+        "heavy_vehicle_share": 0.14750000000000002
+      }
+    },
+    {
+      "point_id": 38,
+      "split": "val",
+      "demand_stratum": 97,
+      "factors": {
+        "demand_vph": 1275,
+        "detour_speed_kmh": 37.625,
+        "heavy_vehicle_share": 0.015833333333333335
+      }
+    },
+    {
+      "point_id": 39,
+      "split": "train",
+      "demand_stratum": 8,
+      "factors": {
+        "demand_vph": 385,
+        "detour_speed_kmh": 33.125,
+        "heavy_vehicle_share": 0.1791666666666667
+      }
+    },
+    {
+      "point_id": 40,
+      "split": "v2_in_range",
+      "demand_stratum": 39,
+      "factors": {
+        "demand_vph": 695,
+        "detour_speed_kmh": 36.625,
+        "heavy_vehicle_share": 0.06583333333333334
+      }
+    },
+    {
+      "point_id": 41,
+      "split": "val",
+      "demand_stratum": 52,
+      "factors": {
+        "demand_vph": 825,
+        "detour_speed_kmh": 34.125,
+        "heavy_vehicle_share": 0.0425
+      }
+    },
+    {
+      "point_id": 42,
+      "split": "train",
+      "demand_stratum": 10,
+      "factors": {
+        "demand_vph": 405,
+        "detour_speed_kmh": 44.875,
+        "heavy_vehicle_share": 0.1025
+      }
+    },
+    {
+      "point_id": 43,
+      "split": "v2_in_range",
+      "demand_stratum": 99,
+      "factors": {
+        "demand_vph": 1295,
+        "detour_speed_kmh": 34.625,
+        "heavy_vehicle_share": 0.07750000000000001
+      }
+    },
+    {
+      "point_id": 44,
+      "split": "train",
+      "demand_stratum": 60,
+      "factors": {
+        "demand_vph": 905,
+        "detour_speed_kmh": 26.875,
+        "heavy_vehicle_share": 0.15083333333333335
+      }
+    },
+    {
+      "point_id": 45,
+      "split": "train",
+      "demand_stratum": 18,
+      "factors": {
+        "demand_vph": 485,
+        "detour_speed_kmh": 27.375,
+        "heavy_vehicle_share": 0.04583333333333334
+      }
+    },
+    {
+      "point_id": 46,
+      "split": "train",
+      "demand_stratum": 78,
+      "factors": {
+        "demand_vph": 1085,
+        "detour_speed_kmh": 45.125,
+        "heavy_vehicle_share": 0.1075
+      }
+    },
+    {
+      "point_id": 47,
+      "split": "train",
+      "demand_stratum": 76,
+      "factors": {
+        "demand_vph": 1065,
+        "detour_speed_kmh": 47.875,
+        "heavy_vehicle_share": 0.0325
+      }
+    },
+    {
+      "point_id": 48,
+      "split": "train",
+      "demand_stratum": 43,
+      "factors": {
+        "demand_vph": 735,
+        "detour_speed_kmh": 26.125,
+        "heavy_vehicle_share": 0.0625
+      }
+    },
+    {
+      "point_id": 49,
+      "split": "val",
+      "demand_stratum": 2,
+      "factors": {
+        "demand_vph": 325,
+        "detour_speed_kmh": 31.625,
+        "heavy_vehicle_share": 0.1691666666666667
+      }
+    },
+    {
+      "point_id": 50,
+      "split": "train",
+      "demand_stratum": 55,
+      "factors": {
+        "demand_vph": 855,
+        "detour_speed_kmh": 20.875,
+        "heavy_vehicle_share": 0.09250000000000001
+      }
+    },
+    {
+      "point_id": 51,
+      "split": "val",
+      "demand_stratum": 47,
+      "factors": {
+        "demand_vph": 775,
+        "detour_speed_kmh": 39.875,
+        "heavy_vehicle_share": 0.14250000000000002
+      }
+    },
+    {
+      "point_id": 52,
+      "split": "train",
+      "demand_stratum": 6,
+      "factors": {
+        "demand_vph": 365,
+        "detour_speed_kmh": 33.625,
+        "heavy_vehicle_share": 0.18083333333333335
+      }
+    },
+    {
+      "point_id": 53,
+      "split": "train",
+      "demand_stratum": 45,
+      "factors": {
+        "demand_vph": 755,
+        "detour_speed_kmh": 41.875,
+        "heavy_vehicle_share": 0.0825
+      }
+    },
+    {
+      "point_id": 54,
+      "split": "val",
+      "demand_stratum": 67,
+      "factors": {
+        "demand_vph": 975,
+        "detour_speed_kmh": 30.625,
+        "heavy_vehicle_share": 0.12083333333333333
+      }
+    },
+    {
+      "point_id": 55,
+      "split": "train",
+      "demand_stratum": 61,
+      "factors": {
+        "demand_vph": 915,
+        "detour_speed_kmh": 25.375,
+        "heavy_vehicle_share": 0.030833333333333338
+      }
+    },
+    {
+      "point_id": 56,
+      "split": "train",
+      "demand_stratum": 96,
+      "factors": {
+        "demand_vph": 1265,
+        "detour_speed_kmh": 38.625,
+        "heavy_vehicle_share": 0.035833333333333335
+      }
+    },
+    {
+      "point_id": 57,
+      "split": "v2_high_demand",
+      "demand_stratum": 114,
+      "factors": {
+        "demand_vph": 1445,
+        "detour_speed_kmh": 46.125,
+        "heavy_vehicle_share": 0.11916666666666667
+      }
+    },
+    {
+      "point_id": 58,
+      "split": "v2_high_demand",
+      "demand_stratum": 117,
+      "factors": {
+        "demand_vph": 1475,
+        "detour_speed_kmh": 42.375,
+        "heavy_vehicle_share": 0.18916666666666668
+      }
+    },
+    {
+      "point_id": 59,
+      "split": "train",
+      "demand_stratum": 0,
+      "factors": {
+        "demand_vph": 305,
+        "detour_speed_kmh": 25.875,
+        "heavy_vehicle_share": 0.09916666666666668
+      }
+    },
+    {
+      "point_id": 60,
+      "split": "train",
+      "demand_stratum": 83,
+      "factors": {
+        "demand_vph": 1135,
+        "detour_speed_kmh": 49.625,
+        "heavy_vehicle_share": 0.03416666666666667
+      }
+    },
+    {
+      "point_id": 61,
+      "split": "v2_in_range",
+      "demand_stratum": 89,
+      "factors": {
+        "demand_vph": 1195,
+        "detour_speed_kmh": 32.125,
+        "heavy_vehicle_share": 0.1375
+      }
+    },
+    {
+      "point_id": 62,
+      "split": "val",
+      "demand_stratum": 82,
+      "factors": {
+        "demand_vph": 1125,
+        "detour_speed_kmh": 23.375,
+        "heavy_vehicle_share": 0.1775
+      }
+    },
+    {
+      "point_id": 63,
+      "split": "train",
+      "demand_stratum": 91,
+      "factors": {
+        "demand_vph": 1215,
+        "detour_speed_kmh": 24.875,
+        "heavy_vehicle_share": 0.18416666666666667
+      }
+    },
+    {
+      "point_id": 64,
+      "split": "v2_high_demand",
+      "demand_stratum": 107,
+      "factors": {
+        "demand_vph": 1375,
+        "detour_speed_kmh": 41.375,
+        "heavy_vehicle_share": 0.12250000000000001
+      }
+    },
+    {
+      "point_id": 65,
+      "split": "train",
+      "demand_stratum": 13,
+      "factors": {
+        "demand_vph": 435,
+        "detour_speed_kmh": 25.625,
+        "heavy_vehicle_share": 0.04416666666666667
+      }
+    },
+    {
+      "point_id": 66,
+      "split": "val",
+      "demand_stratum": 57,
+      "factors": {
+        "demand_vph": 875,
+        "detour_speed_kmh": 40.625,
+        "heavy_vehicle_share": 0.16416666666666668
+      }
+    },
+    {
+      "point_id": 67,
+      "split": "train",
+      "demand_stratum": 33,
+      "factors": {
+        "demand_vph": 635,
+        "detour_speed_kmh": 46.625,
+        "heavy_vehicle_share": 0.1325
+      }
+    },
+    {
+      "point_id": 68,
+      "split": "train",
+      "demand_stratum": 23,
+      "factors": {
+        "demand_vph": 535,
+        "detour_speed_kmh": 21.375,
+        "heavy_vehicle_share": 0.14083333333333334
+      }
+    },
+    {
+      "point_id": 69,
+      "split": "v2_high_demand",
+      "demand_stratum": 105,
+      "factors": {
+        "demand_vph": 1355,
+        "detour_speed_kmh": 42.875,
+        "heavy_vehicle_share": 0.11750000000000001
+      }
+    },
+    {
+      "point_id": 70,
+      "split": "v2_high_demand",
+      "demand_stratum": 110,
+      "factors": {
+        "demand_vph": 1405,
+        "detour_speed_kmh": 43.125,
+        "heavy_vehicle_share": 0.1875
+      }
+    },
+    {
+      "point_id": 71,
+      "split": "v2_in_range",
+      "demand_stratum": 4,
+      "factors": {
+        "demand_vph": 345,
+        "detour_speed_kmh": 45.625,
+        "heavy_vehicle_share": 0.13583333333333333
+      }
+    },
+    {
+      "point_id": 72,
+      "split": "val",
+      "demand_stratum": 72,
+      "factors": {
+        "demand_vph": 1025,
+        "detour_speed_kmh": 20.125,
+        "heavy_vehicle_share": 0.09583333333333334
+      }
+    },
+    {
+      "point_id": 73,
+      "split": "val",
+      "demand_stratum": 12,
+      "factors": {
+        "demand_vph": 425,
+        "detour_speed_kmh": 23.125,
+        "heavy_vehicle_share": 0.1825
+      }
+    },
+    {
+      "point_id": 74,
+      "split": "v2_high_demand",
+      "demand_stratum": 116,
+      "factors": {
+        "demand_vph": 1465,
+        "detour_speed_kmh": 29.125,
+        "heavy_vehicle_share": 0.05916666666666667
+      }
+    },
+    {
+      "point_id": 75,
+      "split": "v2_in_range",
+      "demand_stratum": 59,
+      "factors": {
+        "demand_vph": 895,
+        "detour_speed_kmh": 28.875,
+        "heavy_vehicle_share": 0.10083333333333333
+      }
+    },
+    {
+      "point_id": 76,
+      "split": "v2_in_range",
+      "demand_stratum": 34,
+      "factors": {
+        "demand_vph": 645,
+        "detour_speed_kmh": 34.875,
+        "heavy_vehicle_share": 0.12916666666666668
+      }
+    },
+    {
+      "point_id": 77,
+      "split": "v2_in_range",
+      "demand_stratum": 44,
+      "factors": {
+        "demand_vph": 745,
+        "detour_speed_kmh": 47.125,
+        "heavy_vehicle_share": 0.0475
+      }
+    },
+    {
+      "point_id": 78,
+      "split": "train",
+      "demand_stratum": 80,
+      "factors": {
+        "demand_vph": 1105,
+        "detour_speed_kmh": 35.875,
+        "heavy_vehicle_share": 0.13916666666666666
+      }
+    },
+    {
+      "point_id": 79,
+      "split": "train",
+      "demand_stratum": 16,
+      "factors": {
+        "demand_vph": 465,
+        "detour_speed_kmh": 36.375,
+        "heavy_vehicle_share": 0.014166666666666668
+      }
+    },
+    {
+      "point_id": 80,
+      "split": "train",
+      "demand_stratum": 88,
+      "factors": {
+        "demand_vph": 1185,
+        "detour_speed_kmh": 48.125,
+        "heavy_vehicle_share": 0.14916666666666667
+      }
+    },
+    {
+      "point_id": 81,
+      "split": "v2_high_demand",
+      "demand_stratum": 113,
+      "factors": {
+        "demand_vph": 1435,
+        "detour_speed_kmh": 22.125,
+        "heavy_vehicle_share": 0.07916666666666666
+      }
+    },
+    {
+      "point_id": 82,
+      "split": "train",
+      "demand_stratum": 20,
+      "factors": {
+        "demand_vph": 505,
+        "detour_speed_kmh": 28.625,
+        "heavy_vehicle_share": 0.0975
+      }
+    },
+    {
+      "point_id": 83,
+      "split": "val",
+      "demand_stratum": 77,
+      "factors": {
+        "demand_vph": 1075,
+        "detour_speed_kmh": 31.125,
+        "heavy_vehicle_share": 0.12583333333333332
+      }
+    },
+    {
+      "point_id": 84,
+      "split": "train",
+      "demand_stratum": 21,
+      "factors": {
+        "demand_vph": 515,
+        "detour_speed_kmh": 43.625,
+        "heavy_vehicle_share": 0.1675
+      }
+    },
+    {
+      "point_id": 85,
+      "split": "train",
+      "demand_stratum": 65,
+      "factors": {
+        "demand_vph": 955,
+        "detour_speed_kmh": 38.125,
+        "heavy_vehicle_share": 0.020833333333333336
+      }
+    },
+    {
+      "point_id": 86,
+      "split": "train",
+      "demand_stratum": 63,
+      "factors": {
+        "demand_vph": 935,
+        "detour_speed_kmh": 31.875,
+        "heavy_vehicle_share": 0.03916666666666667
+      }
+    },
+    {
+      "point_id": 87,
+      "split": "v2_high_demand",
+      "demand_stratum": 108,
+      "factors": {
+        "demand_vph": 1385,
+        "detour_speed_kmh": 24.625,
+        "heavy_vehicle_share": 0.17583333333333334
+      }
+    },
+    {
+      "point_id": 88,
+      "split": "train",
+      "demand_stratum": 75,
+      "factors": {
+        "demand_vph": 1055,
+        "detour_speed_kmh": 24.125,
+        "heavy_vehicle_share": 0.19583333333333333
+      }
+    },
+    {
+      "point_id": 89,
+      "split": "train",
+      "demand_stratum": 1,
+      "factors": {
+        "demand_vph": 315,
+        "detour_speed_kmh": 45.375,
+        "heavy_vehicle_share": 0.08416666666666667
+      }
+    },
+    {
+      "point_id": 90,
+      "split": "v2_in_range",
+      "demand_stratum": 24,
+      "factors": {
+        "demand_vph": 545,
+        "detour_speed_kmh": 39.125,
+        "heavy_vehicle_share": 0.06416666666666668
+      }
+    },
+    {
+      "point_id": 91,
+      "split": "train",
+      "demand_stratum": 11,
+      "factors": {
+        "demand_vph": 415,
+        "detour_speed_kmh": 26.625,
+        "heavy_vehicle_share": 0.004166666666666667
+      }
+    },
+    {
+      "point_id": 92,
+      "split": "v2_high_demand",
+      "demand_stratum": 104,
+      "factors": {
+        "demand_vph": 1345,
+        "detour_speed_kmh": 23.625,
+        "heavy_vehicle_share": 0.022500000000000003
+      }
+    },
+    {
+      "point_id": 93,
+      "split": "v2_high_demand",
+      "demand_stratum": 106,
+      "factors": {
+        "demand_vph": 1365,
+        "detour_speed_kmh": 44.375,
+        "heavy_vehicle_share": 0.1525
+      }
+    },
+    {
+      "point_id": 94,
+      "split": "v2_in_range",
+      "demand_stratum": 94,
+      "factors": {
+        "demand_vph": 1245,
+        "detour_speed_kmh": 37.875,
+        "heavy_vehicle_share": 0.14416666666666667
+      }
+    },
+    {
+      "point_id": 95,
+      "split": "train",
+      "demand_stratum": 41,
+      "factors": {
+        "demand_vph": 715,
+        "detour_speed_kmh": 40.125,
+        "heavy_vehicle_share": 0.17083333333333334
+      }
+    },
+    {
+      "point_id": 96,
+      "split": "v2_high_demand",
+      "demand_stratum": 101,
+      "factors": {
+        "demand_vph": 1315,
+        "detour_speed_kmh": 32.375,
+        "heavy_vehicle_share": 0.10416666666666669
+      }
+    },
+    {
+      "point_id": 97,
+      "split": "val",
+      "demand_stratum": 62,
+      "factors": {
+        "demand_vph": 925,
+        "detour_speed_kmh": 20.375,
+        "heavy_vehicle_share": 0.009166666666666667
+      }
+    },
+    {
+      "point_id": 98,
+      "split": "train",
+      "demand_stratum": 30,
+      "factors": {
+        "demand_vph": 605,
+        "detour_speed_kmh": 29.625,
+        "heavy_vehicle_share": 0.09083333333333334
+      }
+    },
+    {
+      "point_id": 99,
+      "split": "train",
+      "demand_stratum": 86,
+      "factors": {
+        "demand_vph": 1165,
+        "detour_speed_kmh": 44.125,
+        "heavy_vehicle_share": 0.08083333333333334
+      }
+    },
+    {
+      "point_id": 100,
+      "split": "v2_in_range",
+      "demand_stratum": 9,
+      "factors": {
+        "demand_vph": 395,
+        "detour_speed_kmh": 27.875,
+        "heavy_vehicle_share": 0.14583333333333334
+      }
+    },
+    {
+      "point_id": 101,
+      "split": "v2_in_range",
+      "demand_stratum": 29,
+      "factors": {
+        "demand_vph": 595,
+        "detour_speed_kmh": 30.375,
+        "heavy_vehicle_share": 0.18583333333333335
+      }
+    },
+    {
+      "point_id": 102,
+      "split": "v2_high_demand",
+      "demand_stratum": 102,
+      "factors": {
+        "demand_vph": 1325,
+        "detour_speed_kmh": 40.875,
+        "heavy_vehicle_share": 0.050833333333333335
+      }
+    },
+    {
+      "point_id": 103,
+      "split": "train",
+      "demand_stratum": 58,
+      "factors": {
+        "demand_vph": 885,
+        "detour_speed_kmh": 42.625,
+        "heavy_vehicle_share": 0.02416666666666667
+      }
+    },
+    {
+      "point_id": 104,
+      "split": "val",
+      "demand_stratum": 27,
+      "factors": {
+        "demand_vph": 575,
+        "detour_speed_kmh": 23.875,
+        "heavy_vehicle_share": 0.02916666666666667
+      }
+    },
+    {
+      "point_id": 105,
+      "split": "v2_in_range",
+      "demand_stratum": 79,
+      "factors": {
+        "demand_vph": 1095,
+        "detour_speed_kmh": 30.875,
+        "heavy_vehicle_share": 0.10916666666666666
+      }
+    },
+    {
+      "point_id": 106,
+      "split": "train",
+      "demand_stratum": 85,
+      "factors": {
+        "demand_vph": 1155,
+        "detour_speed_kmh": 21.125,
+        "heavy_vehicle_share": 0.13083333333333333
+      }
+    },
+    {
+      "point_id": 107,
+      "split": "v2_in_range",
+      "demand_stratum": 74,
+      "factors": {
+        "demand_vph": 1045,
+        "detour_speed_kmh": 39.375,
+        "heavy_vehicle_share": 0.01916666666666667
+      }
+    },
+    {
+      "point_id": 108,
+      "split": "train",
+      "demand_stratum": 36,
+      "factors": {
+        "demand_vph": 665,
+        "detour_speed_kmh": 39.625,
+        "heavy_vehicle_share": 0.1625
+      }
+    },
+    {
+      "point_id": 109,
+      "split": "train",
+      "demand_stratum": 73,
+      "factors": {
+        "demand_vph": 1035,
+        "detour_speed_kmh": 36.875,
+        "heavy_vehicle_share": 0.19416666666666668
+      }
+    },
+    {
+      "point_id": 110,
+      "split": "v2_high_demand",
+      "demand_stratum": 119,
+      "factors": {
+        "demand_vph": 1495,
+        "detour_speed_kmh": 24.375,
+        "heavy_vehicle_share": 0.010833333333333334
+      }
+    },
+    {
+      "point_id": 111,
+      "split": "train",
+      "demand_stratum": 56,
+      "factors": {
+        "demand_vph": 865,
+        "detour_speed_kmh": 21.875,
+        "heavy_vehicle_share": 0.037500000000000006
+      }
+    },
+    {
+      "point_id": 112,
+      "split": "v2_in_range",
+      "demand_stratum": 54,
+      "factors": {
+        "demand_vph": 845,
+        "detour_speed_kmh": 33.875,
+        "heavy_vehicle_share": 0.1275
+      }
+    },
+    {
+      "point_id": 113,
+      "split": "v2_high_demand",
+      "demand_stratum": 100,
+      "factors": {
+        "demand_vph": 1305,
+        "detour_speed_kmh": 35.125,
+        "heavy_vehicle_share": 0.005833333333333334
+      }
+    },
+    {
+      "point_id": 114,
+      "split": "v2_high_demand",
+      "demand_stratum": 115,
+      "factors": {
+        "demand_vph": 1455,
+        "detour_speed_kmh": 31.375,
+        "heavy_vehicle_share": 0.11083333333333334
+      }
+    },
+    {
+      "point_id": 115,
+      "split": "train",
+      "demand_stratum": 28,
+      "factors": {
+        "demand_vph": 585,
+        "detour_speed_kmh": 43.875,
+        "heavy_vehicle_share": 0.19083333333333335
+      }
+    },
+    {
+      "point_id": 116,
+      "split": "train",
+      "demand_stratum": 5,
+      "factors": {
+        "demand_vph": 355,
+        "detour_speed_kmh": 36.125,
+        "heavy_vehicle_share": 0.0025000000000000005
+      }
+    },
+    {
+      "point_id": 117,
+      "split": "train",
+      "demand_stratum": 48,
+      "factors": {
+        "demand_vph": 785,
+        "detour_speed_kmh": 34.375,
+        "heavy_vehicle_share": 0.0675
+      }
+    },
+    {
+      "point_id": 118,
+      "split": "v2_high_demand",
+      "demand_stratum": 112,
+      "factors": {
+        "demand_vph": 1425,
+        "detour_speed_kmh": 26.375,
+        "heavy_vehicle_share": 0.049166666666666664
+      }
+    },
+    {
+      "point_id": 119,
+      "split": "train",
+      "demand_stratum": 50,
+      "factors": {
+        "demand_vph": 805,
+        "detour_speed_kmh": 20.625,
+        "heavy_vehicle_share": 0.08750000000000001
+      }
+    }
+  ]
+}
