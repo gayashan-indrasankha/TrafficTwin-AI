@@ -53,10 +53,11 @@ def test_scores_by_type_show_what_three_wheelers_are_called(result):
     assert result["types"]["truck"]["relative_error"] is None
 
 
-def test_undefined_relative_errors_are_left_out_and_the_artifact_fits_the_contract(result, tmp_path):
+def test_undefined_relative_errors_are_left_out_and_the_artifact_fits_the_contract(result, tmp_path, monkeypatch):
     rows = evaluate.metric_rows(result, 12.5)
     assert not [r for r in rows if r["metric"] == "relative_error" and r.get("group") == "type:truck"]
     assert [r["value"] for r in rows if r["metric"] == "processing_fps"] == [12.5]
+    monkeypatch.setattr(evaluate, "version", lambda name: f"{name} made-up")  # the detector is not installed in CI
     path = tmp_path / "evaluation_x.json"
     evaluate.write_artifact(path, "made-up", {"first": result, "second": result}, ["made-up"])
     artifact = json.loads(path.read_text(encoding="utf-8"))
