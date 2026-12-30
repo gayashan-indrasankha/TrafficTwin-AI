@@ -238,6 +238,57 @@ Their causes are **TO CONFIRM**. These quality descriptors are not fault
 diagnoses; retain the existing zero mask without new clipping or exclusions.
 See the anomaly notes for exact run bounds and the source cross-check.
 
+#### RQ2 quality and peak-rule status before TT-034
+
+The committed training-only decision is to **retain positive unchanged-speed
+runs**, without an exclusion duration cutoff, clipping or imputation. See
+[the training anomaly decisions](RQ2_ANOMALIES.md#repeated-readings-and-sharp-changes-to-review).
+This decision and the existing PEMS-BAY zero-as-missing convention were carried
+into TT-032/TT-033. The scoring mask additionally requires complete origin
+features, finite truth and both baseline predictions. No positive flat-run
+threshold was used to remove training or validation rows.
+
+No numeric peak-hour window was fixed or used for TT-033 tuning. The
+[training-only daily profiles](RQ2_EDA.ipynb) describe a weekday morning
+low-speed period; they do not define peak scoring groups. TT-033 results are
+overall/per-sensor validation results, not peak/off-peak comparisons.
+
+Before opening TT-034 test outcomes, record the diagnostic peak-hour bounds,
+Pacific timezone/day-type convention and whether grouping uses target or origin
+time. If a long-unchanged-speed sensitivity analysis is required, also freeze
+its threshold, run definition and handling of boundary/history availability.
+These are diagnostic decisions, not permission to change the frozen primary
+eligibility mask or retune models. Specific hours or thresholds reportedly
+agreed outside the committed documents are **TO CONFIRM**; no retrospective
+claim of a pre-tuning numerical agreement is made here.
+
+#### RQ2 sensor 404452 pre-test handling
+
+Fixed on 30 December 2026 from the training-only repetition audit and the
+existing frozen validation records, **before TT-034 test outcomes are opened**:
+
+- Preserve the frozen all-11-sensor primary benchmark, model parameters,
+  training data, supported sensors and common eligibility masks. Do not retune
+  or retrain after inspecting the sensitivity results.
+- Report a mandatory secondary table excluding **only sensor 404452's scoring
+  targets**, alongside the unchanged primary and per-sensor results, for both
+  schemes and all horizons. Derive it from the same predictions and primary
+  eligible pairs; do not create a model-specific mask. This is not training
+  without that sensor: the frozen models included its training observations.
+- Report 404452 separately and disclose its unusually repetitive training
+  series and perfect seasonal scores in the frozen validation record. Cause is
+  **TO CONFIRM**; do not claim confirmed detector failure or synthetic origin.
+  Qualify real-world generalisation claims accordingly.
+- Do not identify more exclusions or change parameters from TT-034 outcomes.
+  Any later quality observations are descriptive limitations, not permission
+  to rescore a newly selected cohort or choose new models. Report baseline
+  wins and any reversal between primary and sensitivity comparisons.
+
+See [the training audit](RQ2_ANOMALIES.md#weekly-repetition-audit--pr-40-follow-up)
+and [validation sensitivity](RQ2_MODELS.md#sensor-404452-validation-sensitivity).
+This rule fixes sensor handling, not peak hours: the peak-hour definition must
+still be confirmed and frozen before any TT-034 test results are viewed.
+
 This training sample covers winter and spring on one corridor. It does not
 establish later-season, holiday or other-road performance. No validation/test
 distribution plots, baseline scores, tuning or model performance informed this
