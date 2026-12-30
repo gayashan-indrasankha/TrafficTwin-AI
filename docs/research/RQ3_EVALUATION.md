@@ -14,7 +14,8 @@ tuning its settings help? Fine-tuning is a later step (TT-053).
 | Test | 180-300 | 155 vehicles, agreed by Hesara and Yasith | One final measurement |
 
 Known before these rules were written: with the default settings, Nano counted 63 and Small 79 vehicles in the
-validation section (TT-050). Nobody has run the detector on the test section.
+validation section (TT-050). At that time (30 December 2026, before the test), nobody had run the detector on the
+test section. Section 6 has the result of the single test run made later that day.
 
 ## 2. What is compared
 
