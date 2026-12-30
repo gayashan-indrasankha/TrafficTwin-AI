@@ -1,0 +1,122 @@
+# RQ3 fine-tuning: training the detector on our own frames (TT-053)
+
+Owner: Gayashan. The counting rules are in [RQ3_COUNTING.md](RQ3_COUNTING.md) and the results of the pretrained
+detector in [RQ3_EVALUATION.md](RQ3_EVALUATION.md).
+Sections 1 to 5 were written before any frame was labelled and before any model was trained.
+
+## 1. Question
+
+Does training on our own frames improve the vehicle counts? The main weakness of the pretrained detector is the
+vehicle type: it has no three-wheeler, and calls most of them cars.
+
+## 2. Frames
+
+| Part | Video | Frames | Use |
+|---|---|---:|---|
+| Training | `pettah-a` 0-75 s, one per second | 75 | Learning |
+| Training | `pettah-b` 0-97 s, one every 2 seconds | 49 | Learning |
+| Validation | `pettah-a` 90-165 s, one every 5 seconds | 15 | Choosing the best moment of a training run |
+| Test | `pettah-a` 180-300 s | 0 | Never labelled. `cv/annotate.py` refuses it |
+
+The frames can show faces and number plates. They stay in `TT_DATA_DIR/team-cctv/labels/`, are shared only with the
+person who checks them, and are never uploaded to a website. Only the positions and types of the boxes are committed.
+
+## 3. Labelling guide
+
+One person labels all frames. Another person checks them all.
+
+1. Unzip the folder first, if you received one. Open `train/label.html` in Chrome or Edge. Keep it next to its `images` folder.
+2. The detector has already drawn boxes. **They contain mistakes.** Check every box and look for vehicles without one.
+3. Click a box and press a key for its type:
+
+| Key | Type | Includes |
+|---|---|---|
+| 1 | car | Cars, jeeps and vans |
+| 2 | three-wheeler | Three-wheelers |
+| 3 | motorcycle | Motorcycles and scooters |
+| 4 | bus | Buses of any size, including minibuses |
+| 5 | truck | Lorries, pickups and small trucks |
+| 6 | other | Bicycles, handcarts, tractors and anything else |
+
+4. Drag on an empty place to draw a new box. Drag a red point to change a box. Press **D** to delete the chosen box.
+5. Press **F** when the frame is finished. The next frame opens. A red box has no type yet.
+6. Press **Save file** at the end, and also now and then. The page keeps a backup in the same browser on the same computer.
+7. Do the same with `validation/label.html`.
+
+Rules for the boxes:
+
+- Label **every vehicle whose longest side is about 30 pixels or more**, also parked ones and both roads. For size: a far
+  car with a box of 42 x 40 pixels is still labelled. The script leaves out boxes that are smaller.
+- Draw the box around the part you can see. If another vehicle hides a part, do not guess that part.
+- The **lowest edge matters most**, because counting uses it. Put it where the wheels touch the road.
+- For a motorcycle, draw the box around the motorcycle and not around the rider.
+- One vehicle has one box. If you cannot see what a vehicle is, choose the most likely type.
+
+The person who checks opens the same page, loads the saved file with **Project > Load**, goes through every frame,
+corrects mistakes and saves the file again. Then:
+
+```
+.venv\Scripts\python -m cv.annotate check <saved file> --section train --labelled-by NAME --checked-by NAME
+```
+
+It refuses the file when a frame is missing or not finished, a box has no type or is outside the picture, or one
+vehicle has two boxes. The checked labels go to `data/ground_truth/team-cctv/boxes_train.json` and `boxes_validation.json`.
+
+The page is VGG Image Annotator 2.0.12 (BSD-2-Clause) with our own key bar. Its Google Analytics script is removed, so
+the page sends nothing.
+
+## 4. Training runs
+
+Every run starts from the pretrained RF-DETR weights and makes the same number of training steps (about 930, with 4 frames
+per step). After each pass over the frames, the 15 validation frames are scored and the best moment is kept (mAP 50-95).
+
+| Run | Size | What is different |
+|---|---|---|
+| A | Nano | Standard settings: 124 frames, 30 passes, learning rate 0.0001 |
+| B | Nano | Half the learning rate, also for the image encoder |
+| C | Nano | Each frame also as a copy with other light, contrast, blur and noise; 15 passes |
+| D | Nano | Every second labelled frame only; 60 passes |
+| E | Small | The settings of the best Nano run |
+
+All runs use seed 1. Then the best run is repeated with seeds 2 and 3. The repeats only show how much luck matters. They
+cannot become the final model. Every run is logged with its settings, seed, time and result, also when it fails.
+
+## 5. How the final model is chosen and tested
+
+1. Each trained model counts the validation section with every combination of counting settings from
+   [RQ3_EVALUATION.md](RQ3_EVALUATION.md) section 2, for its own size.
+2. The best combination has the **lowest count error by type**: the number of wrong vehicles, added over every interval,
+   line, direction and type. When types are right, the totals are right too. Ties are decided as in TT-052: F1, then the
+   fewest changed settings, then the order of the table.
+3. The run with the lowest error by type wins. Validation results of all runs are reported.
+4. The winner, its settings and the code are frozen with checksums and committed.
+5. The winner runs **once** on the test section, even when its validation result is weak. It is compared with the saved test
+   results of TT-052, which are not run again. Both the error by type and the error of all vehicles together are reported.
+
+Nothing is changed after the test.
+
+TT-053 changes three files that TT-052 had frozen or used (`cv/pipeline.py`, `cv/counting.py`, `cv/tune.py`), so the checksums in
+`artifacts/cctv_counting/freeze.json` no longer match the newest code. The TT-052 result stays valid: it can be repeated from
+commit `2b87313`, and the new code gives the same validation scores for all three pretrained versions.
+
+Known before these rules were written: all validation and test results of TT-052. These are the test results to beat
+(`ml_estimate`, wrong vehicles per 15 s and direction):
+
+| Pretrained version | All vehicles together | By type |
+|---|---:|---:|
+| Default Nano | 4.19 | **7.31** |
+| Default Small | 2.50 | 8.25 |
+| Tuned Small | **0.88** | 8.88 |
+
+"By type" adds the count MAE of the six types, so a car counted instead of a three-wheeler gives two errors. Tuning made this
+worse, because the extra vehicles it finds are mostly three-wheelers called cars. The fine-tuned model is better by type only
+if it beats 7.31, the best of the three.
+
+## 6. Limits known in advance
+
+- Most training frames, the validation section and the test section show the same road, camera view and morning. A good
+  result does not show that the model works on another road.
+- Neighbouring frames show the same vehicles, so 124 frames are far fewer than 124 independent examples.
+- The person who labels sees the detector's boxes first, which can influence the labels.
+- The validation section is used for three choices: the moment in a run, the counting settings and the best run. Its results are
+  therefore too optimistic. Only the test result is a fair measurement.

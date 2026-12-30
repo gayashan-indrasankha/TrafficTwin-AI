@@ -36,6 +36,15 @@ cv-model = [
     "torch==2.16.0", # BSD-3-Clause and other permissive licences; runs RF-DETR.
     "torchvision==0.29.2", # BSD-3-Clause; required by rfdetr.
 ]
+# Only for training our own detector (TT-053), together with cv-model. RF-DETR cannot train without these five.
+# Its own [train] extra is not used: it also installs packages we do not need, such as an upload client.
+cv-train = [
+    "faster-coco-eval==1.8.1", # Apache-2.0; detection scores.
+    "pytorch-lightning==2.6.6", # Apache-2.0; the training loop.
+    "torch-hungarian==0.4.0", # Apache-2.0; matches found boxes with labelled boxes.
+    "torchmetrics[detection]==1.9.0", # Apache-2.0; validation scores during training.
+    "vernier==0.6.3", # MIT or Apache-2.0; fast detection scores.
+]
 dev = [
     "httpx2==2.18.2",
     "pytest==9.2.0",
