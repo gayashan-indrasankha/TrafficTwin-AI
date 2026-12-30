@@ -2,7 +2,9 @@
 
 Owner: Gayashan. The counting rules are in [RQ3_COUNTING.md](RQ3_COUNTING.md) and the results of the pretrained
 detector in [RQ3_EVALUATION.md](RQ3_EVALUATION.md).
-Sections 1 to 5 were written before any frame was labelled and before any model was trained.
+Sections 1 to 5 were written before any model was trained. The first version (commit `8f264a7`) said that one person labels all
+frames. On 30 Dec 2026, after Gayashan had labelled 20 frames and still before any training, the work was shared between all five members.
+Nothing else in the rules changed.
 
 ## 1. Question
 
@@ -18,14 +20,23 @@ vehicle type: it has no three-wheeler, and calls most of them cars.
 | Validation | `pettah-a` 90-165 s, one every 5 seconds | 15 | Choosing the best moment of a training run |
 | Test | `pettah-a` 180-300 s | 0 | Never labelled. `cv/annotate.py` refuses it |
 
-The frames can show faces and number plates. They stay in `TT_DATA_DIR/team-cctv/labels/`, are shared only with the
-person who checks them, and are never uploaded to a website. Only the positions and types of the boxes are committed.
+The frames can show faces and number plates. They stay in `TT_DATA_DIR/team-cctv/labels/`, are shared only
+between the five members, and are never uploaded to a website. Only the positions and types of the boxes are committed.
 
 ## 3. Labelling guide
 
-One person labels all frames. Another person checks them all.
+The five members share the 139 frames. The parts differ in the number of frames but have nearly the same number of drawn boxes.
+Every part is checked by another member:
 
-1. Unzip the folder first, if you received one. Open `train/label.html` in Chrome or Edge. Keep it next to its `images` folder.
+| Labels | Frames | Drawn boxes | Which frames | Checked by |
+|---|---:|---:|---|---|
+| Gayashan | 21 | 300 | `pettah-a` 0-20 s | Pasindu |
+| Lasal | 26 | 311 | `pettah-a` 21-46 s | Gayashan |
+| Yasith | 31 | 306 | `pettah-a` 47-74 s, `pettah-b` 0-4 s | Lasal |
+| Hesara | 34 | 310 | `pettah-b` 6-72 s | Yasith |
+| Pasindu | 27 | 301 | `pettah-b` 74-96 s, and all 15 validation frames | Hesara |
+
+1. Unzip your folder first. Then open its `label.html` in Chrome or Edge. Keep it next to its `images` folder.
 2. The detector has already drawn boxes. **They contain mistakes.** Check every box and look for vehicles without one.
 3. Click a box and press a key for its type:
 
@@ -41,7 +52,7 @@ One person labels all frames. Another person checks them all.
 4. Drag on an empty place to draw a new box. Drag a red point to change a box. Press **D** to delete the chosen box.
 5. Press **F** when the frame is finished. The next frame opens. A red box has no type yet.
 6. Press **Save file** at the end, and also now and then. The page keeps a backup in the same browser on the same computer.
-7. Do the same with `validation/label.html`.
+7. Send the saved file, for example `labels-lasal.json`, to Gayashan. The saved file holds no pictures.
 
 Rules for the boxes:
 
@@ -52,14 +63,14 @@ Rules for the boxes:
 - For a motorcycle, draw the box around the motorcycle and not around the rider.
 - One vehicle has one box. If you cannot see what a vehicle is, choose the most likely type.
 
-The person who checks opens the same page, loads the saved file with **Project > Load**, goes through every frame,
-corrects mistakes and saves the file again. Then:
+The person who checks opens the `label.html` of the part to check, loads the saved file with **Project > Load**, goes through
+every frame, corrects mistakes and saves the file again. Gayashan then joins the five checked files, once for each section:
 
 ```
-.venv\Scripts\python -m cv.annotate check <saved file> --section train --labelled-by NAME --checked-by NAME
+.venv\Scripts\python -m cv.annotate check --section train --part labels-lasal.json Lasal Gayashan --part ... --part ...
 ```
 
-It refuses the file when a frame is missing or not finished, a box has no type or is outside the picture, or one
+It refuses the files when a frame is missing, not finished or finished by two people, a box has no type or is outside the picture, or one
 vehicle has two boxes. The checked labels go to `data/ground_truth/team-cctv/boxes_train.json` and `boxes_validation.json`.
 
 The page is VGG Image Annotator 2.0.12 (BSD-2-Clause) with our own key bar. Its Google Analytics script is removed, so
@@ -117,6 +128,7 @@ if it beats 7.31, the best of the three.
 - Most training frames, the validation section and the test section show the same road, camera view and morning. A good
   result does not show that the model works on another road.
 - Neighbouring frames show the same vehicles, so 124 frames are far fewer than 124 independent examples.
+- Five people label, so small differences in how they draw boxes are possible. The guide and the check reduce them.
 - The person who labels sees the detector's boxes first, which can influence the labels.
 - The validation section is used for three choices: the moment in a run, the counting settings and the best run. Its results are
   therefore too optimistic. Only the test result is a fair measurement.

@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
@@ -76,6 +77,17 @@ def expected_frames(section: str) -> dict[str, tuple[str, int]]:
     if not frames:
         raise ValueError(f"No frames are planned for section {section}")
     return frames
+
+
+# Frames per person, counted over the training frames and then the validation frames. The parts have different
+# numbers of frames but nearly the same number of boxes (300 to 311).
+SHARES = {"gayashan": (0, 21), "lasal": (21, 47), "yasith": (47, 78), "hesara": (78, 112), "pasindu": (112, 139)}
+
+
+def share_frames(name: str) -> list[tuple[str, str]]:
+    """(section, file name) of every frame that one person labels."""
+    frames = [(section, file) for section in ("train", "validation") for file in expected_frames(section)]
+    return frames[slice(*SHARES[name])]
 
 
 def long_enough(width: float, height: float) -> bool:
@@ -191,6 +203,52 @@ def export(prepared: Path, output: Path, via_html: str, detect, samples=SAMPLES,
     return {section: sum(map(len, frames.values())) for section, frames in sections.items()}
 
 
+def split(labels: Path, via_html: str) -> dict[str, tuple[int, int]]:
+    """One folder and zip per person, made from the exported pages. Returns the frames and drawn boxes of each."""
+    labels, drawn, sizes = Path(labels).resolve(), {}, {}
+    if labels.is_relative_to(ROOT):
+        raise ValueError("Write frames outside the repository: they can show faces and number plates")
+    if (labels / "parts").exists():
+        raise FileExistsError("The parts already exist. Move them away first")
+    for section in ("train", "validation"):
+        html = (labels / section / "label.html").read_text(encoding="utf-8")
+        values = json.loads(re.search(r"^const TT = (.*);$", html, re.MULTILINE)[1])
+        for item in values["project"]["_via_img_metadata"].values():
+            drawn[Path(item["filename"]).name] = item["regions"]
+    for name in SHARES:
+        files = share_frames(name)
+        folder = labels / "parts" / name
+        (folder / "images").mkdir(parents=True)
+        for section, file in files:
+            shutil.copy(labels / section / "images" / file, folder / "images")
+        regions = {file: drawn[file] for _, file in files}
+        (folder / "label.html").write_text(page(via_html, project(f"labels-{name}", regions)), encoding="utf-8")
+        shutil.make_archive(str(folder), "zip", labels / "parts", name)
+        sizes[name] = (len(files), sum(map(len, regions.values())))
+    return sizes
+
+
+def join(parts: list[dict], section: str) -> tuple[dict, dict[str, int], list[str]]:
+    """Put the saved files of several people together.
+
+    Returns one project, which part each finished frame came from, and frames that two people finished."""
+    others = {file for s in ("train", "validation") if s != section for file in expected_frames(s)}
+    items, source, problems = {}, {}, []
+    for number, part in enumerate(parts):
+        for item in part["_via_img_metadata"].values():
+            file = Path(item["filename"]).name
+            finished = item["file_attributes"].get("finished") == "yes"
+            if file in others:  # one person's part can hold frames of both sections
+                continue
+            if finished and file in source:
+                problems.append(f"{file}: finished in two files")
+            if finished or file not in items:
+                items[file] = item
+            if finished:
+                source[file] = number
+    return {"_via_img_metadata": items}, source, problems
+
+
 def overlap(a, b) -> float:
     """Intersection over union of two [x, y, width, height] boxes."""
     wide = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
@@ -261,21 +319,29 @@ def main():
     parser = argparse.ArgumentParser(description="Export frames for labelling and check the labels")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("export")
+    commands.add_parser("split", help="one folder per person")
     command = commands.add_parser("check")
-    command.add_argument("saved", type=Path)
     command.add_argument("--section", choices=("train", "validation"), required=True)
-    command.add_argument("--labelled-by", required=True)
-    command.add_argument("--checked-by", required=True)
+    command.add_argument(
+        "--part", nargs=3, action="append", required=True, metavar=("FILE", "LABELLED_BY", "CHECKED_BY")
+    )
     args = parser.parse_args()
     if args.command == "check":
-        frames, small, problems = read_labels(json.loads(args.saved.read_text(encoding="utf-8")), args.section)
-        if args.labelled_by == args.checked_by:
-            problems.append("Another person must check the labels")
+        saved = [json.loads(Path(file).read_text(encoding="utf-8")) for file, _, _ in args.part]
+        joined, source, twice = join(saved, args.section)
+        frames, small, problems = read_labels(joined, args.section)
+        problems += twice
+        problems += [
+            f"{file}: another person must check the labels of {labelled}"
+            for file, labelled, checked in args.part
+            if labelled.lower() == checked.lower()
+        ]
         if problems:
             raise SystemExit("\n".join([*problems, f"{len(problems)} problems. Nothing was saved."]))
+        for frame in frames:
+            _, frame["labelled_by"], frame["checked_by"] = args.part[source[frame["file"]]]
         rows = ",\n".join(json.dumps(frame) for frame in frames)
-        head = {"label": "observed", "section": args.section, "labelled_by": args.labelled_by}
-        head |= {"checked_by": args.checked_by, "min_side_px": MIN_SIDE_PX}
+        head = {"label": "observed", "section": args.section, "min_side_px": MIN_SIDE_PX}
         path = LABELS / f"boxes_{args.section}.json"
         path.write_text(f'{json.dumps(head)[:-1]}, "frames": [\n{rows}\n]}}\n', encoding="utf-8")
         kinds = [box["type"] for frame in frames for box in frame["boxes"]]
@@ -289,6 +355,9 @@ def main():
     from zipfile import ZipFile
 
     html = ZipFile(via).read("via-2.0.12/via.html").decode("utf-8")
+    if args.command == "split":
+        print(split(folder / "labels", html))
+        return
     print(export(folder / "prepared", folder / "labels", html, pipeline.RfDetr("small")))
 
 

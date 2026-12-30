@@ -1,4 +1,4 @@
-// Our bar for VIA 2.0.12: keys 1-6 set the type, F finishes a frame, and the work is kept in the browser.
+// Our bar for VIA 2.0.12: keys 1-6 set the type, D deletes a box, F finishes a frame, and the work is kept in the browser.
 // TT.project and TT.types are filled in by cv/annotate.py. All _via_ names belong to VIA.
 const COLOURS = ['#ffd400', '#00e5ff', '#ff4dff', '#7dff5c', '#ff9d2e', '#c9b3ff'];
 const STORE = 'traffictwin ' + TT.project._via_settings.project.name;
@@ -39,6 +39,12 @@ function setType(type) {
   refresh();
 }
 
+function deleteBox() {
+  if (!_via_region_selected_flag.some(Boolean)) { tell('Click a box first, then delete it.'); return; }
+  del_sel_regions();
+  refresh();
+}
+
 function finish() {
   const missing = withoutType(frame());
   if (missing) { tell(`${missing} red box(es) in this frame have no type yet.`); return; }
@@ -72,6 +78,7 @@ function refresh() {
 }
 
 TT.types.forEach((type, i) => button(`${i + 1} ${type.replace('_', '-')}`, COLOURS[i], () => setType(type)));
+button('D  Delete box', '#ff8080', deleteBox);
 button('F  Frame finished', '#fff', finish);
 button('Open again', '#aaa', reopen);
 button('Save file', '#fff', saveFile);
@@ -84,6 +91,7 @@ window.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   const type = TT.types[Number(e.key) - 1];
   if (type) setType(type);
+  else if (e.key.toLowerCase() === 'd') deleteBox(); // VIA itself ignores a capital D
   else if (e.key.toLowerCase() === 'f') finish();
   else return;
   e.preventDefault();
