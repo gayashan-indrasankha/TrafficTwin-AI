@@ -1,7 +1,6 @@
 """Choosing the counting settings on the validation section (TT-052), with made-up videos and scores."""
 
 import copy
-import csv
 import json
 from pathlib import Path
 
@@ -120,12 +119,13 @@ def test_the_tuning_code_never_names_the_test_count():
 
 def test_the_committed_choice_follows_the_rules_from_the_committed_trials():
     folder = ROOT / "artifacts/cctv_counting"
-    with (folder / "trials_validation.csv").open(encoding="utf-8", newline="") as file:
-        rows = list(csv.DictReader(file))
-    assert len(rows) == 1056
-    best = min(rows, key=lambda r: (float(r["count_mae_all_cells"]), -float(r["f1"]), int(r["changed_settings"])))
-    chosen = json.loads((folder / "selection.json").read_text(encoding="utf-8"))["chosen"]
-    assert {name: str(value) for name, value in chosen.items()} == {name: best[name] for name in tune.SETTINGS}
+    trials = tune.load_trials(folder / "trials_validation.json")
+    assert [trial["settings"] for trial in trials] == tune.grid()
+    selection = json.loads((folder / "selection.json").read_text(encoding="utf-8"))
+    best = tune.choose(trials, DEFAULT)
+    assert tuple(selection["chosen"].values()) == best["settings"]
+    left_out = [row | {"settings": tuple(row["settings"].values())} for row in selection["leave_one_out"]]
+    assert left_out == tune.leave_one_out(trials, DEFAULT)
     default = pipeline.load_config(ROOT / "cv/configs/pettah-a.json")
     tuned = pipeline.load_config(ROOT / "cv/configs/pettah-a-tuned.json")
-    assert tuned == tune.with_settings(default, tuple(chosen.values()))
+    assert tuned == tune.with_settings(default, best["settings"])

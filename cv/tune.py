@@ -9,7 +9,6 @@ and counter as cv.pipeline for each combination. The rules are in docs/research/
 
 import argparse
 import copy
-import csv
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
@@ -211,22 +210,27 @@ def leave_one_out(trials: list[dict], default: tuple) -> list[dict]:
     return rows
 
 
+def save_trials(trials: list[dict], path: Path) -> None:
+    """One line per combination: the settings, then per interval the wrong vehicles, the pairs and both totals."""
+    columns = ("settings", "error", "both", "manual", "detector")
+    lines = ",\n".join(json.dumps([trial[name] for name in columns]) for trial in trials)
+    head = f'"label": "ml_estimate",\n"settings": {json.dumps(SETTINGS)},\n"columns": {json.dumps(columns)}'
+    path.write_text(f'{{\n{head},\n"trials": [\n{lines}\n]\n}}\n', encoding="utf-8")
+
+
+def load_trials(path: Path) -> list[dict]:
+    saved = json.loads(Path(path).read_text(encoding="utf-8"))
+    trials = [dict(zip(saved["columns"], row, strict=True)) for row in saved["trials"]]
+    return [trial | {"settings": tuple(trial["settings"])} for trial in trials]
+
+
 def search(config: dict, box_files: dict[str, Path], output: Path, tuned_path: Path) -> dict:
     truth = read_count(TRUTH / f"{SECTION}_gayashan.csv")
     trials = try_all(config, box_files, truth)
     default = settings_of(config)
     best = choose(trials, default)
     output.mkdir(parents=True, exist_ok=True)
-    number_of_cells = len(cells(truth))
-    with (output / "trials_validation.csv").open("w", encoding="utf-8", newline="") as file:
-        rows = csv.writer(file, lineterminator="\n")
-        rows.writerow((*SETTINGS, "count_mae_all_cells", "f1", "detector_total", "changed_settings"))
-        everything = list(range(len(best["error"])))
-        for i, trial in enumerate(trials):
-            error, f1, changed, _ = rank(trial, default, everything, i)
-            rows.writerow(
-                (*trial["settings"], round(error / number_of_cells, 6), round(-f1, 6), sum(trial["detector"]), changed)
-            )
+    save_trials(trials, output / "trials_validation.json")
     tuned = with_settings(config, best["settings"])
     tuned_path.write_text(json.dumps(tuned, indent=2) + "\n", encoding="utf-8")
     versions = {

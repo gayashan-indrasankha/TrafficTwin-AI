@@ -1,7 +1,9 @@
 """Scores against manual counts and the single test run (TT-052). All counts here are made up."""
 
 import copy
+import csv
 import json
+from collections import Counter
 
 import pytest
 
@@ -169,3 +171,30 @@ def test_the_error_page_lists_missed_and_extra_vehicles(tmp_path):
     ]
     with pytest.raises(ValueError, match="outside the repository"):
         error_page.write_page(ROOT / "artifacts", truth, found, "replay.mp4", 90.02)
+
+
+def test_the_named_reasons_cover_every_validation_error():
+    with (ROOT / "data/ground_truth/team-cctv/validation_errors.csv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert all(row["reason"] in error_page.REASONS[row["error"]] for row in rows)
+    selection = json.loads((ROOT / "artifacts/cctv_counting/selection.json").read_text(encoding="utf-8"))
+    tuned = list(selection["results"].values())[-1]
+    both = tuned["found_both"]
+    assert Counter(row["error"] for row in rows) == {
+        "missed": tuned["manual"] - both,
+        "extra": tuned["detector"] - both,
+    }
+
+
+def test_the_committed_test_artifact_matches_the_single_run():
+    folder = ROOT / "artifacts/cctv_counting"
+    run = json.loads((folder / "test_run.json").read_text(encoding="utf-8"))
+    artifact = json.loads((folder / "evaluation_test.json").read_text(encoding="utf-8"))
+    frozen = json.loads((folder / "freeze.json").read_text(encoding="utf-8"))
+    assert run["status"] == "finished" and list(run["results"]) == frozen["runs"]
+    versions = {b["model_id"]: b["metrics"] for b in artifact["baselines"]} | {
+        artifact["model_id"]: artifact["metrics"]
+    }
+    assert list(versions) == frozen["runs"]
+    for name, rows in versions.items():
+        assert rows == evaluate.metric_rows(run["results"][name], run["results"][name]["processing_fps"])
