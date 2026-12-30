@@ -185,6 +185,20 @@ def test_labels_are_saved_only_when_another_person_checked_them(saved, tmp_path,
     assert "15 boxes" in capsys.readouterr().out
 
 
+def test_frames_corrected_or_checked_by_the_ai_say_so(saved, tmp_path, monkeypatch):
+    monkeypatch.setattr(annotate, "LABELS", tmp_path)
+    one, two = list(saved["_via_img_metadata"].values())[:2]
+    one["file_attributes"].update(checked_by="AI assistant", corrected_by="AI assistant")
+    two["file_attributes"].update(corrected_by="AI assistant")
+    (tmp_path / "all.json").write_text(json.dumps(saved), encoding="utf-8")
+    command = ["annotate", "check", "--section", "validation", "--part", str(tmp_path / "all.json"), "One", "Two"]
+    monkeypatch.setattr("sys.argv", command)
+    annotate.main()
+    frames = json.loads((tmp_path / "boxes_validation.json").read_text(encoding="utf-8"))["frames"]
+    assert [frame["checked_by"] for frame in frames] == ["AI assistant"] + ["Two"] * 14
+    assert [frame.get("corrected_by") for frame in frames] == ["AI assistant"] * 2 + [None] * 13
+
+
 def test_every_planned_frame_belongs_to_exactly_one_person():
     shared = [frame for name in annotate.SHARES for frame in annotate.share_frames(name)]
     planned = [(s, file) for s in ("train", "validation") for file in annotate.expected_frames(s)]

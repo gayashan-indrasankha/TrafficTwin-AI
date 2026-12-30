@@ -364,7 +364,11 @@ def main():
         if problems:
             raise SystemExit("\n".join([*problems, f"{len(problems)} problems. Nothing was saved."]))
         for frame in frames:
-            _, frame["labelled_by"], frame["checked_by"] = args.part[source[frame["file"]]]
+            _, frame["labelled_by"], checked = args.part[source[frame["file"]]]
+            notes = joined["_via_img_metadata"][frame["file"]]["file_attributes"]
+            frame["checked_by"] = notes.get("checked_by", checked)  # who really checked this frame
+            if "corrected_by" in notes:
+                frame["corrected_by"] = notes["corrected_by"]
         rows = ",\n".join(json.dumps(frame) for frame in frames)
         head = {"label": "observed", "section": args.section, "min_side_px": MIN_SIDE_PX}
         path = LABELS / f"boxes_{args.section}.json"

@@ -70,7 +70,22 @@ vehicles, gives each red box a type or deletes it, presses **F** in each frame a
 The doubtful boxes were found on 30 Dec 2026 by an AI assistant (Claude Code), which compared the labels with the detector's boxes
 and with the next frame, and looked at pictures of the differences. It chose no type. It made 49 boxes in 37 frames
 red: 40 labelled boxes lost their type, and 9 detector boxes that a member had deleted were put back. Five more boxes are red
-because their labeller gave them no type. People decide, and the page does not show them the earlier type.
+because their labeller gave them no type. The page does not show the earlier type to the checkers.
+
+When the checked files came back, 34 frames were not marked as finished (33 of Hesara's part and `pettah-a-026s`), some red boxes were still
+unclear and many vehicles had no box. On 30 Dec 2026, still before any training, Gayashan asked the AI assistant to correct the rest.
+It searched for missing vehicles with the pretrained Small detector on enlarged pictures, and looked at enlarged pictures itself. **It chose
+these boxes and types, not a person.** It changed 112 frames:
+
+| Change by the AI assistant | Boxes |
+|---|---:|
+| Missing vehicle added | 234 |
+| Type chosen or changed | 8 |
+| Box removed | 6 |
+| Box moved or resized | 12 |
+
+These frames have `"corrected_by": "AI assistant"` in the label files. The 34 unfinished frames also have
+`"checked_by": "AI assistant"`, because nobody of the team finished checking them. No person has reviewed the corrections yet.
 
 Gayashan then joins the five checked files, once for each section:
 
@@ -138,5 +153,8 @@ if it beats 7.31, the best of the three.
 - Neighbouring frames show the same vehicles, so 124 frames are far fewer than 124 independent examples.
 - Five people label, so small differences in how they draw boxes are possible. The guide and the check reduce them.
 - The person who labels sees the detector's boxes first, which can influence the labels.
+- An AI assistant made the last corrections, and 34 training frames were checked only by it. It searched partly with the detector that is
+  trained here, so the labels can agree with that detector too much. The test section is not affected: people counted it.
+- Some labels are still incomplete: small, pale buses far away can have no box, and most handcarts have no box.
 - The validation section is used for three choices: the moment in a run, the counting settings and the best run. Its results are
   therefore too optimistic. Only the test result is a fair measurement.
