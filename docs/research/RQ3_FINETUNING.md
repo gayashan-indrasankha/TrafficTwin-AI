@@ -158,3 +158,32 @@ if it beats 7.31, the best of the three.
 - Some labels are still incomplete: small, pale buses far away can have no box, and most handcarts have no box.
 - The validation section is used for three choices: the moment in a run, the counting settings and the best run. Its results are
   therefore too optimistic. Only the test result is a fair measurement.
+
+## 7. Validation results (written before the test)
+
+Trained and counted on 30 Dec 2026 on an RTX 4050 laptop (6 GB). Detector values are `ml_estimate`; the 111 vehicles they are compared with are
+`observed` (hand count). MAE is wrong vehicles per 15 s and direction. F1 says how many single vehicles match the hand count.
+
+| Run | Best mAP 50-95 | Wrong by type | MAE by type | MAE all together | Counted | F1 | Training time |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **A** (Nano, standard) | 0.407 | **16** | **1.6** | 0.6 | 109 | 0.845 | 8 min |
+| B (half learning rate) | 0.394 | 17 | 1.7 | 0.9 | 110 | 0.833 | 8 min |
+| C (changed copies) | 0.373 | 18 | 1.8 | 0.6 | 109 | 0.845 | 7 min |
+| D (every second frame) | 0.401 | 16 | 1.6 | 0.6 | 111 | 0.838 | 9 min |
+| E (Small, settings of A) | 0.486 | 20 | 2.0 | 0.8 | 107 | 0.844 | 9 min |
+| A again, seed 2 | 0.395 | 16 | 1.6 | 0.8 | 109 | 0.836 | 8 min |
+| A again, seed 3 | 0.375 | 21 | 2.1 | 0.7 | 108 | 0.840 | 8 min |
+| Default Nano, not trained | - | 96 | 9.6 | 4.8 | 63 | 0.644 | - |
+| Default Small, not trained | - | 100 | 10.0 | 3.2 | 79 | 0.758 | - |
+| Tuned Small, not trained | - | 111 | 11.1 | **0.5** | 112 | **0.861** | - |
+
+- **Run A is the final model.** A and D have the same error by type, and A has the higher F1.
+- **The gain is in the types.** The hand count has 51 three-wheelers. The pretrained versions do not know this type and count 0; the trained runs count 51 to 53.
+- **Training did not improve the total.** The tuned pretrained Small model is slightly better for all vehicles together and in F1.
+- **The runs cannot be ranked with confidence.** The same settings with another seed gave 16 to 21 wrong vehicles, as wide as the
+  difference between all five runs (16 to 20). The larger model has the best mAP but not the best counts.
+- No trained run found the 2 vehicles of type `other`. There is no truck in this section, so nothing is known about trucks.
+- One start of run A failed after 0 seconds, before any training, because the data folder was not set. It stays in the log.
+
+All settings, seeds and scores after each pass are in `artifacts/cctv_counting/finetuned/runs.json`, and all tried counting settings in
+`trials_<run>.json`. The test section has not been used for any of these runs.
