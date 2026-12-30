@@ -66,6 +66,16 @@ class Database:
                 (run_id, job_id, json.dumps(request, allow_nan=False), json.dumps(result, allow_nan=False), utc_now()),
             )
 
+    def list_run_results(self, job_type: str) -> list[dict[str, Any]]:
+        """Results of all finished runs of one job type, newest first."""
+        with self.connect() as connection:
+            rows = connection.execute(
+                "SELECT result_json FROM runs JOIN jobs USING (job_id) WHERE type = ? AND state = 'succeeded'"
+                " ORDER BY runs.created_utc DESC",
+                (job_type,),
+            ).fetchall()
+        return [json.loads(row["result_json"]) for row in rows]
+
     def get_run_result(self, run_id: str) -> dict[str, Any] | None:
         with self.connect() as connection:
             row = connection.execute("SELECT result_json FROM runs WHERE run_id = ?", (run_id,)).fetchone()

@@ -48,6 +48,8 @@ After a simulation or video request returns a real `job_id`, poll it with:
 
 The poller checks every two seconds while queued or running, stops on a
 terminal state, cancels on unmount and offers a retry after a request error.
+Once a job has answered, it first keeps checking through four failed requests
+in a row, because a heavy job can keep the server busy for some seconds.
 It shows progress with the job's own data label. Never use a made-up job ID in
 the product UI.
 
@@ -115,3 +117,13 @@ automatically and runs the smoke test in Chromium on each pull request.
 
 New pinned dependencies: MapLibre GL JS (BSD-3-Clause) renders the map;
 Recharts (MIT) renders charts; Playwright (Apache-2.0) runs the smoke test.
+
+## CCTV page
+
+`npm run test:e2e` checks the page with made-up API answers. The real journey needs a computer that can count (see `backend/README.md`). It takes some minutes and, like the page, saves the run in `TT_DATA_DIR`:
+
+```powershell
+npm run build
+$env:TT_DATA_DIR = "D:\TrafficTwin-data"
+npx playwright test --config playwright.cctv.config.ts
+```

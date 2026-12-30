@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { JobStatus } from "@/lib/contracts/JobStatus";
@@ -23,8 +23,9 @@ const status: JobStatus = {
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
+  cleanup();
   vi.useRealTimers();
-  vi.clearAllMocks();
+  vi.resetAllMocks();
 });
 
 async function flush() {
@@ -64,5 +65,33 @@ describe("JobStatusPoller", () => {
     await flush();
     expect(screen.getByText("Running")).toBeVisible();
     expect(getJobStatus).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps checking a known job through a short pause of the server", async () => {
+    const unavailable = Object.assign(new Error("API is unavailable"), { status: 502 });
+    const mock = vi.mocked(getJobStatus).mockResolvedValueOnce(status);
+    for (let i = 0; i < 4; i += 1) mock.mockRejectedValueOnce(unavailable);
+    mock.mockResolvedValueOnce({ ...status, progress: 0.8 }).mockRejectedValue(unavailable);
+    render(<JobStatusPoller jobId="test-job" />);
+    await flush();
+    await act(async () => { await vi.advanceTimersByTimeAsync(8000); });
+    expect(screen.getByText("50% complete")).toBeVisible();
+    expect(screen.queryByRole("alert")).toBeNull();
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(screen.getByText("80% complete")).toBeVisible();
+    // The fifth failure in a row is shown, and the checks stop.
+    await act(async () => { await vi.advanceTimersByTimeAsync(20000); });
+    expect(screen.getByRole("alert")).toHaveTextContent("API is unavailable");
+    expect(getJobStatus).toHaveBeenCalledTimes(11);
+  });
+
+  it("shows a clear refusal at once", async () => {
+    vi.mocked(getJobStatus)
+      .mockResolvedValueOnce(status)
+      .mockRejectedValueOnce(Object.assign(new Error("Job not found"), { status: 404 }));
+    render(<JobStatusPoller jobId="test-job" />);
+    await flush();
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(screen.getByRole("alert")).toHaveTextContent("Job not found");
   });
 });

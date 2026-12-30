@@ -9,6 +9,14 @@ import { ErrorState, LoadingState } from "@/components/status/feedback";
 
 const TERMINAL_STATES = new Set<JobStatus["state"]>(["succeeded", "failed", "canceled"]);
 const POLL_INTERVAL_MS = 2000;
+// A heavy job can keep the server busy for some seconds, for example while it loads a model.
+const MAX_FAILED_POLLS = 4;
+
+/** The server did not answer in time. A clear refusal, such as an unknown job (404), is not temporary. */
+function isTemporary(cause: unknown): boolean {
+  const status = (cause as { status?: number } | null)?.status;
+  return status === undefined || status >= 500;
+}
 
 export function JobStatusPoller({ jobId, onTerminal }: { jobId: string; onTerminal?: (job: JobStatus) => void }) {
   const [job, setJob] = useState<JobStatus | null>(null);
@@ -18,6 +26,7 @@ export function JobStatusPoller({ jobId, onTerminal }: { jobId: string; onTermin
   useEffect(() => {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let failures = MAX_FAILED_POLLS; // no second chance before the first answer
 
     async function poll() {
       try {
@@ -25,10 +34,14 @@ export function JobStatusPoller({ jobId, onTerminal }: { jobId: string; onTermin
         if (controller.signal.aborted) return;
         setJob(result);
         setError(null);
+        failures = 0;
         if (!TERMINAL_STATES.has(result.state)) timer = setTimeout(poll, POLL_INTERVAL_MS);
         else onTerminal?.(result);
       } catch (cause) {
-        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Job status is unavailable");
+        if (controller.signal.aborted) return;
+        failures += 1;
+        if (isTemporary(cause) && failures <= MAX_FAILED_POLLS) timer = setTimeout(poll, POLL_INTERVAL_MS);
+        else setError(cause instanceof Error ? cause.message : "Job status is unavailable");
       }
     }
 
