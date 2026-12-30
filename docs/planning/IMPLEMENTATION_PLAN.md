@@ -621,7 +621,7 @@ Owner: Gayashan · Phase 1 · 3 h · Priority M · Req: RQ3, FR-CV-1 · Depends 
 **Steps:**
 1. Check rules for filming a public road from a public place in Sri Lanka; record the source.
 2. Pick a safe spot with a clear two-direction view, no faces or plates close up.
-3. Record at least 3 clips of 3-5 minutes (different times of day), fixed phone on a stand, 1080p.
+3. Record 2 clips in 1080p or higher (filmed 28 Dec 2026, handheld, one morning). Changed from 3 clips on a stand by team agreement, 30 Dec 2026.
 4. Store raw clips outside the repo; write a clip manifest (place, time, length, resolution).
 
 **Done when:**
