@@ -6,7 +6,7 @@ Sections 1 to 4 were written and committed before any tuning run.
 ## 1. Question and data
 
 How accurately does a pretrained detector with a tracker count vehicles per direction, and how much does
-tuning its settings help? Fine-tuning is a later step (TT-053).
+tuning its settings help? The model that we trained later on our own frames (TT-053) is compared in section 9.
 
 | Section of `pettah-a` | Seconds | Manual count (`observed`) | Use |
 |---|---|---:|---|
@@ -191,3 +191,22 @@ Gayashan watched the 31 errors of Tuned Small in the replay with boxes on 30 Dec
 - **Night, rain and other light were not tested.** Both clips were filmed in morning daylight.
 - The test section has 1 truck and no `other`, so there is no useful result for these types.
 - People also make mistakes: Hesara and Yasith first agreed on 88.3% of the vehicles.
+
+## 9. Comparison with the fine-tuned model (TT-053)
+
+A Nano model trained on 124 labelled frames of our own clips was tested once on the same test section on 31 December 2026. The pretrained
+versions were not run again. Detector values are `ml_estimate`, against the same 155 vehicles counted by people (`observed`).
+
+| | Default Nano | Default Small | Tuned Small | Fine-tuned Nano |
+|---|---:|---:|---:|---:|
+| Count MAE per 15 s, all vehicles together | 4.19 | 2.50 | 0.88 | 0.88 |
+| Count MAE per 15 s, by type (sum of the six types) | 7.31 | 8.25 | 8.88 | **1.75** |
+| Three-wheelers counted (manual: 68) | 0 | 0 | 0 | 70 |
+| Cars counted (manual: 32) | 47 | 71 | 94 | 29 |
+| F1 | 62.6% | 71.9% | 83.1% | 83.9% |
+
+- **Fine-tuning solves most of the type problem.** Three-wheelers get their own type, and the car count is close to the manual one.
+- **The total is not better** than with the tuned pretrained Small model.
+- Most training frames show the same road, view and morning, so this says nothing about other places.
+
+Training, labels, all runs and limits: [RQ3_FINETUNING.md](RQ3_FINETUNING.md).

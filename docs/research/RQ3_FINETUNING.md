@@ -187,3 +187,40 @@ Trained and counted on 30 Dec 2026 on an RTX 4050 laptop (6 GB). Detector values
 
 All settings, seeds and scores after each pass are in `artifacts/cctv_counting/finetuned/runs.json`, and all tried counting settings in
 `trials_<run>.json`. The test section has not been used for any of these runs.
+
+## 8. Test result (run once)
+
+Run A was tested once on 31 Dec 2026, after it was frozen in commit `0c584ac`. Nothing was changed afterwards. The pretrained results are the saved
+ones of TT-052. Detector values are `ml_estimate`; the 155 vehicles counted by people are `observed`.
+
+| | Default Nano | Default Small | Tuned Small | **Fine-tuned Nano (A)** |
+|---|---:|---:|---:|---:|
+| **MAE by type** (question of this page) | 7.31 | 8.25 | 8.88 | **1.75** |
+| MAE, all vehicles together | 4.19 | 2.50 | 0.88 | 0.88 |
+| MAE, left road away | 3.13 | 2.00 | 0.75 | 0.63 |
+| MAE, right road towards | 5.25 | 3.00 | 1.00 | 1.13 |
+| Vehicles counted (manual: 155) | 88 | 115 | 153 | 155 |
+| Precision | 86.4% | 84.3% | 83.7% | 83.9% |
+| Recall | 49.0% | 62.6% | 82.6% | 83.9% |
+| F1 | 62.6% | 71.9% | 83.1% | 83.9% |
+| Speed, frames per second | 18.1 | 18.0 | 17.4 | 18.4 |
+
+By type:
+
+| Type | Manual | Tuned Small counted | Fine-tuned counted | MAE Tuned Small | MAE Fine-tuned |
+|---|---:|---:|---:|---:|---:|
+| `car` | 32 | 94 | 29 | 3.88 | 0.44 |
+| `three_wheeler` | 68 | 0 | 70 | 4.25 | 0.63 |
+| `motorcycle` | 32 | 32 | 32 | 0.00 | 0.13 |
+| `bus` | 22 | 24 | 24 | 0.50 | 0.50 |
+| `truck` | 1 | 3 | 0 | 0.25 | 0.06 |
+| `other` | 0 | 0 | 0 | 0.00 | 0.00 |
+
+- **Fine-tuning improves the counts by type clearly.** The error falls from 7.31, the best pretrained version, to 1.75. On validation it was 1.6.
+- **It does not improve the total.** The count error for all vehicles together is the same as for the tuned pretrained Small model (0.88).
+- **Types are right for 123 of the 130 vehicles (94.6%)** that both the detector and the people have at the same time. For Tuned Small it was 68 of 128 (53.1%).
+- **155 against 155 does not mean that every count is right.** 25 manual crossings have no detector crossing within 1 second, and 25 detector
+  crossings have no manual one. As in TT-052, a crossing counted earlier or later is such an error too.
+- **Trucks and `other` stay unknown.** The one truck was called a car, and there is no `other` vehicle.
+- The seeds in section 7 changed the validation error by type from 1.6 to 2.1, so small differences mean nothing. The gain over 7.31 is much larger than that.
+- Only run A was tested. The other runs, and other places, light and weather, were not.
