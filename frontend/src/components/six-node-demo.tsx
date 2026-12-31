@@ -1,55 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Play } from "lucide-react";
+import { Play, ChartNoAxesCombined, SlidersHorizontal, Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataLabelBadge } from "@/components/status/data-label-badge";
 import { JobStatusPoller } from "@/components/status/job-status-poller";
-import { getSimulation, startSimulation } from "@/lib/api/client";
+import { getSimulation, startSimulation, getNetworks, estimateScenario } from "@/lib/api/client";
 import type { JobStatus } from "@/lib/contracts/JobStatus";
 import type { SimulationResult } from "@/lib/contracts/SimulationResult";
 
-function Road({ closed }: { closed: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 440 164"
-      role="img"
-      aria-label={closed ? "A to B closed. Detour via C and D." : "Direct route via A and B open."}
-      className="w-full rounded-xl bg-slate-50"
-    >
-      <path d="M110 48V126H330V48" fill="none" stroke={closed ? "#2563eb" : "#cbd5e1"} strokeWidth="7" />
-      <path d="M32 48H110M330 48H408" stroke="#2563eb" strokeWidth="7" />
-      <path
-        d="M110 48H330"
-        stroke={closed ? "#be123c" : "#2563eb"}
-        strokeDasharray={closed ? "8 6" : undefined}
-        strokeWidth="7"
-      />
-      <text x="220" y="26" textAnchor="middle" fontSize="13" fill={closed ? "#9f1239" : "#1e40af"}>
-        {closed ? "Closed" : "Open"}
-      </text>
-      {[
-        [32, 48],
-        [110, 48],
-        [330, 48],
-        [408, 48],
-        [110, 126],
-        [330, 126],
-      ].map(([x, y], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r="16" fill="white" stroke="#334155" strokeWidth="2" />
-          <text x={x} y={y + 5} fontSize="14" fontWeight="600" textAnchor="middle">
-            {"SABTCD"[i]}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
+import { Road } from "./scenario/route";
+import "./scenario/workspace.css";
 import Link from "next/link";
 import { NetworkMap } from "@/components/map/network-map";
-import { getNetworks, estimateScenario } from "@/lib/api/client";
 import type { NetworkSpec } from "@/lib/contracts/NetworkSpec";
 import type { SurrogateResult } from "@/lib/contracts/SurrogateResult";
 import type { ScenarioSpec } from "@/lib/contracts/SimulationResult";
@@ -64,14 +27,14 @@ export function SixNodeDemo() {
   const [edge, setEdge] = useState("");
   const [demand, setDemand] = useState("600");
   const [seed, setSeed] = useState("42");
-  const [sending, setSending] = useState(false);
+  const [sending, setSending] = useState<"ml" | "sumo" | null>(null);
   const [id, setId] = useState("");
   const [terminal, setTerminal] = useState<JobStatus | null>(null);
   const [result, setResult] = useState<SimulationResult | null>(null);
   const [normal, setNormal] = useState("");
   const [estimate, setEstimate] = useState<SurrogateResult | null>(null);
   const [error, setError] = useState("");
-  const busy = sending || (!!id && !terminal) || (terminal?.state === "succeeded" && !result && !error);
+  const busy = !!sending || (!!id && !terminal) || (terminal?.state === "succeeded" && !result && !error);
   const network = networks[index];
   const osm = network?.kind === "osm";
   const low = osm ? 100 : 300,
@@ -136,7 +99,7 @@ export function SixNodeDemo() {
       route_policy: osm ? "fastest" : "shortest",
       demand_vph: Number(demand),
     };
-    setSending(true);
+    setSending(ml ? "ml" : "sumo");
     setError("");
     try {
       if (ml) setEstimate(await estimateScenario(scenario));
@@ -147,31 +110,44 @@ export function SixNodeDemo() {
     } catch (e) {
       setError(e instanceof Error ? e.message : "Request failed.");
     } finally {
-      setSending(false);
+      setSending(null);
     }
   }
 
   return (
-    <div className="max-w-6xl space-y-6">
+    <div className="scenario-view max-w-6xl space-y-6">
       <header>
         <h1 className="text-3xl font-bold tracking-tight">Scenario Simulator</h1>
         <p className="mt-2 text-slate-600">
-          Run an open road first, then close a link with the same demand and seed to compare.
+          Compare an open road with a closure using the same demand and seed.
         </p>
       </header>
+      {!network && !error && <p role="status">Loading networks…</p>}
       {network && (
-        <section className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-5 lg:grid-cols-[minmax(300px,2fr)_3fr]">
-          <fieldset disabled={busy} className="space-y-4 text-sm font-medium">
+        <section className="grid items-stretch gap-5 md:grid-cols-[minmax(304px,2fr)_3fr] lg:grid-cols-[minmax(314px,2fr)_3fr]">
+          <fieldset
+            disabled={busy}
+            className="min-w-0 space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-sm font-medium"
+          >
+            <legend className="sr-only">Simulation settings</legend>
+            <div className="flex items-center gap-2 border-b border-slate-100 pb-4 font-semibold">
+              <SlidersHorizontal size={16} className="text-teal-700" />
+              Simulation settings
+              <span className="ml-auto">
+                <DataLabelBadge label="synthetic" />
+              </span>
+            </div>
             <label className="block">
               Network
               <select
                 className={field}
+                aria-label="Network"
                 value={index}
                 onChange={(e) => {
                   reset();
                   setIndex(Number(e.target.value));
                   setEdge("");
-                  setDemand(Number(e.target.value) ? "300" : "600");
+                  setDemand(networks[Number(e.target.value)].kind === "osm" ? "300" : "600");
                 }}
               >
                 {networks.map((n, i) => (
@@ -212,8 +188,7 @@ export function SixNodeDemo() {
               </label>
             </div>
             <p className="text-xs text-slate-600">
-              <DataLabelBadge label="synthetic" /> {low}–{high} veh/h · 15 min demand · {osm ? 60 : 30} min
-              run
+              {low}–{high} veh/h · 15 min demand · {osm ? 60 : 30} min run
             </p>
             {!valid && <p role="alert">Use whole numbers within range and a seed from 0 to 2147483647.</p>}
             {osm ? (
@@ -229,31 +204,46 @@ export function SixNodeDemo() {
                 </select>
               </label>
             ) : (
-              <label className="flex items-center gap-2">
+              <label className="flex cursor-pointer items-center justify-between gap-2 border-y border-slate-100 py-3">
+                Close road A–B
                 <input
                   type="checkbox"
+                  aria-label="Close road A–B"
+                  className="h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 p-1 before:block before:size-4 before:rounded-full before:bg-white before:shadow-sm checked:bg-teal-700 checked:before:translate-x-5"
                   checked={!!edge}
                   onChange={(e) => selectEdge(e.target.checked ? "AB" : "")}
                 />
-                Close road A–B
               </label>
             )}
             <div className="flex flex-wrap gap-2">
-              <Button disabled={!valid || busy} onClick={() => run()}>
-                <Play />
-                Run simulation
+              <Button className="primary grow px-2" disabled={!valid || busy} onClick={() => run()}>
+                {busy && sending !== "ml" ? <LoaderCircle className="animate-spin" /> : <Play />}Run
+                simulation
               </Button>
               {!osm && (
-                <Button variant="outline" disabled={!valid || busy} onClick={() => run(true)}>
+                <Button
+                  className="grow px-2"
+                  variant="outline"
+                  disabled={!valid || busy}
+                  onClick={() => run(true)}
+                >
+                  {sending === "ml" ? <LoaderCircle className="animate-spin" /> : <ChartNoAxesCombined />}
                   ML estimate
                 </Button>
               )}
             </div>
-            {normal && <p className="text-emerald-800">Open run saved for comparison.</p>}
+            {normal && (
+              <p className="flex items-center gap-2 text-teal-800">
+                <Check size={16} />
+                Open run saved for comparison.
+              </p>
+            )}
           </fieldset>
-          <div className="self-center min-w-0">
+          <div className="min-w-0">
             {osm ? (
-              <NetworkMap network={network} selectedEdgeId={edge || null} onSelectEdge={selectEdge} />
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <NetworkMap network={network} selectedEdgeId={edge || null} onSelectEdge={selectEdge} />
+              </div>
             ) : (
               <Road closed={!!edge} />
             )}
@@ -268,20 +258,33 @@ export function SixNodeDemo() {
           </p>
         )}
         {estimate && (
-          <section className="rounded-xl border border-amber-200 bg-amber-50 p-5">
-            <DataLabelBadge label="ml_estimate" /> {estimate.model_id} · {estimate.model_version} · Supported
-            domain
+          <section className="rounded-xl border border-amber-200 bg-white p-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="font-semibold">Benchmark prediction</h2>
+              <DataLabelBadge label="ml_estimate" />
+              <span className="text-sm text-teal-800">Within supported range</span>
+            </div>
             <p className="my-2 text-sm">
-              Seed-independent estimate. The piecewise baseline performed better on v1 validation.
+              The model ignores the random seed. Piecewise interpolation was more accurate on v1 validation.
             </p>
-            {Object.entries(estimate.predictions).map(([k, v]) => (
-              <span className="mr-6 inline-block" key={k}>
-                {k.replace(/_(kmh|s)$/, "").replaceAll("_", " ")}{" "}
-                <b>
-                  {v.toFixed(2)} {estimate.units[k]}
-                </b>
-              </span>
-            ))}
+            <dl className="my-4 grid gap-4 border-y border-slate-100 py-4 sm:grid-cols-3">
+              {Object.entries(estimate.predictions).map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-sm text-slate-600">
+                    {k
+                      .replace(/_(kmh|s)$/, "")
+                      .replaceAll("_", " ")
+                      .replace(/^m/, "M")}
+                  </dt>
+                  <dd className="text-xl font-semibold">
+                    {v.toFixed(2)} {estimate.units[k]}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-xs text-slate-600">
+              {estimate.model_id} · {estimate.model_version}
+            </p>
           </section>
         )}
         {result && (
@@ -291,7 +294,7 @@ export function SixNodeDemo() {
               <DataLabelBadge label={result.label} />
               <span>Run {result.run_status}</span>
               {normal && edge && result.run_status === "completed" && (
-                <Button asChild>
+                <Button className="primary sm:ml-auto" asChild>
                   <Link
                     href={
                       "/scenario/compare?open=" +
@@ -308,11 +311,11 @@ export function SixNodeDemo() {
             {result.run_status !== "completed" && (
               <p>Incomplete trip data. Comparison requires completed runs.</p>
             )}
-            <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <dl className="mt-4 grid grid-cols-2 gap-y-4 border-t border-slate-100 pt-4 sm:grid-cols-3 xl:grid-cols-4">
               {metrics(result).map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-sm text-slate-600">{label}</dt>
-                  <dd className="text-xl font-semibold tabular-nums">{value}</dd>
+                  <dd className="text-base font-semibold tabular-nums sm:text-xl">{value}</dd>
                 </div>
               ))}
             </dl>

@@ -52,3 +52,15 @@ test("six-node shell reaches SUMO and retrieves both routes", async ({ page }) =
     });
   }
 });
+
+test("mobile closure preview and input validation", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/scenario");
+  const closure = page.getByRole("checkbox", { name: "Close road A–B" });
+  await closure.check();
+  await expect(page.getByText("A–B closed", { exact: true })).toBeVisible();
+  await expect(page.getByText("2.1 km · schematic")).toBeVisible();
+  await page.getByLabel("Demand (veh/h)").fill("1500");
+  await expect(page.getByRole("button", { name: "Run simulation" })).toBeDisabled();
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375);
+});
