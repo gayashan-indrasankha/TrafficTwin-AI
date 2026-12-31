@@ -119,6 +119,21 @@ export async function predictTravelTime(inputs: TravelTimePrediction["inputs"]):
   return (await response.json()) as TravelTimePrediction;
 }
 
+export function getNetworks(signal: AbortSignal) {
+  return request<import("@/lib/contracts/NetworkSpec").NetworkSpec[]>("/api/v1/networks", signal);
+}
+
+export async function estimateScenario(scenario: ScenarioSpec) {
+  const response = await fetch("/api/v1/predictions/scenario", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ schema_version: "1.0", label: "synthetic", scenario }),
+  });
+  if (!response.ok) throw await responseError(response);
+  const result: import("@/lib/contracts/SurrogateResult").SurrogateResult = await response.json();
+  if (result.label !== "ml_estimate" || !result.in_supported_domain) throw new Error("Unsupported estimate.");
+  return result;
+}
+
 export type VideoVersionId = "default" | "tuned" | "finetuned";
 
 export type VideoOptions = {

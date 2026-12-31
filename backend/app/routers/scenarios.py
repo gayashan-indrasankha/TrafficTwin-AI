@@ -1,16 +1,18 @@
 """Road networks, SUMO simulations and surrogate estimates. Owner: Lasal (TT-027)."""
 
 import json
+import math
 import re
 from pathlib import Path
 
 from fastapi import APIRouter
 
 from backend.app.dependencies import JobRunnerDep, SettingsDep
-from backend.app.errors import ApiError, not_built_yet
+from backend.app.errors import ApiError
 from backend.app.jobs.models import JobStatus
 from backend.app.jobs.runner import JobContext, JobFailed
 from backend.app.services.contracts import contract_problems
+from backend.app.services.scenario_models import estimate
 from backend.app.settings import REPO_ROOT
 from simulation import six_node
 from simulation.osm import corridor
@@ -19,9 +21,35 @@ from simulation.runner import RunFailed, run_scenario
 router = APIRouter(tags=["scenarios"])
 
 
+def benchmark_network():
+    edges = []
+    for edge, speed in six_node.SPEEDS.items():
+        points = [six_node.NODES[n] for n in edge]
+        edges.append(
+            {
+                "id": edge,
+                "length_m": math.dist(*points),
+                "lanes": 1,
+                "speed_kmh": speed * 3.6,
+                "geometry": {"type": "LineString", "coordinates": [[x / 111320, y / 111320] for x, y in points]},
+            }
+        )
+    return {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "kind": "six_node",
+        "workspace": "six-node",
+        "network_id": "six-node",
+        "version": "six-node-v1",
+        "eligible_closures": ["AB"],
+        "edges": edges,
+        "attribution": "TrafficTwin synthetic schematic. Coordinates are illustrative.",
+    }
+
+
 @router.get("/networks")
 def list_networks() -> list[dict]:
-    return [corridor.NETWORK]
+    return [benchmark_network(), corridor.NETWORK]
 
 
 @router.get("/networks/{network_id}")
@@ -29,7 +57,7 @@ def get_network(network_id: str) -> dict:
     if network_id == corridor.NETWORK["network_id"]:
         return corridor.NETWORK
     if network_id == "six-node":
-        raise not_built_yet("TT-027")
+        return benchmark_network()
     raise ApiError(404, "network_not_found", "Unknown network.")
 
 
@@ -96,5 +124,7 @@ def get_simulation(run_id: str, settings: SettingsDep) -> dict:
 
 
 @router.post("/predictions/scenario")
-def predict_scenario() -> None:
-    raise not_built_yet("TT-027")
+def predict_scenario(payload: dict, settings: SettingsDep) -> dict:
+    if contract_problems("SurrogateRequest", payload):
+        raise ApiError(400, "invalid_input", "Expected a valid SurrogateRequest.")
+    return estimate(payload["scenario"], settings.data_dir)
