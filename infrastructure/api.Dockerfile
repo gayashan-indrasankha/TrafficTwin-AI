@@ -19,6 +19,8 @@ COPY data/manifests ./data/manifests
 COPY backend ./backend
 COPY ml ./ml
 COPY simulation ./simulation
+# The CCTV page reads its settings here. The rest of cv/ needs the detector, which this image does not have.
+COPY cv/configs ./cv/configs
 
 # Run as a normal user, who can write only to /state.
 RUN useradd --create-home app && mkdir /state && chown app /state
