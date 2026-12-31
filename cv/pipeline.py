@@ -22,7 +22,7 @@ import supervision as sv
 from jsonschema import Draft202012Validator
 from trackers import ByteTrackTracker
 
-from cv.counting import COCO_CLASSES, Line, LineCounter
+from cv.counting import CLASSES, COCO_CLASSES, OWN_CLASSES, Line, LineCounter
 from cv.steady import CameraMotionError, Steadier, move
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,25 +96,44 @@ def clip_fps(clip: Path) -> float:
 
 
 class RfDetr:
-    """Pretrained RF-DETR (Apache-2.0 sizes only). Returns vehicles as supervision Detections."""
+    """RF-DETR (Apache-2.0 sizes only), pretrained or with our own weights. Returns supervision Detections."""
 
-    def __init__(self, size: str):
+    def __init__(self, size: str, weights: Path | None = None):
         import rfdetr  # slow to import, so only when a real model is needed
 
+        own = {"pretrain_weights": str(weights), "num_classes": len(OWN_CLASSES)} if weights else {}
+        model = getattr(rfdetr, DETECTORS[size])(**own)
+        if weights and tuple(model.class_names) != OWN_CLASSES:
+            raise ValueError(f"{Path(weights).name} was trained with other types: {model.class_names}")
         # The optimised predictor is about twice as fast as the plain model, with nearly the same boxes.
-        self._model = getattr(rfdetr, DETECTORS[size])().inference()
+        self._model = model.inference()
 
     def __call__(self, frame_bgr: np.ndarray, confidence: float) -> sv.Detections:
         frame = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
         return self._model.predict(frame, threshold=confidence, include_source_image=False)
 
 
-def keep_vehicles(found: sv.Detections, nms_iou: float) -> sv.Detections:
+def load_detector(config: dict, data_dir: Path) -> RfDetr:
+    """The detector of a config. `model` in the config names our own weights in TT_DATA_DIR and their checksum."""
+    if "model" not in config:
+        return RfDetr(config["detector"])
+    weights = Path(data_dir) / config["model"]["file"]
+    if not weights.is_file() or sha256(weights) != config["model"]["sha256"]:
+        raise ValueError(f"{weights.name} is missing or is not the model in the config")
+    return RfDetr(config["detector"], weights)
+
+
+def class_ids(config: dict) -> dict[int, str]:
+    """Which type each class number of the detector means."""
+    return dict(enumerate(OWN_CLASSES)) if "model" in config else COCO_CLASSES
+
+
+def keep_vehicles(found: sv.Detections, nms_iou: float, classes: dict[int, str] = COCO_CLASSES) -> sv.Detections:
     """Drop people and other objects, and one of two boxes when a vehicle was found as two classes."""
     if len(found) == 0:
         return sv.Detections.empty()
     clean = sv.Detections(xyxy=found.xyxy, confidence=found.confidence, class_id=found.class_id)
-    clean = clean[np.isin(clean.class_id, list(COCO_CLASSES))]
+    clean = clean[np.isin(clean.class_id, list(classes))]
     return clean.with_nms(threshold=nms_iou, class_agnostic=True)
 
 
@@ -163,7 +182,12 @@ def make_counter(config: dict) -> LineCounter:
     lines = [
         Line(z["id"], tuple(z["start_px"]), tuple(z["end_px"]), z["to_left"], z["to_right"]) for z in config["lines"]
     ]
-    return LineCounter(lines, margin_px=settings["margin_px"], confirm_frames=settings["confirm_frames"])
+    return LineCounter(
+        lines,
+        margin_px=settings["margin_px"],
+        confirm_frames=settings["confirm_frames"],
+        classes=OWN_CLASSES if "model" in config else CLASSES,
+    )
 
 
 def make_tracker(config: dict, fps: float) -> ByteTrackTracker:
@@ -178,20 +202,28 @@ def make_tracker(config: dict, fps: float) -> ByteTrackTracker:
     )
 
 
-def follow(tracker: ByteTrackTracker, found: sv.Detections, nms_iou: float) -> sv.Detections:
+def follow(
+    tracker: ByteTrackTracker, found: sv.Detections, nms_iou: float, classes: dict[int, str] = COCO_CLASSES
+) -> sv.Detections:
     """Give the vehicles of the next frame their track numbers. Boxes without a track are left out."""
-    tracked = tracker.update(keep_vehicles(found, nms_iou))
+    tracked = tracker.update(keep_vehicles(found, nms_iou, classes))
     return tracked[tracked.tracker_id >= 0] if len(tracked) else tracked
 
 
-def count_frame(counter: LineCounter, time_s: float, tracked: sv.Detections, matrix: np.ndarray) -> None:
+def count_frame(
+    counter: LineCounter,
+    time_s: float,
+    tracked: sv.Detections,
+    matrix: np.ndarray,
+    classes: dict[int, str] = COCO_CLASSES,
+) -> None:
     """Give the counter the place where each tracked vehicle touches the road, corrected for camera movement."""
     if len(tracked):
         road_points = move(matrix, tracked.get_anchors_coordinates(sv.Position.BOTTOM_CENTER))
         for point, track, kind, score in zip(
             road_points, tracked.tracker_id, tracked.class_id, tracked.confidence, strict=True
         ):
-            counter.add(time_s, int(track), tuple(point), COCO_CLASSES[int(kind)], float(score))
+            counter.add(time_s, int(track), tuple(point), classes[int(kind)], float(score))
 
 
 def write_crossings(path: Path, config: dict, section: Section, counter: LineCounter, model_id: str) -> None:
@@ -205,11 +237,11 @@ def write_crossings(path: Path, config: dict, section: Section, counter: LineCou
 
 
 def analyse(config: dict, clip: Path, section: Section, output: Path, detect) -> dict:
-    """Count one section. `detect(frame, confidence)` returns Detections with COCO class IDs."""
+    """Count one section. `detect(frame, confidence)` returns Detections with the class IDs of `class_ids`."""
     output = Path(output).resolve()
     if output.is_relative_to(ROOT):
         raise ValueError("Write annotated videos outside the repository: they can show faces and number plates")
-    limits, settings = config["thresholds"], config["tracker_settings"]
+    limits, settings, classes = config["thresholds"], config["tracker_settings"], class_ids(config)
     fps = clip_fps(clip)
     counter, tracker = make_counter(config), make_tracker(config, fps)
     reference_s = config["reference_s"]
@@ -228,14 +260,14 @@ def analyse(config: dict, clip: Path, section: Section, output: Path, detect) ->
         for time_s, frame in read_frames(clip, section.start_s, section.end_s):
             frames += 1
             camera = helper.submit(steadier.to_reference, frame)  # runs while the detector works
-            tracked = follow(tracker, detect(frame, limits["confidence"]), limits["nms_iou"])
+            tracked = follow(tracker, detect(frame, limits["confidence"]), limits["nms_iou"], classes)
             try:
                 matrix = camera.result()
             except CameraMotionError:
                 unmatched += 1  # keep the last known position for this frame
                 if matrix is None:
                     raise
-            count_frame(counter, time_s, tracked, matrix)
+            count_frame(counter, time_s, tracked, matrix, classes)
             pause = time.perf_counter()
             drawing.add(frame, tracked, matrix, counter)
             drawing_s += time.perf_counter() - pause
@@ -245,7 +277,7 @@ def analyse(config: dict, clip: Path, section: Section, output: Path, detect) ->
     if unmatched > MAX_UNMATCHED_SHARE * frames:
         raise CameraMotionError(f"The camera position is unknown in {unmatched} of {frames} frames")
 
-    model_id = f"rf-detr-{config['detector']}-coco"
+    model_id = config["model"]["model_id"] if "model" in config else f"rf-detr-{config['detector']}-coco"
     result = {
         "schema_version": "1.0",
         "label": "ml_estimate",
@@ -277,15 +309,18 @@ def main():
     args = parser.parse_args()
     config = load_config(args.config)
     if args.detector:
+        if "model" in config:
+            parser.error("--detector cannot change the size of a fine-tuned model")
         config["detector"] = args.detector
     section = choose_section(config, args.section, final_test=args.final_test)
-    folder = Path(os.environ["TT_DATA_DIR"]) / "team-cctv"
+    data_dir = Path(os.environ["TT_DATA_DIR"])
+    folder = data_dir / "team-cctv"
     clip = folder / "prepared" / config["file"]
     if not clip.is_file():
         raise ClipError(f"Clip not found: {clip}")
     if sha256(clip) != config["sha256"]:
         raise ClipError("The clip is not the one in the config")
-    result = analyse(config, clip, section, folder / "analyses", RfDetr(config["detector"]))
+    result = analyse(config, clip, section, folder / "analyses", load_detector(config, data_dir))
     totals = {}
     for row in result["counts"]:
         key = (row["zone_id"], row["direction"], row["class"])

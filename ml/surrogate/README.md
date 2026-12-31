@@ -1,18 +1,18 @@
 # TT-024 · Six-node surrogate selection
 
-**Simulated validation only.** RQ1 §9.1, protocol 7a92834. The v2 input is
-from PR #46 at f7aeb72. Recheck its checksum against the merged dataset before
-accepting these results. Holdout rows contribute input keys to coverage checks
+**Simulated validation only.** RQ1 §9.1, protocol 7a92834. The v2 CSV on
+merged main (de77571) matches the dataset manifest, local CSV and TT-024
+selection checksum. Holdout rows contribute input keys to coverage checks
 only. Test evaluation, paired intervals and warm timing belong to TT-025.
 
 ## Reproduce
 
-Use the pinned project environment and a fresh output directory. Supply the
-root of the v2 checkout until its dataset lands on main. Keep the exact v1
+Use the pinned project environment and a fresh output directory. V2 uses the
+CSV in simulation/benchmark/results by default. Keep the exact v1
 runs.csv in six-node-benchmark-v1 under the external data directory.
 
 ```sh
-python -m ml.surrogate.train --data "$TT_DATA_DIR" --v2-repo ../TrafficTwin-AI-23 --output "$TT_DATA_DIR/tt024-validation"
+python -m ml.surrogate.train --data "$TT_DATA_DIR" --output "$TT_DATA_DIR/tt024-validation"
 ```
 
 The command refuses to replace an existing output directory. Under each

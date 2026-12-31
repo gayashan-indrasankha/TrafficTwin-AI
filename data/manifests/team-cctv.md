@@ -32,9 +32,9 @@ ffmpeg -i <original> -t <seconds> -an -map 0:v:0 -vf scale=1920:1080,format=yuv4
 
 | Section | Clip and seconds | Use |
 |---|---|---|
-| Train | `pettah-a` 0-75, `pettah-b` all | Labelled frames for fine-tuning (TT-053) |
-| Validation | `pettah-a` 90-165 | Choosing thresholds and settings (TT-052) |
-| Test | `pettah-a` 180-300 | Final result, used once (TT-052) |
+| Train | `pettah-a` 0-75, `pettah-b` all | 124 labelled frames for fine-tuning (TT-053) |
+| Validation | `pettah-a` 90-165 | Choosing thresholds and settings (TT-052), and the training run (TT-053, with 15 labelled frames) |
+| Test | `pettah-a` 180-300 | Final result: used once for the pretrained versions (TT-052) and once for the fine-tuned model (TT-053). No frame labelled |
 
 The 15 seconds between sections are not used, so neighbouring frames never fall in two
 sections. Counts are made for every 15 seconds, which gives 5 validation and 8 test intervals.

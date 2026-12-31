@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "label": "simulated",
+  "dataset_id": "six-node-benchmark-v2",
+  "source_url": "https://github.com/gayashan-indrasankha/TrafficTwin-AI/commit/7a92834cc1acb5e1f1fe15c209076037ab0d8561",
+  "licence": "Apache-2.0 (project-generated simulation)",
+  "geography": "six-node synthetic network",
+  "time_zone": "simulation seconds",
+  "period": null,
+  "interval_s": null,
+  "checksum": "sha256:80e20953dc911342f4a29a2b0bacd57ce4cd335e1ebabf4fa423bd08d2e1c37c",
+  "splits": {
+    "train": "60 points, 600 runs",
+    "val": "20 points, 200 runs",
+    "v2_in_range": "20 points, 200 runs",
+    "v2_high_demand": "20 points, 200 runs"
+  },
+  "limitations": [
+    "Arrival-only trip means. Report completion alongside them.",
+    "In-range and high-demand tests are separate. Detour speed and truck share correlate within each.",
+    "Run IDs and runtimes vary. Synthetic network only, not calibrated to real roads."
+  ]
+}

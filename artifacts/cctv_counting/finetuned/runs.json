@@ -1,0 +1,473 @@
+[
+  {
+    "run": "A",
+    "label": "ml_estimate",
+    "status": "failed",
+    "started_utc": "2026-12-30T16:54:34+00:00",
+    "settings": {
+      "size": "nano",
+      "epochs": 30,
+      "lr": 0.0001,
+      "lr_encoder": 0.00015,
+      "batch_size": 4,
+      "changed_copies": false,
+      "frame_step": 1,
+      "seed": 1
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'team-cctv\\\\labels\\\\train\\\\images\\\\pettah-a-000s.jpg'",
+    "seconds": 0
+  },
+  {
+    "run": "A",
+    "label": "ml_estimate",
+    "status": "finished",
+    "started_utc": "2026-12-30T16:54:58+00:00",
+    "settings": {
+      "size": "nano",
+      "epochs": 30,
+      "lr": 0.0001,
+      "lr_encoder": 0.00015,
+      "batch_size": 4,
+      "changed_copies": false,
+      "frame_step": 1,
+      "seed": 1
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "frames": {
+      "train": 124,
+      "validation": 15
+    },
+    "validation_map_50_95": [
+      0.1449,
+      0.1556,
+      0.2007,
+      0.2497,
+      0.2311,
+      0.2936,
+      0.2547,
+      0.2978,
+      0.2682,
+      0.3221,
+      0.3485,
+      0.37,
+      0.3692,
+      0.3707,
+      0.3773,
+      0.3774,
+      0.3765,
+      0.3326,
+      0.4006,
+      0.3987,
+      0.3986,
+      0.4003,
+      0.3952,
+      0.3979,
+      0.4006,
+      0.3992,
+      0.401,
+      0.4057,
+      0.4065,
+      0.4043
+    ],
+    "best_validation_map_50_95": 0.4065,
+    "weights": {
+      "file": "models/rfdetr/finetuned/A.pth",
+      "sha256": "8fa057a9abf04c86ad996d84fa4188ca52e0d048d76352001985f6c58ff2dfc5"
+    },
+    "seconds": 486
+  },
+  {
+    "run": "B",
+    "label": "ml_estimate",
+    "status": "finished",
+    "started_utc": "2026-12-30T17:07:53+00:00",
+    "settings": {
+      "size": "nano",
+      "epochs": 30,
+      "lr": 5e-05,
+      "lr_encoder": 7.5e-05,
+      "batch_size": 4,
+      "changed_copies": false,
+      "frame_step": 1,
+      "seed": 1
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "frames": {
+      "train": 124,
+      "validation": 15
+    },
+    "validation_map_50_95": [
+      0.1287,
+      0.1533,
+      0.151,
+      0.1705,
+      0.2071,
+      0.2303,
+      0.2259,
+      0.2251,
+      0.2339,
+      0.2551,
+      0.2494,
+      0.2555,
+      0.2603,
+      0.2586,
+      0.3409,
+      0.343,
+      0.3411,
+      0.3491,
+      0.3546,
+      0.369,
+      0.3729,
+      0.3682,
+      0.3675,
+      0.3669,
+      0.3654,
+      0.3752,
+      0.3746,
+      0.3773,
+      0.3914,
+      0.3939
+    ],
+    "best_validation_map_50_95": 0.3939,
+    "weights": {
+      "file": "models/rfdetr/finetuned/B.pth",
+      "sha256": "0f1c8390e054c9a68c21c0e7e952a7d3c750874f6211dbd3277ca8364d8426ef"
+    },
+    "seconds": 467
+  },
+  {
+    "run": "C",
+    "label": "ml_estimate",
+    "status": "finished",
+    "started_utc": "2026-12-30T17:19:41+00:00",
+    "settings": {
+      "size": "nano",
+      "epochs": 15,
+      "lr": 0.0001,
+      "lr_encoder": 0.00015,
+      "batch_size": 4,
+      "changed_copies": true,
+      "frame_step": 1,
+      "seed": 1
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "frames": {
+      "train": 248,
+      "validation": 15
+    },
+    "validation_map_50_95": [
+      0.1771,
+      0.2274,
+      0.2578,
+      0.2569,
+      0.2817,
+      0.3377,
+      0.3523,
+      0.3521,
+      0.3531,
+      0.3733,
+      0.3565,
+      0.3522,
+      0.3675,
+      0.3666,
+      0.3682
+    ],
+    "best_validation_map_50_95": 0.3733,
+    "weights": {
+      "file": "models/rfdetr/finetuned/C.pth",
+      "sha256": "da886b01588e5474654362ff2744a4c248aff66770c67ac8580a94a8cb7e7f98"
+    },
+    "seconds": 441
+  },
+  {
+    "run": "D",
+    "label": "ml_estimate",
+    "status": "finished",
+    "started_utc": "2026-12-30T17:31:20+00:00",
+    "settings": {
+      "size": "nano",
+      "epochs": 60,
+      "lr": 0.0001,
+      "lr_encoder": 0.00015,
+      "batch_size": 4,
+      "changed_copies": false,
+      "frame_step": 2,
+      "seed": 1
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "frames": {
+      "train": 62,
+      "validation": 15
+    },
+    "validation_map_50_95": [
+      0.1089,
+      0.1373,
+      0.1475,
+      0.1613,
+      0.1908,
+      0.1989,
+      0.1982,
+      0.2163,
+      0.2321,
+      0.2389,
+      0.2402,
+      0.2411,
+      0.2413,
+      0.2476,
+      0.258,
+      0.3345,
+      0.3362,
+      0.2992,
+      0.2905,
+      0.2599,
+      0.2576,
+      0.2842,
+      0.2814,
+      0.2794,
+      0.3167,
+      0.3437,
+      0.3506,
+      0.3473,
+      0.3462,
+      0.3421,
+      0.3428,
+      0.3439,
+      0.358,
+      0.3591,
+      0.359,
+      0.3636,
+      0.366,
+      0.3653,
+      0.3676,
+      0.3674,
+      0.3666,
+      0.368,
+      0.3672,
+      0.3678,
+      0.3701,
+      0.3348,
+      0.3477,
+      0.3341,
+      0.3653,
+      0.3828,
+      0.3777,
+      0.3807,
+      0.3824,
+      0.383,
+      0.3831,
+      0.3842,
+      0.3856,
+      0.4012,
+      0.3854,
+      0.3873
+    ],
+    "best_validation_map_50_95": 0.4012,
+    "weights": {
+      "file": "models/rfdetr/finetuned/D.pth",
+      "sha256": "d7f5442202210b2d867302c0edf83931b828a20d5e74200bc4d907025b6a602b"
+    },
+    "seconds": 552
+  },
+  {
+    "run": "E",
+    "label": "ml_estimate",
+    "status": "finished",
+    "started_utc": "2026-12-30T17:44:58+00:00",
+    "settings": {
+      "size": "small",
+      "epochs": 30,
+      "lr": 0.0001,
+      "lr_encoder": 0.00015,
+      "batch_size": 4,
+      "changed_copies": false,
+      "frame_step": 1,
+      "seed": 1
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "frames": {
+      "train": 124,
+      "validation": 15
+    },
+    "validation_map_50_95": [
+      0.2034,
+      0.2648,
+      0.4386,
+      0.3686,
+      0.3912,
+      0.3453,
+      0.4576,
+      0.3842,
+      0.4697,
+      0.4863,
+      0.4638,
+      0.4685,
+      0.4112,
+      0.4009,
+      0.3602,
+      0.3544,
+      0.3631,
+      0.3645,
+      0.3636,
+      0.3637,
+      0.3686,
+      0.3684,
+      0.3589,
+      0.3571,
+      0.3578,
+      0.3613,
+      0.359,
+      0.363,
+      0.373,
+      0.388
+    ],
+    "best_validation_map_50_95": 0.4863,
+    "weights": {
+      "file": "models/rfdetr/finetuned/E.pth",
+      "sha256": "e7a9472dd4ed32ce9e6e811e26c99e4cb4792d155a59a3413496091bd41ca922"
+    },
+    "seconds": 562
+  },
+  {
+    "run": "A-seed2",
+    "label": "ml_estimate",
+    "status": "finished",
+    "started_utc": "2026-12-30T17:59:23+00:00",
+    "settings": {
+      "size": "nano",
+      "epochs": 30,
+      "lr": 0.0001,
+      "lr_encoder": 0.00015,
+      "batch_size": 4,
+      "changed_copies": false,
+      "frame_step": 1,
+      "seed": 2
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "frames": {
+      "train": 124,
+      "validation": 15
+    },
+    "validation_map_50_95": [
+      0.1253,
+      0.156,
+      0.2153,
+      0.2304,
+      0.2364,
+      0.3259,
+      0.3215,
+      0.3548,
+      0.3589,
+      0.3769,
+      0.3595,
+      0.364,
+      0.3682,
+      0.3738,
+      0.3624,
+      0.3635,
+      0.3668,
+      0.3653,
+      0.3644,
+      0.3813,
+      0.3857,
+      0.3863,
+      0.3857,
+      0.3849,
+      0.3887,
+      0.3892,
+      0.392,
+      0.3914,
+      0.3945,
+      0.39
+    ],
+    "best_validation_map_50_95": 0.3945,
+    "weights": {
+      "file": "models/rfdetr/finetuned/A-seed2.pth",
+      "sha256": "2d120453a09d379cada949d5f880757db807d0f875aac7119c49d16a0010c6be"
+    },
+    "seconds": 494
+  },
+  {
+    "run": "A-seed3",
+    "label": "ml_estimate",
+    "status": "finished",
+    "started_utc": "2026-12-30T18:13:00+00:00",
+    "settings": {
+      "size": "nano",
+      "epochs": 30,
+      "lr": 0.0001,
+      "lr_encoder": 0.00015,
+      "batch_size": 4,
+      "changed_copies": false,
+      "frame_step": 1,
+      "seed": 3
+    },
+    "labels": {
+      "train": "58a121c6e543cad9ca8588111e5ce1d786449aadcbecb5445d348a31a09117fe",
+      "validation": "8c3804556a0e085e7339f261a5a19e500e6565326589425b7aef07e9d9b103c5"
+    },
+    "frames": {
+      "train": 124,
+      "validation": 15
+    },
+    "validation_map_50_95": [
+      0.1434,
+      0.1623,
+      0.2234,
+      0.2337,
+      0.2396,
+      0.2471,
+      0.3434,
+      0.3345,
+      0.3317,
+      0.3432,
+      0.3212,
+      0.3225,
+      0.3284,
+      0.3271,
+      0.3174,
+      0.3358,
+      0.3375,
+      0.3404,
+      0.3329,
+      0.3349,
+      0.3534,
+      0.3558,
+      0.358,
+      0.3527,
+      0.3514,
+      0.3708,
+      0.37,
+      0.3708,
+      0.3752,
+      0.3747
+    ],
+    "best_validation_map_50_95": 0.3752,
+    "weights": {
+      "file": "models/rfdetr/finetuned/A-seed3.pth",
+      "sha256": "81a71bb63e2acb4181905bc7e3f4be187d5c2e7f57561281c814ac66fd02cbe7"
+    },
+    "seconds": 495
+  }
+]
