@@ -48,8 +48,9 @@ After a simulation or video request returns a real `job_id`, poll it with:
 
 The poller checks every two seconds while queued or running, stops on a
 terminal state, cancels on unmount and offers a retry after a request error.
-Once a job has answered, it first keeps checking through four failed requests
-in a row, because a heavy job can keep the server busy for some seconds.
+It first keeps checking through four failed requests in a row, because a heavy
+job can keep the server busy for some seconds. A clear refusal, such as an
+unknown job (404), is shown at once.
 It shows progress with the job's own data label. Never use a made-up job ID in
 the product UI.
 

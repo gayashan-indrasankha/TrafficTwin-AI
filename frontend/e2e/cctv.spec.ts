@@ -28,10 +28,12 @@ test("CCTV page counts a clip and shows the results (made-up API answers)", asyn
       started = route.request().postDataJSON();
       return route.fulfill({ status: 202, json: { ...job, state: "queued", progress: 0 } });
     }
-    if (path === "/video/analyses") return route.fulfill({ json: { analyses: polls > 1 ? [analysis] : [] } });
+    if (path === "/video/analyses") return route.fulfill({ json: { analyses: polls > 2 ? [analysis] : [] } });
     if (path === "/jobs/job-1") {
       polls += 1;
-      return route.fulfill({ json: polls > 1
+      // The first status check fails, as when the server is busy loading the model.
+      if (polls === 1) return route.fulfill({ status: 503, json: { error: { code: "busy", message: "Server is busy" } } });
+      return route.fulfill({ json: polls > 2
         ? { ...job, state: "succeeded", progress: 1, result_ref: "made-up-run" } : { ...job, state: "running", progress: 0.4 } });
     }
     if (path === "/video/analyses/made-up-run/accuracy") return route.fulfill({ json: {

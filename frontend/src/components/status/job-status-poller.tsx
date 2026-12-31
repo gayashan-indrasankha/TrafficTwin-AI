@@ -26,7 +26,7 @@ export function JobStatusPoller({ jobId, onTerminal }: { jobId: string; onTermin
   useEffect(() => {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let failures = MAX_FAILED_POLLS; // no second chance before the first answer
+    let failures = 0;
 
     async function poll() {
       try {
@@ -52,7 +52,12 @@ export function JobStatusPoller({ jobId, onTerminal }: { jobId: string; onTermin
     };
   }, [jobId, retry, onTerminal]);
 
-  if (error) return <ErrorState message={error} onRetry={() => setRetry((value) => value + 1)} />;
+  function tryAgain() {
+    setError(null);
+    setRetry((value) => value + 1);
+  }
+
+  if (error) return <ErrorState message={error} onRetry={tryAgain} />;
   if (!job) return <LoadingState message="Checking job status…" />;
 
   const progress = Math.round(job.progress * 100);
