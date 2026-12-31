@@ -32,9 +32,9 @@ const utcTime = (minute: number) => new Date(minute * 60_000).toISOString().slic
 
 export function TimeSeriesChart({ history, forecast, ...meta }: ChartMeta & {
   history: HistoryPoint[];
-  forecast: ForecastPoint[];
+  forecast?: ForecastPoint[];
 }) {
-  const rows = timeSeriesRows(history, forecast);
+  const rows = timeSeriesRows(history, forecast ?? []);
   return (
     <ChartFrame {...meta}>
       <ResponsiveContainer width="100%" height="100%">
@@ -43,9 +43,9 @@ export function TimeSeriesChart({ history, forecast, ...meta }: ChartMeta & {
           <XAxis type="number" dataKey="minute_utc" domain={["dataMin", "dataMax"]} tickFormatter={utcTime} />
           <YAxis unit={` ${meta.unit}`} />
           <Tooltip labelFormatter={(value) => `${utcTime(Number(value))} UTC`} />
-          <Legend />
+          {forecast && <Legend />}
           <Line name="History" dataKey="history" stroke="#1d4ed8" strokeWidth={2} dot={{ r: 4 }} connectNulls={false} isAnimationActive={false} />
-          <Line name="Forecast" dataKey="forecast" stroke="#ea580c" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4 }} isAnimationActive={false} />
+          {forecast && <Line name="Forecast" dataKey="forecast" stroke="#ea580c" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4 }} isAnimationActive={false} />}
         </LineChart>
       </ResponsiveContainer>
     </ChartFrame>

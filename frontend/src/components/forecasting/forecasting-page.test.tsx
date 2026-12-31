@@ -1,9 +1,11 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ForecastingPage } from "./forecasting-page";
-import { createSpeedForecast, getSpeedForecastOptions } from "@/lib/api/client";
+import { createFlowForecast, createSpeedForecast, getFlowForecastOptions, getSpeedForecastOptions } from "@/lib/api/client";
 
-vi.mock("@/lib/api/client", () => ({ getSpeedForecastOptions: vi.fn(), createSpeedForecast: vi.fn() }));
+vi.mock("@/lib/api/client", () => ({
+  getSpeedForecastOptions: vi.fn(), createSpeedForecast: vi.fn(), getFlowForecastOptions: vi.fn(), createFlowForecast: vi.fn(),
+}));
 vi.mock("./sensor-map", () => ({ SensorMap: ({ onSelect }: { onSelect: (s: string) => void }) => <button onClick={() => onSelect("401957")}>Select second map sensor</button> }));
 vi.mock("@/components/charts/shared-charts", () => ({ TimeSeriesChart: (props: unknown) => <div data-testid="chart">{JSON.stringify(props)}</div> }));
 
@@ -74,5 +76,23 @@ it("reports unavailable options without invented sensors or forecasts", async ()
   render(<ForecastingPage />);
   expect(await screen.findByRole("alert")).toHaveTextContent("Speed replay options are unavailable");
   expect(screen.queryByLabelText("Speed sensor")).toBeNull();
+  expect(createSpeedForecast).not.toHaveBeenCalled();
+});
+
+it("switches to LargeST flow replay and displays the correct units", async () => {
+  const origin = "2019-11-01T07:00:00Z";
+  vi.mocked(getFlowForecastOptions).mockResolvedValue({
+    ...options, source_id: "largest", test_start_utc: origin, test_end_utc_exclusive: "2020-01-01T08:00:00Z",
+  });
+  vi.mocked(createFlowForecast).mockResolvedValue({
+    ...answer, source_id: "largest", metric: "flow", unit: "vehicles/interval", origin_utc: origin,
+  });
+  await ready();
+  fireEvent.click(screen.getByRole("button", { name: "Flow" }));
+  await screen.findByLabelText("Flow sensor");
+  fireEvent.click(screen.getByRole("button", { name: "Show flow forecast" }));
+  const result = await screen.findByRole("region", { name: "Flow forecast result" });
+  expect(result).toHaveTextContent("vehicles per 5 min");
+  expect(createFlowForecast).toHaveBeenCalledWith(expect.objectContaining({ metric: "flow", source_id: "largest", origin_utc: origin }));
   expect(createSpeedForecast).not.toHaveBeenCalled();
 });
