@@ -1,0 +1,379 @@
+{
+  "label": "simulated",
+  "statuses": {
+    "completed": 1200
+  },
+  "teleports": 0,
+  "noise_by_split": {
+    "train": {
+      "all": {
+        "mean_speed_kmh": {
+          "noise": 0.934459393972702,
+          "groups": 120,
+          "rows": 600,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 12.020678393917642,
+          "groups": 120,
+          "rows": 600,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 12.012042849697893,
+          "groups": 120,
+          "rows": 600,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 120,
+          "rows": 600,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "open": {
+        "mean_speed_kmh": {
+          "noise": 0.8095272245351347,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 2.810551824863988,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 2.9287739331707283,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "closed": {
+        "mean_speed_kmh": {
+          "noise": 1.04455463749107,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 16.76586462249265,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 16.733219358340346,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 60,
+          "rows": 300,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      }
+    },
+    "val": {
+      "all": {
+        "mean_speed_kmh": {
+          "noise": 0.7844187148020942,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 12.132263070027475,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 12.089938147366352,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "open": {
+        "mean_speed_kmh": {
+          "noise": 0.696683693562919,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 2.3906067947689826,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 2.4725795590377846,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "closed": {
+        "mean_speed_kmh": {
+          "noise": 0.8632828455304017,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 16.990250544165306,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 16.91802468193367,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      }
+    },
+    "v2_in_range": {
+      "all": {
+        "mean_speed_kmh": {
+          "noise": 0.8013350416811169,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 11.613409265612074,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 11.479364883229515,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "open": {
+        "mean_speed_kmh": {
+          "noise": 0.6889962311799948,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 2.4893007240537903,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 2.4465700398458217,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "closed": {
+        "mean_speed_kmh": {
+          "noise": 0.8997554620406135,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 16.23409780204721,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 16.048860747254768,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      }
+    },
+    "v2_high_demand": {
+      "all": {
+        "mean_speed_kmh": {
+          "noise": 0.5652512090288333,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 20.18385423635522,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 20.65937299589251,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 40,
+          "rows": 200,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "open": {
+        "mean_speed_kmh": {
+          "noise": 0.7010942482240508,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 8.981889135218434,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 9.872222763511708,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      },
+      "closed": {
+        "mean_speed_kmh": {
+          "noise": 0.38403738584188435,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_total_delay_s": {
+          "noise": 27.09430957288844,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "mean_journey_time_s": {
+          "noise": 27.498338183868977,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        },
+        "completion_rate": {
+          "noise": 0.0,
+          "groups": 20,
+          "rows": 100,
+          "excluded_groups": 0,
+          "excluded_rows": 0
+        }
+      }
+    }
+  },
+  "split_checksum": "sha256:49afa98029e1bf861f9a6b5f55d599821cc0f8927789d80014bc5073de117cf8",
+  "runs_checksum": "sha256:06b3a066fece34e49c5cb90305e9d6b6d798d9d7348e94fd31f752f450cf5f2c"
+}

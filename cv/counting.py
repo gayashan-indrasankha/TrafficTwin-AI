@@ -8,6 +8,8 @@ from dataclasses import dataclass, field
 # are missed or land in one of these classes until the detector is fine-tuned (TT-053).
 COCO_CLASSES = {2: "other", 3: "car", 4: "motorcycle", 6: "bus", 8: "truck"}  # 2 is bicycle
 CLASSES = ("car", "motorcycle", "bus", "truck", "other")
+# Our own fine-tuned models (TT-053) number their types in this order, starting at 0.
+OWN_CLASSES = ("car", "three_wheeler", "motorcycle", "bus", "truck", "other")
 
 
 @dataclass(frozen=True)
@@ -68,8 +70,9 @@ class LineCounter:
     The crossing has the time of the first reading of the run. Each track counts once per line.
     """
 
-    def __init__(self, lines, *, margin_px: float = 4, confirm_frames: int = 3):
+    def __init__(self, lines, *, margin_px: float = 4, confirm_frames: int = 3, classes: tuple[str, ...] = CLASSES):
         self.lines = tuple(lines)
+        self.classes = tuple(classes)  # only the types the detector can name, so a missing type is never shown as 0
         if not self.lines or len({line.id for line in self.lines}) != len(self.lines):
             raise ValueError("Give at least one line, each with its own id")
         if margin_px < 0 or confirm_frames < 1:
@@ -83,7 +86,7 @@ class LineCounter:
 
     def add(self, time_s: float, track_id: int, point, vehicle_class: str, confidence: float) -> None:
         """Add one tracked vehicle in one frame. `point` is where it touches the road."""
-        if vehicle_class not in CLASSES:
+        if vehicle_class not in self.classes:
             raise ValueError(f"Unknown class {vehicle_class}")
         self._votes[track_id][vehicle_class] += confidence
         for line in self.lines:
@@ -115,7 +118,7 @@ class LineCounter:
     def vehicle_class(self, track_id: int) -> str:
         """The class with the most confidence over the whole track, so one odd frame cannot change it."""
         votes = self._votes[track_id]
-        return max(CLASSES, key=lambda name: votes.get(name, 0.0))
+        return max(self.classes, key=lambda name: votes.get(name, 0.0))
 
     def counts(self, start_s: float, end_s: float, interval_s: int) -> list[dict]:
         """VideoAnalysis count rows for start_s <= time < end_s. Every processed interval is listed, so 0 means 0."""
@@ -141,5 +144,5 @@ class LineCounter:
             for step in range(round(steps))
             for line in self.lines
             for direction in (line.to_left, line.to_right)
-            for name in CLASSES
+            for name in self.classes
         ]
