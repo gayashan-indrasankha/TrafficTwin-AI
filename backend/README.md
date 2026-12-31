@@ -35,3 +35,10 @@ def start_simulation(scenario: Scenario, runner: JobRunnerDep, database: Databas
 - **Contracts:** test your responses with `contract_problems("SimulationResult", response.json()) == []`.
 - **Evaluation results:** save them as `artifacts/<module>/evaluation*.json`. Files that do not match the contract are left out and logged.
 - **Not finished yet?** Keep the 501 answer. Never return example data.
+
+## Vehicle counting (`/video`)
+
+- Needs the `cv` and `cv-model` packages, FFmpeg on the PATH, and `TT_DATA_DIR` with the approved clip and our model. Docker and GitHub have no detector: there `/video/clips` says `can_count: false`, and the saved test results still work.
+- The approved clips are the ones with a configuration in `cv/configs/`. A new clip needs counting lines and a manual count first.
+- Only the validation section can be counted. The test section was used once for the final result and is never run here.
+- One clip is counted at a time. The results go to `TT_DATA_DIR/team-cctv/analyses/web/`, outside the repository. If the server stops during a count, the job is marked as failed at the next start, but a folder with an unfinished video stays there: delete it by hand. **The replays can show faces and number plates: never commit or share them.**

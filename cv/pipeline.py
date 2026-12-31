@@ -236,8 +236,11 @@ def write_crossings(path: Path, config: dict, section: Section, counter: LineCou
             rows.writerow((config["clip_id"], section.name, model_id, c.time_s, c.line_id, c.direction, kind))
 
 
-def analyse(config: dict, clip: Path, section: Section, output: Path, detect) -> dict:
-    """Count one section. `detect(frame, confidence)` returns Detections with the class IDs of `class_ids`."""
+def analyse(config: dict, clip: Path, section: Section, output: Path, detect, report=None) -> dict:
+    """Count one section. `detect(frame, confidence)` returns Detections with the class IDs of `class_ids`.
+
+    `report(share)` is called after each frame with the part of the section that is done, from 0 to 1.
+    """
     output = Path(output).resolve()
     if output.is_relative_to(ROOT):
         raise ValueError("Write annotated videos outside the repository: they can show faces and number plates")
@@ -270,6 +273,8 @@ def analyse(config: dict, clip: Path, section: Section, output: Path, detect) ->
             count_frame(counter, time_s, tracked, matrix, classes)
             pause = time.perf_counter()
             drawing.add(frame, tracked, matrix, counter)
+            if report:
+                report(min(1.0, frames / ((section.end_s - section.start_s) * fps)))
             drawing_s += time.perf_counter() - pause
     finally:
         helper.shutdown()

@@ -1,7 +1,7 @@
 # RQ3 fine-tuning: training the detector on our own frames (TT-053)
 
 Owner: Gayashan. The counting rules are in [RQ3_COUNTING.md](RQ3_COUNTING.md) and the results of the pretrained
-detector in [RQ3_EVALUATION.md](RQ3_EVALUATION.md).
+detector in [RQ3_EVALUATION.md](RQ3_EVALUATION.md). Short summary of the final model: [RQ3_MODEL_CARD.md](RQ3_MODEL_CARD.md).
 Sections 1 to 5 were written before any model was trained. The first version (commit `8f264a7`) said that one person labels all
 frames. On 30 Dec 2026, after Gayashan had labelled 20 frames and still before any training, the work was shared between all five members.
 Nothing else in the rules changed.
