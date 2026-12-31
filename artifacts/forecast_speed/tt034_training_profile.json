@@ -1,0 +1,152 @@
+{
+  "label": "observed",
+  "workspace": "bay-area",
+  "source_url": "https://zenodo.org/records/5146275",
+  "licence": "CC BY 4.0",
+  "training_window": "2017-01-01T08:00:00Z/2017-05-08T00:05:00Z",
+  "training_file_checksum": "sha256:d38c8c7abf402483c5d734377c4cd31b4411df00c7e593047d3b1226883c98c2",
+  "stations": [
+    "401129",
+    "401957",
+    "404451",
+    "400178",
+    "401567",
+    "404452",
+    "401597",
+    "400418",
+    "400654",
+    "400664",
+    "404453"
+  ],
+  "mean_method": "pool finite same-hour Mon-Fri sensor readings; Pacific clock; holidays included; no imputation",
+  "hourly_weekday": [
+    {
+      "hour_pacific": 0,
+      "weekday_mean_speed_kmh": 104.65031648,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 1,
+      "weekday_mean_speed_kmh": 104.3419808,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 2,
+      "weekday_mean_speed_kmh": 104.25926485333336,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 3,
+      "weekday_mean_speed_kmh": 104.55036917333334,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 4,
+      "weekday_mean_speed_kmh": 105.57701685333333,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 5,
+      "weekday_mean_speed_kmh": 104.79671530666666,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 6,
+      "weekday_mean_speed_kmh": 86.25611061333333,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 7,
+      "weekday_mean_speed_kmh": 63.31432938666667,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 8,
+      "weekday_mean_speed_kmh": 61.62533098666667,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 9,
+      "weekday_mean_speed_kmh": 75.80298784,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 10,
+      "weekday_mean_speed_kmh": 92.25969525333333,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 11,
+      "weekday_mean_speed_kmh": 101.88629525333336,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 12,
+      "weekday_mean_speed_kmh": 101.83541397333333,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 13,
+      "weekday_mean_speed_kmh": 101.96692501333332,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 14,
+      "weekday_mean_speed_kmh": 101.57161973333334,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 15,
+      "weekday_mean_speed_kmh": 99.50148586666667,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 16,
+      "weekday_mean_speed_kmh": 100.65667786666667,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 17,
+      "weekday_mean_speed_kmh": 98.57718325333336,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 18,
+      "weekday_mean_speed_kmh": 100.15390688000001,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 19,
+      "weekday_mean_speed_kmh": 103.00198885189991,
+      "n_valid_readings": 11869
+    },
+    {
+      "hour_pacific": 20,
+      "weekday_mean_speed_kmh": 103.95697098666668,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 21,
+      "weekday_mean_speed_kmh": 104.85245984000001,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 22,
+      "weekday_mean_speed_kmh": 105.09214101333335,
+      "n_valid_readings": 11880
+    },
+    {
+      "hour_pacific": 23,
+      "weekday_mean_speed_kmh": 104.81363509333335,
+      "n_valid_readings": 11880
+    }
+  ],
+  "weekday_minimum": {
+    "time_pacific": "07:40",
+    "speed_kmh": 58.84867072
+  },
+  "sensor_404453_at_1730_kmh": 80.50832768000001,
+  "confirmed_rule": "Mon-Fri [06:00,10:00) America/Los_Angeles, target time",
+  "confirmation_date": "2026-12-31",
+  "validation_or_test_files_read": false
+}
