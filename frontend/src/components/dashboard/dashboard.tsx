@@ -10,9 +10,11 @@ import type { DatasetManifest } from "@/lib/contracts/DatasetManifest";
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
 import { pages } from "@/lib/navigation";
 
-const documentedSources: Record<string, { source: string; period: string; label: "observed" }> = {
+const documentedSources: Record<string, { source: string; period: string; label: "observed" | "synthetic" }> = {
+  "/scenario": { source: "Project-generated six-node SUMO network and synthetic demand", period: "Simulation time only; no recorded period", label: "synthetic" },
   "/gps-sensors": { source: "UCI Porto taxi trajectories (CC BY 4.0)", period: "2013-07-01 to 2013-09-01 UTC", label: "observed" },
   "/forecasting": { source: "PEMS-BAY SR-87 northbound (CC BY 4.0)", period: "2017-01-01 to 2017-07-01 UTC", label: "observed" },
+  "/cctv": { source: "Team-recorded Pettah road clips (not published)", period: "2026-12-28 02:36:06 to 02:43:52 UTC", label: "observed" },
 };
 const documentedFlow = { source: "LargeST, SR-87 northbound, 2019", period: "2019-01-01 to 2020-01-01 UTC", label: "observed" as const };
 
@@ -43,6 +45,7 @@ export function Dashboard() {
   const gps = datasets?.find((item) => item.dataset_id === "porto-taxi-hourly-aggregates-2013-07-08-v1");
   const speed = datasets?.find((item) => item.dataset_id === "pems-bay-sr87-northbound-prepared-v1");
   const flow = datasets?.find((item) => item.dataset_id === "largest-ca-2019-v1");
+  const cctv = datasets?.find((item) => item.dataset_id === "team-cctv-v1");
   const rq6 = evaluations?.find((item) => item.experiment === "RQ6" && item.split === "test");
   return <div className="space-y-8">
     <div><h1 className="text-3xl font-bold">TrafficTwin AI</h1><p className="mt-2 text-slate-600">Recorded sources, model evidence and separate traffic workspaces.</p></div>
@@ -51,11 +54,15 @@ export function Dashboard() {
       <h2 id="modules-heading" className="mb-4 text-2xl font-semibold">Modules</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {pages.filter((page) => page.href !== "/").map((page) => {
-          const manifest = page.href === "/gps-sensors" ? gps : page.href === "/forecasting" ? speed : undefined;
+          const manifest = page.href === "/gps-sensors" ? gps : page.href === "/forecasting" ? speed : page.href === "/cctv" ? cctv : undefined;
           const evaluation = page.href === "/evaluation" ? rq6 : undefined;
           const documented = documentedSources[page.href];
           const source = manifest?.source_url ?? evaluation?.dataset_id ?? documented?.source ?? "Not available";
-          const period = manifest?.period ? `${manifest.period.start_utc.slice(0, 10)} to ${manifest.period.end_utc.slice(0, 10)} UTC` : documented?.period ?? "Not available";
+          const period = manifest?.period
+            ? page.href === "/cctv"
+              ? `${manifest.period.start_utc.replace("T", " ").slice(0, 19)} to ${manifest.period.end_utc.replace("T", " ").slice(0, 19)} UTC`
+              : `${manifest.period.start_utc.slice(0, 10)} to ${manifest.period.end_utc.slice(0, 10)} UTC`
+            : documented?.period ?? "Not available";
           const relevantStatus = page.href === "/evaluation" ? evaluationStatus : datasetStatus;
           const cardStatus = manifest ? "Dataset manifest available" : evaluation ? "Final test artifact available" : relevantStatus === "available" ? "No matching evidence loaded" : `Evidence ${relevantStatus}`;
           return <Card key={page.href}><CardContent className="space-y-3">

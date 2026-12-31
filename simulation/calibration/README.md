@@ -51,3 +51,29 @@ the external data root and run `python -m pytest -q tests/test_calibration_hour.
 All 11 detectors increased with the multiplier. All four trip results were
 partial at the hour boundary. These are response checks only. TT-043 owns
 synthetic recovery, real observations, parameter selection and evaluation.
+
+## Slow detours on the imported network
+
+For the two slow TT-026 closures, the suspected one-lane edges 861058114 and
+164419310 each accumulated **0 vehicle-seconds of stopped waiting** in both
+runs. Their outgoing turns are priority-controlled, without a traffic light.
+The largest waiting totals occurred elsewhere.
+
+| Closed edge | Arrived | Mean journey (s) | Edge with most waiting | Waiting (vehicle-seconds) |
+|---|---:|---:|---|---:|
+| 28379297 | 75/75 | 1271.27 | 32837527 | 18663.33 |
+| 28433666#1 | 75/75 | 1162.33 | 164419312#0 | 28898.00 |
+
+These are simulated diagnostic runs on sr87-n-v1, separate from calibration.
+To reproduce, use the TT-026 smoke scenario for each closed edge (300 veh/h,
+900 s injection, 3600 s horizon, seed 42, SUMO 1.29.0). Use corridor.prepare
+in a temporary directory, then add an additional file with
+`<additional><edgeData id="wait" file="wait.xml" excludeEmpty="true"/></additional>`
+to the runner's SUMO command. Compare edge waitingTime over the full interval
+and average the arrived trip durations from tripinfo.xml.
+
+Waiting on an approach can reflect downstream spillback. Edge 164419312#0
+feeds a signalised junction. Check its phases and queue propagation before
+changing route shares. Zero stopped waiting does not rule out slow movement.
+These observations from one demand and seed cannot identify a real-world
+bottleneck or justify changing the imported network.
