@@ -1,10 +1,24 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { ApiError, checkHealth, getJobStatus } from "./client";
+import { ApiError, checkHealth, createSpeedForecast, getJobStatus } from "./client";
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe("API client", () => {
+  const forecastRequest = { schema_version: "1.0" as const, label: "forecast_replay" as const, source_id: "pems-bay", location_id: "401129",
+    metric: "speed" as const, origin_utc: "2017-06-04T03:35:00Z", horizons_min: [15, 30, 60] as [15, 30, 60] };
+
+  it("posts speed forecasts through the same-origin proxy and preserves API errors", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: { code: "unsupported_domain", message: "Origin outside test period" } }), { status: 422 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(createSpeedForecast(forecastRequest)).rejects.toMatchObject({ status: 422, code: "unsupported_domain" });
+    expect(fetchMock).toHaveBeenCalledWith("/api/v1/forecasts", expect.objectContaining({ method: "POST", body: JSON.stringify(forecastRequest) }));
+  });
+
+  it("rejects mismatched forecast identities before displaying them", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ ...forecastRequest, location_id: "other" }), { status: 200 })));
+    await expect(createSpeedForecast(forecastRequest)).rejects.toMatchObject({ code: "invalid_forecast_response" });
+  });
   it("checks the same-origin health route", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ status: "ok" }), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);

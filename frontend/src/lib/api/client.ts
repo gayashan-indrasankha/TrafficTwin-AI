@@ -4,6 +4,15 @@ import type { GpsAggregate } from "@/lib/contracts/GpsAggregate";
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
 import type { VideoAnalysis } from "@/lib/contracts/VideoAnalysis";
 import type { TravelTimePrediction } from "@/lib/contracts/TravelTimePrediction";
+import type { ForecastRequest } from "@/lib/contracts/ForecastRequest";
+import type { ForecastResult } from "@/lib/contracts/ForecastResult";
+
+export type SpeedSensor = { location_id: string; latitude: number; longitude: number };
+export type SpeedForecastOptions = {
+  source_id: string; workspace: "bay-area"; label: "forecast_replay"; scheme: string;
+  test_start_utc: string; test_end_utc_exclusive: string; interval_s: number;
+  sensors: SpeedSensor[]; source_url: string; licence: string; dataset_id: string;
+};
 
 type ApiErrorBody = {
   error?: { code?: string; message?: string; details?: Record<string, unknown> };
@@ -34,6 +43,23 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(path, { cache: "no-store", signal });
   if (!response.ok) throw await responseError(response);
   return (await response.json()) as T;
+}
+
+export const getSpeedForecastOptions = (signal?: AbortSignal) => request<SpeedForecastOptions>("/api/v1/forecasts/options", signal);
+
+export async function createSpeedForecast(body: ForecastRequest): Promise<ForecastResult> {
+  const response = await fetch("/api/v1/forecasts", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!response.ok) throw await responseError(response);
+  const result: ForecastResult = await response.json();
+  if (result.metric !== "speed" || result.label !== "forecast_replay" || result.source_id !== body.source_id ||
+      result.location_id !== body.location_id || result.origin_utc !== body.origin_utc || result.unit !== "km/h" ||
+      result.values?.length !== 3 || result.horizons_min?.join() !== "15,30,60" ||
+      result.values.some((v) => !Number.isFinite(v) || v < 0) || !result.history?.length) {
+    throw new ApiError("Unexpected speed forecast response", 502, "invalid_forecast_response");
+  }
+  return result;
 }
 
 export async function checkHealth(signal?: AbortSignal): Promise<void> {
