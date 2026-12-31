@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "experiment": "RQ1",
+  "model_id": "rf_100_1",
+  "dataset_id": "six-node-benchmark-v1",
+  "label": "simulated",
+  "split": "val",
+  "environment": {
+    "workspace": "six-node",
+    "protocol": "7a92834 section 9.1",
+    "seed": "17",
+    "python": "3.11.17",
+    "hardware": "arm64 Darwin",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "dataset_checksum": "sha256:ea75160634126a11b19ec5dbf13c8af449fc6fdc8d0e3097436a16726fe9165b",
+    "network": "six-node-v1",
+    "config": "pilot-v1",
+    "split_plan": "simulation/benchmark/v1_split.json"
+  },
+  "metrics": [
+    {
+      "target": "mean_speed_kmh",
+      "metric": "MAE",
+      "value": 0.9649105659654971,
+      "unit": "km/h"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "RMSE",
+      "value": 1.355381691332119,
+      "unit": "km/h"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "R2",
+      "value": 0.9698867606070035,
+      "unit": "1"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "MAE",
+      "value": 0.7228795142542008,
+      "unit": "km/h",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "RMSE",
+      "value": 0.9444094975363431,
+      "unit": "km/h",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "R2",
+      "value": 0.6088131897971116,
+      "unit": "1",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "MAE",
+      "value": 1.2069416176767933,
+      "unit": "km/h",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "RMSE",
+      "value": 1.6679957312174942,
+      "unit": "km/h",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_speed_kmh",
+      "metric": "R2",
+      "value": 0.5548651777364866,
+      "unit": "1",
+      "group": "ab:closed"
+    }
+  ],
+  "baselines": [
+    {
+      "model_id": "global_mean",
+      "metrics": [
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 7.532589813487013,
+          "unit": "km/h"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 7.872005864471877,
+          "unit": "km/h"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": -0.015792647376696944,
+          "unit": "1"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 8.51413510865759,
+          "unit": "km/h",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 8.646994001837937,
+          "unit": "km/h",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": -31.793957283058738,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 6.551044518316437,
+          "unit": "km/h",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 7.011879020115649,
+          "unit": "km/h",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": -6.866300428236205,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "closure_mean",
+      "metrics": [
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 1.9244505581111935,
+          "unit": "km/h"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 2.3324029279400174,
+          "unit": "km/h"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": 0.9108253521711912,
+          "unit": "1"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 1.306246871579859,
+          "unit": "km/h",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 1.5975262906693308,
+          "unit": "km/h",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": -0.11933359713014724,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 2.5426542446425278,
+          "unit": "km/h",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 2.8858476375489093,
+          "unit": "km/h",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": -0.3324425609312729,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "piecewise",
+      "metrics": [
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 0.8604249570283719,
+          "unit": "km/h"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 1.1052469323875829,
+          "unit": "km/h"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": 0.9799759056276075,
+          "unit": "1"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 0.6386752763549314,
+          "unit": "km/h",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 0.7821985088904863,
+          "unit": "km/h",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": 0.7316525463460133,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "MAE",
+          "value": 1.0821746377018122,
+          "unit": "km/h",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "RMSE",
+          "value": 1.3532579413378016,
+          "unit": "km/h",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_speed_kmh",
+          "metric": "R2",
+          "value": 0.7070032056180107,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Simulated six-node validation only. No test scoring.",
+    "Eligibility counts by closure: {\"train\": {\"0\": {\"eligible\": 80, \"total\": 80}, \"1\": {\"eligible\": 80, \"total\": 80}}, \"val\": {\"0\": {\"eligible\": 20, \"total\": 20}, \"1\": {\"eligible\": 20, \"total\": 20}}}"
+  ]
+}
