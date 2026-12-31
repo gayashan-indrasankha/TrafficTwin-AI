@@ -176,5 +176,5 @@ No result yet. TT-043 is not finished, so nothing may be claimed.
 
 | Role | Member | Date | Result |
 |---|---|---|---|
-| Owner | Gayashan | TO CONFIRM | TO CONFIRM |
+| Owner | Gayashan | 1 January 2027 | Read the first draft (`160666d`) and compared five main numbers, one per experiment, with their result files. All match. The final version is not checked yet |
 | Reviewer | Lasal (planned) | TO CONFIRM | TO CONFIRM |
