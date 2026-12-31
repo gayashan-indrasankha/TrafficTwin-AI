@@ -1,0 +1,180 @@
+# TT-097 · Release manifest and claims check
+
+**Draft, 1 January 2027.** Owner: Gayashan. Checked on `main` at `5b70b2a`.
+
+This document lists what the product can do, which results we may claim, and where the evidence is. It is a draft because
+TT-043 (calibration), TT-025's last step and some pages are not finished, and the report and slides are not written yet.
+Another member must review it before the release (section 6).
+
+## 1. How this was checked
+
+- **Features:** each requirement in the [PRD](../requirements/PRD.md) was compared with the code, the tests and the
+  integration review TT-096 ([59](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/59), not merged yet).
+- **Numbers:** a script searched the saved result files for all 526 decimal numbers in the five model cards. 510 were
+  found directly. The other 16 were recalculated from saved or listed values and are correct: 8 times in milliseconds,
+  6 sums over vehicle types and 2 differences. The script does not check whole numbers or sentences.
+- **Main results:** every row in section 3 was read from its result file, with the right split, horizon and unit.
+- No model was trained or evaluated for this check, and no test set was used again.
+
+| Status | Meaning |
+|---|---|
+| Verified | It is in `main`, works, and there is evidence |
+| With limitations | It is in `main` and works, but something is missing or not checked |
+| Not implemented | It is not in `main` |
+| Blocked | It cannot continue until something else is finished |
+
+## 2. Features
+
+M = must, S = should, C = stretch.
+
+| ID | Feature | Pri | Status | Evidence and what is missing | Owner |
+|---|---|---|---|---|---|
+| FR-SIM-1 | Run the six-node benchmark | M | Verified | Real SUMO runs in [TT-090](TT-090.md), TT-096 and the [review of 53](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/53#issuecomment-8264519209) | Lasal |
+| FR-SIM-2 | ML estimate for a scenario | M | Verified | Tested with the real v1 models on 1 January 2027. Demand of 299 and 1401 vehicles per hour was refused. Speed: see NFR-5 | Lasal |
+| FR-SIM-3 | Close a road on the SR-87 map | M | Verified | 7 roads can be closed. Real SUMO runs in the [review of 53](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/53#issuecomment-8264519209). The demand is synthetic and not calibrated | Lasal |
+| FR-SIM-4 | Compare open and closed | M | Verified | Same review, and [six-node.pw.ts](../../frontend/integration/six-node.pw.ts) | Lasal |
+| FR-SIM-5 | Several or timed closures | C | Not implemented | Cut by the team on 31 December 2026 | Lasal |
+| FR-FC-1 | Speed forecast 15, 30 and 60 minutes ahead | M | With limitations | Yasith ran it with the real data and models for the 70/15/15 split ([58](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/58)). The integration review has not tested this page yet | Yasith |
+| FR-FC-2 | Flow forecast | M | Not implemented | The models are finished. The page belongs to TT-044, draft [68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68) | Hesara |
+| FR-SEN-1 | Sensor time series with gaps | M | Not implemented | TT-044, draft [68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68) | Hesara |
+| FR-CAL-1 | Calibrated against uncalibrated simulation | M | Blocked | Waits for the result of TT-043. The page belongs to TT-044 | Hesara |
+| FR-CV-1 | Count vehicles in an approved clip | M | Verified | Real model run on 1 January 2027 (TT-096). Upload limits of 200 MB and 5 minutes in [test_video_api.py](../../tests/test_video_api.py) | Gayashan |
+| FR-CV-2 | Counting accuracy against manual counts | M | Verified | [Result file](../../artifacts/cctv_counting/finetuned/evaluation_test.json), shown on the CCTV page | Gayashan |
+| FR-GPS-1 | Taxi speeds on a map | M | Verified | Three recorded hours compared with the real Porto file (TT-096) | Pasindu |
+| FR-GPS-2 | Travel time for a trip | S | Verified | Real model tested, unknown cells are refused (TT-096) | Pasindu |
+| FR-PLT-1 | Dashboard with source, period and label | M | With limitations | Defect 4 of TT-096 is fixed. Check it again when all modules are finished | Pasindu |
+| FR-PLT-2 | Model Evaluation page | M | Not implemented | TT-036, open [67](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/67) | Yasith |
+| FR-PLT-3 | Dataset Explorer | M | Not implemented | TT-092 | Yasith |
+| FR-PLT-4 | Long jobs run in the background | M | Verified | SUMO and CCTV jobs in TT-096, [test_backend_jobs.py](../../tests/test_backend_jobs.py) | Gayashan |
+| FR-PLT-5 | About and Reports page | S | With limitations | The link to the RQ2 model card is missing. The links to datasets and evaluations open pages that are not built yet | Pasindu |
+
+### Quality rules
+
+| ID | Rule | Status | Evidence and what is missing | Owner |
+|---|---|---|---|---|
+| NFR-1 | Reproducibility | With limitations | `docker compose up` starts the app ([TT-094](TT-094.md), and CI on every change). Every dataset manifest has a source, licence, checksum and split. The saved model selections of RQ1 and RQ5 name no source or licence, these are only in the dataset manifests | All |
+| NFR-2 | Honesty | With limitations | Sections 3 and 4. The report, the slides and the unfinished pages are not checked yet | Gayashan |
+| NFR-3 | Testing | With limitations | CI passes on `main`. The end-to-end tests of the main journeys are open in draft [66](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/66) (TT-093) | Pasindu |
+| NFR-4 | Security | With limitations | [TT-094](TT-094.md). No `shell=True` in our Python code, and no video, model file or `.env` in Git. The search for secrets was last run on 26 December 2026 and must run again before the release. The website does not pass on the "do not store" rule of the CCTV replay, fix in [69](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/69) | Hesara |
+| NFR-5 | Performance | With limitations | See the table below. The speed forecast is not measured | Gayashan |
+| NFR-6 | Licensing | With limitations | No AGPL found in 619 npm packages and the installed Python packages. `cuda-toolkit`, which comes only with the graphics card version of PyTorch, names no licence: TO CONFIRM | Gayashan |
+| NFR-7 | Accessibility | With limitations | Pages fit a 375 px screen (TT-096). Contrast, keyboard use and chart legends have no recorded check: TO CONFIRM | Pasindu |
+
+Times measured on 1 January 2027 on Gayashan's laptop (Windows 11), through the website, without Docker:
+
+| Action | Target | Measured |
+|---|---:|---:|
+| ML estimate, warm, 3 scenarios with 30 requests each | under 200 ms | median 37 to 46 ms, slowest 82 ms |
+| Page load, 9 pages with 4 loads each | under 3 s | 77 to 243 ms |
+| Speed forecast | under 1 s | Not measured. The model files are not on this laptop |
+
+Page load is the time until the browser's load event. Data that a page requests after that is not included. Three of the nine pages
+still say "Not built yet".
+
+## 3. Test results we may claim
+
+MAE is the average size of the error, so lower is better. "Best baseline" is the simple method with the lowest test MAE. All
+results are on held-out test data.
+
+### RQ1 · Can ML replace a SUMO run? (Lasal)
+
+The numbers are errors of `ml_estimate` against `simulated` values. The files carry the label `simulated`.
+
+| Test | Target | Model MAE | Best baseline MAE | Better | Evidence |
+|---|---|---:|---:|---|---|
+| v1 | Speed (km/h) | 0.923 | 0.911 piecewise | **Baseline** | [file](../../artifacts/surrogate/evaluation_v1_test_mean_speed_kmh_linear.json) |
+| v1 | Delay (s) | 12.034 | 9.774 piecewise | **Baseline** | [file](../../artifacts/surrogate/evaluation_v1_test_mean_total_delay_s_rf_100_1.json) |
+| v1 | Journey time (s) | 12.359 | 9.881 piecewise | **Baseline** | [file](../../artifacts/surrogate/evaluation_v1_test_mean_journey_time_s_rf_300_1.json) |
+| v2 in range | Speed (km/h) | 1.003 | 1.459 nearest | Model | [file](../../artifacts/surrogate/evaluation_v2_v2_in_range_mean_speed_kmh_rf_300_1.json) |
+| v2 in range | Delay (s) | 6.564 | 9.863 piecewise | Model | [file](../../artifacts/surrogate/evaluation_v2_v2_in_range_mean_total_delay_s_rf_100_5.json) |
+| v2 in range | Journey time (s) | 10.196 | 15.406 nearest | Model | [file](../../artifacts/surrogate/evaluation_v2_v2_in_range_mean_journey_time_s_rf_300_5.json) |
+| v2 high demand | Speed (km/h) | 1.518 | 1.883 nearest | Model, not certain | [file](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_speed_kmh_rf_300_1.json) |
+| v2 high demand | Delay (s) | 40.912 | 42.372 piecewise | Model, small gain | [file](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_total_delay_s_rf_100_5.json) |
+| v2 high demand | Journey time (s) | 47.660 | 56.263 nearest | Model | [file](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_journey_time_s_rf_300_5.json) |
+
+For v2, the model card compares only with the nearest training point. For delay, piecewise interpolation is the better
+baseline, so this table uses it.
+
+### RQ2 · Speed forecast (Yasith)
+
+Label `forecast_replay`, random forest, km/h. The best baseline is persistence (15 and 30 minutes) or the same time last week (60 minutes).
+
+| Split | Minutes ahead | Model MAE | Best baseline MAE | Better | Evidence |
+|---|---:|---:|---:|---|---|
+| 70/15/15 | 15 | 2.027 | 2.313 persistence | Model | [file](../../artifacts/forecast_speed/70-15-15/tt034/evaluation_rf_15min_test.json) |
+| 70/15/15 | 30 | 2.716 | 3.289 persistence | Model | [file](../../artifacts/forecast_speed/70-15-15/tt034/evaluation_rf_30min_test.json) |
+| 70/15/15 | 60 | 3.371 | 3.842 last week | Model | [file](../../artifacts/forecast_speed/70-15-15/tt034/evaluation_rf_60min_test.json) |
+| 70/10/20 | 15 | 2.021 | 2.317 persistence | Model | [file](../../artifacts/forecast_speed/70-10-20/tt034/evaluation_rf_15min_test.json) |
+| 70/10/20 | 30 | 2.704 | 3.278 persistence | Model | [file](../../artifacts/forecast_speed/70-10-20/tt034/evaluation_rf_30min_test.json) |
+| 70/10/20 | 60 | 3.348 | 3.950 last week | Model | [file](../../artifacts/forecast_speed/70-10-20/tt034/evaluation_rf_60min_test.json) |
+
+### RQ3 · Vehicle counting (Gayashan)
+
+Label `ml_estimate`, compared with `observed` manual counts. Wrong vehicles per 15 seconds and direction.
+
+| Measure | Fine-tuned Nano | Best pretrained version | Better | Evidence |
+|---|---:|---:|---|---|
+| MAE by type, sum of six types | 1.75 | 7.31 default Nano | Model | [file](../../artifacts/cctv_counting/finetuned/evaluation_test.json) |
+| MAE, all vehicles together | 0.88 | 0.88 tuned Small | **Same** | [file](../../artifacts/cctv_counting/finetuned/evaluation_test.json) |
+
+### RQ5 · Flow forecast (Hesara)
+
+Label `forecast_replay`, vehicles per 5 minutes.
+
+| Minutes ahead | Model MAE | Best baseline MAE | Better | Evidence |
+|---:|---:|---:|---|---|
+| 15 | 17.04 | 23.13 persistence | Model | [file](../../artifacts/forecast_flow/evaluation_test.json) |
+| 30 | 18.76 | 27.44 persistence | Model | [file](../../artifacts/forecast_flow/evaluation_test.json) |
+| 60 | 21.00 | 35.36 weekday or weekend mean | Model | [file](../../artifacts/forecast_flow/evaluation_test.json) |
+
+### RQ6 · Taxi travel time (Pasindu)
+
+Label `ml_estimate`, compared with `observed` trips.
+
+| Measure | Model | Best baseline | Better | Evidence |
+|---|---:|---:|---|---|
+| MAE (s) | 210.112 | 239.880 median by distance | Model | [file](../../artifacts/gps_travel_time/evaluation_tt064_test.json) |
+
+### Calibration (Hesara)
+
+No result yet. TT-043 is not finished, so nothing may be claimed.
+
+## 4. What we must say next to each result
+
+| Result | Always say |
+|---|---|
+| All | Recorded data is never called live. Results from different places are never combined or compared as one network |
+| RQ1 | On v1 the simple baseline wins on all three targets. The v1 model overestimates the effect of a closure on journey time by about 17 s |
+| RQ1 | On v2 at high demand with the road closed, the models underestimate this effect by about 75 s. The speed gain there is not certain, because its interval includes zero |
+| RQ1 | On v2 at high demand with the road **open**, piecewise interpolation is better than the models for delay (8.71 against 10.05 s) and journey time (9.44 against 10.75 s) |
+| RQ1 | The network is simulated. The results say nothing about real roads |
+| RQ2 | The two splits overlap, so they are not two independent confirmations |
+| RQ2 | Errors are much larger in the morning peak. At 60 minutes on 70/15/15 the MAE is 11.22 km/h in the peak and 2.27 km/h outside it |
+| RQ2 | At sensor 404452 the "same time last week" baseline has no error at all and beats the model. The cause is not known |
+| RQ3 | Training, validation and test come from the same clip. The result is not proof for another road, camera or weather |
+| RQ3 | An AI assistant corrected 112 of the 139 labelled frames, and no person has reviewed 101 of them |
+| RQ3 | The total count of 155 against 155 is partly luck |
+| RQ5 | The data licence is CC BY-NC 4.0, so only noncommercial use is allowed |
+| RQ5 | The test has 61 days with Thanksgiving and Christmas, and the repeated autumn hour is not resolved. The confidence intervals are exploratory |
+| RQ6 | The user must give the destination. For trips of 5 km or more the MAE is 337.97 s, and R² is negative in all three length groups |
+| SR-87 closures | The demand is synthetic and not calibrated |
+
+## 5. Open points
+
+| No. | Point | Owner |
+|---|---|---|
+| 1 | Add the v2 piecewise result for the open road at high demand to the RQ1 model card. The saved results do not change | Lasal |
+| 2 | Add the RQ2 model card to the About page | Pasindu |
+| 3 | Copy the RQ2 model files and prepared data to the demo laptop, then test the forecast page and measure its speed | Yasith, Gayashan |
+| 4 | Update the README: it still says that the modules are being built, and it names two of the three CI checks | Gayashan |
+| 5 | Run the search for secrets again before the release | Hesara |
+| 6 | Check contrast, keyboard use and chart legends | Pasindu |
+| 7 | Add the calibration result and the pages that are not finished | Gayashan |
+| 8 | Check the claims in the report and slides (TT-098, TT-099) against section 3 | Gayashan |
+
+## 6. Review
+
+| Role | Member | Date | Result |
+|---|---|---|---|
+| Owner | Gayashan | TO CONFIRM | TO CONFIRM |
+| Reviewer | Lasal (planned) | TO CONFIRM | TO CONFIRM |
