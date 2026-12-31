@@ -1,0 +1,259 @@
+{
+  "label": "forecast_replay",
+  "freeze_commit": "1e02fe752ba0ce262ad5d0b8ce014eb2ce38f209",
+  "method": "Independent sklearn metrics from saved prediction caches; source observations not reopened; models not loaded or predicted again",
+  "schemas_validated": 12,
+  "cached_prediction_files_verified": 6,
+  "metric_rows_cross_checked": 408,
+  "schemes": {
+    "70-15-15": {
+      "status": "completed",
+      "test_window": "2017-06-04T03:35:00Z/2017-07-01T07:00:00Z",
+      "primary_models": {
+        "15": "speed-70-15-15-rf-15min-v1",
+        "30": "speed-70-15-15-rf-30min-v1",
+        "60": "speed-70-15-15-rf-60min-v1"
+      },
+      "overall": [
+        {
+          "horizon_min": 15,
+          "model": "persistence",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 2.3132515108946423,
+          "RMSE_kmh": 5.728904732418556,
+          "R2": 0.8710265728242433
+        },
+        {
+          "horizon_min": 15,
+          "model": "seasonal_week_utc",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 3.8416801353499106,
+          "RMSE_kmh": 10.735576966951239,
+          "R2": 0.5470942655323325
+        },
+        {
+          "horizon_min": 15,
+          "model": "rf",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 2.0271376736868643,
+          "RMSE_kmh": 4.783124482501889,
+          "R2": 0.9100957117579555
+        },
+        {
+          "horizon_min": 15,
+          "model": "gbm",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 2.054397606594685,
+          "RMSE_kmh": 4.792507170345708,
+          "R2": 0.9097426491382848
+        },
+        {
+          "horizon_min": 30,
+          "model": "persistence",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 3.288798406972571,
+          "RMSE_kmh": 8.581021673205987,
+          "R2": 0.7106397673676517
+        },
+        {
+          "horizon_min": 30,
+          "model": "seasonal_week_utc",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 3.84180389930787,
+          "RMSE_kmh": 10.735601535793107,
+          "R2": 0.5470882219621221
+        },
+        {
+          "horizon_min": 30,
+          "model": "rf",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 2.716004218224998,
+          "RMSE_kmh": 6.574856131176894,
+          "R2": 0.8301234800685797
+        },
+        {
+          "horizon_min": 30,
+          "model": "gbm",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 2.7930731986337167,
+          "RMSE_kmh": 6.6682512822097015,
+          "R2": 0.8252630457632819
+        },
+        {
+          "horizon_min": 60,
+          "model": "persistence",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 4.837124900487055,
+          "RMSE_kmh": 12.279054575316485,
+          "R2": 0.40748405749358596
+        },
+        {
+          "horizon_min": 60,
+          "model": "seasonal_week_utc",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 3.842105808356832,
+          "RMSE_kmh": 10.73565701225611,
+          "R2": 0.5470738070062504
+        },
+        {
+          "horizon_min": 60,
+          "model": "rf",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 3.3713231755579836,
+          "RMSE_kmh": 7.906984094562308,
+          "R2": 0.7543074932933935
+        },
+        {
+          "horizon_min": 60,
+          "model": "gbm",
+          "group": "overall",
+          "n": 85822,
+          "MAE_kmh": 3.476900186755174,
+          "RMSE_kmh": 8.013907795256788,
+          "R2": 0.7476177176072312
+        }
+      ],
+      "near_missing_pair_counts": {
+        "15": 385,
+        "30": 385,
+        "60": 385
+      }
+    },
+    "70-10-20": {
+      "status": "completed",
+      "test_window": "2017-05-26T02:25:00Z/2017-07-01T07:00:00Z",
+      "primary_models": {
+        "15": "speed-70-10-20-rf-15min-v1",
+        "30": "speed-70-10-20-rf-30min-v1",
+        "60": "speed-70-10-20-rf-60min-v1"
+      },
+      "overall": [
+        {
+          "horizon_min": 15,
+          "model": "persistence",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 2.317069920368947,
+          "RMSE_kmh": 5.804559692424935,
+          "R2": 0.8595309676017279
+        },
+        {
+          "horizon_min": 15,
+          "model": "seasonal_week_utc",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 3.9496850840891624,
+          "RMSE_kmh": 11.04202857371593,
+          "R2": 0.49167699986822344
+        },
+        {
+          "horizon_min": 15,
+          "model": "rf",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 2.0213961384099233,
+          "RMSE_kmh": 4.844234351602797,
+          "R2": 0.9021654351955506
+        },
+        {
+          "horizon_min": 15,
+          "model": "gbm",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 2.0444611082416233,
+          "RMSE_kmh": 4.8421143239365785,
+          "R2": 0.9022510489719379
+        },
+        {
+          "horizon_min": 30,
+          "model": "persistence",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 3.278134542659493,
+          "RMSE_kmh": 8.638912630868248,
+          "R2": 0.6888548884924077
+        },
+        {
+          "horizon_min": 30,
+          "model": "seasonal_week_utc",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 3.949777859492698,
+          "RMSE_kmh": 11.042046479775113,
+          "R2": 0.4916720844916531
+        },
+        {
+          "horizon_min": 30,
+          "model": "rf",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 2.70402633175813,
+          "RMSE_kmh": 6.615153375070625,
+          "R2": 0.8175580715029591
+        },
+        {
+          "horizon_min": 30,
+          "model": "gbm",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 2.7754181978930905,
+          "RMSE_kmh": 6.70144351303001,
+          "R2": 0.8127673686417127
+        },
+        {
+          "horizon_min": 60,
+          "model": "persistence",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 4.728029954803997,
+          "RMSE_kmh": 12.07583414268913,
+          "R2": 0.3920245269450632
+        },
+        {
+          "horizon_min": 60,
+          "model": "seasonal_week_utc",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 3.950004175249808,
+          "RMSE_kmh": 11.042086911713838,
+          "R2": 0.4916602130751234
+        },
+        {
+          "horizon_min": 60,
+          "model": "rf",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 3.347630339126951,
+          "RMSE_kmh": 7.860965853876594,
+          "R2": 0.7423657487481192
+        },
+        {
+          "horizon_min": 60,
+          "model": "gbm",
+          "group": "overall",
+          "n": 114488,
+          "MAE_kmh": 3.4452767919836798,
+          "RMSE_kmh": 7.967484465971305,
+          "R2": 0.735336390510857
+        }
+      ],
+      "near_missing_pair_counts": {
+        "15": 385,
+        "30": 385,
+        "60": 385
+      }
+    }
+  },
+  "backend_artifact_discovery_verified": true
+}

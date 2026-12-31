@@ -568,3 +568,16 @@ six `evaluation_<family>_<horizon>min_test.json` files validate against the shar
 EvaluationArtifact contract. The frozen primary model IDs are retained even if
 another model or baseline wins on test. There is no test-based ranking or tuning.
 The model card and interpretation of error patterns are subsequent task steps.
+
+Both observed-source test runs completed once after protocol/runner freeze
+commit `1e02fe752ba0ce262ad5d0b8ce014eb2ce38f209` was pushed. Their run ledgers
+record `completed` with that same commit. Pre-test Ruff passed and the full
+suite reported `564 passed, 21 skipped` (optional CV packages/SUMO unavailable).
+No inference or scoring was repeated to choose a result. Independent sklearn
+checks against the saved caches matched all 408 aggregate metric rows; all
+12 EvaluationArtifacts passed schema validation and backend artifact discovery.
+See `artifacts/forecast_speed/tt034_verification.json` for that cache-only audit.
+The primary cohorts contain 85,822 pairs per horizon for 70/15/15 and 114,488
+for 70/10/20. Each near-missing subgroup has only 385 pairs; avoid strong claims.
+Results are labelled `forecast_replay`, with baseline wins preserved in the
+group tables. The original frozen model/selection files were not changed.
