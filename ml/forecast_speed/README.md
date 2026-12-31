@@ -430,3 +430,98 @@ Outputs are `artifacts/forecast_speed/tt033_sensor_sensitivity.json` and
 MAE is pair-weighted and RMSE combines squared errors; group R2 is not averaged.
 See [the model report](../../docs/research/RQ2_MODELS.md#sensor-404452-validation-sensitivity)
 and the pre-test sensor-handling rule in the RQ2 protocol.
+
+### TT-035 steps 1–2: speed replay endpoint
+
+`POST /api/v1/forecasts` accepts the unchanged `ForecastRequest` contract:
+`schema_version: "1.0"`, `label: "forecast_replay"`, `source_id: "pems-bay"`,
+an SR-87 `location_id`, `metric: "speed"`, a five-minute `origin_utc` ending
+in `Z`, and `horizons_min: [15, 30, 60]`.
+
+Set `TT_DATA_DIR` to the external prepared data and model directory.
+`TT_SPEED_FORECAST_SCHEME` selects `70-15-15` (default) or `70-10-20` independently.
+The service reads `TT_ARTIFACTS_DIR/forecast_speed/<scheme>/tt033/model_manifest.json`
+and `TT_MANIFESTS_DIR/pems-bay-corridor.json`. The prepared Observation file is
+`TT_DATA_DIR/forecast_speed/pems-bay-corridor-step1.parquet`; model paths come
+only from the trusted package manifest. Data and binary checksums, feature order
+and library versions are checked before prediction. No fitting or model selection
+takes place in the API.
+
+For each horizon, the frozen `primary_models` entry supplies the direct estimator.
+The result's `model_id` lists those three IDs in horizon order, separated by `+`;
+`model_version` comes from the package. The data `period` comes from the prepared
+dataset manifest. History contains the thirteen five-minute readings from one
+hour before the origin through the origin. Features use the same TT-032 builder
+and never read future observations. Incomplete required history is refused,
+without imputation. Flow remains a TT-044 placeholder.
+
+Origins must lie in the configured scheme's test window from the prepared
+manifest's `splits["<scheme>.test"]`, with an inclusive start and exclusive end.
+Origins outside this window return HTTP 422 (`unsupported_domain`) before
+observation access or model loading. Missing or invalid test-window metadata
+fails closed with HTTP 503. Only origin membership is checked: the final test
+origin remains available even if its forecast horizons extend past the test end.
+Earlier history may come from the preceding partition, without future readings.
+
+### TT-035 step 3: Forecasting page
+
+Open `/forecasting` to select an SR-87 sensor from the map or equivalent dropdown,
+then choose a five-minute origin explicitly in UTC and request the three horizons.
+The page reads `/api/v1/forecasts/options` for the backend's configured scheme,
+supported sensors, dataset attribution and test bounds. It does not select a
+different scheme in the browser. Forecasts are requested only on submission.
+
+The existing shared time-series chart shows observed history (with null gaps)
+and replay predictions, with model identity/version, recorded data period, UTC
+target times and km/h. Changing either input clears the prior result and ignores
+any stale in-flight answer. API errors are displayed without made-up forecasts.
+Map failure leaves the dropdown available. Flow UI is outside TT-035.
+
+Map positions are the eleven public rows in
+`data/fixtures/pems_bay_corridor_stations.json`, derived from `PEMS-BAY-META.csv`
+(2017 v5, CC BY 4.0, Zenodo record 5146275). The small metadata sample includes
+source provenance and the full source-file checksum; it contains no speed series.
+The background map is attributed to OpenStreetMap contributors. No model fits
+or real test-set inference were run to build the page in step 3.
+
+### TT-035 step 4: journey checks
+
+From the repository root, run `.venv\Scripts\python -m pytest` for the API and
+independent `ForecastRequest`/`ForecastResult` schema checks. Speed API fixtures
+use made-up data and tiny saved estimators for both schemes, including boundary
+and future-data isolation checks. These are not experimental results.
+
+From `frontend/`, after `npm.cmd run build`, run `npm.cmd run test:e2e`.
+The speed browser check uses explicitly synthetic API responses to verify map
+selection, UTC inputs, forecast/chart labels, all horizons and error handling
+without external data or weights. Forecast payload labels follow the unchanged
+replay contract; dataset/model IDs identify the synthetic fixture.
+
+For a real local smoke journey, configure the backend's root `.env` (or environment)
+with `TT_DATA_DIR` containing the prepared Parquet and frozen TT-033 weights,
+then run from `frontend/`:
+
+```powershell
+npx.cmd playwright test --config playwright.speed.config.ts
+```
+
+This starts isolated API/web servers on ports 8195/3195 and a temporary database.
+It submits one replay forecast at the configured test start using the first
+supported sensor, checks the displayed values against the API, and verifies
+rejection of the exclusive test end. No fitting, tuning, evaluation metrics or
+truth comparisons take place. Use `TT_SPEED_FORECAST_SCHEME` to choose the frozen
+package; this command does not select a model. The test blocks remote basemap
+tiles but renders the actual MapLibre markers and Recharts chart. Close the test
+servers before running the same command again if a prior run was interrupted.
+
+Verified locally on 31 December 2026: repository Ruff passed; full Python suite
+reported `531 passed, 13 skipped` (optional CV packages/SUMO unavailable).
+Frontend lint, typecheck and production build passed; Vitest reported `62 passed`;
+the CI Playwright suite reported `3 passed`. The real speed smoke reported
+`1 passed` through the Next proxy and API using the existing `70-15-15` package,
+sensor `401129`, origin `2017-06-04T03:35:00Z` and model version
+`speed-direct-selected-v1`. It verified the three-horizon replay, thirteen history
+rows and exclusive-end rejection, without computing evaluation metrics. Both
+schemes are covered by synthetic API tests; the real browser smoke was run only
+for `70-15-15`. Initial browser failures were ambiguous test selectors and were
+corrected before these successful runs. No model artifacts were changed.
