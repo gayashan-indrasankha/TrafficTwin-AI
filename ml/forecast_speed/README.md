@@ -525,3 +525,46 @@ rows and exclusive-end rejection, without computing evaluation metrics. Both
 schemes are covered by synthetic API tests; the real browser smoke was run only
 for `70-15-15`. Initial browser failures were ambiguous test selectors and were
 corrected before these successful runs. No model artifacts were changed.
+
+## TT-034: frozen once-only test evaluation
+
+The diagnostic rules were confirmed in chat on 31 December 2026 after validation
+and before TT-034 testing. See `docs/research/ML_PROTOCOL.md` and the observed
+training-only check in `artifacts/forecast_speed/tt034_training_profile.json`.
+Peak uses target-time Pacific weekdays [06:00,10:00); near-missing uses the same
+sensor within two hours either side of target retrospectively. Neither group
+changes features or eligible rows. Positive flat speeds remain included.
+
+Before reading either test partition, commit and push the protocol, this runner
+and its passing synthetic tests. Record the resulting commit as `<freeze-sha>`.
+With external `TT_DATA_DIR` configured in `.env` or the environment, run exactly
+once per scheme from the repository root:
+
+```powershell
+.venv\Scripts\python -m ml.forecast_speed.test_evaluation 70-15-15 --freeze-commit <freeze-sha>
+.venv\Scripts\python -m ml.forecast_speed.test_evaluation 70-10-20 --freeze-commit <freeze-sha>
+```
+
+The runner first verifies the committed protocol/evaluator, original TT-033
+code/manifest provenance, frozen family/horizon choices, source training checksum,
+installed library versions and all six weight checksums. It never fits or selects
+a model. Only the selected scheme's necessary validation history and test
+partition are then parsed. A one-week context supplies the unchanged seasonal
+baseline. Target membership, feature completeness, finite truth and both baseline
+values define the same scored rows for RF, GBM and both baselines.
+
+The persistent reservation is
+`TT_DATA_DIR/forecast_speed/test_evaluation/<scheme>/run.json`. Even a failed
+attempt leaves its reservation and blocks a second run. Do not remove the guard
+or retry under another output path. Any bug-driven rerun requires disclosure.
+External `predictions_<horizon>min.parquet` files preserve keys, truth, all
+predictions and fixed diagnostic flags, with checksums in the aggregate report.
+Never commit these per-pair files. Later analysis must reuse saved predictions.
+
+Aggregate outputs are under `artifacts/forecast_speed/<scheme>/tt034/`:
+`test_results.json` contains group metrics, N and disjoint exclusion counts;
+`test_results.md` shows the unchanged all-sensor and fixed without-404452 tables;
+six `evaluation_<family>_<horizon>min_test.json` files validate against the shared
+EvaluationArtifact contract. The frozen primary model IDs are retained even if
+another model or baseline wins on test. There is no test-based ranking or tuning.
+The model card and interpretation of error patterns are subsequent task steps.
