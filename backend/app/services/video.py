@@ -6,6 +6,7 @@ The detector and OpenCV are large and optional, so cv/ is imported only when a c
 import hashlib
 import importlib.util
 import json
+import logging
 import re
 import shutil
 import subprocess
@@ -21,10 +22,14 @@ from backend.app.errors import ApiError
 from backend.app.jobs.runner import JobContext, JobFailed
 from backend.app.settings import REPO_ROOT
 
+logger = logging.getLogger(__name__)
+
 CONFIGS = REPO_ROOT / "cv/configs"
 MANUAL_COUNTS = {"pettah-a": REPO_ROOT / "data/ground_truth/team-cctv/validation_gayashan.csv"}
+RESULTS = "team-cctv/analyses/web"
 # Users can count this section only. The test section was used once for the final results and is never run here.
 SECTION = "validation"
+OLD_ID_LENGTH = 8  # older result folders end with only the start of a job ID, new ones with the full ID
 PACKAGES = ("cv2", "rfdetr", "supervision", "torch", "trackers")
 
 MAX_UPLOAD_BYTES = 200_000_000
@@ -153,7 +158,7 @@ class VideoService:
         """Folder of one analysis. IDs come from the database, but a path is never built from anything else."""
         if not re.fullmatch(r"[A-Za-z0-9_-]+", analysis_id):
             raise ApiError(404, "analysis_not_found", "No video analysis has this ID.")
-        return self.data_dir / "team-cctv/analyses/web" / analysis_id
+        return self.data_dir / RESULTS / analysis_id
 
     def check_ready(self, clip_id: str, version: VersionId) -> None:
         """Refuse a job that cannot work, with a reason the user can act on."""
@@ -177,7 +182,7 @@ class VideoService:
         if _checksum(clip) != config["sha256"]:
             raise JobFailed("clip_changed", "The clip on this computer is not the approved file.")
         # A new ID for each run, so two runs with the same settings never overwrite each other.
-        analysis_id = f"{pipeline.analysis_id(config, section)}-{job.job_id[:8]}"
+        analysis_id = f"{pipeline.analysis_id(config, section)}-{job.job_id}"
         folder = self.folder(analysis_id)
         reported = 0.0
 
@@ -213,6 +218,25 @@ class VideoService:
         except BaseException:
             shutil.rmtree(folder, ignore_errors=True)
             raise
+
+    def remove_unfinished(self, failed_job_ids: list[str]) -> None:
+        """Call at startup. A job that was cut off could not delete its own files, and they can hold private video.
+
+        Only the full job ID proves that a folder belongs to a failed job. Every other folder stays, because another
+        database, such as the one in Docker, can use the same data folder and its jobs can start with the same characters.
+        """
+        if self._data_dir is None:
+            return
+        failed = set(failed_job_ids)
+        old_failed = {job_id[:OLD_ID_LENGTH] for job_id in failed}
+        for folder in (self._data_dir / RESULTS).glob("*-*"):
+            owner = folder.name.rpartition("-")[2]
+            if owner in failed:
+                shutil.rmtree(folder, ignore_errors=True)
+                if folder.exists():
+                    logger.warning("Could not delete the unfinished video analysis %s", folder.name)
+            elif owner in old_failed:
+                logger.warning("Kept %s: it may be unfinished, but its short ID does not prove it", folder.name)
 
     def replay(self, analysis_id: str) -> Path:
         path = self.folder(analysis_id) / "replay.mp4"
