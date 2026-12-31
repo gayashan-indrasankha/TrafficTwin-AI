@@ -1,6 +1,7 @@
 """Settings read from environment variables or the .env file in the repository root."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,6 +16,7 @@ class Settings(BaseSettings):
     )
 
     data_dir: Path | None = None
+    speed_forecast_scheme: Literal["70-15-15", "70-10-20"] = "70-15-15"
     simulation_dir: Path | None = None
     artifacts_dir: Path = REPO_ROOT / "artifacts"
     manifests_dir: Path = REPO_ROOT / "data" / "manifests"

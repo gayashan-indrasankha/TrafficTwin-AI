@@ -16,8 +16,10 @@ RUN apt-get update \
 
 COPY contracts ./contracts
 COPY data/manifests ./data/manifests
+COPY data/fixtures ./data/fixtures
 COPY backend ./backend
 COPY ml ./ml
+COPY ingestion ./ingestion
 COPY simulation ./simulation
 # The CCTV page reads its settings here. The rest of cv/ needs the detector, which this image does not have.
 COPY cv/configs ./cv/configs

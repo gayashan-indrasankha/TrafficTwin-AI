@@ -12,7 +12,6 @@ STUB_ROUTES = [
     ("GET", "/networks/six-node"),
     ("POST", "/predictions/scenario"),
     ("GET", "/observations"),
-    ("POST", "/forecasts"),
     ("GET", "/calibrations/cal-1"),
     ("GET", "/evaluations"),
     ("GET", "/datasets"),
@@ -59,7 +58,13 @@ def test_every_architecture_route_exists(client):
     documented = {
         (method.upper(), path) for path, methods in client.get("/openapi.json").json()["paths"].items() for method in methods
     }
-    assert len(documented) == len(STUB_ROUTES) + 15  # 8 video, GPS, networks, simulations, health and job status
+    assert len(documented) == len(STUB_ROUTES) + 17  # includes network listing, speed forecasts and replay options
+    assert {
+        ("GET", "/api/v1/networks"),
+        ("GET", "/api/v1/networks/{network_id}"),
+        ("POST", "/api/v1/forecasts"),
+        ("GET", "/api/v1/forecasts/options"),
+    } <= documented
     assert {("POST", "/api/v1/simulations"), ("GET", "/api/v1/simulations/{run_id}")} <= documented
     assert all(path.startswith("/api/v1/") for _, path in documented)
 
