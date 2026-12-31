@@ -12,6 +12,14 @@ it("shows an unavailable evidence state without inventing measurements", async (
   expect(within(gps as HTMLElement).getByText("Source: UCI Porto taxi trajectories (CC BY 4.0)")).toBeTruthy();
   expect(within(gps as HTMLElement).getByText("Period: 2013-07-01 to 2013-09-01 UTC")).toBeTruthy();
   expect(within(gps as HTMLElement).getByText("Status: Evidence unavailable")).toBeTruthy();
+  const scenario = screen.getByText("Scenario Simulator").closest("[data-slot=card]")!;
+  expect(within(scenario as HTMLElement).getByText("Source: Project-generated six-node SUMO network and synthetic demand")).toBeTruthy();
+  expect(within(scenario as HTMLElement).getByText("Period: Simulation time only; no recorded period")).toBeTruthy();
+  expect(within(scenario as HTMLElement).getByText("Synthetic")).toBeTruthy();
+  const cctv = screen.getByText("CCTV Analytics").closest("[data-slot=card]")!;
+  expect(within(cctv as HTMLElement).getByText("Source: Team-recorded Pettah road clips (not published)")).toBeTruthy();
+  expect(within(cctv as HTMLElement).getByText("Period: 2026-12-28 02:36:06 to 02:43:52 UTC")).toBeTruthy();
+  expect(within(cctv as HTMLElement).getByText("Observed")).toBeTruthy();
 });
 
 it("shows only the returned manifest and final evaluation status", async () => {
@@ -47,4 +55,15 @@ it("keeps dataset cards when evaluations return 501 and separates LargeST flow",
   expect(within(forecasting as HTMLElement).getAllByText("Observed")).toHaveLength(2);
   const evaluation = screen.getByText("Model Evaluation").closest("[data-slot=card]")!;
   expect(within(evaluation as HTMLElement).getByText("Status: Evidence unavailable")).toBeTruthy();
+});
+
+it("uses the CCTV manifest when datasets load", async () => {
+  const datasets = [{ dataset_id: "team-cctv-v1", source_url: "https://example.org/team-cctv", period: { start_utc: "2026-12-28T02:36:06Z", end_utc: "2026-12-28T02:43:52Z" }, label: "observed" }];
+  vi.stubGlobal("fetch", vi.fn().mockImplementation((path: string) => Promise.resolve({ ok: true, json: async () => path.endsWith("datasets") ? datasets : [] })));
+  render(<Dashboard />);
+  await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Datasets: available; evaluations: available"));
+  const cctv = screen.getByText("CCTV Analytics").closest("[data-slot=card]")!;
+  expect(within(cctv as HTMLElement).getByText("Status: Dataset manifest available")).toBeTruthy();
+  expect(within(cctv as HTMLElement).getByText("Source: https://example.org/team-cctv")).toBeTruthy();
+  expect(within(cctv as HTMLElement).getByText("Period: 2026-12-28 02:36:06 to 2026-12-28 02:43:52 UTC")).toBeTruthy();
 });
