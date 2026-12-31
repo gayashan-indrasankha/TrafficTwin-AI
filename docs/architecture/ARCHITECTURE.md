@@ -92,7 +92,10 @@ Common fields everywhere: `schema_version`, units in field names (`_kmh`, `_s`, 
 | `/observations` | GET | Filter by workspace, location, metric, period | Hesara |
 | `/forecasts` | POST | Speed or flow forecast (replay) | Yasith / Hesara |
 | `/calibrations/{id}` | GET | CalibrationResult | Hesara |
+| `/video/clips` | GET/POST | Approved clips, model versions and limits / upload an approved clip | Gayashan |
 | `/video/analyses` | POST/GET | Start counting job on an approved clip / results | Gayashan |
+| `/video/analyses/{id}`, `/video/analyses/{id}/replay`, `/video/analyses/{id}/accuracy` | GET | VideoAnalysis, annotated video, comparison with the manual count | Gayashan |
+| `/video/accuracy` | GET | Saved EvaluationArtifact of the final RQ3 test | Gayashan |
 | `/gps/aggregates`, `/gps/predictions` | GET/POST | GPS analytics and travel-time estimate | Pasindu |
 | `/evaluations`, `/datasets` | GET | EvaluationArtifacts and manifests | Yasith |
 
@@ -106,7 +109,7 @@ Errors use one shape: `{ "error": { "code", "message", "details" } }`, HTTP 400 
 | Scenario Simulator + Comparison | `/networks`, `/simulations`, `/predictions/scenario`, `/jobs` | Lasal |
 | Forecasting | `/forecasts`, `/observations` | Yasith (speed tab), Hesara (flow tab) |
 | GPS & Sensors | `/gps/*`, `/observations` | Pasindu (GPS), Hesara (sensors) |
-| CCTV Analytics | `/video/analyses`, `/jobs` | Gayashan |
+| CCTV Analytics | `/video/*`, `/jobs` | Gayashan |
 | SUMO & Calibration | `/calibrations`, `/simulations` | Hesara |
 | Model Evaluation, Dataset Explorer, About | `/evaluations`, `/datasets` | Yasith (Model Evaluation, Dataset Explorer), Pasindu (About) |
 
@@ -114,7 +117,7 @@ Pasindu owns the shell and shared components; each owner builds their own page i
 
 ## 7. Jobs, limits and security
 
-- Job worker: 2 concurrent jobs, SUMO run limit 3,600 simulated s, CV clip ≤ 200 MB and ≤ 5 min, only clips from the approved list or uploads that pass type/size checks.
+- Job worker: 2 concurrent jobs, SUMO run limit 3,600 simulated s, CV clip ≤ 200 MB and ≤ 5 min, one clip at a time (one GPU). Only clips from the approved list are counted, and an upload is kept only when it passes the type, size and length checks and its checksum is on that list.
 - Subprocess calls use argument lists and a per-job temp directory; no user paths.
 - Secrets only in `.env` (never committed); `.env.example` documents every variable.
 - Public demo shows aggregates only: no faces or plates (blur if visible), no raw trajectories.
