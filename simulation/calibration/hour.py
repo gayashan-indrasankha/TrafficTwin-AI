@@ -62,19 +62,22 @@ def prepare(spec, work, source):
     routes = ET.Element("routes")
     for key in ("open", BYPASS):
         ET.SubElement(routes, "route", id=key, edges=" ".join(corridor.ROUTES[key]))
+    # A fractional flow can schedule its last departure after SUMO's last
+    # step (3599). Floor exact offsets, then merge both routes by time.
+    departures = []
     for name, key, count in [("through", "open", total - bypass), ("bypass", BYPASS, bypass)]:
-        if count:
-            ET.SubElement(
-                routes,
-                "flow",
-                id=name,
-                route=key,
-                number=str(count),
-                begin="0",
-                end="3600",
-                departSpeed="max",
-                departLane="best",
-            )
+        for i in range(count):
+            departures.append((i * 3600 // count, name, key, i))
+    for depart, name, key, i in sorted(departures, key=lambda item: item[0]):
+        ET.SubElement(
+            routes,
+            "vehicle",
+            id=f"{name}.{i}",
+            route=key,
+            depart=str(depart),
+            departSpeed="max",
+            departLane="best",
+        )
     ET.ElementTree(routes).write(work / "routes.rou.xml")
     return total
 

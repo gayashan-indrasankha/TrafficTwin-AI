@@ -126,7 +126,16 @@ def _run_prepared(
                     "true",
                 ]
                 if detectors:
-                    command.extend(["--additional-files", "loops.add.xml"])
+                    command.extend(
+                        [
+                            "--additional-files",
+                            "loops.add.xml",
+                            "--queue-output",
+                            "queues.xml",
+                            "--queue-output.period",
+                            "3599",
+                        ]
+                    )
                 start = time.monotonic()
                 subprocess.run(
                     command,

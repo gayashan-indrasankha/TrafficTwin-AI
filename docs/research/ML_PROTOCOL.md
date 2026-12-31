@@ -253,14 +253,82 @@ No numeric peak-hour window was fixed or used for TT-033 tuning. The
 low-speed period; they do not define peak scoring groups. TT-033 results are
 overall/per-sensor validation results, not peak/off-peak comparisons.
 
-Before opening TT-034 test outcomes, record the diagnostic peak-hour bounds,
-Pacific timezone/day-type convention and whether grouping uses target or origin
-time. If a long-unchanged-speed sensitivity analysis is required, also freeze
-its threshold, run definition and handling of boundary/history availability.
-These are diagnostic decisions, not permission to change the frozen primary
-eligibility mask or retune models. Specific hours or thresholds reportedly
-agreed outside the committed documents are **TO CONFIRM**; no retrospective
-claim of a pre-tuning numerical agreement is made here.
+The diagnostic definitions below were confirmed by Gayashan in chat on
+**31 December 2026, after validation results and before TT-034 test evaluation**.
+They were not pre-tuning numerical agreements. The shared training period was
+rechecked without opening either test partition. These groups never enter the
+features, model selection or primary eligibility mask.
+
+**Peak:** Monday–Friday, **06:00 inclusive to 10:00 exclusive**, converting each
+forecast **target** timestamp from UTC to `America/Los_Angeles` first (including
+DST). All other hours and all Saturday/Sunday targets are **off-peak**. Weekday
+holidays count as weekdays. Use the same definition for every sensor, split and
+horizon. This describes low-speed hours, not measured traffic volume.
+
+**Observed, training only:** the common training Parquet checksum is
+`sha256:d38c8c7abf402483c5d734377c4cd31b4411df00c7e593047d3b1226883c98c2`.
+Hourly means pool available readings across the eleven sensors; zeros already
+masked as missing are not imputed. Both schemes have this same training window.
+
+| Pacific weekday hour | Mean speed (km/h), observed |
+|---|---:|
+| 00 | 104.65 |
+| 01 | 104.34 |
+| 02 | 104.26 |
+| 03 | 104.55 |
+| 04 | 105.58 |
+| 05 | 104.80 |
+| 06 | 86.26 |
+| 07 | 63.31 |
+| 08 | 61.63 |
+| 09 | 75.80 |
+| 10 | 92.26 |
+| 11 | 101.89 |
+| 12 | 101.84 |
+| 13 | 101.97 |
+| 14 | 101.57 |
+| 15 | 99.50 |
+| 16 | 100.66 |
+| 17 | 98.58 |
+| 18 | 100.15 |
+| 19 | 103.00 |
+| 20 | 103.96 |
+| 21 | 104.85 |
+| 22 | 105.09 |
+| 23 | 104.81 |
+
+The observed weekday five-minute minimum is 58.85 km/h at 07:40. The morning
+window matches the training slowdown. There is no comparable corridor-average
+evening drop, but sensor 404453 averages 80.51 km/h at 17:30: the shared rule
+can hide sensor-specific evening congestion. Holidays are not distinguished;
+Memorial Day (29 May 2017) lies in the 70/10/20 test period. These are limitations,
+not reasons to adapt the grouping after inspecting test errors.
+
+**Near missing:** a target is near missing if its **same sensor** has at least
+one missing reading in **[target − 2 hours, target + 2 hours]**, both endpoints
+inclusive; every other target is **not near missing**. Missing includes PEMS-BAY
+zeros masked in preparation. The radius combines the 60-minute feature lookback
+and 60-minute maximum forecast horizon. This is a **retrospective diagnostic**:
+future missingness can label an error group, but never influences features,
+predictions, eligibility or model choice. Use available source observations at
+dataset boundaries; do not invent missingness outside the recorded period.
+Include earlier partition observations as context where needed. Report eligible
+pair counts with every group; no strong inference is supported by a tiny group.
+Missing targets and incomplete features remain excluded under the unchanged
+primary mask, so the near-missing count is not the number of missing readings.
+
+**Unchanged speeds:** retain positive flat runs. No additional duration-based
+analysis or exclusions are requested. Keep all eleven sensors for primary
+results and the mandatory fixed 404452 sensitivity below.
+
+**Execution freeze:** commit and push this protocol and the synthetic-tested
+evaluation runner before opening test observations. Record that freeze commit
+in both independent run ledgers. Use frozen RF/GBM selections and both baselines
+on identical eligible pairs, with target membership in the selected test window.
+Save per-pair predictions outside Git for later analysis; record aggregate
+metrics, counts and checksums. A persistent once-only guard must refuse a second
+test run even after failure; any necessary bug-driven re-evaluation must be
+disclosed, never presented as an untouched first evaluation.
 
 #### RQ2 sensor 404452 pre-test handling
 
@@ -286,8 +354,8 @@ existing frozen validation records, **before TT-034 test outcomes are opened**:
 
 See [the training audit](RQ2_ANOMALIES.md#weekly-repetition-audit--pr-40-follow-up)
 and [validation sensitivity](RQ2_MODELS.md#sensor-404452-validation-sensitivity).
-This rule fixes sensor handling, not peak hours: the peak-hour definition must
-still be confirmed and frozen before any TT-034 test results are viewed.
+The peak and missingness definitions above complete the diagnostic freeze;
+the sensor-handling rule remains unchanged.
 
 This training sample covers winter and spring on one corridor. It does not
 establish later-season, holiday or other-road performance. No validation/test
@@ -559,7 +627,7 @@ or change the success criterion based on it.
 
 ### 9.3 RQ4 — SR-87 hourly calibration (TT-028, TA-43)
 
-**Proposed for Hesara's review before TT-043.** Lasal owns the hooks,
+**TT-043 pre-fit rules following Hesara’s review.** Lasal owns the hooks,
 Hesara owns fitting and evaluation. Follow PRD D2 using LargeST 2019
 northbound mainline counts, never PEMS-BAY speeds or six-node runs.
 Use the [hourly interface](../../simulation/calibration/README.md) and
@@ -574,26 +642,57 @@ before fitting. Preserve separate loops when two sensors share an edge.
 The OSM snapshot postdates the observations. Geometry, lane and signal
 differences limit transfer.
 
-**Proposed fixed windows.** Use America/Los_Angeles weekdays, 07:00–09:00
+**Fixed windows.** Use America/Los_Angeles weekdays, 07:00–09:00
 and 16:00–18:00, each as two hourly bins. Fit June 3–7, 2019. Hold out
 June 10–14, 2019. Use half-open UTC windows and record the local hour
 filter separately. Reserve 400654 for spatial evaluation throughout.
-Require 95% day coverage and 90% station coverage, at least four fit
-and two hold-out days. Sum all twelve five-minute observations per hour.
-Exclude incomplete bins for every candidate equally, retain observed zeros
-and report sustained zeros per §9.2. Log coverage and exclusions. If mapping
-or completeness fails, report the unmet gate and only synthetic recovery.
+Keep 400178 and 404452 in the ten non-reserved stations. Compare whole
+station totals with all three simulated lanes without scaling or dropping
+a lane. Flag the mismatch and report a separate sensitivity summary excluding
+both stations using the same frozen predictions, without reselection.
 
-**Parameters.** Run independent empty-start hours with base 3000 veh/h,
-one multiplier per clock hour from [0.5, 0.75, 1, 1.25, 1.5] and one
-shared bypass fraction from [0, 0.05, 0.10]. Base and grid are design
-assumptions. Use the open mainline and the bypass around 28379297 with
-all roads available. No ramp demand or previous-hour carry-over.
-Use seeds 17, 18, 19 and average station counts across seeds. Cache by
-full configuration and seed. Preserve every candidate, seed and failure.
-Check requested versus loaded counts, waiting and unfinished trips.
-Trips still running at 3600 s are expected. Never score failed runs,
-teleports or missing loop intervals. Investigate before selection.
+**Coverage before scoring.** Use complete station-hours, each with exactly
+12 distinct valid five-minute counts on the expected grid. Retain measured
+zeros and flag sustained zeros under §9.2. Never impute a missing reading.
+Evaluate the two weeks independently using availability masks.
+
+1. For each weekday, divide complete bins by 10 stations × 4 hours.
+   Keep days with at least 95% (38/40). Require at least four fit days
+   and two temporal hold-out days.
+2. For each of the ten stations, divide its complete bins on retained days
+   by 4 × retained days in that week. Require at least 90% for each.
+   Freeze the complete bins on those days as the common comparison set.
+   Require at least one bin for each clock hour. Log all denominators,
+   exclusions and failures. If a primary gate fails, report only synthetic
+   recovery and the unmet gate.
+3. Never use 400654 to select days or parameters. Assess it separately
+   on retained hold-out days with the same 90% station gate. Report spatial
+   evaluation unavailable if it fails, without changing the primary mask.
+
+**Parameters and start state.** Base demand is 3000 veh/h. Use one multiplier
+per clock hour from [0.5, 0.75, 1, 1.25, 1.5] and one shared bypass fraction
+from [0, 0.025, 0.05] (0%, 2.5%, 5% cap). Keep all roads open and use the
+mainline and bypass around 28379297. The former 10% setting caused teleports
+at high demand. These are design choices, not observed route shares.
+For each route with N vehicles, request departure i at floor(3600 × i / N)
+seconds for i = 0 through N − 1. Keep the detector interval [0, 3600).
+
+Start every hour empty with **no warm-up**, ramp demand or carry-over for
+either candidates or baseline. A warm-up assumes unknown prior demand and
+can preload a bypass queue. Empty starts depress downstream counts and can
+bias demand multipliers upwards. Report the 404453 deficit relative to
+requested demand, entry waiting, unfinished vehicles, bypass arrivals and
+last-step lane queues before fitting. Zero teleports do not imply free flow.
+
+**Eligibility.** Cache by network, schedule, demand, route share and seed.
+Use all three seeds (17, 18, 19). Average simulated station counts across
+them before scoring. Log every run. Disqualify the entire multiplier/share
+pair with its reason if any seed fails, teleports, loads a different count
+from requested or lacks a complete valid detector interval. Unfinished trips
+at 3600 s are expected and allowed with valid counts. Never drop a seed,
+substitute a seed or change the observed bins to rescue a candidate. If the
+baseline fails or no eligible combination remains, stop and report the
+failure. Compare the frozen winner and baseline on identical held-out bins.
 
 First recover a known synthetic multiplier (e.g. 1.25) with fixed zero
 bypass. Label synthetic evidence separately. Fit on eligible station-hours
