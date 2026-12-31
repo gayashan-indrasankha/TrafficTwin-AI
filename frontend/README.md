@@ -1,5 +1,30 @@
 # TrafficTwin frontend shell (TT-015)
 
+## Model Evaluation (TT-036)
+
+`/evaluation` reads `/api/v1/evaluations`. Each RQ has a record picker; datasets,
+splits, models and labels remain separate. Tables align model and baseline
+metrics by target, metric, unit, horizon and group. Missing cells are unavailable.
+Existing RQ2, RQ3, RQ5 and RQ6 model cards are linked on GitHub.
+
+Plots require saved pairs; aggregate MAE/RMSE cannot reconstruct them. The
+optional `environment.diagnostic_points` string can hold JSON such as
+`[{"target":"speed","unit":"km/h","horizon_min":15,"group":"sensor:example","points":[{"actual":5,"predicted":3}]}]`.
+These example values are **synthetic**. Producers must retain the artifact's
+label and identify the sample's scope. Each panel accepts at most 2,000 finite
+pairs. The page shows predicted-vs-actual and residual (predicted minus actual)
+scatter plots with target, units, horizon and group. Missing or invalid pairs
+produce an explicit unavailable message; the page never runs inference.
+Current committed artifacts contain summary metrics without diagnostic pairs,
+so their plots are unavailable. No evaluation should be repeated to fill this gap.
+
+After a production build, run `npm.cmd exec playwright test e2e/evaluation.spec.ts`
+for the labelled synthetic fixture, then
+`npm.cmd exec playwright test -- --config playwright.evaluation.config.ts` for
+all existing saved artifacts through the real API. The second command starts
+isolated API/web servers, needs no raw data or models, and performs no scoring.
+See `../docs/testing/TT-036.md` for coverage and recorded evidence.
+
 Run from `frontend/` with Node 24:
 
 ```powershell

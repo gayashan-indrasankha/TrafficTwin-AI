@@ -159,6 +159,9 @@ export const getVideoAccuracy = (id: string, signal?: AbortSignal) =>
 export const getFinalVideoAccuracy = (signal?: AbortSignal) =>
   request<EvaluationArtifact>("/api/v1/video/accuracy", signal);
 
+export const getEvaluations = (signal?: AbortSignal) =>
+  request<EvaluationArtifact[]>("/api/v1/evaluations", signal);
+
 export async function startVideoAnalysis(clipId: string, version: VideoVersionId): Promise<JobStatus> {
   const response = await fetch("/api/v1/video/analyses", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clip_id: clipId, version }),
