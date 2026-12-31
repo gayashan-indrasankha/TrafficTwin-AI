@@ -1,6 +1,6 @@
 # RQ2 model card: SR-87 speed forecasting
 
-**Yasith ? 31 December 2026 ? speed-direct-selected-v1 ? bay-area**
+**Yasith · 31 December 2026 · speed-direct-selected-v1 · bay-area**
 
 ## Purpose and supported use
 

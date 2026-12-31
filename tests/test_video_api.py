@@ -95,6 +95,7 @@ def test_the_whole_journey(client, ready, settings):
         "ml_estimate",
         None,
     )
+    assert job["result_ref"].endswith(f"-{job['job_id']}")  # the clean-up at startup needs the full ID
     address = f"{API}/analyses/{job['result_ref']}"
 
     result = client.get(address).json()
