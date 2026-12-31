@@ -157,6 +157,11 @@ export function SixNodeDemo() {
                 ))}
               </select>
             </label>
+            {osm && (
+              <p className="text-sm text-slate-700">
+                SR-87 demand is synthetic and has not been calibrated against observed traffic.
+              </p>
+            )}
             <div className="grid grid-cols-2 gap-3">
               <label>
                 Demand (veh/h)
@@ -265,7 +270,15 @@ export function SixNodeDemo() {
               <span className="text-sm text-teal-800">Within supported range</span>
             </div>
             <p className="my-2 text-sm">
-              The model ignores the random seed. Piecewise interpolation was more accurate on v1 validation.
+              The model ignores the random seed. The simple piecewise interpolation baseline was more
+              accurate on both v1 validation and test data. On average in the v1 test, the model
+              overestimated the increase in journey time from closing A–B by about 17 seconds.{" "}
+              <a
+                className="font-medium text-teal-800 underline underline-offset-2"
+                href="https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/RQ1_MODEL_CARD.md"
+              >
+                RQ1 model card
+              </a>
             </p>
             <dl className="my-4 grid gap-4 border-y border-slate-100 py-4 sm:grid-cols-3">
               {Object.entries(estimate.predictions).map(([k, v]) => (

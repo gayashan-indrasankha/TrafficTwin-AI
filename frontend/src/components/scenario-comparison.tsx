@@ -124,6 +124,11 @@ export function Comparison({ open, closed }: { open: string; closed: string }) {
             {a.scenario.network_version} · {a.scenario.demand_vph} veh/h · Seed {a.scenario.seed} ·{" "}
             {a.sumo_version}
           </div>
+          {a.scenario.network_id === "sr87-n" && (
+            <p className="text-sm text-slate-700">
+              SR-87 demand is synthetic and has not been calibrated against observed traffic.
+            </p>
+          )}
           <div className="grid gap-6 rounded-xl border border-slate-200 bg-white p-5 xl:grid-cols-3">
             <Impact
               title="Mean journey"

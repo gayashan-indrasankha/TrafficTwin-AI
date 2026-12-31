@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "About & Reports" };
 
 const modelCards = [
+  { title: "RQ1 six-node surrogate model card", href: "https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/RQ1_MODEL_CARD.md" },
   { title: "RQ3 vehicle counting model card", href: "https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/RQ3_MODEL_CARD.md" },
   { title: "RQ5 SR-87 flow model card", href: "https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/RQ5_MODEL_CARD.md" },
   { title: "RQ6 Porto travel-time model card", href: "https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/RQ6_MODEL_CARD.md" },

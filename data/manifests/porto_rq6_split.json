@@ -22,6 +22,6 @@
   "limitations": [
     "This manifest describes a split of the external TT-016 v2 feature CSV, not an additional published trip dataset. The source manifest is data/manifests/porto_clean_features_v2.json.",
     "Duration is inferred from 15-second trajectory sampling. Taxi identity is not present in the feature CSV, so repeated trips by a taxi cannot be grouped across temporal partitions.",
-    "The test partition has not been scored or used for parameter selection."
+    "When this split was made in TT-062, the test partition had not been scored or used for parameter selection. TT-064 scored it once on 27 December 2026; see artifacts/gps_travel_time/tt064_test_run.json."
   ]
 }
