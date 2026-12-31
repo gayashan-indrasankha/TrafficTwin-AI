@@ -4,8 +4,12 @@ test("six-node shell reaches SUMO and retrieves both routes", async ({ page }) =
   await page.goto("/scenario");
   for (const closed of [false, true]) {
     if (closed) await page.getByRole("checkbox", { name: "Close road A–B" }).check();
-    const post = page.waitForResponse(r => r.url().endsWith("/api/v1/simulations") && r.request().method() === "POST");
-    const fetched = page.waitForResponse(r => r.url().includes("/api/v1/simulations/sumo-"), { timeout: 90_000 });
+    const post = page.waitForResponse(
+      (r) => r.url().endsWith("/api/v1/simulations") && r.request().method() === "POST",
+    );
+    const fetched = page.waitForResponse((r) => r.url().includes("/api/v1/simulations/sumo-"), {
+      timeout: 90_000,
+    });
     void fetched.catch(() => {}); // The status assertion below reports an earlier job failure.
     await page.getByRole("button", { name: "Run simulation" }).click();
     const response = await post;
@@ -23,9 +27,28 @@ test("six-node shell reaches SUMO and retrieves both routes", async ({ page }) =
     expect(result.trips_via_detour).toBe(closed ? result.arrived : 0);
     await expect(page.getByText("Run completed")).toBeVisible();
     await expect(page.getByText(result.run_id, { exact: false })).toBeVisible();
-    await expect(page.locator("dl").getByText(String(result.arrived), {exact: true}).first()).toBeVisible();
-    console.log(JSON.stringify({ closed, job: job.job_id, state: status.state, run: result.run_id,
-      arrived: result.arrived, viaDetour: result.trips_via_detour, version: result.sumo_version }));
-    await page.screenshot({ path: test.info().outputPath(closed ? "closed.png" : "open.png"), fullPage: true });
+    await expect(page.locator("dl").getByText(String(result.arrived), { exact: true }).first()).toBeVisible();
+    console.log(
+      JSON.stringify({
+        closed,
+        job: job.job_id,
+        state: status.state,
+        run: result.run_id,
+        arrived: result.arrived,
+        viaDetour: result.trips_via_detour,
+        version: result.sumo_version,
+      }),
+    );
+    if (closed) {
+      await page.getByRole("link", { name: "Compare runs" }).click();
+      await expect(page.getByRole("columnheader", { name: "AB closed" })).toBeVisible();
+      const detours = page.getByRole("row", { name: /Via detour/ });
+      await expect(detours.locator("td")).toHaveText(["0", String(result.arrived)]);
+      await expect(page.getByText(/600 veh.*Seed 42/)).toBeVisible();
+    }
+    await page.screenshot({
+      path: test.info().outputPath(closed ? "closed.png" : "open.png"),
+      fullPage: true,
+    });
   }
 });
