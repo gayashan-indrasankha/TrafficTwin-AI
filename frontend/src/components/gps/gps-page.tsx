@@ -38,7 +38,7 @@ export function GpsPage() {
     <p><DataLabelBadge label="observed" /> Recorded taxi speeds by origin cell and UTC hour. Source: UCI Porto taxi data, CC BY 4.0, July–August 2013. Only aggregate speeds are shown.</p>
     <div className="flex gap-3"><label>Recorded hour UTC <input className="border p-2" value={hour} onChange={(e) => setHour(e.target.value)} /></label><button className="border p-2" onClick={load}>Load speeds</button></div>
     <GpsMap rows={rows} />
-    <p>Observed: {rows.length} cells. Speed colours: red 0 km/h, amber 30 km/h, green 60 km/h or more. Sparse cells are omitted.</p>
+    {loaded && rows.length > 0 && <p>Observed: {rows.length} cells. Speed colours: red 0 km/h, amber 30 km/h, green 60 km/h or more. Sparse cells are omitted.</p>}
     {loaded && rows.length === 0 && <p>No data for this hour.</p>}
     <h2 className="text-xl font-semibold">Travel time estimate</h2>
     <p>Enter a supported Porto origin and destination cell. The destination must be known before departure.</p>
