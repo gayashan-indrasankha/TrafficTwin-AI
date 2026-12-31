@@ -1,0 +1,16 @@
+{
+  "started": "2026-12-31T09:30:41.140541+00:00",
+  "freeze": {
+    "ml/common/evaluation.py": "f82d36aba98b4867d02d66d01426f5069eca3547d110f267a189b6b5f1a6679a",
+    "contracts/EvaluationArtifact.schema.json": "ab38c8e80cd1f5b92efffb998fb4c470f5f2a31f494739f23b1e511882345955",
+    "simulation/benchmark/v1_split.json": "970b658859aeadc8377fec84d1df170bcf42c67275b50b67642d476a3dfbcacb",
+    "simulation/benchmark/results/split.json": "49afa98029e1bf861f9a6b5f55d599821cc0f8927789d80014bc5073de117cf8",
+    "docs/research/ML_PROTOCOL.md": "0659f5a77bbb84a7d493dce48ae9701244fce770a6ce640dee3e9ab9a4cdd1b1",
+    "ml/surrogate/design.py": "33db0a0455c160df6ed3a3c8718b3d7c38d1d9584712a3053ca122835b9bbab2",
+    "ml/surrogate/train.py": "0975b09434ec441135f128bb7b261fc853b392904d73bfce817623b89c787b6d",
+    "ml/surrogate/holdout.py": "01b55d72e22c550471f1058c8a64a11c10bf10bd6f5e223e478016d20246cdd3",
+    "ml/surrogate/timing.py": "14fef0c2514c2b3ad55e340217b65339efdd0947a1ea3883d6e36ca57aa76cbb",
+    "artifacts/surrogate/selection_v1.json": "8fdabb915597176ad7388367d4516fcabef454bed994ee2a171ce0859a03c544",
+    "artifacts/surrogate/selection_v2.json": "6a5a6b68663eb1bdb7ce271a923e3635e4ded130cec7923e11b5c18159f201d1"
+  }
+}
