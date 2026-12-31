@@ -13,19 +13,24 @@ from backend.app.jobs.runner import JobContext, JobFailed
 from backend.app.services.contracts import contract_problems
 from backend.app.settings import REPO_ROOT
 from simulation import six_node
+from simulation.osm import corridor
 from simulation.runner import RunFailed, run_scenario
 
 router = APIRouter(tags=["scenarios"])
 
 
 @router.get("/networks")
-def list_networks() -> None:
-    raise not_built_yet("TT-027")
+def list_networks() -> list[dict]:
+    return [corridor.NETWORK]
 
 
 @router.get("/networks/{network_id}")
-def get_network(network_id: str) -> None:
-    raise not_built_yet("TT-027")
+def get_network(network_id: str) -> dict:
+    if network_id == corridor.NETWORK["network_id"]:
+        return corridor.NETWORK
+    if network_id == "six-node":
+        raise not_built_yet("TT-027")
+    raise ApiError(404, "network_not_found", "Unknown network.")
 
 
 def _storage(settings: SettingsDep) -> Path:
@@ -38,21 +43,33 @@ def _storage(settings: SettingsDep) -> Path:
 
 @router.post("/simulations", status_code=202)
 def start_simulation(scenario: dict, runner: JobRunnerDep, settings: SettingsDep) -> JobStatus:
-    """TT-090 supports the existing six-node-v1 adapter only."""
+    """Validate before scheduling a six-node or an imported corridor run."""
     if contract_problems("ScenarioSpec", scenario):
         raise ApiError(400, "invalid_input", "Expected a valid ScenarioSpec.")
+    osm = scenario["network_id"] == corridor.NETWORK["network_id"]
     try:
-        six_node.validate(scenario)
+        if osm:
+            corridor.validate(scenario)
+            corridor.network_path(settings.data_dir)
+        else:
+            six_node.validate(scenario)
         if scenario["seed"] > 2147483647:
             raise ValueError
+    except corridor.NoRoute as exc:
+        raise ApiError(422, "no_route", "No through route. All requested traffic would be unserved.") from exc
+    except OSError as exc:
+        raise ApiError(503, "network_unavailable", "Build the SR-87 network in TT_DATA_DIR first.") from exc
     except ValueError as exc:
-        raise ApiError(422, "unsupported_domain", "Use a supported six-node-v1 scenario.") from exc
+        raise ApiError(422, "unsupported_domain", "Use supported network settings and an eligible closure.") from exc
     root = _storage(settings)
 
     def work(context: JobContext) -> str:
         context.report_progress(0.1)
         try:
-            result = run_scenario(scenario, output_root=root)
+            if osm:
+                result = corridor.run(scenario, output_root=root, data=settings.data_dir)
+            else:
+                result = run_scenario(scenario, output_root=root)
         except (RunFailed, OSError, ValueError) as exc:
             raise JobFailed("simulation_failed", "Check SUMO, netconvert and writable simulation storage.") from exc
         return result["run_id"]
