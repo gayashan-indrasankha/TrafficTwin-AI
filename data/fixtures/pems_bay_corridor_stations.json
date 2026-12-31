@@ -1,0 +1,67 @@
+{
+  "label": "observed",
+  "source_url": "https://zenodo.org/records/5146275",
+  "source_file": "PEMS-BAY-META.csv",
+  "licence": "CC BY 4.0",
+  "version": "PEMS-BAY 2017 v5",
+  "source_checksum": "sha256:70e20aca2cc019c100eb83e13811845e801aca366051009327f027648f662213",
+  "split": "static station metadata; no speed observations",
+  "workspace": "bay-area",
+  "stations": [
+    {
+      "location_id": "401129",
+      "latitude": 37.266721999999994,
+      "longitude": -121.859225
+    },
+    {
+      "location_id": "401957",
+      "latitude": 37.270311,
+      "longitude": -121.861079
+    },
+    {
+      "location_id": "404451",
+      "latitude": 37.27263,
+      "longitude": -121.862544
+    },
+    {
+      "location_id": "400178",
+      "latitude": 37.276874,
+      "longitude": -121.863698
+    },
+    {
+      "location_id": "401567",
+      "latitude": 37.279628,
+      "longitude": -121.86483799999999
+    },
+    {
+      "location_id": "404452",
+      "latitude": 37.284773,
+      "longitude": -121.867709
+    },
+    {
+      "location_id": "401597",
+      "latitude": 37.2874,
+      "longitude": -121.869623
+    },
+    {
+      "location_id": "400418",
+      "latitude": 37.291828,
+      "longitude": -121.87183600000002
+    },
+    {
+      "location_id": "400654",
+      "latitude": 37.297486,
+      "longitude": -121.874117
+    },
+    {
+      "location_id": "400664",
+      "latitude": 37.303458,
+      "longitude": -121.878143
+    },
+    {
+      "location_id": "404453",
+      "latitude": 37.309111,
+      "longitude": -121.88259599999999
+    }
+  ]
+}

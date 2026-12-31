@@ -35,6 +35,11 @@ class JobStore:
             query = "SELECT 1 FROM jobs WHERE type = ? AND state IN ('queued', 'running') LIMIT 1"
             return connection.execute(query, (job_type,)).fetchone() is not None
 
+    def failed_job_ids(self, job_type: JobType) -> list[str]:
+        with self._database.connect() as connection:
+            query = "SELECT job_id FROM jobs WHERE type = ? AND state = 'failed'"
+            return [row["job_id"] for row in connection.execute(query, (job_type,))]
+
     def mark_running(self, job_id: str) -> None:
         self._change(job_id, "queued", "state = 'running', started_utc = ?", utc_now())
 
