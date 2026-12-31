@@ -1,6 +1,7 @@
 # RQ3 evaluation: how well does the detector count vehicles? (TT-052)
 
 Owner: Gayashan. The counting rules and manual counts are in [RQ3_COUNTING.md](RQ3_COUNTING.md).
+Short summary of the final model: [RQ3_MODEL_CARD.md](RQ3_MODEL_CARD.md).
 Sections 1 to 4 were written and committed before any tuning run.
 
 ## 1. Question and data
