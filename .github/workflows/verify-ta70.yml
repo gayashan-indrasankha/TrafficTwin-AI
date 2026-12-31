@@ -1,0 +1,37 @@
+name: Verify TA-70
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  scenarios:
+    if: github.head_ref == 'ta-70-fix-sumo-docker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - shell: python
+        run: |
+          import json,time,urllib.request
+          def request(path,body=None):
+              req=urllib.request.Request('http://127.0.0.1:3000/api/v1/'+path, data=None if body is None else json.dumps(body).encode(),headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=10) as response:
+                  return json.load(response)
+          print(request('health'))
+          for edges in ([],['AB']):
+              spec=dict(schema_version='1.0',label='synthetic',network_id='six-node',network_version='six-node-v1',closed_edges=edges,seed=42,sim_end_s=1800,route_policy='shortest',demand_vph=600)
+              job=request('simulations',spec)
+              for _ in range(90):
+                  job=request('jobs/'+job['job_id'])
+                  if job['state'] not in ('running','queued'):break
+                  time.sleep(1)
+              print(job)
+              assert job['state']=='succeeded'
+              result=request('simulations/'+job['result_ref'])
+              print(edges,result['arrived'],result['trips_via_detour'],result['sumo_version'])
+              assert result['arrived']>0 and result['trips_via_detour']==(result['arrived'] if edges else 0)
+              assert result['run_status']=='completed' and result['scenario']['closed_edges']==edges
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down --volumes
