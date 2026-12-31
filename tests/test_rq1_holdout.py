@@ -43,3 +43,16 @@ def test_undefined_ratios_omitted():
     y = np.array([1, 1])
     assert "rmse_over_noise" not in noise([(1,), (1,)], y, y)
     assert "matched_rmse" not in noise([(1,), (2,)], y, y)
+
+
+def test_published_results_are_served_and_valid():
+    from backend.app.services.artifacts import ArtifactStore
+    from ml.surrogate.holdout import OUT, SPLITS, TARGETS
+
+    results = ArtifactStore(OUT, OUT).evaluations()
+    expected = {(s, target) for splits in SPLITS.values() for s in splits for target in TARGETS}
+    assert expected == {
+        (r["split"], r["metrics"][0]["target"])
+        for r in results
+        if r["experiment"] == "RQ1" and r["split"] in {s for s, _ in expected}
+    }
