@@ -44,8 +44,8 @@ Fixed before the test. The first five were chosen on the validation section from
 | `track_high_confidence` | 0.3 | Score for the first matching step of the tracker |
 | `track_activation` | 0.4 | Score needed to start following a vehicle |
 | `margin_px` | 8 | Distance a vehicle must be past the line, in pixels |
-| `confirm_frames` | 3 | Frames in a row on the far side before it counts |
-| `nms_iou` | 0.7 | Boxes that overlap more than this are one vehicle |
+| `confirm_frames` | 3 | Tracked positions in a row past the margin before it counts. A frame where the vehicle is not detected does not restart this, so they need not be neighbouring video frames |
+| `nms_iou` | 0.7 | When two boxes overlap more than this, the one with the lower score is removed. They can still be two vehicles |
 | `track_iou` | 0.1 | Lowest overlap to match a box with a followed vehicle |
 | `lost_track_buffer` | 30 | Frames for which a hidden vehicle is remembered |
 | `minimum_consecutive_frames` | 2 | Frames in a row before a followed vehicle is used |
@@ -113,7 +113,7 @@ three-wheeler gives two errors.
 | What | Where |
 |---|---|
 | Test result with all numbers | [evaluation_test.json](../../artifacts/cctv_counting/finetuned/evaluation_test.json) |
-| Checksums fixed before the test, and proof of one run | [freeze.json](../../artifacts/cctv_counting/finetuned/freeze.json), [test_run.json](../../artifacts/cctv_counting/finetuned/test_run.json) |
+| Checksums fixed before the test, and the record of the reported single test run | [freeze.json](../../artifacts/cctv_counting/finetuned/freeze.json), [test_run.json](../../artifacts/cctv_counting/finetuned/test_run.json) |
 | Model and training settings | [model_manifest.json](../../artifacts/cctv_counting/finetuned/model_manifest.json), [runs.json](../../artifacts/cctv_counting/finetuned/runs.json) |
 | Training, labels and how the model was chosen | [RQ3_FINETUNING.md](RQ3_FINETUNING.md) |
 | Pretrained versions, scores and causes of errors | [RQ3_EVALUATION.md](RQ3_EVALUATION.md) |
