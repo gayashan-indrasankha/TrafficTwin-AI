@@ -10,6 +10,7 @@ Running record of AI assistance on TrafficTwin AI, kept for academic disclosure.
 
 | Date | Stage | Tool and mode | What the AI produced | Human verification | Location |
 |---|---|---|---|---|---|
+| 2026-12-31 | 06 | Codex (Hesara) | TA-74 added a Docker Compose CI job and separate health, SUMO and CCTV catalogue checks through the web proxy. | See the PR for local and GitHub Actions results. Human review pending. | `.github/workflows/ci.yml`, `infrastructure/docker_smoke.py` |
 | before 2026-12-09 | 01 | ChatGPT (GPT-6 High Sol model, as reported by Gayashan) | Consolidated `PROJECT_CONTEXT.md` v1.0 from team discussion | Tool named by Gayashan on 2026-12-11; the context was later revised (v1.1–v1.3) and signed off with Stage 01 | `PROJECT_CONTEXT.md` |
 | 2026-12-09 | 01 | Claude Code (session with Gayashan) | Repo and machine inspection; web research on datasets, licences and SUMO; six-node SUMO pilot and PeMS feed spikes; discovery docs v1.0; feed collector v0.1; Stage 01 team page (Claude Docs) | Gayashan answered the discovery interview and made the scope decisions. Pilot results are machine outputs (CSV committed). Docs not yet reviewed by Lasal, Yasith, Hesara and Pasindu | `docs/discovery/`, `spikes/` |
 | 2026-12-09 | 01 | Claude Code with the Google Drive connector (read-only) | Read the idea sheet to check submission status; no edits | Gayashan edits the sheet manually | — |
