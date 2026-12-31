@@ -146,7 +146,7 @@ export function CctvPage() {
           {analyses.length > 1 ? (
             <label className="flex flex-wrap items-center gap-2 text-sm font-medium">
               Saved analysis
-              <select className="rounded-lg border border-slate-300 bg-white p-2" value={analysis.analysis_id}
+              <select className="max-w-full rounded-lg border border-slate-300 bg-white p-2" value={analysis.analysis_id}
                 onChange={(event) => setSelected(event.target.value)}>
                 {analyses.map((item) => (
                   <option key={item.analysis_id} value={item.analysis_id}>{versionName(item.model_id)} ({item.analysis_id})</option>
