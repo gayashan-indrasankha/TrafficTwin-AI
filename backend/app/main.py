@@ -11,6 +11,7 @@ from backend.app.jobs.runner import JobRunner
 from backend.app.jobs.store import JobStore
 from backend.app.routers import calibration, evaluation, forecasts, gps, health, jobs, scenarios, sensors, video
 from backend.app.services.artifacts import ArtifactStore
+from backend.app.services.video import VideoService
 from backend.app.settings import Settings
 from backend.app.version import API_VERSION
 
@@ -27,6 +28,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         database.create_tables()
         store = JobStore(database)
         store.fail_interrupted_jobs()
+        VideoService(settings.data_dir).remove_unfinished(store.failed_job_ids("video_analysis"))
         app.state.settings = settings
         app.state.database = database
         app.state.job_runner = JobRunner(store)
