@@ -525,3 +525,50 @@ rows and exclusive-end rejection, without computing evaluation metrics. Both
 schemes are covered by synthetic API tests; the real browser smoke was run only
 for `70-15-15`. Initial browser failures were ambiguous test selectors and were
 corrected before these successful runs. No model artifacts were changed.
+
+## TT-033 follow-up: freeze RQ2 evaluation rules
+
+This follow-up records the owner's requested preparation under TT-033: training-only
+hourly evidence, the confirmed protocol, the evaluator and synthetic tests.
+It does not change TT-033's models, validation results, supported sensors or
+eligible-row definitions. The observed training profile is
+`artifacts/forecast_speed/tt033_protocol_training_profile.json`.
+
+Confirmed on 31 December 2026 after validation: peak is Monday-Friday
+[06:00,10:00) in America/Los_Angeles, grouped by the target timestamp; weekends
+and all other hours are off-peak, while weekday holidays remain weekdays.
+Near-missing is a retrospective same-sensor flag within inclusive target +/-2h.
+Neither group enters features or scoring eligibility. Positive flat runs stay
+included; the previously fixed 404452 scoring sensitivity remains unchanged.
+See `docs/research/ML_PROTOCOL.md` for exact boundaries and limitations.
+
+### Existing execution history; do not rerun
+
+The original protocol/evaluator preparation was committed and pushed in
+`1e02fe752ba0ce262ad5d0b8ce014eb2ce38f209` on the subsequently withdrawn TT-034
+PR #63. Both real test evaluations already completed once after that freeze.
+Their results and model card remain archived on branch
+`tt-034-rq2-test-evaluation`; the external caches and completed run ledgers were
+not deleted. Moving these preparatory changes into TT-033 does not undo test
+access or create a fresh pre-test freeze. No real evaluation is run in this
+follow-up. Later TT-034 work must reuse the preserved records, not score again.
+
+`ml.forecast_speed.test_evaluation` retains the once-only execution guard at
+`TT_DATA_DIR/forecast_speed/test_evaluation/<scheme>/run.json`, including failed
+attempts. Do not delete that guard or use another directory to repeat testing.
+It uses the original frozen models and common mask, saves per-pair predictions
+outside Git, and exports contract-valid aggregate results when used in an
+authorised first evaluation. Its preparation tests use synthetic inputs only:
+
+```powershell
+.venv\Scripts\python -m pytest -q tests/test_speed_test_evaluation.py
+```
+
+The existing test outputs, final analysis and model card are deliberately absent
+from this TT-033 follow-up so the withdrawn TT-034 work is not merged by accident.
+
+Correction verification: `ruff check .` passed and the full Python suite reported
+`564 passed, 21 skipped` (optional CV packages and SUMO unavailable). The 29
+evaluator test cases use synthetic data. The evaluator implementation matches
+the original freeze except for its task-attribution docstring; no real split
+was evaluated again during this correction.
