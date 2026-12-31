@@ -29,7 +29,7 @@ MANUAL_COUNTS = {"pettah-a": REPO_ROOT / "data/ground_truth/team-cctv/validation
 RESULTS = "team-cctv/analyses/web"
 # Users can count this section only. The test section was used once for the final results and is never run here.
 SECTION = "validation"
-JOB_ID_LENGTH = 8  # the name of a result folder ends with the start of its job ID
+OLD_ID_LENGTH = 8  # older result folders end with only the start of a job ID, new ones with the full ID
 PACKAGES = ("cv2", "rfdetr", "supervision", "torch", "trackers")
 
 MAX_UPLOAD_BYTES = 200_000_000
@@ -182,7 +182,7 @@ class VideoService:
         if _checksum(clip) != config["sha256"]:
             raise JobFailed("clip_changed", "The clip on this computer is not the approved file.")
         # A new ID for each run, so two runs with the same settings never overwrite each other.
-        analysis_id = f"{pipeline.analysis_id(config, section)}-{job.job_id[:JOB_ID_LENGTH]}"
+        analysis_id = f"{pipeline.analysis_id(config, section)}-{job.job_id}"
         folder = self.folder(analysis_id)
         reported = 0.0
 
@@ -222,16 +222,21 @@ class VideoService:
     def remove_unfinished(self, failed_job_ids: list[str]) -> None:
         """Call at startup. A job that was cut off could not delete its own files, and they can hold private video.
 
-        Folders of unknown jobs stay, because another database, such as the one in Docker, can use the same data folder.
+        Only the full job ID proves that a folder belongs to a failed job. Every other folder stays, because another
+        database, such as the one in Docker, can use the same data folder and its jobs can start with the same characters.
         """
         if self._data_dir is None:
             return
-        failed = {job_id[:JOB_ID_LENGTH] for job_id in failed_job_ids}
+        failed = set(failed_job_ids)
+        old_failed = {job_id[:OLD_ID_LENGTH] for job_id in failed}
         for folder in (self._data_dir / RESULTS).glob("*-*"):
-            if folder.name.rpartition("-")[2] in failed:
+            owner = folder.name.rpartition("-")[2]
+            if owner in failed:
                 shutil.rmtree(folder, ignore_errors=True)
                 if folder.exists():
                     logger.warning("Could not delete the unfinished video analysis %s", folder.name)
+            elif owner in old_failed:
+                logger.warning("Kept %s: it may be unfinished, but its short ID does not prove it", folder.name)
 
     def replay(self, analysis_id: str) -> Path:
         path = self.folder(analysis_id) / "replay.mp4"

@@ -183,7 +183,10 @@ def test_runs_are_saved_and_need_an_existing_job(client, runner):
 
 @pytest.fixture
 def replays(settings):
-    """Four result folders: a job that was cut off, a failed one, a finished one, and one from another database."""
+    """Result folders of a job that was cut off, a failed one, a finished one, and a finished one from another database.
+
+    The job from the other database starts with the same 8 characters as the job that was cut off.
+    """
     settings.data_dir = settings.database_path.parent.parent / "data"
     database = Database(settings.database_path)
     database.create_tables()
@@ -194,8 +197,9 @@ def replays(settings):
     store.mark_failed(jobs["failed"], JobError(code="interrupted", message="From an earlier start", details={}))
     store.mark_succeeded(jobs["finished"], "a-result")
     folders = {}
-    for name, job_id in (jobs | {"other database": "0123456789abcdef"}).items():
-        folders[name] = settings.data_dir / "team-cctv/analyses/web" / f"clip-validation-nano-394cb47f-{job_id[:8]}"
+    jobs["other database"] = jobs["cut off"][:8] + "0" * 24
+    for name, job_id in jobs.items():
+        folders[name] = settings.data_dir / "team-cctv/analyses/web" / f"clip-validation-nano-394cb47f-{job_id}"
         folders[name].mkdir(parents=True)
         (folders[name] / "video.mp4").write_bytes(b"private")
     return folders
@@ -205,6 +209,20 @@ def test_a_restart_deletes_the_video_of_jobs_that_did_not_finish(settings, repla
     with TestClient(create_app(settings)):
         assert {name for name, folder in replays.items() if folder.exists()} == {"finished", "other database"}
         assert (replays["finished"] / "video.mp4").read_bytes() == b"private"
+
+
+def test_a_restart_keeps_old_folders_that_name_only_the_start_of_a_job_id(settings, replays, caplog):
+    """Two clips, one unfinished and one finished: the short ID cannot tell which one belongs to the failed job."""
+    short_id = replays["cut off"].name.rpartition("-")[2][:8]
+    old = [replays["cut off"].with_name(f"{clip}-validation-nano-394cb47f-{short_id}") for clip in ("clip-a", "clip-b")]
+    for folder in old:
+        folder.mkdir()
+        (folder / "replay.mp4").write_bytes(b"private")
+    with TestClient(create_app(settings)):
+        assert [(folder / "replay.mp4").read_bytes() for folder in old] == [b"private", b"private"]
+        assert not replays["cut off"].exists()
+    assert all(f"Kept {folder.name}" in caplog.text for folder in old)
+    assert str(settings.data_dir) not in caplog.text
 
 
 def test_the_server_starts_before_anything_was_counted(settings, tmp_path):
