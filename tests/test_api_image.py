@@ -46,7 +46,7 @@ def answers(tmp_path_factory):
         "TT_ARTIFACTS_DIR": str(ROOT / "artifacts"),  # docker compose adds this folder when the image starts
         "TT_DATABASE_PATH": str(app / "state/app.sqlite3"),
     }
-    paths = ["/api/v1/health", "/api/v1/video/clips", "/api/v1/video/accuracy"]
+    paths = ["/api/v1/health", "/api/v1/video/clips", "/api/v1/video/accuracy", "/api/v1/forecasts/options"]
     run = subprocess.run(
         [sys.executable, "-c", CALLS, *paths],
         cwd=app,
@@ -62,6 +62,15 @@ def answers(tmp_path_factory):
 
 def test_the_api_starts_from_the_copied_files(answers):
     assert answers["/api/v1/health"][0] == 200
+
+
+def test_forecast_options_include_the_copied_station_metadata(answers):
+    status, body = answers["/api/v1/forecasts/options"]
+    assert status == 200, body
+    assert body["source_id"] == "pems-bay"
+    assert body["workspace"] == "bay-area"
+    assert len(body["sensors"]) == 11
+    assert body["sensors"][0]["location_id"] == "401129"
 
 
 def test_the_cctv_page_can_list_the_clip_and_the_model_versions(answers):
