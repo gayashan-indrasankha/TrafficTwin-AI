@@ -625,6 +625,93 @@ eligible rows. Then reuse the same predictions excluding only rows whose
 Use this second view only to assess sensitivity. Do not refit, reselect
 or change the success criterion based on it.
 
+### 9.3 RQ4 — SR-87 hourly calibration (TT-028, TA-43)
+
+**TT-043 pre-fit rules following Hesara’s review.** Lasal owns the hooks,
+Hesara owns fitting and evaluation. Follow PRD D2 using LargeST 2019
+northbound mainline counts, never PEMS-BAY speeds or six-node runs.
+Use the [hourly interface](../../simulation/calibration/README.md) and
+[station mapping](../../simulation/calibration/stations.json) for sr87-n-v1.
+
+Project the 11 ADR-006 station coordinates onto the ordered open SR-87 route
+in a local metric plane. Require increasing positions and offsets within
+50 m. Use fractional distance along each lane, one E1 loop per lane, sum
+nVehContrib for [0,3600). Stations 400178 and 404452 report two lanes
+versus three mapped. Review direction, lane coverage and edge positions
+before fitting. Preserve separate loops when two sensors share an edge.
+The OSM snapshot postdates the observations. Geometry, lane and signal
+differences limit transfer.
+
+**Fixed windows.** Use America/Los_Angeles weekdays, 07:00–09:00
+and 16:00–18:00, each as two hourly bins. Fit June 3–7, 2019. Hold out
+June 10–14, 2019. Use half-open UTC windows and record the local hour
+filter separately. Reserve 400654 for spatial evaluation throughout.
+Keep 400178 and 404452 in the ten non-reserved stations. Compare whole
+station totals with all three simulated lanes without scaling or dropping
+a lane. Flag the mismatch and report a separate sensitivity summary excluding
+both stations using the same frozen predictions, without reselection.
+
+**Coverage before scoring.** Use complete station-hours, each with exactly
+12 distinct valid five-minute counts on the expected grid. Retain measured
+zeros and flag sustained zeros under §9.2. Never impute a missing reading.
+Evaluate the two weeks independently using availability masks.
+
+1. For each weekday, divide complete bins by 10 stations × 4 hours.
+   Keep days with at least 95% (38/40). Require at least four fit days
+   and two temporal hold-out days.
+2. For each of the ten stations, divide its complete bins on retained days
+   by 4 × retained days in that week. Require at least 90% for each.
+   Freeze the complete bins on those days as the common comparison set.
+   Require at least one bin for each clock hour. Log all denominators,
+   exclusions and failures. If a primary gate fails, report only synthetic
+   recovery and the unmet gate.
+3. Never use 400654 to select days or parameters. Assess it separately
+   on retained hold-out days with the same 90% station gate. Report spatial
+   evaluation unavailable if it fails, without changing the primary mask.
+
+**Parameters and start state.** Base demand is 3000 veh/h. Use one multiplier
+per clock hour from [0.5, 0.75, 1, 1.25, 1.5] and one shared bypass fraction
+from [0, 0.025, 0.05] (0%, 2.5%, 5% cap). Keep all roads open and use the
+mainline and bypass around 28379297. The former 10% setting caused teleports
+at high demand. These are design choices, not observed route shares.
+For each route with N vehicles, request departure i at floor(3600 × i / N)
+seconds for i = 0 through N − 1. Keep the detector interval [0, 3600).
+
+Start every hour empty with **no warm-up**, ramp demand or carry-over for
+either candidates or baseline. A warm-up assumes unknown prior demand and
+can preload a bypass queue. Empty starts depress downstream counts and can
+bias demand multipliers upwards. Report the 404453 deficit relative to
+requested demand, entry waiting, unfinished vehicles, bypass arrivals and
+last-step lane queues before fitting. Zero teleports do not imply free flow.
+
+**Eligibility.** Cache by network, schedule, demand, route share and seed.
+Use all three seeds (17, 18, 19). Average simulated station counts across
+them before scoring. Log every run. Disqualify the entire multiplier/share
+pair with its reason if any seed fails, teleports, loads a different count
+from requested or lacks a complete valid detector interval. Unfinished trips
+at 3600 s are expected and allowed with valid counts. Never drop a seed,
+substitute a seed or change the observed bins to rescue a candidate. If the
+baseline fails or no eligible combination remains, stop and report the
+failure. Compare the frozen winner and baseline on identical held-out bins.
+
+First recover a known synthetic multiplier (e.g. 1.25) with fixed zero
+bypass. Label synthetic evidence separately. Fit on eligible station-hours
+excluding 400654. For each split fraction independently select the minimum
+fit MAE multiplier at each hour. Select the fraction by pooled fit MAE.
+Break ties by listed order. Freeze parameters, mapping and exclusions
+before opening hold-out outcomes. Never derive demand from evaluation
+counts. Compare against multiplier 1 and fraction 0 on identical held-out
+bins. Report temporal hold-out on fit stations and the unseen station
+separately. No refitting.
+
+For simulated count M and observed count C, compute hourly
+GEH = sqrt(2 (M − C)² / (M + C)), with zero for two zeros. Report mean
+GEH, count MAE and RMSE over matched station-hours, plus coverage.
+Use CalibrationResult with the temporal metrics, edge IDs, UTC windows
+and numeric parameters. Keep the spatial breakdown in the report.
+Set label/data_label to simulated/observed for real evaluation and
+synthetic/synthetic for recovery. A worse calibrated score must be reported.
+
 ## 10. Error analysis
 
 Use the same frozen test predictions to inspect required groups, residual patterns,
