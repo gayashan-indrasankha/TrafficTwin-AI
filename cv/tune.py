@@ -20,7 +20,7 @@ import supervision as sv
 
 from cv import pipeline
 from cv.evaluate import LIMITS, OUTPUT, TRUTH, cells, score, usual_routes, write_artifact
-from cv.ground_truth import Crossing, ManualCount, match, read_count
+from cv.ground_truth import Crossing, ManualCount, interval_counts, match, read_count
 from cv.steady import CameraMotionError, Steadier
 
 SECTION = "validation"
@@ -33,12 +33,12 @@ CONFIRM_FRAMES = (1, 3, 5)
 SETTINGS = ("detector", "confidence", "track_high_confidence", "track_activation", "margin_px", "confirm_frames")
 
 
-def grid() -> list[tuple]:
+def grid(sizes: tuple[str, ...] = SIZES) -> list[tuple]:
     """Every combination, in the order of the table in RQ3_EVALUATION.md."""
     return [
         (size, low, high, start, margin, confirm)
         for size, low, high, start, margin, confirm in product(
-            SIZES, CONFIDENCE, HIGH, ACTIVATION, MARGIN_PX, CONFIRM_FRAMES
+            sizes, CONFIDENCE, HIGH, ACTIVATION, MARGIN_PX, CONFIRM_FRAMES
         )
         if low <= high <= start
     ]
@@ -103,7 +103,7 @@ def replay(config: dict, path: Path, counting: list[tuple]) -> list[ManualCount]
         saved = {name: file[name] for name in file.files}
     if str(saved["clip_sha256"]) != config["sha256"]:
         raise ValueError("The saved boxes are from another clip")
-    limits = config["thresholds"]
+    limits, classes = config["thresholds"], pipeline.class_ids(config)
     if limits["confidence"] < min(CONFIDENCE):
         raise ValueError("Boxes below this confidence were not saved")
     tracker = pipeline.make_tracker(config, float(saved["fps"]))
@@ -117,9 +117,9 @@ def replay(config: dict, path: Path, counting: list[tuple]) -> list[ManualCount]
     for i, (time_s, matrix) in enumerate(zip(saved["times"], saved["matrices"], strict=True)):
         now = slice(edges[i], edges[i + 1])
         found = sv.Detections(xyxy=xyxy[now], confidence=scores[now], class_id=kinds[now])
-        tracked = pipeline.follow(tracker, found, limits["nms_iou"])
+        tracked = pipeline.follow(tracker, found, limits["nms_iou"], classes)
         for counter in counters:
-            pipeline.count_frame(counter, float(time_s), tracked, matrix)
+            pipeline.count_frame(counter, float(time_s), tracked, matrix, classes)
     start_s, end_s = config["sections"][SECTION]
     routes = tuple((z["id"], d) for z in config["lines"] for d in (z["to_left"], z["to_right"]))
     results = []
@@ -137,9 +137,11 @@ def replay(config: dict, path: Path, counting: list[tuple]) -> list[ManualCount]
     return results
 
 
-def interval_scores(truth: ManualCount, found: ManualCount) -> dict:
-    """Per interval: the absolute count error over all cells, and the numbers needed for F1."""
-    real, seen = cells(truth), cells(found)
+def interval_scores(truth: ManualCount, found: ManualCount, by_type: bool = False) -> dict:
+    """Per interval: the absolute count error over all cells, and the numbers needed for F1.
+
+    With `by_type` a vehicle with the wrong type is an error too (TT-053)."""
+    real, seen = (interval_counts(c) if by_type else cells(c) for c in (truth, found))
     starts = list(range(truth.start_s, truth.end_s, truth.interval_s))
 
     def place(crossing):
@@ -158,17 +160,19 @@ def interval_scores(truth: ManualCount, found: ManualCount) -> dict:
 
 
 def _replay_group(job):
-    config, path, counting, truth = job
-    return [interval_scores(truth, found) for found in replay(config, path, counting)]
+    config, path, counting, truth, by_type = job
+    return [interval_scores(truth, found, by_type) for found in replay(config, path, counting)]
 
 
-def try_all(config: dict, box_files: dict[str, Path], truth: ManualCount, workers: int = 6) -> list[dict]:
-    """Score every combination of the grid. The tracker runs once for each set of thresholds."""
-    groups = {}
-    for values in grid():
+def try_all(
+    config: dict, box_files: dict[str, Path], truth: ManualCount, workers: int = 6, by_type: bool = False
+) -> list[dict]:
+    """Score every combination for the sizes in `box_files`. The tracker runs once for each set of thresholds."""
+    groups, combinations = {}, grid(tuple(box_files))
+    for values in combinations:
         groups.setdefault(values[:4], []).append(values[4:])
     jobs = [
-        (with_settings(config, (*first, *counting[0])), box_files[first[0]], counting, truth)
+        (with_settings(config, (*first, *counting[0])), box_files[first[0]], counting, truth, by_type)
         for first, counting in groups.items()
     ]
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -177,7 +181,7 @@ def try_all(config: dict, box_files: dict[str, Path], truth: ManualCount, worker
             for (first, counting), results in zip(groups.items(), pool.map(_replay_group, jobs), strict=True)
             for values, result in zip(counting, results, strict=True)
         }
-    return [{"settings": values, **scored[values]} for values in grid()]
+    return [{"settings": values, **scored[values]} for values in combinations]
 
 
 def rank(trial: dict, default: tuple, keep: list[int], order: int) -> tuple:
