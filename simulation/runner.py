@@ -66,6 +66,7 @@ def _run_prepared(
     output_root: Path,
     prepare: Callable[[dict, Path], int],
     is_detour: Callable[[ET.Element], bool],
+    detectors: bool = False,
     timeout_s: float = 60,
 ) -> dict:
     """Trusted prepare writes network.net.xml and routes.rou.xml and returns requested count.
@@ -124,6 +125,17 @@ def _run_prepared(
                     "--no-step-log",
                     "true",
                 ]
+                if detectors:
+                    command.extend(
+                        [
+                            "--additional-files",
+                            "loops.add.xml",
+                            "--queue-output",
+                            "queues.xml",
+                            "--queue-output.period",
+                            "3599",
+                        ]
+                    )
                 start = time.monotonic()
                 subprocess.run(
                     command,

@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0",
+  "experiment": "RQ1",
+  "dataset_id": "six-node-benchmark-v2",
+  "label": "simulated",
+  "split": "v2_in_range",
+  "model_id": "rf_100_5",
+  "environment": {
+    "workspace": "six-node",
+    "protocol": "7a92834 section 9.1",
+    "seed": "17",
+    "python": "3.11.17",
+    "hardware": "arm64 Darwin",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "dataset_checksum": "sha256:80e20953dc911342f4a29a2b0bacd57ce4cd335e1ebabf4fa423bd08d2e1c37c",
+    "network": "six-node-v2",
+    "config": "benchmark-v2",
+    "split_plan": "simulation/benchmark/results/split.json",
+    "host": "macOS-26.4-arm64-arm-64bit",
+    "selection": "selection_v2.json",
+    "freeze": "rq1_freeze.json",
+    "sumo": "1.29.0"
+  },
+  "metrics": [
+    {
+      "target": "mean_total_delay_s",
+      "metric": "MAE",
+      "value": 6.56368846868526,
+      "unit": "s"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "RMSE",
+      "value": 11.649234989093827,
+      "unit": "s"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "R2",
+      "value": 0.943940267016949,
+      "unit": "1"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "MAE",
+      "value": 2.103833345521357,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "RMSE",
+      "value": 2.3973312834406806,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "R2",
+      "value": 0.8031067326618857,
+      "unit": "1",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "MAE",
+      "value": 11.023543591849164,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "RMSE",
+      "value": 16.299145817486647,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "R2",
+      "value": 0.8987296227792846,
+      "unit": "1",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "baseline_minus_model_mae",
+      "value": 4.656258979252811,
+      "unit": "s"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "gain_low95",
+      "value": 1.9323077403481863,
+      "unit": "s"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "gain_high95",
+      "value": 7.544632819666355,
+      "unit": "s"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "seed_noise",
+      "value": 11.613409265612074,
+      "unit": "s"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "matched_rmse",
+      "value": 11.649234989093827,
+      "unit": "s"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "rmse_over_noise",
+      "value": 1.0030848584306622,
+      "unit": "1"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "baseline_minus_model_mae",
+      "value": 0.2288016584178583,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "gain_low95",
+      "value": 0.04847794944757093,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "gain_high95",
+      "value": 0.4537933947278068,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "seed_noise",
+      "value": 2.4893007240537903,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "matched_rmse",
+      "value": 2.3973312834406806,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "rmse_over_noise",
+      "value": 0.9630541060288855,
+      "unit": "1",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "baseline_minus_model_mae",
+      "value": 9.083716300087763,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "gain_low95",
+      "value": 3.735202070481685,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "gain_high95",
+      "value": 14.813865637857875,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "seed_noise",
+      "value": 16.23409780204721,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "matched_rmse",
+      "value": 16.299145817486647,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_total_delay_s",
+      "metric": "rmse_over_noise",
+      "value": 1.0040068759122072,
+      "unit": "1",
+      "group": "ab:closed"
+    }
+  ],
+  "baselines": [
+    {
+      "model_id": "global_mean",
+      "metrics": [
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 36.21167714560674,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 49.25316630234799,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": -0.002131059715876571,
+          "unit": "1"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 30.81154696052516,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 31.281637279717582,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": -32.52383639311665,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 41.611807330688336,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 62.235102239119676,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": -0.4764663455316467,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "closure_mean",
+      "metrics": [
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 23.271423674225595,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 36.57082043771274,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": 0.447508475743848,
+          "unit": "1"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 4.48477099590642,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 5.405821426938501,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": -0.0011476938638614875,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 42.058076352544774,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 51.43565795899677,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": -0.00851261917092283,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "piecewise",
+      "metrics": [
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 9.863254993852872,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 16.82528561972859,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": 0.883055149327252,
+          "unit": "1"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 2.734852680139625,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 3.5026757742686634,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": 0.5796852431880489,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 16.99165730756612,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 23.53532950249991,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": 0.788848921818508,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "nearest",
+      "metrics": [
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 11.219947447938072,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 21.03685293811737,
+          "unit": "s"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": 0.8171825046038086,
+          "unit": "1"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 2.3326350039392154,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 2.814889370786014,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": 0.7285452641367498,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "MAE",
+          "value": 20.107259891936927,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "RMSE",
+          "value": 29.617136271256726,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_total_delay_s",
+          "metric": "R2",
+          "value": 0.6656211001025583,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Simulated six-node arrivals only. Completion and coverage in rq1_summary.json. No OSM use.",
+    "Frozen baseline nearest. Gain is baseline MAE minus model MAE. Paired 95% intervals use 1000 whole-point draws.",
+    "Correlated truck share and detour speed. High demand is extrapolation.",
+    "ab:open eligible 100/100, mean completion 1.0, ab:closed eligible 100/100, mean completion 1.0"
+  ]
+}
