@@ -71,7 +71,7 @@ async function forward(request: NextRequest, context: RouteContext) {
       clearTimeout(timeout);
     }
     const responseHeaders = new Headers();
-    for (const name of ["content-type", "content-range", "accept-ranges", "content-length"]) {
+    for (const name of ["content-type", "content-range", "accept-ranges", "content-length", "cache-control"]) {
       const value = upstream.headers.get(name);
       if (value) responseHeaders.set(name, value);
     }
