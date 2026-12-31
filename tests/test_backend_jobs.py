@@ -1,5 +1,6 @@
 """Background jobs move through their states, run at most two at a time, and always explain a failure."""
 
+import shutil
 import sqlite3
 import threading
 import time
@@ -8,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.db import Database
+from backend.app.jobs.models import JobError
 from backend.app.jobs.runner import MAX_CONCURRENT_JOBS, JobFailed
 from backend.app.jobs.store import JobStore
 from backend.app.main import create_app
@@ -177,3 +179,43 @@ def test_runs_are_saved_and_need_an_existing_job(client, runner):
         database.save_run("run-2", "no-such-job", {}, {})
     with pytest.raises(ValueError):
         database.save_run("run-3", job_id, {}, {"mean_speed_kmh": float("nan")})
+
+
+@pytest.fixture
+def replays(settings):
+    """Four result folders: a job that was cut off, a failed one, a finished one, and one from another database."""
+    settings.data_dir = settings.database_path.parent.parent / "data"
+    database = Database(settings.database_path)
+    database.create_tables()
+    store = JobStore(database)
+    jobs = {name: store.create("video_analysis", "ml_estimate").job_id for name in ("cut off", "failed", "finished")}
+    for job_id in jobs.values():
+        store.mark_running(job_id)
+    store.mark_failed(jobs["failed"], JobError(code="interrupted", message="From an earlier start", details={}))
+    store.mark_succeeded(jobs["finished"], "a-result")
+    folders = {}
+    for name, job_id in (jobs | {"other database": "0123456789abcdef"}).items():
+        folders[name] = settings.data_dir / "team-cctv/analyses/web" / f"clip-validation-nano-394cb47f-{job_id[:8]}"
+        folders[name].mkdir(parents=True)
+        (folders[name] / "video.mp4").write_bytes(b"private")
+    return folders
+
+
+def test_a_restart_deletes_the_video_of_jobs_that_did_not_finish(settings, replays):
+    with TestClient(create_app(settings)):
+        assert {name for name, folder in replays.items() if folder.exists()} == {"finished", "other database"}
+        assert (replays["finished"] / "video.mp4").read_bytes() == b"private"
+
+
+def test_the_server_starts_before_anything_was_counted(settings, tmp_path):
+    settings.data_dir = tmp_path / "empty"
+    with TestClient(create_app(settings)) as client:
+        assert client.get("/api/v1/health").status_code == 200
+
+
+def test_the_server_starts_when_a_video_cannot_be_deleted(settings, replays, monkeypatch, caplog):
+    monkeypatch.setattr(shutil, "rmtree", lambda path, ignore_errors: None)  # for example a read-only folder in Docker
+    with TestClient(create_app(settings)) as client:
+        assert client.get("/api/v1/health").status_code == 200
+    assert caplog.text.count("Could not delete") == 2
+    assert str(settings.data_dir) not in caplog.text
