@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "sr87-osm",
+  "label": "observed",
+  "source_url": "https://overpass-api.de/api/interpreter",
+  "licence": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+  "geography": "SR-87 northbound, San Jose, California, USA (bay-area). Query bounds south 37.263, west -121.888, north 37.311, east -121.853.",
+  "time_zone": "America/Los_Angeles",
+  "period": {
+    "start_utc": "2026-12-30T18:40:35Z",
+    "end_utc": "2026-12-30T18:40:35Z"
+  },
+  "interval_s": null,
+  "checksum": "sha256:96fed0f06086a7afabb979ff3009976dcdbd2e487be90ea119ce3e3f3cabf060",
+  "splits": {
+    "snapshot": "Single OpenStreetMap extract for sr87-n-v1. No training, validation or test split."
+  },
+  "limitations": [
+    "Only the road geometry is observed. Demand is synthetic and SUMO outcomes are simulated and uncalibrated.",
+    "The period records the Overpass osm_base timestamp. The checksum covers the original roads.osm.xml bytes. A fresh query can return different roads.",
+    "Use only the matching network.net.xml for sr87-n-v1. Its SHA-256 from the <net element onward with LF line endings is b857555f56c843ce4e53da884401ac914cdc8093bc2c1e042fdccbb9fccea61b.",
+    "Lane counts and turns can be ambiguous. The import approximates signals and exposes only selected routes and single-edge closures."
+  ]
+}

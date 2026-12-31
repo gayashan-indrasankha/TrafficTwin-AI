@@ -19,6 +19,8 @@ python -m simulation.osm.check
 TT_SR87_TEST_DATA="$TT_DATA_DIR" python -m pytest -q tests/test_osm_corridor.py
 ```
 
+The [OSM dataset manifest](../../data/manifests/sr87-osm.json) records both file checksums.
+
 Source timestamp 2026-12-30T18:40:35Z. Original XML SHA-256
 `96fed0f06086a7afabb979ff3009976dcdbd2e487be90ea119ce3e3f3cabf060`.
 OSM changes. The API checks the network hash (LF lines, excluding the

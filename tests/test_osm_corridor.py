@@ -1,3 +1,5 @@
+import hashlib
+import json
 import os
 import time
 import xml.etree.ElementTree as ET
@@ -9,6 +11,22 @@ from backend.app.services.contracts import contract_problems
 from simulation.osm import corridor
 from simulation.osm.build import shortest
 from simulation.osm.check import scenario
+
+
+def test_osm_manifest():
+    path = Path(__file__).resolve().parents[1] / "data/manifests/sr87-osm.json"
+    manifest = json.loads(path.read_bytes())
+    assert not contract_problems("DatasetManifest", manifest)
+    assert manifest["label"] == "observed"
+    assert corridor.BUNDLE["network_sha256"] in " ".join(manifest["limitations"])
+    assert manifest["period"]["start_utc"] == manifest["period"]["end_utc"]
+    if root := os.getenv("TT_SR87_TEST_DATA"):
+        corridor.network_path(Path(root))
+        source = Path(root) / "sr87/roads.osm.xml"
+        if source.exists():
+            assert manifest["checksum"] == "sha256:" + hashlib.sha256(source.read_bytes()).hexdigest()
+            meta = ET.parse(source).find("meta")
+            assert meta.get("osm_base") == manifest["period"]["start_utc"]
 
 
 def test_map(client):
