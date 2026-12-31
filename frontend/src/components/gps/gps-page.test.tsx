@@ -53,11 +53,14 @@ it("clears old map cells after loading an hour fails", async () => {
   fireEvent.click(screen.getByText("Load speeds"));
   await waitFor(() => expect(screen.getByRole("alert").textContent).toBe("Hour unavailable"));
   expect(screen.getByText("Map cells: 0")).toBeTruthy();
+  expect(screen.queryByText(/Observed: 0 cells/)).toBeNull();
 });
 
 it("explains when a valid recorded hour has no aggregates", async () => {
   getGpsAggregates.mockResolvedValue([]);
   render(<GpsPage />);
+  expect(screen.queryByText(/Observed: 0 cells/)).toBeNull();
   fireEvent.click(screen.getByText("Load speeds"));
   await waitFor(() => expect(screen.getByText("No data for this hour.")).toBeTruthy());
+  expect(screen.queryByText(/Observed: 0 cells/)).toBeNull();
 });
