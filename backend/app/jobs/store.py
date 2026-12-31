@@ -30,6 +30,11 @@ class JobStore:
             row = connection.execute("SELECT * FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
         return None if row is None else _to_job(row)
 
+    def has_unfinished(self, job_type: JobType) -> bool:
+        with self._database.connect() as connection:
+            query = "SELECT 1 FROM jobs WHERE type = ? AND state IN ('queued', 'running') LIMIT 1"
+            return connection.execute(query, (job_type,)).fetchone() is not None
+
     def mark_running(self, job_id: str) -> None:
         self._change(job_id, "queued", "state = 'running', started_utc = ?", utc_now())
 

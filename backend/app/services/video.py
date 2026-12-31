@@ -1,0 +1,267 @@
+"""Counts vehicles in the approved clip and keeps the results outside the repository (TT-054).
+
+The detector and OpenCV are large and optional, so cv/ is imported only when a clip is checked or counted.
+"""
+
+import hashlib
+import importlib.util
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from collections.abc import AsyncIterator, Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Literal
+
+from starlette.concurrency import run_in_threadpool
+
+from backend.app.errors import ApiError
+from backend.app.jobs.runner import JobContext, JobFailed
+from backend.app.settings import REPO_ROOT
+
+CONFIGS = REPO_ROOT / "cv/configs"
+MANUAL_COUNTS = {"pettah-a": REPO_ROOT / "data/ground_truth/team-cctv/validation_gayashan.csv"}
+# Users can count this section only. The test section was used once for the final results and is never run here.
+SECTION = "validation"
+PACKAGES = ("cv2", "rfdetr", "supervision", "torch", "trackers")
+
+MAX_UPLOAD_BYTES = 200_000_000
+MAX_CLIP_S = 300
+CLIP_LENGTH_TOLERANCE_S = 1  # the approved clip is 300.03 s, because a video ends on a whole frame
+
+VersionId = Literal["default", "tuned", "finetuned"]
+
+
+@dataclass(frozen=True)
+class Version:
+    name: str
+    description: str
+    config: str
+
+
+VERSIONS: dict[VersionId, Version] = {
+    "finetuned": Version("Fine-tuned Nano", "Trained on 124 frames of our own clips", "pettah-a-finetuned.json"),
+    "tuned": Version("Tuned Small", "Pretrained model with tuned settings", "pettah-a-tuned.json"),
+    "default": Version("Default Nano", "Pretrained model with default settings", "pettah-a.json"),
+}
+
+
+def read_config(version: VersionId) -> dict[str, Any]:
+    return json.loads((CONFIGS / VERSIONS[version].config).read_text(encoding="utf-8"))
+
+
+def approved_clips() -> dict[str, dict[str, Any]]:
+    """The approved list: every clip that has a counting configuration, by clip ID."""
+    return {config["clip_id"]: config for config in (read_config(version) for version in VERSIONS)}
+
+
+def missing_programs() -> list[str]:
+    """What this computer lacks for counting. Docker and GitHub do not have the detector."""
+    missing = [name for name in PACKAGES if importlib.util.find_spec(name) is None]
+    return missing if shutil.which("ffmpeg") else [*missing, "ffmpeg"]
+
+
+def _checksum(path: Path) -> str:
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def load_detector(config: dict[str, Any], data_dir: Path) -> Callable:
+    from cv import pipeline
+
+    return pipeline.load_detector(config, data_dir)
+
+
+def clip_length_s(path: Path) -> float:
+    """Length of a video in seconds, or 0 when it cannot be read."""
+    import cv2
+
+    video = cv2.VideoCapture(str(path))
+    try:
+        fps = video.get(cv2.CAP_PROP_FPS)
+        return video.get(cv2.CAP_PROP_FRAME_COUNT) / fps if video.isOpened() and fps > 0 else 0.0
+    finally:
+        video.release()
+
+
+def convert_for_browser(source: Path, target: Path) -> None:
+    """Browsers cannot play the replay that OpenCV writes, so FFmpeg turns it into H.264."""
+    command = [shutil.which("ffmpeg") or "ffmpeg", "-v", "error", "-n", "-i", str(source), "-an"]
+    command += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-pix_fmt", "yuv420p"]
+    command += ["-movflags", "+faststart", str(target)]
+    try:
+        subprocess.run(command, check=True, stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise JobFailed("replay_failed", "FFmpeg could not prepare the replay for the browser.") from error
+
+
+def compare_with_manual_count(crossings: Path, config: dict[str, Any], analysis_id: str) -> dict[str, Any]:
+    """How far this run is from the count made by a person, for the same section."""
+    from cv.evaluate import cells, score, usual_routes
+    from cv.ground_truth import read_count
+
+    manual = read_count(MANUAL_COUNTS[config["clip_id"]], CONFIGS)
+    detected = read_count(crossings, CONFIGS)
+    usual = usual_routes(config)
+    result = score(manual, detected, usual)
+    by_person, by_model = cells(manual), cells(detected)
+    return {
+        "workspace": "team-cctv",
+        "analysis_id": analysis_id,
+        "clip_id": config["clip_id"],
+        "section": {"start_s": manual.start_s, "end_s": manual.end_s},
+        "interval_s": manual.interval_s,
+        "manual_label": "observed",
+        "detected_label": "ml_estimate",
+        "manual_total": result["manual"],
+        "detected_total": result["detector"],
+        "relative_error": result["relative_error"],
+        "mae": result["mae"],
+        "mae_by_type": sum(part["mae"] for part in result["types"].values()),
+        "types": [
+            {"class": kind, "manual": part["manual"], "detected": part["detector"], "mae": part["mae"]}
+            for kind, part in result["types"].items()
+        ],
+        "intervals": [
+            {"start_s": start, "zone_id": zone, "direction": way, "manual": by_person[key], "detected": by_model[key]}
+            for key in sorted(by_person)
+            for start, zone, way in [key]
+            if (zone, way) in usual
+        ],
+    }
+
+
+class VideoService:
+    def __init__(self, data_dir: Path | None) -> None:
+        self._data_dir = data_dir
+
+    @property
+    def data_dir(self) -> Path:
+        if self._data_dir is None:
+            raise ApiError(503, "storage_unavailable", "TT_DATA_DIR is not set on this computer.")
+        return self._data_dir
+
+    def clip_path(self, clip_id: str) -> Path:
+        return self.data_dir / "team-cctv/prepared" / approved_clips()[clip_id]["file"]
+
+    def has_clip(self, clip_id: str) -> bool:
+        return self._data_dir is not None and self.clip_path(clip_id).is_file()
+
+    def folder(self, analysis_id: str) -> Path:
+        """Folder of one analysis. IDs come from the database, but a path is never built from anything else."""
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", analysis_id):
+            raise ApiError(404, "analysis_not_found", "No video analysis has this ID.")
+        return self.data_dir / "team-cctv/analyses/web" / analysis_id
+
+    def check_ready(self, clip_id: str, version: VersionId) -> None:
+        """Refuse a job that cannot work, with a reason the user can act on."""
+        if missing := missing_programs():
+            message = "Counting is not available on this computer. The saved test results still are."
+            raise ApiError(503, "detector_unavailable", message, {"missing": missing})
+        if not self.has_clip(clip_id):
+            raise ApiError(503, "clip_unavailable", "The approved clip is not on this computer. Upload it first.")
+        model = read_config(version).get("model")
+        if model and not (self.data_dir / model["file"]).is_file():
+            raise ApiError(503, "model_unavailable", "The fine-tuned model is not on this computer.")
+
+    def count(self, clip_id: str, version: VersionId, job: JobContext) -> dict[str, Any]:
+        """Run the pipeline and save the replay and the comparison. A failed run leaves no files behind."""
+        from cv import pipeline
+        from cv.steady import CameraMotionError
+
+        config = pipeline.load_config(CONFIGS / VERSIONS[version].config)
+        section = pipeline.choose_section(config, SECTION)
+        clip = self.clip_path(clip_id)
+        if _checksum(clip) != config["sha256"]:
+            raise JobFailed("clip_changed", "The clip on this computer is not the approved file.")
+        # A new ID for each run, so two runs with the same settings never overwrite each other.
+        analysis_id = f"{pipeline.analysis_id(config, section)}-{job.job_id[:8]}"
+        folder = self.folder(analysis_id)
+        reported = 0.0
+
+        def report(share: float) -> None:
+            nonlocal reported
+            if share - reported >= 0.01:  # saving every single frame would slow the job down
+                reported = share
+                job.report_progress(0.05 + 0.85 * share)
+
+        try:
+            try:
+                detector = load_detector(config, self.data_dir)
+            except ValueError as error:
+                raise JobFailed(
+                    "model_changed", "The model on this computer is not the one in the settings."
+                ) from error
+            job.report_progress(0.05)
+            try:
+                result = pipeline.analyse(config, clip, section, folder, detector, report)
+            except (pipeline.ClipError, CameraMotionError) as error:
+                raise JobFailed("clip_not_usable", "The clip is damaged or the camera view does not fit.") from error
+            drawn = folder / result["annotated_video_ref"]
+            convert_for_browser(drawn, folder / "replay.mp4")
+            job.report_progress(0.98)
+            crossings = next(folder.glob("*-crossings.csv"))
+            comparison = compare_with_manual_count(crossings, config, analysis_id)
+            (folder / "accuracy.json").write_text(json.dumps(comparison, indent=2) + "\n", encoding="utf-8")
+            result |= {"analysis_id": analysis_id, "annotated_video_ref": f"{analysis_id}/replay.mp4"}
+            # The first files hold the ID without the run number. The database keeps the final result.
+            drawn.unlink()
+            drawn.with_suffix(".json").unlink()
+            return result
+        except BaseException:
+            shutil.rmtree(folder, ignore_errors=True)
+            raise
+
+    def replay(self, analysis_id: str) -> Path:
+        path = self.folder(analysis_id) / "replay.mp4"
+        if not path.is_file():
+            raise ApiError(404, "replay_not_found", "The replay of this analysis is not on this computer.")
+        return path
+
+    def accuracy(self, analysis_id: str) -> dict[str, Any]:
+        path = self.folder(analysis_id) / "accuracy.json"
+        if not path.is_file():
+            raise ApiError(404, "accuracy_not_found", "This analysis has no comparison with a manual count.")
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    async def save_upload(self, content_type: str, announced_bytes: int, chunks: AsyncIterator[bytes]) -> str:
+        """Check an uploaded clip and keep it only when it is an approved one. Returns its clip ID."""
+        if content_type.split(";")[0].strip().lower() != "video/mp4":
+            raise ApiError(415, "wrong_file_type", "Upload an MP4 video.")
+        too_large = ApiError(413, "clip_too_large", f"A clip can have at most {MAX_UPLOAD_BYTES // 1_000_000} MB.")
+        if announced_bytes > MAX_UPLOAD_BYTES:
+            raise too_large
+        if importlib.util.find_spec("cv2") is None:
+            raise ApiError(503, "detector_unavailable", "Clips cannot be checked on this computer.")
+        folder = self.data_dir / "team-cctv/prepared"
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            file = tempfile.NamedTemporaryFile(dir=folder, prefix="upload-", suffix=".part", delete=False)  # noqa: SIM115
+        except OSError as error:
+            raise ApiError(503, "storage_unavailable", "Clips cannot be saved on this computer.") from error
+        part = Path(file.name)
+        try:
+            digest, size, start = hashlib.sha256(), 0, b""
+            with file:
+                async for chunk in chunks:
+                    size += len(chunk)  # counted here too, because the announced size can be wrong
+                    if size > MAX_UPLOAD_BYTES:
+                        raise too_large
+                    start = start or chunk[:12]
+                    digest.update(chunk)
+                    await run_in_threadpool(file.write, chunk)
+            length_s = await run_in_threadpool(clip_length_s, part) if start[4:8] == b"ftyp" else 0.0
+            if length_s <= 0:
+                raise ApiError(415, "wrong_file_type", "This file is not an MP4 video that can be read.")
+            if length_s > MAX_CLIP_S + CLIP_LENGTH_TOLERANCE_S:
+                raise ApiError(413, "clip_too_long", f"A clip can be at most {MAX_CLIP_S // 60} minutes long.")
+            for clip_id, config in approved_clips().items():
+                if digest.hexdigest() == config["sha256"]:
+                    part.replace(folder / config["file"])
+                    return clip_id
+            message = "This clip is not on the approved list. New clips need counting lines and a manual count first."
+            raise ApiError(422, "clip_not_approved", message)
+        finally:
+            part.unlink(missing_ok=True)

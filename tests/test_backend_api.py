@@ -15,8 +15,6 @@ STUB_ROUTES = [
     ("GET", "/observations"),
     ("POST", "/forecasts"),
     ("GET", "/calibrations/cal-1"),
-    ("POST", "/video/analyses"),
-    ("GET", "/video/analyses"),
     ("GET", "/evaluations"),
     ("GET", "/datasets"),
 ]
@@ -47,9 +45,9 @@ def test_unknown_job_does_not_echo_a_path(client):
     assert "private" not in response.text
 
 
-def test_unimplemented_video_route_does_not_accept_uploads(client):
+def test_the_analysis_route_does_not_accept_uploads(client):
     response = client.post("/api/v1/video/analyses", content=b"synthetic", headers={"Content-Type": "video/mp4"})
-    assert_error(response, 501, "not_built_yet")
+    assert_error(response, 400, "invalid_input")
 
 
 @pytest.mark.parametrize(("method", "path"), STUB_ROUTES)
@@ -62,7 +60,7 @@ def test_every_architecture_route_exists(client):
     documented = {
         (method.upper(), path) for path, methods in client.get("/openapi.json").json()["paths"].items() for method in methods
     }
-    assert len(documented) == len(STUB_ROUTES) + 6  # GPS, simulations, health and job status
+    assert len(documented) == len(STUB_ROUTES) + 14  # 8 video, GPS, simulations, health and job status
     assert {("POST", "/api/v1/simulations"), ("GET", "/api/v1/simulations/{run_id}")} <= documented
     assert all(path.startswith("/api/v1/") for _, path in documented)
 
