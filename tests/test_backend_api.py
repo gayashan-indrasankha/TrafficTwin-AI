@@ -11,7 +11,6 @@ from backend.app.settings import REPO_ROOT, Settings
 STUB_ROUTES = [
     ("GET", "/observations"),
     ("GET", "/calibrations/cal-1"),
-    ("GET", "/datasets"),
 ]
 
 
@@ -55,13 +54,15 @@ def test_every_architecture_route_exists(client):
     documented = {
         (method.upper(), path) for path, methods in client.get("/openapi.json").json()["paths"].items() for method in methods
     }
-    assert len(documented) == len(STUB_ROUTES) + 20  # includes evaluations, network listing, speed forecasts and replay options
+    assert len(documented) == len(STUB_ROUTES) + 23  # includes dataset list/detail/sample and evaluations
     assert {
         ("GET", "/api/v1/networks"),
         ("GET", "/api/v1/networks/{network_id}"),
         ("POST", "/api/v1/predictions/scenario"),
         ("POST", "/api/v1/forecasts"),
         ("GET", "/api/v1/forecasts/options"),
+        ("GET", "/api/v1/datasets"),
+        ("GET", "/api/v1/datasets/{dataset_id}"),
     } <= documented
     assert {("POST", "/api/v1/simulations"), ("GET", "/api/v1/simulations/{run_id}")} <= documented
     assert all(path.startswith("/api/v1/") for _, path in documented)

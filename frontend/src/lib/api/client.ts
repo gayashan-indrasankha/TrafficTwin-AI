@@ -2,6 +2,7 @@ import type { ScenarioSpec, SimulationResult } from "@/lib/contracts/SimulationR
 import type { JobStatus } from "@/lib/contracts/JobStatus";
 import type { GpsAggregate } from "@/lib/contracts/GpsAggregate";
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
+import type { DatasetManifest } from "@/lib/contracts/DatasetManifest";
 import type { VideoAnalysis } from "@/lib/contracts/VideoAnalysis";
 import type { TravelTimePrediction } from "@/lib/contracts/TravelTimePrediction";
 import type { ForecastRequest } from "@/lib/contracts/ForecastRequest";
@@ -176,6 +177,18 @@ export const getFinalVideoAccuracy = (signal?: AbortSignal) =>
 
 export const getEvaluations = (signal?: AbortSignal) =>
   request<EvaluationArtifact[]>("/api/v1/evaluations", signal);
+
+export const getDatasets = (signal?: AbortSignal) => request<DatasetManifest[]>("/api/v1/datasets", signal);
+export const getDataset = (id: string, signal?: AbortSignal) =>
+  request<DatasetManifest>(`/api/v1/datasets/${encodeURIComponent(id)}`, signal);
+
+export async function getDatasetSample(id: string, signal?: AbortSignal): Promise<string | null> {
+  const response = await fetch(`/api/v1/datasets/${encodeURIComponent(id)}/sample`, { cache: "no-store", signal });
+  if (response.status === 404) return null;
+  if (!response.ok) throw await responseError(response);
+  if (response.headers.get("X-Data-Label") !== "synthetic") throw new Error("Unexpected sample data label");
+  return response.text();
+}
 
 export async function startVideoAnalysis(clipId: string, version: VideoVersionId): Promise<JobStatus> {
   const response = await fetch("/api/v1/video/analyses", {
