@@ -102,7 +102,7 @@ export function PredictionScatterChart({ points, ...meta }: ChartMeta & {
           <XAxis type="number" dataKey="actual" name="Actual" domain={[minimum, maximum]} />
           <YAxis type="number" dataKey="predicted" name="Predicted" domain={[minimum, maximum]} />
           <Tooltip cursor={{ strokeDasharray: "3 3" }} />
-          <ReferenceLine segment={[{ x: minimum, y: minimum }, { x: maximum, y: maximum }]} stroke="#64748b" strokeDasharray="4 4" label="y = x" />
+          <ReferenceLine segment={[{ x: minimum, y: minimum }, { x: maximum, y: maximum }]} stroke="#64748b" strokeDasharray="4 4" label={{ value: "y = x", fill: "#334155" }} />
           <Scatter name="Predicted vs actual" data={points} fill="#0891b2" isAnimationActive={false} />
         </ScatterChart>
       </ResponsiveContainer>
