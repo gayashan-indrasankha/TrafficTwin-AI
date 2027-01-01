@@ -14,8 +14,9 @@
 - Write your own section in your own words. Cite a source only after you have read the part that you use.
 - No student index numbers, secrets, CCTV images, faces or number plates in the repository.
 
-**Not known yet (TO CONFIRM):** marking rubric, page or word limit, required template, file format and reference style. IEEE
-style is used until we know.
+**Format.** The assignment gives no template, page limit or reference style, and the lecturer lets us choose (reported by Gayashan
+on 1 January 2027). We use one PDF, simple English and IEEE references. The assignment also says that more details about the
+evaluation will come in the lectures. If they come, we check the report against them.
 
 ## 2. Sections
 
@@ -38,7 +39,7 @@ style is used until we know.
 | 15 | How we used AI | Gayashan, all check | [AI log](../AI_USE.md) |
 | 16 | Contributions | Each member writes their own statement | Merged pull requests |
 | 17 | Conclusion | Gayashan | |
-| 18 | References | Gayashan | Section 4 of this outline |
+| 18 | References | Gayashan | [Reference list](18-references.md) |
 
 The task names five experiments. These are the five ML experiments: RQ1, RQ2, RQ3, RQ5 and RQ6. The calibration (RQ4) is not
 supervised learning, so it is a separate study. The report includes all six.
@@ -88,13 +89,13 @@ read in full. The writer must read a source before the report says what it found
 | Methods | Friedman, [Greedy function approximation](https://doi.org/10.1214/aos/1013203451), 2001 | For sections that use gradient boosting |
 | Methods | Pedregosa et al., [Scikit-learn](https://jmlr.org/papers/v12/pedregosa11a.html), 2011 | The ML library we use |
 
-Still to add: the PEMS-BAY data record that we use ([Zenodo](https://zenodo.org/records/5146275)) and sources for other traffic
-software. The Zenodo page could not be opened by the check script: TO CONFIRM.
+The full list with the PEMS-BAY data, COCO, OpenStreetMap and other traffic software is in [section 18](18-references.md).
 
 ## 5. How the text is made
 
 1. Each section is one Markdown file in `docs/report/`, so two members never edit the same file.
    The forms for sections 7 to 12 and 16 are ready there, with the checked numbers filled in.
+   Sections 2 to 6, 13 to 15 and 18 are first drafts. Sections 1 and 17 are written last.
 2. Members send their section to Gayashan or push it to the branch `tt-098-final-report`.
 3. Gayashan checks names, units, labels and every number, and puts the sections together.
 4. One PDF is made from these files. All five members read it, and their answers are recorded.
@@ -104,7 +105,7 @@ software. The Zenodo page could not be opened by the check script: TO CONFIRM.
 
 | Point | Owner |
 |---|---|
-| Rubric, page limit, template and reference style | Gayashan asks the lecturer |
+| New details about the evaluation, if the lecturer gives them | Gayashan |
 | The speed forecast page is tested with the real files | Yasith, Gayashan |
 | Dashboard fix (TA-77), needed for the screenshots | Pasindu |
 | Human review of the rows in the AI log that are still open | Every member |

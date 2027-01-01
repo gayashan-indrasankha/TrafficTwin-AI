@@ -1,0 +1,50 @@
+# 15. How we used AI
+
+Draft for Gayashan to edit. All members check it: TO CONFIRM.
+
+The lecturer allows AI tools for the whole project. No format for the disclosure was given, so we keep a log in the repository
+([AI_USE.md](../AI_USE.md)). Each row says what an AI tool made, who used it and if a person checked it.
+
+## Tools
+
+| Tool | Used by | Used for |
+|---|---|---|
+| Claude Code | Gayashan | Planning, documents, code, tests, reviews, corrections of image labels |
+| Codex | Lasal, Yasith, Hesara, Pasindu | Code, tests, documents, experiments, reviews |
+| ChatGPT | The team, before 9 December 2026 | Putting the first project description together |
+
+## How much AI did
+
+AI assistants did a large part of this project. They wrote much of the code, tests and documents in all modules. Members gave the tasks,
+made the decisions, filmed the clips, counted the vehicles, labelled the frames, ran and checked parts of the work, and approved the
+changes. Every merged pull request after the first one has the approval of another member on GitHub.
+
+The shared sections of this report were also drafted with Claude Code and then edited by Gayashan: TO CONFIRM after the editing. The
+experiment sections and the contributions are written by the members: TO CONFIRM.
+
+AI also touched the data of one experiment. In RQ3, Claude Code corrected the labels of 112 of the 139 frames. No person has reviewed
+101 of them. The test result does not use these labels, because people counted the test vehicles by hand. But the model learned from
+them.
+
+## How we controlled it
+
+- Shared rules for all AI assistants are in `AGENTS.md`. The most important rule is: never invent a result, a test or an approval.
+- Every result must come from a saved file.
+- Automatic tests run for every change.
+- An AI assistant must not approve a change. A person does this.
+- Private data and passwords are not given to AI tools.
+
+## What was not checked by a person
+
+The log has rows where the human check is still open. We will not hide this. The final numbers are counted on the last day:
+
+| Rows in the log | Rows with an open human check |
+|---:|---:|
+| TO CONFIRM | TO CONFIRM |
+
+## What we learned about working with AI
+
+_Gayashan collects one or two sentences from each member. For example: a mistake of an AI tool that you found, or a case where
+it saved much time. Only real examples._
+
+_Write here._
