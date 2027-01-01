@@ -68,4 +68,5 @@ the check, not complete it.
 [pull request 72](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/72), we compared this with the saved results and corrected it: the baseline was better for delay and
 journey time, but the trained model was better for speed.
 
-_Write here: Yasith._
+**Yasith:** Codex saved time in writing tests for the Model Evaluation page. Gayashan noticed that several RQ1 choices on the page looked identical.
+Yasith then used Codex to add the target names, and tests that checked unique labels across all 65 results that were saved at that time.

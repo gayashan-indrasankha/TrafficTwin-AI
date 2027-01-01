@@ -26,9 +26,8 @@ In all 34 rows, Yasith's own check is not recorded yet. What Yasith checked, and
 
 ## What Yasith can explain
 
-_Name the parts that you can explain without help, for example a model, a page or a test. Only Yasith can write this part._
-
-_Write here._
+I can explain how we prepared the speed data, created time-based splits and built features without future-data leakage. I can also explain
+model selection, comparison with persistence and last-week baselines, and limitations such as overlapping splits and larger peak-hour errors.
 
 ## Records on GitHub, 1 January 2027
 
