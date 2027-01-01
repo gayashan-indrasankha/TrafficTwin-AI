@@ -1,0 +1,920 @@
+{
+  "label": "simulated",
+  "trials": 45,
+  "eligible": 45,
+  "failures": [],
+  "runs": [
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.0,
+        "seed": 17
+      },
+      "deficit_404453": 79,
+      "deficit_404453_pct": 5.266666666666664,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 81,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.0,
+        "seed": 18
+      },
+      "deficit_404453": 82,
+      "deficit_404453_pct": 5.466666666666664,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 84,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.0,
+        "seed": 19
+      },
+      "deficit_404453": 82,
+      "deficit_404453_pct": 5.466666666666664,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 83,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.025,
+        "seed": 17
+      },
+      "deficit_404453": 82,
+      "deficit_404453_pct": 5.466666666666664,
+      "mean_entry_wait_s": 0.006355932203389831,
+      "unfinished": 84,
+      "bypass_arrivals": 33,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.025,
+        "seed": 18
+      },
+      "deficit_404453": 84,
+      "deficit_404453_pct": 5.600000000000005,
+      "mean_entry_wait_s": 0.006364922206506365,
+      "unfinished": 86,
+      "bypass_arrivals": 33,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.025,
+        "seed": 19
+      },
+      "deficit_404453": 87,
+      "deficit_404453_pct": 5.800000000000005,
+      "mean_entry_wait_s": 0.006369426751592357,
+      "unfinished": 87,
+      "bypass_arrivals": 33,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.05,
+        "seed": 17
+      },
+      "deficit_404453": 86,
+      "deficit_404453_pct": 5.733333333333334,
+      "mean_entry_wait_s": 0.0453257790368272,
+      "unfinished": 88,
+      "bypass_arrivals": 64,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "393882514#0_0": 6.0,
+          "393882514#0_1": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.05,
+        "seed": 18
+      },
+      "deficit_404453": 88,
+      "deficit_404453_pct": 5.8666666666666645,
+      "mean_entry_wait_s": 0.04539007092198582,
+      "unfinished": 90,
+      "bypass_arrivals": 64,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "956137893#0_2": 5.93
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.5,
+        "bypass_fraction": 0.05,
+        "seed": 19
+      },
+      "deficit_404453": 90,
+      "deficit_404453_pct": 6.000000000000005,
+      "mean_entry_wait_s": 0.04539007092198582,
+      "unfinished": 90,
+      "bypass_arrivals": 64,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "956137893#0_2": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.0,
+        "seed": 17
+      },
+      "deficit_404453": 122,
+      "deficit_404453_pct": 5.422222222222217,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 125,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.0,
+        "seed": 18
+      },
+      "deficit_404453": 123,
+      "deficit_404453_pct": 5.466666666666664,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 124,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.0,
+        "seed": 19
+      },
+      "deficit_404453": 126,
+      "deficit_404453_pct": 5.600000000000005,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 127,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.025,
+        "seed": 17
+      },
+      "deficit_404453": 125,
+      "deficit_404453_pct": 5.555555555555558,
+      "mean_entry_wait_s": 0.00942507068803016,
+      "unfinished": 128,
+      "bypass_arrivals": 49,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.025,
+        "seed": 18
+      },
+      "deficit_404453": 129,
+      "deficit_404453_pct": 5.733333333333334,
+      "mean_entry_wait_s": 0.010843941537010843,
+      "unfinished": 129,
+      "bypass_arrivals": 48,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.025,
+        "seed": 19
+      },
+      "deficit_404453": 131,
+      "deficit_404453_pct": 5.8222222222222175,
+      "mean_entry_wait_s": 0.009919697685403874,
+      "unfinished": 133,
+      "bypass_arrivals": 48,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.05,
+        "seed": 17
+      },
+      "deficit_404453": 145,
+      "deficit_404453_pct": 6.444444444444441,
+      "mean_entry_wait_s": 0.018553758325404377,
+      "unfinished": 148,
+      "bypass_arrivals": 84,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837527_2": 79.95,
+          "395380954_2": 19.24,
+          "417905593#1_0": 13.5,
+          "956137893#0_2": 6.01,
+          "393882514#0_0": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.05,
+        "seed": 18
+      },
+      "deficit_404453": 143,
+      "deficit_404453_pct": 6.355555555555559,
+      "mean_entry_wait_s": 0.0208827717133365,
+      "unfinished": 143,
+      "bypass_arrivals": 87,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "956137893#0_2": 13.52,
+          "393882514#0_0": 6.0,
+          "32837527_2": 0.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 0.75,
+        "bypass_fraction": 0.05,
+        "seed": 19
+      },
+      "deficit_404453": 142,
+      "deficit_404453_pct": 6.311111111111112,
+      "mean_entry_wait_s": 0.01945894636924537,
+      "unfinished": 143,
+      "bypass_arrivals": 90,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "393882514#0_0": 6.0,
+          "956137893#0_2": 6.0,
+          "393883045#0_0": 5.33,
+          "32837527_2": 0.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.0,
+        "seed": 17
+      },
+      "deficit_404453": 173,
+      "deficit_404453_pct": 5.766666666666664,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 175,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.0,
+        "seed": 18
+      },
+      "deficit_404453": 171,
+      "deficit_404453_pct": 5.700000000000005,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 177,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.0,
+        "seed": 19
+      },
+      "deficit_404453": 165,
+      "deficit_404453_pct": 5.500000000000005,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 167,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.025,
+        "seed": 17
+      },
+      "deficit_404453": 174,
+      "deficit_404453_pct": 5.800000000000005,
+      "mean_entry_wait_s": 0.023008849557522124,
+      "unfinished": 175,
+      "bypass_arrivals": 65,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "417905593#1_0": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.025,
+        "seed": 18
+      },
+      "deficit_404453": 181,
+      "deficit_404453_pct": 6.033333333333335,
+      "mean_entry_wait_s": 0.023082386363636364,
+      "unfinished": 184,
+      "bypass_arrivals": 65,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.025,
+        "seed": 19
+      },
+      "deficit_404453": 175,
+      "deficit_404453_pct": 5.833333333333335,
+      "mean_entry_wait_s": 0.023008849557522124,
+      "unfinished": 175,
+      "bypass_arrivals": 65,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "393882514#0_0": 13.5,
+          "393882514#0_1": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.05,
+        "seed": 17
+      },
+      "deficit_404453": 220,
+      "deficit_404453_pct": 7.333333333333336,
+      "mean_entry_wait_s": 0.03276917536910335,
+      "unfinished": 223,
+      "bypass_arrivals": 91,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "395380950_2": 119.63,
+          "32837527_2": 79.95,
+          "395380954_2": 64.24,
+          "417905593#1_0": 20.6,
+          "393883045#0_0": 13.54
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.05,
+        "seed": 18
+      },
+      "deficit_404453": 219,
+      "deficit_404453_pct": 7.299999999999995,
+      "mean_entry_wait_s": 0.03314121037463977,
+      "unfinished": 224,
+      "bypass_arrivals": 92,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "395380950_2": 119.63,
+          "32837527_2": 79.95,
+          "395380954_2": 64.24,
+          "956137893#0_2": 13.51,
+          "32837584_2": 8.12
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.0,
+        "bypass_fraction": 0.05,
+        "seed": 19
+      },
+      "deficit_404453": 220,
+      "deficit_404453_pct": 7.333333333333336,
+      "mean_entry_wait_s": 0.030979827089337175,
+      "unfinished": 224,
+      "bypass_arrivals": 86,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "395380950_2": 119.63,
+          "32837527_2": 79.95,
+          "395380954_2": 64.24,
+          "32837584_2": 45.63,
+          "393882514#0_0": 13.51
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.0,
+        "seed": 17
+      },
+      "deficit_404453": 228,
+      "deficit_404453_pct": 6.0799999999999965,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 234,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.0,
+        "seed": 18
+      },
+      "deficit_404453": 217,
+      "deficit_404453_pct": 5.786666666666662,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 223,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.0,
+        "seed": 19
+      },
+      "deficit_404453": 229,
+      "deficit_404453_pct": 6.106666666666671,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 230,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.025,
+        "seed": 17
+      },
+      "deficit_404453": 230,
+      "deficit_404453_pct": 6.133333333333335,
+      "mean_entry_wait_s": 0.012510662496445835,
+      "unfinished": 233,
+      "bypass_arrivals": 78,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "956137893#0_2": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.025,
+        "seed": 18
+      },
+      "deficit_404453": 224,
+      "deficit_404453_pct": 5.973333333333331,
+      "mean_entry_wait_s": 0.0125,
+      "unfinished": 230,
+      "bypass_arrivals": 80,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "393882514#0_0": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.025,
+        "seed": 19
+      },
+      "deficit_404453": 230,
+      "deficit_404453_pct": 6.133333333333335,
+      "mean_entry_wait_s": 0.01194199601933466,
+      "unfinished": 233,
+      "bypass_arrivals": 78,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "956137893#0_2": 13.51,
+          "417905593#1_0": 13.5
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.05,
+        "seed": 17
+      },
+      "deficit_404453": 304,
+      "deficit_404453_pct": 8.106666666666662,
+      "mean_entry_wait_s": 0.01336432306798373,
+      "unfinished": 308,
+      "bypass_arrivals": 90,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837584_2": 195.74,
+          "395380950_2": 119.63,
+          "32837527_2": 79.95,
+          "395380954_2": 64.24,
+          "393882514#0_0": 13.5
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.05,
+        "seed": 18
+      },
+      "deficit_404453": 299,
+      "deficit_404453_pct": 7.973333333333333,
+      "mean_entry_wait_s": 0.012198663955852455,
+      "unfinished": 307,
+      "bypass_arrivals": 89,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837584_2": 195.79,
+          "395380950_2": 119.63,
+          "32837527_2": 79.95,
+          "395380954_2": 64.24,
+          "393882514#0_0": 13.52
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.25,
+        "bypass_fraction": 0.05,
+        "seed": 19
+      },
+      "deficit_404453": 312,
+      "deficit_404453_pct": 8.320000000000006,
+      "mean_entry_wait_s": 0.012816778327993009,
+      "unfinished": 317,
+      "bypass_arrivals": 80,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837584_2": 203.07,
+          "395380950_2": 119.45,
+          "32837527_2": 79.77,
+          "395380954_2": 64.06,
+          "956137893#0_2": 13.52
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.0,
+        "seed": 17
+      },
+      "deficit_404453": 259,
+      "deficit_404453_pct": 5.755555555555558,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 265,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.0,
+        "seed": 18
+      },
+      "deficit_404453": 265,
+      "deficit_404453_pct": 5.8888888888888875,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 271,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.0,
+        "seed": 19
+      },
+      "deficit_404453": 281,
+      "deficit_404453_pct": 6.244444444444442,
+      "mean_entry_wait_s": 0.0,
+      "unfinished": 288,
+      "bypass_arrivals": 0,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {}
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.025,
+        "seed": 17
+      },
+      "deficit_404453": 282,
+      "deficit_404453_pct": 6.266666666666665,
+      "mean_entry_wait_s": 0.01163895486935867,
+      "unfinished": 290,
+      "bypass_arrivals": 87,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "956137893#0_2": 6.03,
+          "393882514#0_0": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.025,
+        "seed": 18
+      },
+      "deficit_404453": 293,
+      "deficit_404453_pct": 6.511111111111112,
+      "mean_entry_wait_s": 0.008323424494649227,
+      "unfinished": 295,
+      "bypass_arrivals": 83,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837527_2": 79.95,
+          "395380954_2": 19.24,
+          "956137893#0_2": 6.01,
+          "393882514#0_0": 6.0,
+          "393882514#0_1": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.025,
+        "seed": 19
+      },
+      "deficit_404453": 303,
+      "deficit_404453_pct": 6.733333333333336,
+      "mean_entry_wait_s": 0.012410501193317422,
+      "unfinished": 310,
+      "bypass_arrivals": 86,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837527_2": 72.39,
+          "956137893#0_2": 6.02,
+          "393882514#0_1": 6.01,
+          "393882514#0_0": 6.0
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.05,
+        "seed": 17
+      },
+      "deficit_404453": 388,
+      "deficit_404453_pct": 8.62222222222222,
+      "mean_entry_wait_s": 0.012423873325213155,
+      "unfinished": 395,
+      "bypass_arrivals": 91,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837584_2": 480.15,
+          "395380950_2": 119.63,
+          "32837527_2": 79.95,
+          "395380954_2": 64.24,
+          "393882514#0_0": 13.5
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.05,
+        "seed": 18
+      },
+      "deficit_404453": 392,
+      "deficit_404453_pct": 8.711111111111114,
+      "mean_entry_wait_s": 0.011211308798440166,
+      "unfinished": 397,
+      "bypass_arrivals": 85,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837584_2": 480.69,
+          "395380950_2": 119.63,
+          "32837527_2": 79.95,
+          "965512033_2": 66.01,
+          "395380954_2": 64.24
+        }
+      }
+    },
+    {
+      "config": {
+        "schedule": "sr87-n-v1-whole-second-schedule-v1",
+        "base_vph": 3000,
+        "multiplier": 1.5,
+        "bypass_fraction": 0.05,
+        "seed": 19
+      },
+      "deficit_404453": 409,
+      "deficit_404453_pct": 9.08888888888889,
+      "mean_entry_wait_s": 0.011513963743263106,
+      "unfinished": 418,
+      "bypass_arrivals": 88,
+      "last_step_queues": {
+        "step": 3599.0,
+        "top_lane_queue_lengths_m": {
+          "32837584_2": 480.69,
+          "395380950_2": 118.83,
+          "32837527_2": 79.16,
+          "395380954_2": 63.44,
+          "417905593#1_0": 21.0
+        }
+      }
+    }
+  ]
+}
