@@ -1,7 +1,7 @@
 # TT-097 · Release manifest and claims check
 
-**Draft, 1 January 2027.** Owner: Gayashan. First checked on `main` at `5b70b2a`, updated at `2580a65` with the
-calibration result, the RQ1 card, the README and the CCTV replay fix.
+**Draft, 1 January 2027.** Owner: Gayashan. First checked on `main` at `5b70b2a`, last updated at `fce7331`. Later changes:
+the calibration result, the RQ1 card, the README, the CCTV replay fix, the About page link and the accessibility check.
 
 This document lists what the product can do, which results we may claim, and where the evidence is. It is a draft because
 TT-025's last step and some pages are not finished, and the report and slides are not written yet.
@@ -49,7 +49,7 @@ M = must, S = should, C = stretch.
 | FR-PLT-2 | Model Evaluation page | M | Not implemented | TT-036, open [67](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/67) | Yasith |
 | FR-PLT-3 | Dataset Explorer | M | Not implemented | TT-092 | Yasith |
 | FR-PLT-4 | Long jobs run in the background | M | Verified | SUMO and CCTV jobs in TT-096, [test_backend_jobs.py](../../tests/test_backend_jobs.py) | Gayashan |
-| FR-PLT-5 | About and Reports page | S | With limitations | The link to the RQ2 model card is missing. The links to datasets and evaluations open pages that are not built yet | Pasindu |
+| FR-PLT-5 | About and Reports page | S | With limitations | All five model cards are linked. The links to datasets and evaluations open pages that are not built yet | Pasindu |
 
 ### Quality rules
 
@@ -61,7 +61,7 @@ M = must, S = should, C = stretch.
 | NFR-4 | Security | With limitations | [TT-094](TT-094.md). No `shell=True` in our Python code, and no video, model file or `.env` in Git. The search for secrets was last run on 26 December 2026 and must run again before the release. The website now passes on the "do not store" rule of the CCTV replay ([69](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/69)) | Hesara |
 | NFR-5 | Performance | With limitations | See the table below. The speed forecast is not measured | Gayashan |
 | NFR-6 | Licensing | With limitations | No AGPL found in 619 npm packages and the installed Python packages. `cuda-toolkit`, which comes only with the graphics card version of PyTorch, names no licence: TO CONFIRM | Gayashan |
-| NFR-7 | Accessibility | With limitations | Pages fit a 375 px screen (TT-096). Contrast, keyboard use and chart legends have no recorded check: TO CONFIRM | Pasindu |
+| NFR-7 | Accessibility | With limitations | Pages fit a 375 px screen (TT-096). Text contrast, keyboard use and chart legends are checked, and three contrast problems are fixed ([record](ACCESSIBILITY.md)). This is not a full audit. The unfinished pages and some result charts are not checked, and the "y = x" chart label is slightly too pale (3.95:1, target 4.5:1) | Pasindu |
 
 Times measured on 1 January 2027 on Gayashan's laptop (Windows 11), through the website, without Docker:
 
@@ -177,11 +177,11 @@ simulation without calibration.
 | No. | Point | Owner |
 |---|---|---|
 | 1 | Done: the RQ1 model card names the v2 cases where piecewise interpolation wins ([72](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/72)) | Lasal |
-| 2 | Add the RQ2 model card to the About page | Pasindu |
+| 2 | Done: the RQ2 model card is on the About page ([74](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/74)) | Pasindu |
 | 3 | Copy the RQ2 model files and prepared data to the demo laptop, then test the forecast page and measure its speed | Yasith, Gayashan |
 | 4 | Done: the README is corrected ([71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71)). Update its page table when the next pages are merged | Gayashan |
 | 5 | Run the search for secrets again before the release | Hesara |
-| 6 | Check contrast, keyboard use and chart legends | Pasindu |
+| 6 | Partly done: contrast, keyboard use and chart legends are checked ([75](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/75)). Check the result charts and the new pages after they are merged, and darken the "y = x" label | Pasindu |
 | 7 | Add the pages that are not finished. The calibration result is added | Gayashan |
 | 8 | Check the claims in the report and slides (TT-098, TT-099) against section 3 | Gayashan |
 
