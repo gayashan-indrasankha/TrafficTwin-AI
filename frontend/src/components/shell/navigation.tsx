@@ -12,7 +12,7 @@ export function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label="Main navigation" className="space-y-1">
       {pages.map(({ href, title, icon: Icon }) => {
-        const active = pathname === href;
+        const active = pathname === href || (href === "/scenario" && pathname.startsWith("/scenario/"));
         return (
           <Link
             key={href}

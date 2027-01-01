@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0",
+  "experiment": "RQ1",
+  "dataset_id": "six-node-benchmark-v2",
+  "label": "simulated",
+  "split": "v2_high_demand",
+  "model_id": "rf_300_5",
+  "environment": {
+    "workspace": "six-node",
+    "protocol": "7a92834 section 9.1",
+    "seed": "17",
+    "python": "3.11.17",
+    "hardware": "arm64 Darwin",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "dataset_checksum": "sha256:80e20953dc911342f4a29a2b0bacd57ce4cd335e1ebabf4fa423bd08d2e1c37c",
+    "network": "six-node-v2",
+    "config": "benchmark-v2",
+    "split_plan": "simulation/benchmark/results/split.json",
+    "host": "macOS-26.4-arm64-arm-64bit",
+    "selection": "selection_v2.json",
+    "freeze": "rq1_freeze.json",
+    "sumo": "1.29.0"
+  },
+  "metrics": [
+    {
+      "target": "mean_journey_time_s",
+      "metric": "MAE",
+      "value": 47.660246658040165,
+      "unit": "s"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "RMSE",
+      "value": 69.24026434472275,
+      "unit": "s"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "R2",
+      "value": 0.7942216736232423,
+      "unit": "1"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "MAE",
+      "value": 10.745500253644401,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "RMSE",
+      "value": 20.51428459210687,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "R2",
+      "value": -0.15232829029553763,
+      "unit": "1",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "MAE",
+      "value": 84.57499306243592,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "RMSE",
+      "value": 95.74754587313565,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "R2",
+      "value": -1.5214290618523276,
+      "unit": "1",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "baseline_minus_model_mae",
+      "value": 8.6029120848767,
+      "unit": "s"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "gain_low95",
+      "value": 1.9744430917581495,
+      "unit": "s"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "gain_high95",
+      "value": 17.60211765469847,
+      "unit": "s"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "seed_noise",
+      "value": 20.65937299589251,
+      "unit": "s"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "matched_rmse",
+      "value": 69.24026434472275,
+      "unit": "s"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "rmse_over_noise",
+      "value": 3.351518187821531,
+      "unit": "1"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "baseline_minus_model_mae",
+      "value": 0.3958680268307893,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "gain_low95",
+      "value": -0.4898121524780213,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "gain_high95",
+      "value": 1.2313010939035636,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "seed_noise",
+      "value": 9.872222763511708,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "matched_rmse",
+      "value": 20.51428459210687,
+      "unit": "s",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "rmse_over_noise",
+      "value": 2.077980317454831,
+      "unit": "1",
+      "group": "ab:open"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "baseline_minus_model_mae",
+      "value": 16.809956142922605,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "gain_low95",
+      "value": 3.616557962112751,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "gain_high95",
+      "value": 34.843826941662265,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "seed_noise",
+      "value": 27.498338183868977,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "matched_rmse",
+      "value": 95.74754587313566,
+      "unit": "s",
+      "group": "ab:closed"
+    },
+    {
+      "target": "mean_journey_time_s",
+      "metric": "rmse_over_noise",
+      "value": 3.4819393533134635,
+      "unit": "1",
+      "group": "ab:closed"
+    }
+  ],
+  "baselines": [
+    {
+      "model_id": "global_mean",
+      "metrics": [
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 147.08759311264697,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 177.62086713162432,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -0.354160582678523,
+          "unit": "1"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 57.4026294456462,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 58.320061288017264,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -8.313210418643022,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 236.77255677964772,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 244.32993130712043,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -15.41892796167679,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "closure_mean",
+      "metrics": [
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 90.8362116673462,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 124.56730167053647,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": 0.33397533881436925,
+          "unit": "1"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 18.27412080975676,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 26.441413244299145,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -0.9144005009325455,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 163.39830252493567,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 174.16910448354804,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -7.343219880932098,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "piecewise",
+      "metrics": [
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 61.36832193417194,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 91.76085195453658,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": 0.6385925752406377,
+          "unit": "1"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 9.440894730629903,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 19.19138977766481,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -0.008500978756629918,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 113.29574913771397,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 128.34250449966487,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -3.5303574691663053,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    },
+    {
+      "model_id": "nearest",
+      "metrics": [
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 56.26315874291686,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 82.15470550831503,
+          "unit": "s"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": 0.7103009422528375,
+          "unit": "1"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 11.14136828047519,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 20.720412615290062,
+          "unit": "s",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -0.17560187711990283,
+          "unit": "1",
+          "group": "ab:open"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "MAE",
+          "value": 101.38494920535854,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "RMSE",
+          "value": 114.3217204881385,
+          "unit": "s",
+          "group": "ab:closed"
+        },
+        {
+          "target": "mean_journey_time_s",
+          "metric": "R2",
+          "value": -2.5945866341905672,
+          "unit": "1",
+          "group": "ab:closed"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Simulated six-node arrivals only. Completion and coverage in rq1_summary.json. No OSM use.",
+    "Frozen baseline nearest. Gain is baseline MAE minus model MAE. Paired 95% intervals use 1000 whole-point draws.",
+    "Correlated truck share and detour speed. High demand is extrapolation.",
+    "ab:open eligible 100/100, mean completion 1.0, ab:closed eligible 100/100, mean completion 1.0"
+  ]
+}

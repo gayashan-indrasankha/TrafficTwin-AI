@@ -34,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                 <p className="text-xs text-slate-400">Research workspace</p>
               </div>
             </div>
-            <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Workspace</p>
+            <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Workspace</p>
             <Navigation />
             <p className="mt-12 border-t border-slate-800 px-3 pt-6 text-xs leading-5 text-slate-400">
               Recorded data and simulation are shown in separate workspaces.
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                 <div className="flex items-center gap-3">
                   <MobileNavigation />
                   <span className="font-bold tracking-tight text-slate-900 lg:hidden">TrafficTwin AI</span>
-                  <span className="hidden text-sm font-medium text-slate-500 lg:inline">Traffic decision support</span>
+                  <span className="hidden text-sm font-medium text-slate-600 lg:inline">Traffic decision support</span>
                 </div>
                 <HealthStatus />
               </div>

@@ -209,7 +209,7 @@ def test_binary_tampering_is_refused_without_path_disclosure(replay):
     assert "external" not in response.text
 
 
-def test_flow_remains_unbuilt_and_unconfigured_speed_is_clear(client):
+def test_wrong_flow_source_and_unconfigured_speed_are_clear(client):
     body = {
         "schema_version": "1.0",
         "label": "forecast_replay",
@@ -221,7 +221,7 @@ def test_flow_remains_unbuilt_and_unconfigured_speed_is_clear(client):
     }
     assert client.post("/api/v1/forecasts", json=body).status_code == 503
     body["metric"] = "flow"
-    assert client.post("/api/v1/forecasts", json=body).status_code == 501
+    assert client.post("/api/v1/forecasts", json=body).status_code == 422
     assert client.post("/api/v1/forecasts").status_code == 400
 
 

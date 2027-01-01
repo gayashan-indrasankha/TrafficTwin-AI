@@ -2,10 +2,13 @@ import type { ScenarioSpec, SimulationResult } from "@/lib/contracts/SimulationR
 import type { JobStatus } from "@/lib/contracts/JobStatus";
 import type { GpsAggregate } from "@/lib/contracts/GpsAggregate";
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
+import type { DatasetManifest } from "@/lib/contracts/DatasetManifest";
 import type { VideoAnalysis } from "@/lib/contracts/VideoAnalysis";
 import type { TravelTimePrediction } from "@/lib/contracts/TravelTimePrediction";
 import type { ForecastRequest } from "@/lib/contracts/ForecastRequest";
 import type { ForecastResult } from "@/lib/contracts/ForecastResult";
+import type { Observation } from "@/lib/contracts/Observation";
+import type { CalibrationResult } from "@/lib/contracts/CalibrationResult";
 
 export type SpeedSensor = { location_id: string; latitude: number; longitude: number };
 export type SpeedForecastOptions = {
@@ -46,20 +49,55 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
 }
 
 export const getSpeedForecastOptions = (signal?: AbortSignal) => request<SpeedForecastOptions>("/api/v1/forecasts/options", signal);
+export type FlowForecastOptions = Omit<SpeedForecastOptions, "scheme" | "sensors"> & {
+  sensors: { location_id: string }[];
+};
+export const getFlowForecastOptions = (signal?: AbortSignal) =>
+  request<FlowForecastOptions>("/api/v1/forecasts/options?metric=flow", signal);
 
-export async function createSpeedForecast(body: ForecastRequest): Promise<ForecastResult> {
+async function createForecast(body: ForecastRequest, metric: "speed" | "flow"): Promise<ForecastResult> {
   const response = await fetch("/api/v1/forecasts", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
   if (!response.ok) throw await responseError(response);
   const result: ForecastResult = await response.json();
-  if (result.metric !== "speed" || result.label !== "forecast_replay" || result.source_id !== body.source_id ||
-      result.location_id !== body.location_id || result.origin_utc !== body.origin_utc || result.unit !== "km/h" ||
+  const unit = metric === "speed" ? "km/h" : "vehicles/interval";
+  if (result.metric !== metric || result.label !== "forecast_replay" || result.source_id !== body.source_id ||
+      result.location_id !== body.location_id || result.origin_utc !== body.origin_utc || result.unit !== unit ||
       result.values?.length !== 3 || result.horizons_min?.join() !== "15,30,60" ||
       result.values.some((v) => !Number.isFinite(v) || v < 0) || !result.history?.length) {
-    throw new ApiError("Unexpected speed forecast response", 502, "invalid_forecast_response");
+    throw new ApiError(`Unexpected ${metric} forecast response`, 502, "invalid_forecast_response");
   }
   return result;
+}
+export const createSpeedForecast = (body: ForecastRequest) => createForecast(body, "speed");
+export const createFlowForecast = (body: ForecastRequest) => createForecast(body, "flow");
+
+export type ObservationSource = {
+  metric: "speed" | "flow";
+  unit: string;
+  source_id: string;
+  dataset_version: string;
+  start_utc: string;
+  end_utc: string;
+};
+type ObservationOptions = { workspace: "bay-area"; stations: string[]; sources: ObservationSource[] };
+export type CalibrationEvidence = {
+  temporal_n: number;
+  lane_mismatch: { sensor_ids: string[]; n: number; count_mae: { uncalibrated: number; calibrated: number } };
+  sites: { sensor_id: string; edge_id: string; latitude: number; longitude: number; reported_lanes: number; map_lanes: number }[];
+};
+export const getCalibration = (signal: AbortSignal) =>
+  request<CalibrationResult>("/api/v1/calibrations/sr87-hourly-2019", signal);
+export const getCalibrationEvidence = (signal: AbortSignal) =>
+  request<CalibrationEvidence>("/api/v1/calibrations/sr87-hourly-2019/evidence", signal);
+export const getObservationOptions = (signal: AbortSignal) =>
+  request<ObservationOptions>("/api/v1/observations/options", signal);
+export async function getObservations(filters: {
+  workspace: string; location_id: string; metric: string; start_utc: string; end_utc: string;
+}, signal: AbortSignal) {
+  const params = new URLSearchParams(filters);
+  return (await request<{ observations: Observation[] }>(`/api/v1/observations?${params}`, signal)).observations;
 }
 
 export async function checkHealth(signal?: AbortSignal): Promise<void> {
@@ -119,6 +157,21 @@ export async function predictTravelTime(inputs: TravelTimePrediction["inputs"]):
   return (await response.json()) as TravelTimePrediction;
 }
 
+export function getNetworks(signal: AbortSignal) {
+  return request<import("@/lib/contracts/NetworkSpec").NetworkSpec[]>("/api/v1/networks", signal);
+}
+
+export async function estimateScenario(scenario: ScenarioSpec) {
+  const response = await fetch("/api/v1/predictions/scenario", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ schema_version: "1.0", label: "synthetic", scenario }),
+  });
+  if (!response.ok) throw await responseError(response);
+  const result: import("@/lib/contracts/SurrogateResult").SurrogateResult = await response.json();
+  if (result.label !== "ml_estimate" || !result.in_supported_domain) throw new Error("Unsupported estimate.");
+  return result;
+}
+
 export type VideoVersionId = "default" | "tuned" | "finetuned";
 
 export type VideoOptions = {
@@ -158,6 +211,21 @@ export const getVideoAccuracy = (id: string, signal?: AbortSignal) =>
 
 export const getFinalVideoAccuracy = (signal?: AbortSignal) =>
   request<EvaluationArtifact>("/api/v1/video/accuracy", signal);
+
+export const getEvaluations = (signal?: AbortSignal) =>
+  request<EvaluationArtifact[]>("/api/v1/evaluations", signal);
+
+export const getDatasets = (signal?: AbortSignal) => request<DatasetManifest[]>("/api/v1/datasets", signal);
+export const getDataset = (id: string, signal?: AbortSignal) =>
+  request<DatasetManifest>(`/api/v1/datasets/${encodeURIComponent(id)}`, signal);
+
+export async function getDatasetSample(id: string, signal?: AbortSignal): Promise<string | null> {
+  const response = await fetch(`/api/v1/datasets/${encodeURIComponent(id)}/sample`, { cache: "no-store", signal });
+  if (response.status === 404) return null;
+  if (!response.ok) throw await responseError(response);
+  if (response.headers.get("X-Data-Label") !== "synthetic") throw new Error("Unexpected sample data label");
+  return response.text();
+}
 
 export async function startVideoAnalysis(clipId: string, version: VideoVersionId): Promise<JobStatus> {
   const response = await fetch("/api/v1/video/analyses", {
