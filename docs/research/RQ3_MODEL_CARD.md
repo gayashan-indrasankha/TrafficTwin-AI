@@ -32,7 +32,7 @@ direction, but only a later section of the same clip was tested, and the total c
 | `trackers` 2.7.1 (ByteTrack) | Apache-2.0 |
 | `supervision` 0.34.3 | MIT |
 | COCO, the data behind the pretrained model | Annotations CC BY 4.0. The images follow the Flickr terms ([COCO terms of use](https://cocodataset.org/#termsofuse), read on 31 December 2026). We do not share COCO data |
-| Our clips, frames and trained model | Not published, and not covered by the licence of this repository |
+| Our clips, frames and trained model | Not published, except about six seconds and one frame, partly blurred, in the README covers ([animated](../branding/traffictwin-cover.webp), [still](../branding/traffictwin-cover-still.webp)). They are not covered by the licence of this repository |
 
 ## Settings
 

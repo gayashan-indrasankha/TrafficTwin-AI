@@ -1,5 +1,9 @@
 # TrafficTwin AI
 
+![TrafficTwin AI: a phone closes road A–B and the cars take the detour, while the CCTV page detects and counts vehicles in a recorded clip](docs/branding/traffictwin-cover.webp)
+
+_The video is our own recorded clip, not a live camera. The boxes and the count come from our trained model (`ml_estimate`)._
+
 A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 minutes ahead, and tests road closures with the SUMO simulator and a trained ML surrogate. It is a university Applied Machine Learning group project by Gayashan, Lasal, Yasith, Hesara and Pasindu.
 
 **Status:** version 1.0.0, a research prototype. The app starts with one command, and all pages are built. Recorded data is replayed and is never live.
