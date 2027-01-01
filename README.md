@@ -28,7 +28,7 @@ Closing a road is expensive to try for real. TrafficTwin AI lets you try it in a
 
 Five university students built it as an Applied Machine Learning project, from data collection to a tested release.
 
-| | |
+| What we built | Details |
 |---|---|
 | **9 pages, 26 API routes** | Next.js website and FastAPI service, started with one `docker compose up` |
 | **5 ML experiments and 1 calibration study** | Each one tested on held-out data and compared with simple baselines |
@@ -98,40 +98,13 @@ The app shows every final test, including the ones we lost:
 
 - **A baseline is part of the result.** Without one, our first model would have looked like a success. The app tells the user when the simple method was more accurate.
 - **Better data helped more than better settings.** Tuning found more vehicles but still called three-wheelers cars. Training on our own frames fixed that.
-- **An average hides the hard cases.** The 60-minute speed error is 2.27 km/h in normal hours and 11.22 km/h in the morning peak. We report both.
+- **An average hides the hard cases.** The 60-minute speed error is 2.27 km/h outside the morning peak and 11.22 km/h inside it. We report both.
 
 ## Architecture
 
 Training happens offline. The API only loads finished models and saved results, and runs long work in the background.
 
-```mermaid
-flowchart LR
-    subgraph offline["Offline: prepare, train, test"]
-        direction TB
-        data["<b>Recorded data</b><br>Freeway sensors, taxi GPS,<br>our own video"]
-        pipe["<b>Python pipelines</b><br>Clean, split, train,<br>calibrate, evaluate"]
-        files["<b>Versioned files</b><br>Models, results,<br>dataset manifests"]
-        data --> pipe --> files
-    end
-    subgraph online["Online: use"]
-        direction TB
-        web["<b>Website</b><br>Next.js, TypeScript,<br>MapLibre, Recharts"]
-        api["<b>API</b><br>FastAPI, Pydantic"]
-        jobs["<b>Background jobs</b><br>SUMO simulation,<br>vehicle counting"]
-        db[("<b>SQLite</b><br>Jobs and runs")]
-        web <--> api
-        api --> jobs
-        jobs --> db
-        api <--> db
-    end
-    files -- read only --> api
-    classDef green fill:#00674f,stroke:#00674f,color:#ffffff
-    classDef dark fill:#22302c,stroke:#5c726b,color:#ffffff
-    classDef yellow fill:#ffc629,stroke:#b88a00,color:#17211f
-    class web,api green
-    class data,pipe,db dark
-    class files,jobs yellow
-```
+![System architecture: recorded data goes through Python pipelines into versioned files. The API reads them, serves the website, and runs SUMO and vehicle counting as background jobs](docs/images/architecture.svg)
 
 **What happens when you close a road**
 
@@ -161,18 +134,7 @@ sequenceDiagram
 
 **How a vehicle is counted**
 
-```mermaid
-flowchart LR
-    a["Video frame"] --> b["<b>Detect</b><br>RF-DETR Nano,<br>fine-tuned by us"]
-    b --> c["<b>Track</b><br>ByteTrack keeps<br>one ID per vehicle"]
-    c --> d["<b>Stabilise</b><br>Correct the movement<br>of the handheld camera"]
-    d --> e["<b>Count</b><br>Once, when it<br>crosses the line"]
-    e --> f["Counts by type<br>and direction"]
-    classDef green fill:#00674f,stroke:#00674f,color:#ffffff
-    classDef dark fill:#22302c,stroke:#5c726b,color:#ffffff
-    class b,c,d,e green
-    class a,f dark
-```
+![Five steps: read a frame, detect with RF-DETR Nano, track with ByteTrack, correct the camera movement, and count each vehicle once at the line](docs/images/counting.svg)
 
 More detail: [architecture and contracts](docs/architecture/ARCHITECTURE.md).
 
@@ -233,7 +195,7 @@ cd TrafficTwin-AI
 docker compose up
 ```
 
-Then open <http://127.0.0.1:3000>. The first build downloads the images and takes some time.
+Then open <http://127.0.0.1:3000>. The first build downloads the images and takes some time. Forecasts, taxi data and the ML estimate need extra data files, and vehicle counting does not run in Docker. The sections below explain both.
 
 <details>
 <summary><b>Which pages need extra data files</b></summary>
