@@ -87,6 +87,12 @@ export function SensorsPage() {
     </header>
     {error && <ErrorState message={error} />}
     {!catalogue && !error && <LoadingState message="Loading sensor options…" />}
+    {catalogue && <ul className="space-y-1 text-sm text-slate-600" aria-label="Sensor data sources and licences">
+      <li><a className="font-medium underline" href="https://www.kaggle.com/datasets/liuxu77/largest">LargeST 2019 flow</a>
+        {" · "}<a className="underline" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></li>
+      <li><a className="font-medium underline" href="https://zenodo.org/records/5146275">PEMS-BAY 2017 speed</a>
+        {" · "}<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    </ul>}
     {catalogue && source && <form onSubmit={load} className="flex flex-wrap items-end gap-4 rounded-xl border bg-white p-4">
       <label className="grid gap-1 text-sm">Dataset
         <select className="rounded border p-2" value={source.metric} onChange={(event) => {

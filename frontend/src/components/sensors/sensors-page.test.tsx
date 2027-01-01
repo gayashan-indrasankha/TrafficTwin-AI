@@ -33,6 +33,8 @@ it("preserves a missing gap and distinguishes it from an observed suspect zero",
   expect(JSON.parse(chart.textContent ?? "").map((row: { value: number | null }) => row.value)).toEqual([null, 0]);
   expect(screen.getByText("Missing", { exact: true })).toBeTruthy();
   expect(screen.getByText("suspect", { exact: true })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "CC BY-NC 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-nc/4.0/");
+  expect(screen.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
   expect(getObservations).toHaveBeenCalledWith(expect.objectContaining({
     workspace: "bay-area", location_id: "401129", metric: "flow", start_utc: start, end_utc: "2019-01-01T09:00:00Z",
   }), expect.any(AbortSignal));

@@ -16,6 +16,15 @@ const metrics = [
 ] as const;
 
 const format = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 2 });
+
+function parameterDisplay(key: string, value: number) {
+  if (key === "base_vph") return { name: "Base demand", text: `${value.toLocaleString("en-US")} vehicles/hour` };
+  if (key === "bypass_fraction") return { name: "Bypass share", text: percent.format(value) };
+  const hour = /^multiplier_(\d{2})_pacific$/.exec(key)?.[1];
+  if (hour) return { name: `Demand multiplier at ${hour}:00 Pacific`, text: `${value}×` };
+  return { name: key, text: value.toLocaleString("en-US") };
+}
 
 export function CalibrationPage() {
   const [data, setData] = useState<{ result: CalibrationResult; evidence: CalibrationEvidence }>();
@@ -49,6 +58,20 @@ export function CalibrationPage() {
     {error && <ErrorState message={error} />}
     {!data && !error && <LoadingState message="Loading saved calibration results…" />}
     {data && <>
+      <section aria-labelledby="calibration-fit" className="space-y-3 rounded-xl border bg-white p-4">
+        <h2 id="calibration-fit" className="text-xl font-semibold">Fitted parameters</h2>
+        <p className="text-sm text-slate-600">
+          Fit window (UTC) <time>{data.result.fit_window.start_utc}</time> to <time>{data.result.fit_window.end_utc}</time> (end exclusive).
+        </p>
+        <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          {Object.entries(data.result.params).map(([key, value]) => {
+            const { name, text } = parameterDisplay(key, value);
+            return <div key={key} className="rounded-lg bg-slate-50 p-3">
+              <dt className="font-medium text-slate-700">{name}</dt><dd className="font-semibold text-slate-950">{text}</dd>
+            </div>;
+          })}
+        </dl>
+      </section>
       <section aria-labelledby="calibration-comparison" className="space-y-4">
         <h2 id="calibration-comparison" className="text-xl font-semibold">Held-out comparison</h2>
         <p className="flex flex-wrap items-center gap-2 text-sm">
