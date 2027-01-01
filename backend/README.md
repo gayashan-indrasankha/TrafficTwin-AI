@@ -36,6 +36,21 @@ def start_simulation(scenario: Scenario, runner: JobRunnerDep, database: Databas
 - **Evaluation results:** `GET /api/v1/evaluations` returns a JSON array of saved `EvaluationArtifact` documents, unchanged, from `TT_ARTIFACTS_DIR` (default `artifacts/`). Save them as `evaluation*.json` anywhere under that folder, including split/run subfolders. Files are read on each request in path order; missing folders return `[]`. Files that cannot be read or do not match the contract are left out and logged. This route does not run models or evaluations.
 - **Not finished yet?** Keep the 501 answer. Never return example data.
 
+## Recorded sensors and flow forecasts
+
+- `GET /api/v1/observations/options` lists the SR-87 stations and the separate LargeST and PEMS-BAY periods.
+- `GET /api/v1/observations` accepts `workspace=bay-area`, `location_id`, `metric` (flow or speed), `start_utc` and `end_utc`. Use five-minute UTC boundaries and a half-open window of up to 24 hours. Missing readings remain null and suspect zeros remain numeric.
+- `GET /api/v1/forecasts/options?metric=flow` returns the LargeST replay bounds. Send a ForecastRequest to `POST /api/v1/forecasts` with `metric=flow` and `source_id=largest` to replay the 15/30/60-minute predictions.
+
+Point `TT_DATA_DIR` to the TT-040 Parquet exports under `sensors/` and the three frozen TT-042 models under `forecast_flow/tt042/`. Deploy only trusted release manifests and weights. The API verifies the frozen selection and model checksums before loading the weights. It uses readings through the origin and the known target calendar. Missing history returns an error, and forecasts use vehicles per five-minute interval.
+
+## Saved SR-87 calibration
+
+- `GET /api/v1/calibrations/sr87-hourly-2019` returns the contract-validated TT-043 CalibrationResult.
+- `GET /api/v1/calibrations/sr87-hourly-2019/evidence` returns mapped detector positions, holdout size and pooled lane-mismatch MAE derived from the saved aggregates.
+
+Both routes read the committed JSON files in `artifacts/calibration/`. They use the saved evidence without running SUMO or reading the LargeST series.
+
 ## Vehicle counting (`/video`)
 
 - Needs the `cv` and `cv-model` packages, FFmpeg on the PATH, and `TT_DATA_DIR` with the approved clip and our model. Docker and GitHub have no detector: there `/video/clips` says `can_count: false`, and the saved test results still work.

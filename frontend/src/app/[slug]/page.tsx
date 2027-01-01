@@ -5,9 +5,10 @@ import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/status/feedback";
 import { Button } from "@/components/ui/button";
 import { CctvPage } from "@/components/cctv/cctv-page";
-import { GpsPage } from "@/components/gps/gps-page";
+import { GpsSensorsPage } from "@/components/sensors/sensors-page";
 import { SixNodeDemo } from "@/components/six-node-demo";
 import { ForecastingPage } from "@/components/forecasting/forecasting-page";
+import { CalibrationPage } from "@/components/calibration/calibration-page";
 import { EvaluationPage } from "@/components/evaluation/evaluation-page";
 import { pages } from "@/lib/navigation";
 
@@ -28,9 +29,10 @@ export default async function ModuleShellPage({ params }: PageProps) {
   const page = pages.find((item) => item.href === `/${slug}`);
   if (!page || page.href === "/" || page.href === "/about") notFound();
   if (slug === "cctv") return <CctvPage />;
-  if (slug === "gps-sensors") return <GpsPage />;
+  if (slug === "gps-sensors") return <GpsSensorsPage />;
   if (slug === "scenario") return <SixNodeDemo />;
   if (slug === "forecasting") return <ForecastingPage />;
+  if (slug === "calibration") return <CalibrationPage />;
   if (slug === "evaluation") return <EvaluationPage />;
 
   return (
