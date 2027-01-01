@@ -98,20 +98,22 @@ function Accuracy({ id }: { id: string }) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <table className="w-full text-sm">
-            <thead className="text-slate-400"><tr>
-              <th scope="col" className="px-3 py-2 text-left">Type</th>
-              <th scope="col" className={cell}>{person}</th><th scope="col" className={cell}>{model}</th>
-              <th scope="col" className={cell}>Wrong per {accuracy.interval_s} s and direction</th>
-            </tr></thead>
-            <tbody>{accuracy.types.map((item) => (
-              <tr key={item.class} className="border-t border-slate-800">
-                <th scope="row" className="px-3 py-2 text-left font-normal">{words(item.class)}</th>
-                <td className={cell}>{item.manual}</td><td className={cell}>{item.detected}</td>
-                <td className={cell}>{item.mae.toFixed(2)}</td>
-              </tr>))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-slate-400"><tr>
+                <th scope="col" className="px-3 py-2 text-left">Type</th>
+                <th scope="col" className={cell}>{person}</th><th scope="col" className={cell}>{model}</th>
+                <th scope="col" className={cell}>Wrong per {accuracy.interval_s} s and direction</th>
+              </tr></thead>
+              <tbody>{accuracy.types.map((item) => (
+                <tr key={item.class} className="border-t border-slate-800">
+                  <th scope="row" className="px-3 py-2 text-left font-normal">{words(item.class)}</th>
+                  <td className={cell}>{item.manual}</td><td className={cell}>{item.detected}</td>
+                  <td className={cell}>{item.mae.toFixed(2)}</td>
+                </tr>))}
+              </tbody>
+            </table>
+          </div>
           <p className="text-sm text-slate-400">
             Equal totals can hide errors: a missed vehicle and an extra one cancel out. That is why the error per interval matters more.
           </p>
