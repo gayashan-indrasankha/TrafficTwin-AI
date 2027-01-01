@@ -93,7 +93,7 @@ CC BY-NC 4.0._
 | Python tests on 1 January 2027 | 735 passed, 19 skipped. 18 of these need SUMO and one needs an external file |
 | GitHub checks on `main` | Python tests, website tests, and a Docker build with one real SUMO closure. All passed |
 | Integration review, two rounds | All nine pages tested in Docker. The speed forecast was **not tested with its real files** |
-| Problems found in the integration review | 9 in total, all fixed. The last two corrections were tested without Docker. Test in Docker: TO CONFIRM |
+| Problems found in the integration review | 9 in total, all fixed. The last two corrections were tested again in Docker on 1 January 2027 |
 
 The tests show that the software works. They do not show how accurate a model is. Section 13 does this.
 
