@@ -13,7 +13,7 @@ Every experiment used held-out test data and simple baselines. The main results 
 |---|---|---|
 | RQ1 | Estimate a SUMO run | A simple method was better on the first dataset. With more inputs, the trained models had about one third less error inside the trained range |
 | RQ2 | Forecast speed | 12% to 18% less error than the best baseline, but large errors in the morning peak |
-| RQ3 | Count vehicles in our own video | Training on our own frames cut the error by type from 7.31 to 1.75. The total did not improve |
+| RQ3 | Count vehicles in our own video | Training on our own frames cut the error by type from 7.31 to 1.75. The total did not improve. The test was a later part of the same clip, not a new road |
 | RQ4 | Calibrate the simulation | 26% less error, but it is still large, and two stations became worse |
 | RQ5 | Forecast vehicle flow | 26% to 41% less error than the best baseline |
 | RQ6 | Predict taxi trip time | 12% less error than the best baseline, but weak for long trips |

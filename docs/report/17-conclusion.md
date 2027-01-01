@@ -11,8 +11,8 @@ The experiments taught us three things:
   would look like a success.
 - **An average hides the hard cases.** The errors were much larger in the morning peak (RQ2), for long taxi trips (RQ6) and for a closed road at high
   demand (RQ1). These cases matter most to a planner.
-- **Our own data can help more than new settings.** In RQ3, changing the settings could not teach the detector what a three-wheeler is. Training on
-  our own frames could.
+- **In RQ3, training on our own frames helped more than new settings.** Changing the settings could not teach the detector what a three-wheeler is.
+  Training could. We tested this only on a later part of the same clip, so we do not know if it is also true for other roads.
 
 The system is a research prototype. The data comes from separate places, the periods are short, and the calibrated simulation is still far from
 the recorded counts. We did not test the application with traffic planners.
