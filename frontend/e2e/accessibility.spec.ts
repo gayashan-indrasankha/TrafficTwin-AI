@@ -26,7 +26,8 @@ async function contrastRatio(locator: Locator) {
       if (candidate[3] === 255) { background = candidate; break; }
       ancestor = ancestor.parentElement;
     }
-    const foreground = luminance(color(getComputedStyle(element).color));
+    const style = getComputedStyle(element);
+    const foreground = luminance(color(element instanceof SVGElement && style.fill !== "none" ? style.fill : style.color));
     const behind = luminance(background);
     return (Math.max(foreground, behind) + 0.05) / (Math.min(foreground, behind) + 0.05);
   });
@@ -44,7 +45,9 @@ test("shared navigation and forecast legend have readable text contrast", async 
   }
   await expect(page.locator(".recharts-legend-wrapper").getByText("History", { exact: true })).toBeVisible();
   await expect(page.getByRole("list", { name: "Bar values and data labels" })).toBeVisible();
-  await expect(page.getByText("y = x", { exact: true })).toBeVisible();
+  const equality = page.getByText("y = x", { exact: true });
+  await expect(equality).toBeVisible();
+  expect(await contrastRatio(equality)).toBeGreaterThanOrEqual(4.5);
 });
 
 test("skip link and mobile menu work from the keyboard", async ({ page }) => {
