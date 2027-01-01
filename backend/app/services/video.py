@@ -97,11 +97,27 @@ def shared_detector(version: VersionId, config: dict[str, Any], data_dir: Path) 
     return _loaded[version]
 
 
-def reading_stopped(error: Exception) -> JobFailed:
-    """The checksum was right, so the clip itself is good. Reading it mostly fails when the memory is full."""
-    logger.warning("The approved clip could not be read further: %s", error)
-    message = "The video could not be read further. Close other programs to free memory, then start again."
-    return JobFailed("clip_not_usable", message)
+def known_failure(error: BaseException) -> JobFailed | None:
+    """The reason that the user should read, or None when the error is unexpected. The log keeps the cause."""
+    from cv.pipeline import ClipError
+    from cv.steady import CameraMotionError
+
+    if isinstance(error, JobFailed):
+        return error
+    # OpenCV and PyTorch have their own errors for full memory. Only their text is the same everywhere.
+    full = ("out of memory", "not enough memory", "insufficient memory", "bad alloc")
+    if isinstance(error, MemoryError) or any(text in str(error).lower() for text in full):
+        failure = JobFailed("out_of_memory", "The memory is full. Close other programs to free memory, then start again.")
+    elif isinstance(error, CameraMotionError):
+        message = "The camera view does not match the view of the counting lines, so the vehicles cannot be counted."
+        failure = JobFailed("camera_not_matched", message)
+    elif isinstance(error, ClipError):
+        message = "The video could not be decoded to the end, although it is the approved file. Start again."
+        failure = JobFailed("clip_not_readable", message)
+    else:
+        return None
+    logger.warning("Vehicle counting stopped (%s): %s", failure.error.code, error)
+    return failure
 
 
 def clip_length_s(path: Path) -> float:
@@ -205,7 +221,6 @@ class VideoService:
     def count(self, clip_id: str, version: VersionId, job: JobContext) -> dict[str, Any]:
         """Run the pipeline and save the replay and the comparison. A failed run leaves no files behind."""
         from cv import pipeline
-        from cv.steady import CameraMotionError
 
         config = pipeline.load_config(CONFIGS / VERSIONS[version].config)
         section = pipeline.choose_section(config, SECTION)
@@ -226,10 +241,7 @@ class VideoService:
         try:
             detector = shared_detector(version, config, self.data_dir)
             job.report_progress(0.05)
-            try:
-                result = pipeline.analyse(config, clip, section, folder, detector, report)
-            except (pipeline.ClipError, CameraMotionError) as error:
-                raise reading_stopped(error) from error
+            result = pipeline.analyse(config, clip, section, folder, detector, report)
             drawn = folder / result["annotated_video_ref"]
             convert_for_browser(drawn, folder / "replay.mp4")
             job.report_progress(0.98)
@@ -241,28 +253,35 @@ class VideoService:
             drawn.unlink()
             drawn.with_suffix(".json").unlink()
             return result
-        except BaseException:
+        except BaseException as error:
             shutil.rmtree(folder, ignore_errors=True)
-            raise
+            failure = known_failure(error)
+            if failure is None or failure is error:
+                raise
+            raise failure from error
 
-    def play(self, clip_id: str, version: VersionId) -> Iterator[bytes]:
-        """Play the clip and detect the vehicles in every frame right before it is sent. Nothing is saved."""
-        if not live_slot.acquire(blocking=False):
+    def play(self, clip_id: str, version: VersionId, reserve: Callable[[], bool]) -> Iterator[bytes]:
+        """Play the clip and detect the vehicles in every frame right before it is sent. Nothing is saved.
+
+        `reserve` takes `live_slot` when no clip is being counted. It is called here and not before, so a request
+        whose stream is never read cannot keep the slot.
+        """
+        if not reserve():
             yield pack({"type": "error", "message": "Another clip is being counted. Wait until it is finished."})
             return
         try:
             yield from self._play(clip_id, version)
-        except JobFailed as failure:
-            yield pack({"type": "error", "message": failure.error.message})
-        except Exception:
-            logger.exception("Detection during playback failed")
-            yield pack({"type": "error", "message": "Detection stopped because of an unexpected error."})
+        except Exception as error:
+            failure = known_failure(error)
+            if failure is None:
+                logger.exception("Detection during playback failed")
+            message = failure.error.message if failure else "Detection stopped because of an unexpected error."
+            yield pack({"type": "error", "message": message})
         finally:
             live_slot.release()
 
     def _play(self, clip_id: str, version: VersionId) -> Iterator[bytes]:
         from cv import live, pipeline
-        from cv.steady import CameraMotionError
 
         yield pack({"type": "status", "message": "Checking the clip"})
         config = pipeline.load_config(CONFIGS / VERSIONS[version].config)
@@ -307,8 +326,6 @@ class VideoService:
                 if counts != sent:
                     message["counts"] = sent = counts
                 yield pack(message, frame.jpeg)
-        except (pipeline.ClipError, CameraMotionError) as error:
-            raise reading_stopped(error) from error
         finally:
             if frames is not None:
                 frames.close()

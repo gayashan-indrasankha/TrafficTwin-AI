@@ -17,6 +17,8 @@ from backend.app.jobs.runner import JobContext
 from backend.app.services import video
 
 router = APIRouter(tags=["video"])
+# Held while a start checks that the detector is free and takes it. Counting and playing use the same lock, so two
+# starts at the same moment can never both find it free.
 _starting = threading.Lock()
 
 
@@ -54,6 +56,11 @@ async def upload_clip(request: Request, settings: SettingsDep) -> dict[str, str]
     return {"clip_id": clip_id}
 
 
+def _reserve_live_slot(runner: JobRunnerDep) -> bool:
+    with _starting:
+        return not runner.store.has_unfinished("video_analysis") and video.live_slot.acquire(blocking=False)
+
+
 def _refuse_when_busy(runner: JobRunnerDep) -> None:
     if runner.store.has_unfinished("video_analysis") or video.live_slot.locked():
         raise ApiError(409, "counting_busy", "Another clip is being counted. Wait until it is finished.")
@@ -68,10 +75,10 @@ def play_with_detection(
         raise ApiError(422, "unsupported_domain", "Choose a clip from the approved list.")
     service = video.VideoService(settings.data_dir)
     service.check_ready(body.clip_id, body.version)
-    _refuse_when_busy(runner)
+    _refuse_when_busy(runner)  # an early answer. A count can still start before the stream, so `play` checks again.
 
     async def stream() -> AsyncIterator[bytes]:
-        messages = service.play(body.clip_id, body.version)
+        messages = service.play(body.clip_id, body.version, lambda: _reserve_live_slot(runner))
         try:
             while not await request.is_disconnected():
                 data = await run_in_threadpool(next, messages, None)
@@ -102,7 +109,6 @@ def start_video_analysis(
         database.save_run(result["analysis_id"], job.job_id, request.model_dump(), result)
         return result["analysis_id"]
 
-    # The lock stops two requests at the same moment from both seeing "no job running".
     with _starting:
         _refuse_when_busy(runner)
         return runner.submit("video_analysis", "ml_estimate", work)
