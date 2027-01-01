@@ -33,8 +33,31 @@ def start_simulation(scenario: Scenario, runner: JobRunnerDep, database: Databas
 - **Shared objects:** `app/dependencies.py` has `JobRunnerDep`, `DatabaseDep`, `ArtifactsDep` and `SettingsDep`.
 - **Errors:** raise `ApiError(422, "unsupported_domain", "...")` in a route and `JobFailed("code", "...")` in a job. Never put file paths in a message.
 - **Contracts:** test your responses with `contract_problems("SimulationResult", response.json()) == []`.
-- **Evaluation results:** save them as `artifacts/<module>/evaluation*.json`. Files that do not match the contract are left out and logged.
+- **Evaluation results:** `GET /api/v1/evaluations` returns a JSON array of saved `EvaluationArtifact` documents, unchanged, from `TT_ARTIFACTS_DIR` (default `artifacts/`). Save them as `evaluation*.json` anywhere under that folder, including split/run subfolders. Files are read on each request in path order; missing folders return `[]`. Files that cannot be read or do not match the contract are left out and logged. This route does not run models or evaluations.
+- **Dataset manifests:** `GET /api/v1/datasets` returns a JSON array of unchanged `DatasetManifest` documents from `TT_MANIFESTS_DIR/*.json` (default `data/manifests/`). `GET /api/v1/datasets/{dataset_id}` returns one manifest by its exact `dataset_id`, not its filename; URL-encode the ID. Both reread files on each request, validate the contract, and log/skip invalid files. Missing folders return an empty list; unknown or invalid-manifest IDs return 404 `dataset_not_found`. Duplicate valid IDs remain visible in the list, but detail returns 500 `dataset_manifest_conflict` instead of choosing one silently. Neither route reads raw data, generates sample rows or computes split counts.
 - **Not finished yet?** Keep the 501 answer. Never return example data.
+
+`GET /api/v1/datasets/{dataset_id}/sample` serves only the existing
+`pems-bay-corridor-synthetic-v1` CSV fixture, when its manifest is synthetic and
+its checksum matches. It returns `text/csv` with `X-Data-Label: synthetic`.
+Other datasets return 404 `dataset_sample_unavailable`; the endpoint never
+reads `TT_DATA_DIR` or arbitrary paths. The browser displays at most five rows
+in source format (mph and Pacific local timestamps), without cleaning or filling.
+
+## Recorded sensors and flow forecasts
+
+- `GET /api/v1/observations/options` lists the SR-87 stations and the separate LargeST and PEMS-BAY periods.
+- `GET /api/v1/observations` accepts `workspace=bay-area`, `location_id`, `metric` (flow or speed), `start_utc` and `end_utc`. Use five-minute UTC boundaries and a half-open window of up to 24 hours. Missing readings remain null and suspect zeros remain numeric.
+- `GET /api/v1/forecasts/options?metric=flow` returns the LargeST replay bounds. Send a ForecastRequest to `POST /api/v1/forecasts` with `metric=flow` and `source_id=largest` to replay the 15/30/60-minute predictions.
+
+Point `TT_DATA_DIR` to the TT-040 Parquet exports under `sensors/` and the three frozen TT-042 models under `forecast_flow/tt042/`. Deploy only trusted release manifests and weights. The API verifies the frozen selection and model checksums before loading the weights. It uses readings through the origin and the known target calendar. Missing history returns an error, and forecasts use vehicles per five-minute interval.
+
+## Saved SR-87 calibration
+
+- `GET /api/v1/calibrations/sr87-hourly-2019` returns the contract-validated TT-043 CalibrationResult.
+- `GET /api/v1/calibrations/sr87-hourly-2019/evidence` returns mapped detector positions, holdout size and pooled lane-mismatch MAE derived from the saved aggregates.
+
+Both routes read the committed JSON files in `artifacts/calibration/`. They use the saved evidence without running SUMO or reading the LargeST series.
 
 ## Vehicle counting (`/video`)
 

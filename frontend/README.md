@@ -1,5 +1,45 @@
 # TrafficTwin frontend shell (TT-015)
 
+## Dataset Explorer (TT-092)
+
+`/datasets` lists every contract-valid manifest from `/api/v1/datasets` and reads
+the selected detail. Source, licence, checksum, geography, time zone, nullable
+period/interval, all split descriptions and limitations remain unchanged.
+The count column extracts explicitly recorded runs/trips/rows/points from split
+text. It does not infer dataset counts from dates or ratios. Other counts show
+Not recorded. The synthetic PEMS fixture alone has permitted sample rows;
+observed data and GPS trajectories are not exposed. Source fixture zeros and
+invalid strings are retained, and blanks are Missing, never converted to zero.
+
+After a production build, run `npm.cmd exec playwright test -- --config
+playwright.datasets.config.ts` to check every committed manifest through the
+real API/proxy/browser, with isolated storage and no raw-data installation.
+
+## Model Evaluation (TT-036)
+
+`/evaluation` reads `/api/v1/evaluations`. Each RQ has a record picker; datasets,
+splits, models and labels remain separate. Tables align model and baseline
+metrics by target, metric, unit, horizon and group. Missing cells are unavailable.
+Existing RQ2, RQ3, RQ5 and RQ6 model cards are linked on GitHub.
+
+Plots require saved pairs; aggregate MAE/RMSE cannot reconstruct them. The
+optional `environment.diagnostic_points` string can hold JSON such as
+`[{"target":"speed","unit":"km/h","horizon_min":15,"group":"sensor:example","points":[{"actual":5,"predicted":3}]}]`.
+These example values are **synthetic**. Producers must retain the artifact's
+label and identify the sample's scope. Each panel accepts at most 2,000 finite
+pairs. The page shows predicted-vs-actual and residual (predicted minus actual)
+scatter plots with target, units, horizon and group. Missing or invalid pairs
+produce an explicit unavailable message; the page never runs inference.
+Current committed artifacts contain summary metrics without diagnostic pairs,
+so their plots are unavailable. No evaluation should be repeated to fill this gap.
+
+After a production build, run `npm.cmd exec playwright test e2e/evaluation.spec.ts`
+for the labelled synthetic fixture, then
+`npm.cmd exec playwright test -- --config playwright.evaluation.config.ts` for
+all existing saved artifacts through the real API. The second command starts
+isolated API/web servers, needs no raw data or models, and performs no scoring.
+See `../docs/testing/TT-036.md` for coverage and recorded evidence.
+
 Run from `frontend/` with Node 24:
 
 ```powershell

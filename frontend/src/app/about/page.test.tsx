@@ -14,6 +14,8 @@ it("links the committed model card and explains method and limits", () => {
   expect(screen.getByText(/Models are selected using validation data/)).toBeTruthy();
   expect(screen.getByRole("link", { name: "RQ1 six-node surrogate model card" }).getAttribute("href"))
     .toContain("docs/research/RQ1_MODEL_CARD.md");
+  expect(screen.getByRole("link", { name: "RQ2 SR-87 speed forecasting model card" }).getAttribute("href"))
+    .toContain("docs/research/RQ2_MODEL_CARD.md");
   expect(screen.getByRole("link", { name: "RQ3 vehicle counting model card" }).getAttribute("href"))
     .toContain("docs/research/RQ3_MODEL_CARD.md");
   expect(screen.getByRole("link", { name: "RQ5 SR-87 flow model card" }).getAttribute("href"))
