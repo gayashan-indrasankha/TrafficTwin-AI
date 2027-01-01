@@ -9,9 +9,11 @@ import json
 import logging
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
-from collections.abc import AsyncIterator, Callable
+import threading
+from collections.abc import AsyncIterator, Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -37,6 +39,10 @@ MAX_CLIP_S = 300
 CLIP_LENGTH_TOLERANCE_S = 1  # the approved clip is 300.03 s, because a video ends on a whole frame
 
 VersionId = Literal["default", "tuned", "finetuned"]
+
+live_slot = threading.Lock()  # held while a clip is played with detection: the graphics card can serve only one
+# The last detector and reference frame stay in memory, so playing again starts within seconds.
+_loaded: dict[str, tuple[Callable, Any]] = {}
 
 
 @dataclass(frozen=True)
@@ -138,6 +144,12 @@ def compare_with_manual_count(crossings: Path, config: dict[str, Any], analysis_
     }
 
 
+def pack(message: dict[str, Any], picture: bytes = b"") -> bytes:
+    """One message of the live stream: two lengths (4 bytes each, big-endian), then the JSON and the JPEG picture."""
+    text = json.dumps(message, separators=(",", ":")).encode()
+    return struct.pack(">II", len(text), len(picture)) + text + picture
+
+
 class VideoService:
     def __init__(self, data_dir: Path | None) -> None:
         self._data_dir = data_dir
@@ -218,6 +230,86 @@ class VideoService:
         except BaseException:
             shutil.rmtree(folder, ignore_errors=True)
             raise
+
+    def play(self, clip_id: str, version: VersionId) -> Iterator[bytes]:
+        """Play the clip and detect the vehicles in every frame right before it is sent. Nothing is saved."""
+        if not live_slot.acquire(blocking=False):
+            yield pack({"type": "error", "message": "Another clip is being counted. Wait until it is finished."})
+            return
+        try:
+            yield from self._play(clip_id, version)
+        except JobFailed as failure:
+            yield pack({"type": "error", "message": failure.error.message})
+        except Exception:
+            logger.exception("Detection during playback failed")
+            yield pack({"type": "error", "message": "Detection stopped because of an unexpected error."})
+        finally:
+            live_slot.release()
+
+    def _play(self, clip_id: str, version: VersionId) -> Iterator[bytes]:
+        from cv import live, pipeline
+        from cv.steady import CameraMotionError
+
+        yield pack({"type": "status", "message": "Checking the clip"})
+        config = pipeline.load_config(CONFIGS / VERSIONS[version].config)
+        section = pipeline.choose_section(config, SECTION)
+        clip = self.clip_path(clip_id)
+        if _checksum(clip) != config["sha256"]:
+            raise JobFailed("clip_changed", "The clip on this computer is not the approved file.")
+        if version not in _loaded:
+            yield pack({"type": "status", "message": "Loading the detector"})
+            _loaded.clear()  # free the memory of the other version first
+            try:
+                _loaded[version] = (load_detector(config, self.data_dir), live.read_reference(config, clip))
+            except ValueError as error:
+                raise JobFailed(
+                    "model_changed", "The model on this computer is not the one in the settings."
+                ) from error
+        detector, reference = _loaded[version]
+        yield pack({"type": "status", "message": "Starting the video"})
+
+        counter, known, sent = None, 0, None
+        frames = live.watch(config, clip, section, detector, reference)
+        try:
+            for frame in frames:
+                counter = frame.counter
+                message = {
+                    "type": "frame",
+                    "time_s": round(frame.time_s, 3),
+                    "speed": round(frame.speed, 2),
+                    "boxes": frame.boxes,
+                    "lines": frame.lines,
+                    "crossings": [
+                        {
+                            "track_id": item.track_id,
+                            "class": counter.vehicle_class(item.track_id),
+                            "zone_id": item.line_id,
+                            "direction": item.direction,
+                            "time_s": round(item.time_s, 3),
+                        }
+                        for item in counter.crossings[known:]
+                    ],
+                }
+                known = len(counter.crossings)
+                counts = counter.counts(section.start_s, section.end_s, config["interval_s"])
+                # Parts that were not played yet have no count. They are left out, not shown as 0.
+                counts = [row for row in counts if row["start_s"] <= frame.time_s]
+                if counts != sent:
+                    message["counts"] = sent = counts
+                yield pack(message, frame.jpeg)
+        except (pipeline.ClipError, CameraMotionError) as error:
+            # The checksum was right, so the file itself is good. Reading mostly fails when the memory is full.
+            logger.warning("Detection during playback stopped: %s", error)
+            message = "The video could not be read further. Close other programs to free memory, then start again."
+            raise JobFailed("clip_not_usable", message) from error
+        finally:
+            frames.close()
+        with tempfile.TemporaryDirectory() as folder:
+            crossings = Path(folder) / "crossings.csv"
+            model_id = config["model"]["model_id"] if "model" in config else f"rf-detr-{config['detector']}-coco"
+            pipeline.write_crossings(crossings, config, section, counter, model_id)
+            comparison = compare_with_manual_count(crossings, config, "live")
+        yield pack({"type": "done", "accuracy": comparison})
 
     def remove_unfinished(self, failed_job_ids: list[str]) -> None:
         """Call at startup. A job that was cut off could not delete its own files, and they can hold private video.

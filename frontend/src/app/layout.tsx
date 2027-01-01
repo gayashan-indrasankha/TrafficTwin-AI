@@ -42,17 +42,17 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           </aside>
 
           <div className="min-w-0">
-            <header className="border-b border-slate-200 bg-white/90 px-5 py-4 backdrop-blur sm:px-8">
-              <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+            <header className="border-b border-slate-200 bg-white/90 px-5 py-4 backdrop-blur sm:px-8 dark:border-slate-800 dark:bg-[#0f1b2d]">
+              <div className="mx-auto flex max-w-6xl items-center dark:max-w-[100rem] justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <MobileNavigation />
-                  <span className="font-bold tracking-tight text-slate-900 lg:hidden">TrafficTwin AI</span>
-                  <span className="hidden text-sm font-medium text-slate-600 lg:inline">Traffic decision support</span>
+                  <span className="font-bold tracking-tight text-slate-900 lg:hidden dark:text-white">TrafficTwin AI</span>
+                  <span className="hidden text-sm font-medium text-slate-600 lg:inline dark:text-slate-300">Traffic decision support</span>
                 </div>
                 <HealthStatus />
               </div>
             </header>
-            <main id="main-content" className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+            <main id="main-content" className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10 dark:max-w-[100rem] dark:sm:py-8">
               {children}
             </main>
           </div>

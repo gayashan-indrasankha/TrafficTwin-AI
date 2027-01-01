@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import shutil
+import struct
 import threading
 import time
 
@@ -22,7 +23,9 @@ from backend.app.main import create_app
 from backend.app.services import video
 from backend.app.services.contracts import contract_problems
 from backend.app.settings import REPO_ROOT
+from cv import live
 from cv.ground_truth import COLUMNS
+from cv.pipeline import ClipError
 
 API = "/api/v1/video"
 RUN = {"clip_id": "made-up", "version": "tuned"}
@@ -58,6 +61,7 @@ def ready(clip, tmp_path, settings, monkeypatch):  # noqa: F811
     monkeypatch.setattr(video, "VERSIONS", versions)
     monkeypatch.setattr(video, "missing_programs", list)
     monkeypatch.setattr(video, "load_detector", lambda config, data_dir: Traffic())
+    monkeypatch.setattr(video, "_loaded", {})
     if shutil.which("ffmpeg") is None:  # GitHub has no FFmpeg. The conversion has its own test below.
         monkeypatch.setattr(video, "convert_for_browser", shutil.copyfile)
     settings.data_dir = tmp_path / "data"
@@ -218,6 +222,76 @@ def test_a_failed_job_explains_itself_and_leaves_no_files(client, ready, setting
     assert "private" not in job["error"]["message"]
     assert web_files(settings) == []
     assert client.get(f"{API}/analyses").json()["analyses"] == []
+
+
+def unpack(content):
+    messages = []
+    while content:
+        text, picture = struct.unpack(">II", content[:8])
+        messages.append((json.loads(content[8 : 8 + text]), content[8 + text : 8 + text + picture]))
+        content = content[8 + text + picture :]
+    return messages
+
+
+@pytest.fixture
+def fast(monkeypatch):
+    """Do not wait for the real time between two frames."""
+    watch = live.watch
+    monkeypatch.setattr(live, "watch", lambda *args: watch(*args, real_time=False))
+
+
+def test_the_clip_is_detected_while_it_plays(client, ready, settings, fast):
+    response = client.post(f"{API}/live", json=RUN)
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    messages = unpack(response.content)
+    frames = [(m, picture) for m, picture in messages if m["type"] == "frame"]
+    assert len(frames) == 50 and all(picture[:2] == b"\xff\xd8" for _, picture in frames)
+    crossings = [item for m, _ in frames for item in m["crossings"]]
+    assert sorted((c["direction"], c["class"]) for c in crossings) == [("away", "bus"), ("towards", "car")]
+    # The counts change in the frame that shows the crossing, not at the end.
+    totals = [(m["time_s"], sum(row["count"] for row in m["counts"])) for m, _ in frames if "counts" in m]
+    assert [total for _, total in totals] == [0, 1, 2] and totals[0][0] == 0 < totals[1][0] < totals[2][0] < 4.9
+    done = messages[-1][0]
+    assert done["type"] == "done"
+    assert (done["accuracy"]["manual_total"], done["accuracy"]["detected_total"]) == (2, 2)
+    assert web_files(settings) == [] and client.get(f"{API}/analyses").json()["analyses"] == []
+    assert not video.live_slot.locked()
+
+
+def test_detection_stops_when_the_user_leaves_and_blocks_other_counts(client, ready, settings):
+    playing = video.VideoService(settings.data_dir).play("made-up", "tuned")
+    while unpack(next(playing))[0][0]["type"] != "frame":
+        pass
+    for path in ("live", "analyses"):
+        assert_error(client.post(f"{API}/{path}", json=RUN), 409, "counting_busy")
+    playing.close()
+    assert not video.live_slot.locked()
+    assert finish(client, client.post(f"{API}/analyses", json=RUN))["state"] == "succeeded"
+
+
+def test_detection_refuses_what_counting_refuses(client, ready, settings, monkeypatch, caplog):
+    assert_error(client.post(f"{API}/live", json=RUN | {"clip_id": "../secret"}), 422, "unsupported_domain")
+    assert_error(client.post(f"{API}/live", json=RUN | {"section": "test"}), 400, "invalid_input")
+    broken_detector(ready, monkeypatch)
+    last = unpack(client.post(f"{API}/live", json=RUN).content)[-1][0]
+    assert last == {"type": "error", "message": "Detection stopped because of an unexpected error."}
+    changed_clip(ready, monkeypatch)
+    last = unpack(client.post(f"{API}/live", json=RUN).content)[-1][0]
+    assert last["type"] == "error" and "not the approved file" in last["message"]
+    monkeypatch.setattr(video, "missing_programs", lambda: ["rfdetr"])
+    assert_error(client.post(f"{API}/live", json=RUN), 503, "detector_unavailable")
+    assert not video.live_slot.locked()
+
+
+def test_a_video_that_stops_halfway_does_not_blame_the_approved_clip(client, ready, monkeypatch, caplog):
+    def stop(*_):
+        raise ClipError("Damaged frame at 1.0 s")
+        yield
+
+    monkeypatch.setattr(live, "watch", stop)
+    last = unpack(client.post(f"{API}/live", json=RUN).content)[-1][0]
+    assert last["type"] == "error" and "free memory" in last["message"]
+    assert "Damaged frame at 1.0 s" in caplog.text and not video.live_slot.locked()
 
 
 def test_unknown_and_deleted_results_are_not_found(client, ready, settings):

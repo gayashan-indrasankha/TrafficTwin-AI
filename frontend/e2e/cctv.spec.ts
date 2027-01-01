@@ -49,6 +49,7 @@ test("CCTV page counts a clip and shows the results (made-up API answers)", asyn
 
   await page.goto("/cctv");
   await expect(page.getByRole("heading", { name: "CCTV Analytics" })).toBeVisible();
+  await page.getByRole("tab", { name: "Saved counts" }).click();
   await page.getByRole("button", { name: "Run counting" }).click();
   await expect(page.getByText("40% complete")).toBeVisible();
   await expect(page.getByRole("button", { name: "Counting…" })).toBeDisabled();
