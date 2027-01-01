@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "label": "synthetic",
+  "experiment": "RQ2",
+  "dataset_id": "synthetic-evaluation-page",
+  "split": "synthetic-test",
+  "model_id": "synthetic-model",
+  "metrics": [
+    {"target": "speed", "metric": "MAE", "value": 4, "unit": "km/h", "horizon_min": 15},
+    {"target": "speed", "metric": "R2", "value": -2, "unit": "1", "horizon_min": 15},
+    {"target": "speed", "metric": "MAE", "value": 0, "unit": "km/h", "horizon_min": 30, "group": "sensor:example"}
+  ],
+  "baselines": [{
+    "model_id": "synthetic-persistence",
+    "metrics": [
+      {"target": "speed", "metric": "MAE", "value": 3, "unit": "km/h", "horizon_min": 15},
+      {"target": "speed", "metric": "R2", "value": -1, "unit": "1", "horizon_min": 15}
+    ]
+  }],
+  "environment": {
+    "workspace": "bay-area",
+    "scheme": "synthetic-only",
+    "diagnostic_points": "[{\"target\":\"speed\",\"unit\":\"km/h\",\"horizon_min\":15,\"points\":[{\"actual\":5,\"predicted\":3},{\"actual\":0,\"predicted\":2}]}]"
+  },
+  "limitations": ["Entirely synthetic fixture, not an observed dataset or research result."]
+}
