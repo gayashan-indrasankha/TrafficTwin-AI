@@ -9,8 +9,6 @@ from backend.app.main import create_app
 from backend.app.settings import REPO_ROOT, Settings
 
 STUB_ROUTES = [
-    ("GET", "/networks/six-node"),
-    ("POST", "/predictions/scenario"),
     ("GET", "/calibrations/cal-1"),
     ("GET", "/evaluations"),
     ("GET", "/datasets"),
@@ -57,10 +55,11 @@ def test_every_architecture_route_exists(client):
     documented = {
         (method.upper(), path) for path, methods in client.get("/openapi.json").json()["paths"].items() for method in methods
     }
-    assert len(documented) == len(STUB_ROUTES) + 19
+    assert len(documented) == 24
     assert {
         ("GET", "/api/v1/networks"),
         ("GET", "/api/v1/networks/{network_id}"),
+        ("POST", "/api/v1/predictions/scenario"),
         ("POST", "/api/v1/forecasts"),
         ("GET", "/api/v1/forecasts/options"),
         ("GET", "/api/v1/observations"),

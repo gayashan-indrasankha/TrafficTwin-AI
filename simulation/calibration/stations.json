@@ -1,0 +1,90 @@
+[
+  {
+    "sensor_id": "401129",
+    "edge_id": "727202049",
+    "fraction": 0.518132,
+    "offset_m": 16.57,
+    "reported_lanes": 4,
+    "map_lanes": 4
+  },
+  {
+    "sensor_id": "401957",
+    "edge_id": "123555228",
+    "fraction": 0.538617,
+    "offset_m": 15.86,
+    "reported_lanes": 3,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "404451",
+    "edge_id": "123555228",
+    "fraction": 0.913176,
+    "offset_m": 15.08,
+    "reported_lanes": 3,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "400178",
+    "edge_id": "24167679",
+    "fraction": 0.584375,
+    "offset_m": 16.01,
+    "reported_lanes": 2,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "401567",
+    "edge_id": "956169006",
+    "fraction": 0.990889,
+    "offset_m": 15.55,
+    "reported_lanes": 4,
+    "map_lanes": 4
+  },
+  {
+    "sensor_id": "404452",
+    "edge_id": "28379297",
+    "fraction": 0.292989,
+    "offset_m": 14.95,
+    "reported_lanes": 2,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "401597",
+    "edge_id": "28379297",
+    "fraction": 0.678161,
+    "offset_m": 15.43,
+    "reported_lanes": 3,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "400418",
+    "edge_id": "956168973",
+    "fraction": 0.332036,
+    "offset_m": 13.3,
+    "reported_lanes": 3,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "400654",
+    "edge_id": "28433666#0",
+    "fraction": 0.605848,
+    "offset_m": 13.84,
+    "reported_lanes": 3,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "400664",
+    "edge_id": "28433666#1",
+    "fraction": 0.888114,
+    "offset_m": 14.58,
+    "reported_lanes": 3,
+    "map_lanes": 3
+  },
+  {
+    "sensor_id": "404453",
+    "edge_id": "28433570",
+    "fraction": 0.605696,
+    "offset_m": 14.61,
+    "reported_lanes": 3,
+    "map_lanes": 3
+  }
+]

@@ -1,0 +1,648 @@
+{
+  "candidate_scores": [
+    {
+      "hour_pacific": 7,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1924.5466666666662,
+        "count_rmse": 2135.4206777848503,
+        "geh": 38.08369042760733
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1391.7133333333343,
+        "count_rmse": 1547.3164691024122,
+        "geh": 26.18559047332565
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 990.5399999999995,
+        "count_rmse": 1139.3340910861534,
+        "geh": 18.205259440179606
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 850.4133333333332,
+        "count_rmse": 1126.7329033784163,
+        "geh": 15.549725548064744
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1102.3933333333327,
+        "count_rmse": 1516.6903756388629,
+        "geh": 19.197867100695593
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1788.54,
+        "count_rmse": 1996.2175226607387,
+        "geh": 35.94189351740124
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1230.6933333333338,
+        "count_rmse": 1419.0112222561484,
+        "geh": 23.327720724254917
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 924.3866666666663,
+        "count_rmse": 1054.3626468682924,
+        "geh": 17.173537601456225
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 855.7133333333333,
+        "count_rmse": 1129.6629005543598,
+        "geh": 15.77696247566004
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1210.333333333333,
+        "count_rmse": 1581.5932332795164,
+        "geh": 21.029008248606488
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1872.4799999999993,
+        "count_rmse": 2079.2202619678797,
+        "geh": 37.50983068468764
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1237.3400000000008,
+        "count_rmse": 1487.6184150812628,
+        "geh": 23.099305653198343
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 771.1533333333332,
+        "count_rmse": 1082.2258595649578,
+        "geh": 13.866862129434367
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 798.1866666666664,
+        "count_rmse": 1092.3365273068962,
+        "geh": 14.163098138292732
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1324.2733333333335,
+        "count_rmse": 1510.3859072730015,
+        "geh": 22.29776559871552
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 2076.2399999999993,
+        "count_rmse": 2293.2184496418517,
+        "geh": 40.71588300909504
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1415.2600000000011,
+        "count_rmse": 1687.304177938551,
+        "geh": 25.863544669258328
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 908.2199999999992,
+        "count_rmse": 1226.2537085684091,
+        "geh": 15.89764064631875
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 765.3066666666664,
+        "count_rmse": 1106.5647181957122,
+        "geh": 13.277853775991648
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.0,
+      "metrics": {
+        "count_mae": 1188.0333333333333,
+        "count_rmse": 1418.3807489136645,
+        "geh": 19.805934402990964
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1945.5733333333337,
+        "count_rmse": 2155.453119673706,
+        "geh": 38.59422855397599
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1413.6266666666663,
+        "count_rmse": 1572.2289344183378,
+        "geh": 26.64035352441944
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1005.4466666666663,
+        "count_rmse": 1157.3846638002424,
+        "geh": 18.484024887136755
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 853.7600000000003,
+        "count_rmse": 1114.059770987775,
+        "geh": 15.618674750894618
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1060.026666666667,
+        "count_rmse": 1473.4310601072887,
+        "geh": 18.57414296149062
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1811.0333333333338,
+        "count_rmse": 2017.0146944873204,
+        "geh": 36.49306002216653
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1252.6066666666668,
+        "count_rmse": 1444.9066598073232,
+        "geh": 23.783353519592506
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 938.9866666666665,
+        "count_rmse": 1071.493779729962,
+        "geh": 17.446518136099847
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 862.3400000000006,
+        "count_rmse": 1114.502026317883,
+        "geh": 15.899647892568293
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1159.0200000000011,
+        "count_rmse": 1537.40209950278,
+        "geh": 20.26662593927464
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1894.9733333333338,
+        "count_rmse": 2100.1020779423507,
+        "geh": 38.06037558531903
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1259.186666666667,
+        "count_rmse": 1514.1999545047615,
+        "geh": 23.55394857776637
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 788.153333333334,
+        "count_rmse": 1101.938446556794,
+        "geh": 14.180404159750585
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 762.1199999999997,
+        "count_rmse": 1081.8299373438201,
+        "geh": 13.562603759584729
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1279.1066666666675,
+        "count_rmse": 1467.8359339138992,
+        "geh": 21.620403695577803
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 2098.7333333333336,
+        "count_rmse": 2314.105679906987,
+        "geh": 41.26121745563275
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1441.786666666666,
+        "count_rmse": 1714.5786602609464,
+        "geh": 26.414886646244998
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 933.6333333333336,
+        "count_rmse": 1250.6418165619332,
+        "geh": 16.366332177647244
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 744.6399999999999,
+        "count_rmse": 1106.1076560021936,
+        "geh": 12.932975537914967
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.025,
+      "metrics": {
+        "count_mae": 1142.8666666666675,
+        "count_rmse": 1382.6407085316448,
+        "geh": 19.125078752009752
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1965.9133333333343,
+        "count_rmse": 2174.9144887404964,
+        "geh": 39.09251142396352
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1437.0333333333338,
+        "count_rmse": 1599.2157890666285,
+        "geh": 27.130731772714345
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1023.4666666666662,
+        "count_rmse": 1180.1472563484044,
+        "geh": 18.82329000928131
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 868.0199999999998,
+        "count_rmse": 1108.0847691199242,
+        "geh": 15.87161460140247
+      }
+    },
+    {
+      "hour_pacific": 7,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1021.0733333333333,
+        "count_rmse": 1432.2643789158171,
+        "geh": 17.994046256973206
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1832.8000000000006,
+        "count_rmse": 2037.2005432291967,
+        "geh": 37.031378997718775
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1276.0133333333342,
+        "count_rmse": 1472.6846822498471,
+        "geh": 24.274962499758463
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 955.3399999999997,
+        "count_rmse": 1092.4537366253396,
+        "geh": 17.754501922961094
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 870.4399999999996,
+        "count_rmse": 1103.1081582913296,
+        "geh": 16.0480691544741
+      }
+    },
+    {
+      "hour_pacific": 8,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1104.7466666666674,
+        "count_rmse": 1492.7850228497218,
+        "geh": 19.44884753055759
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1916.740000000001,
+        "count_rmse": 2120.437440718307,
+        "geh": 38.59778539987905
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1282.3933333333337,
+        "count_rmse": 1542.6109317214973,
+        "geh": 24.041707139261625
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 806.4666666666666,
+        "count_rmse": 1124.422731894015,
+        "geh": 14.521788055682917
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 719.7666666666665,
+        "count_rmse": 1070.8615046878015,
+        "geh": 12.847811463749306
+      }
+    },
+    {
+      "hour_pacific": 16,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1225.073333333334,
+        "count_rmse": 1420.3536922580624,
+        "geh": 20.797439231085217
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 2120.5000000000005,
+        "count_rmse": 2334.4292535864097,
+        "geh": 41.79340574254365
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1473.5399999999995,
+        "count_rmse": 1743.609518594497,
+        "geh": 27.083997464125815
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 962.9733333333337,
+        "count_rmse": 1277.6457255436655,
+        "geh": 16.913735292325256
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 730.6333333333334,
+        "count_rmse": 1106.012906293995,
+        "geh": 12.696683165820756
+      }
+    },
+    {
+      "hour_pacific": 17,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.05,
+      "metrics": {
+        "count_mae": 1088.833333333334,
+        "count_rmse": 1342.7640538994347,
+        "geh": 18.298386760116625
+      }
+    }
+  ],
+  "finalists": [
+    {
+      "share": 0.0,
+      "multipliers": {
+        "7": 1.25,
+        "8": 1.25,
+        "16": 1.0,
+        "17": 1.25
+      },
+      "metrics": {
+        "count_mae": 810.6466666666664,
+        "count_rmse": 1111.4589051232529,
+        "geh": 14.617850982287704
+      }
+    },
+    {
+      "share": 0.025,
+      "multipliers": {
+        "7": 1.25,
+        "8": 1.25,
+        "16": 1.25,
+        "17": 1.25
+      },
+      "metrics": {
+        "count_mae": 805.7149999999992,
+        "count_rmse": 1104.2049288968067,
+        "geh": 14.50347548524066
+      }
+    },
+    {
+      "share": 0.05,
+      "multipliers": {
+        "7": 1.25,
+        "8": 1.25,
+        "16": 1.25,
+        "17": 1.25
+      },
+      "metrics": {
+        "count_mae": 797.2150000000001,
+        "count_rmse": 1097.1221873104607,
+        "geh": 14.366044596361657
+      }
+    }
+  ]
+}
