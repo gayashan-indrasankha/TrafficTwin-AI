@@ -2,18 +2,20 @@
 
 A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 minutes ahead, and tests road closures with the SUMO simulator and a trained ML surrogate. It is a university Applied Machine Learning group project by Gayashan, Lasal, Yasith, Hesara and Pasindu.
 
-**Status:** in development. The app starts with one command, and most pages work. Recorded data is replayed and is never live.
+**Status:** in development. The app starts with one command, and all pages are built. Recorded data is replayed and is never live.
 
 | Page | What works on `main` | Extra files in `TT_DATA_DIR` |
 |---|---|---|
 | Dashboard, About & Reports | Yes | None |
-| Scenario Simulator | Run and compare open and closed roads in SUMO | None for the six-node network. The ML estimate and the SR-87 map need [extra files](docs/TT027.md) |
-| Forecasting | Speed forecasts. Flow forecasts are not built yet | Prepared sensor data and [trained models](ml/forecast_speed/README.md) |
-| GPS & Sensors | Taxi speeds and travel time in Porto. Sensor data is not built yet | Porto speeds and the [travel-time model](docs/research/RQ6_MODEL_CARD.md) |
+| Scenario Simulator | Run and compare open and closed roads in SUMO | None for the six-node network. The ML estimate and running SR-87 simulations require [extra files](docs/TT027.md) |
+| Forecasting | Speed and flow forecasts for SR-87 | Prepared sensor data and trained models for [speed](ml/forecast_speed/README.md) and [flow](backend/README.md#recorded-sensors-and-flow-forecasts) |
+| GPS & Sensors | Taxi speeds and travel time in Porto, and recorded sensor readings from SR-87 | Porto speeds, the [travel-time model](docs/research/RQ6_MODEL_CARD.md) and the prepared [sensor data](ingestion/sensors/README.md) |
 | CCTV Analytics | Saved test results, and vehicle counting in our own clip | None for the saved results. [Counting](backend/README.md#vehicle-counting-video) needs the clip, the model and a detector that is not in Docker |
-| SUMO & Calibration, Model Evaluation, Dataset Explorer | Not built yet | |
+| SUMO & Calibration | Saved results of the SR-87 [calibration](docs/research/RQ4_CALIBRATION.md) | None |
+| Model Evaluation | Saved results of RQ1, RQ2, RQ3, RQ5 and RQ6 next to their baselines | None |
+| Dataset Explorer | The source, licence, splits and limits of every dataset | None |
 
-Without the extra files, these pages show an error message and no made-up numbers. Some of the files are not public.
+Without the extra files, the parts that need them show an error message and no made-up numbers. Some of the files are not public.
 
 ## Set up
 
