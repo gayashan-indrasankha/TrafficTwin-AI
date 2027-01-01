@@ -50,7 +50,7 @@ In most rows of the log, a human check is still open or partly open. We do not h
 
 | Rows in the log | Rows with an open or partly open human check |
 |---:|---:|
-| 144 | 100 |
+| 152 | 106 |
 
 ## What we learned about working with AI
 
