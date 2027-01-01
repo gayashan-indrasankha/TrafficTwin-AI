@@ -95,6 +95,7 @@ Common fields everywhere: `schema_version`, units in field names (`_kmh`, `_s`, 
 | `/video/clips` | GET/POST | Approved clips, model versions and limits / upload an approved clip | Gayashan |
 | `/video/analyses` | POST/GET | Start counting job on an approved clip / results | Gayashan |
 | `/video/analyses/{id}`, `/video/analyses/{id}/replay`, `/video/analyses/{id}/accuracy` | GET | VideoAnalysis, annotated video, comparison with the manual count | Gayashan |
+| `/video/live` | POST | Play an approved clip with detection in every frame (stream of pictures, boxes and counts; not saved) | Gayashan |
 | `/video/accuracy` | GET | Saved EvaluationArtifact of the final RQ3 test | Gayashan |
 | `/gps/aggregates`, `/gps/predictions` | GET/POST | GPS analytics and travel-time estimate | Pasindu |
 | `/evaluations`, `/datasets` | GET | EvaluationArtifacts and manifests | Yasith |

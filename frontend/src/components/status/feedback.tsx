@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export function LoadingState({ message = "Loading…" }: { message?: string }) {
   return (
-    <div role="status" aria-live="polite" className="flex items-center gap-2 text-sm text-slate-600">
+    <div role="status" aria-live="polite" className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
       <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
       {message}
     </div>
@@ -13,7 +13,7 @@ export function LoadingState({ message = "Loading…" }: { message?: string }) {
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
+    <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">
       <AlertCircle aria-hidden="true" className="size-5" />
       <span>{message}</span>
       {onRetry ? <Button type="button" variant="outline" onClick={onRetry}>Try again</Button> : null}
