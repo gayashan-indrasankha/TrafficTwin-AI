@@ -7,6 +7,7 @@ import type { TravelTimePrediction } from "@/lib/contracts/TravelTimePrediction"
 import type { ForecastRequest } from "@/lib/contracts/ForecastRequest";
 import type { ForecastResult } from "@/lib/contracts/ForecastResult";
 import type { Observation } from "@/lib/contracts/Observation";
+import type { CalibrationResult } from "@/lib/contracts/CalibrationResult";
 
 export type SpeedSensor = { location_id: string; latitude: number; longitude: number };
 export type SpeedForecastOptions = {
@@ -80,6 +81,15 @@ export type ObservationSource = {
   end_utc: string;
 };
 type ObservationOptions = { workspace: "bay-area"; stations: string[]; sources: ObservationSource[] };
+export type CalibrationEvidence = {
+  temporal_n: number;
+  lane_mismatch: { sensor_ids: string[]; n: number; count_mae: { uncalibrated: number; calibrated: number } };
+  sites: { sensor_id: string; edge_id: string; latitude: number; longitude: number; reported_lanes: number; map_lanes: number }[];
+};
+export const getCalibration = (signal: AbortSignal) =>
+  request<CalibrationResult>("/api/v1/calibrations/sr87-hourly-2019", signal);
+export const getCalibrationEvidence = (signal: AbortSignal) =>
+  request<CalibrationEvidence>("/api/v1/calibrations/sr87-hourly-2019/evidence", signal);
 export const getObservationOptions = (signal: AbortSignal) =>
   request<ObservationOptions>("/api/v1/observations/options", signal);
 export async function getObservations(filters: {

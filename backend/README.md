@@ -44,6 +44,13 @@ def start_simulation(scenario: Scenario, runner: JobRunnerDep, database: Databas
 
 Point `TT_DATA_DIR` to the TT-040 Parquet exports under `sensors/` and the three frozen TT-042 models under `forecast_flow/tt042/`. Deploy only trusted release manifests and weights. The API verifies the frozen selection and model checksums before loading the weights. It uses readings through the origin and the known target calendar. Missing history returns an error, and forecasts use vehicles per five-minute interval.
 
+## Saved SR-87 calibration
+
+- `GET /api/v1/calibrations/sr87-hourly-2019` returns the contract-validated TT-043 CalibrationResult.
+- `GET /api/v1/calibrations/sr87-hourly-2019/evidence` returns mapped detector positions, holdout size and pooled lane-mismatch MAE derived from the saved aggregates.
+
+Both routes read the committed JSON files in `artifacts/calibration/`. They use the saved evidence without running SUMO or reading the LargeST series.
+
 ## Vehicle counting (`/video`)
 
 - Needs the `cv` and `cv-model` packages, FFmpeg on the PATH, and `TT_DATA_DIR` with the approved clip and our model. Docker and GitHub have no detector: there `/video/clips` says `can_count: false`, and the saved test results still work.

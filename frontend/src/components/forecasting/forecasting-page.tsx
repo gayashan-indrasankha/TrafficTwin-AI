@@ -100,6 +100,7 @@ function ForecastReplay({ metric }: { metric: "speed" | "flow" }) {
       {flow && <aside className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700" aria-label="Flow data licence and limitations">
         <p><strong>LargeST 2019 licence:</strong> <a className="underline" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> (noncommercial use).</p>
         <p className="mt-1">Historical replay for SR-87 northbound only. Accuracy varies by station and horizon, and recorded zero counts can be unreliable. Live traffic, other corridors, and the effects of closures or incidents are outside this evaluation.</p>
+        <p className="mt-1">The held-out period includes Thanksgiving and Christmas. The repeated autumn hour remains unresolved.</p>
       </aside>}
       <TimeSeriesChart title={`${title} history and forecast (UTC)`} unit={unit} label="forecast_replay" history={result.history}
         forecast={result.horizons_min.map((h, i) => ({ timestamp_utc: new Date(Date.parse(result.origin_utc) + h * 60_000).toISOString(), value: result.values[i] }))} />
