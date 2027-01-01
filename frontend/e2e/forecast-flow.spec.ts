@@ -33,10 +33,10 @@ test("flow replay shows three horizons and reports missing history (synthetic AP
   await page.getByRole("combobox", { name: "Flow sensor" }).selectOption("station-b");
   await page.getByLabel("Forecast origin (UTC)").fill("2019-11-01T03:00");
   await page.getByRole("button", { name: "Show flow forecast" }).click();
-  expect(submitted).toEqual({ schema_version: "1.0", label: "forecast_replay", source_id: "synthetic-flow-source",
-    location_id: "station-b", metric: "flow", origin_utc: "2019-11-01T03:00:00Z", horizons_min: [15, 30, 60] });
   const result = page.getByRole("region", { name: "Flow forecast result" });
   await expect(result).toBeVisible();
+  expect(submitted).toEqual({ schema_version: "1.0", label: "forecast_replay", source_id: "synthetic-flow-source",
+    location_id: "station-b", metric: "flow", origin_utc: "2019-11-01T03:00:00Z", horizons_min: [15, 30, 60] });
   await expect(result.getByRole("row")).toHaveCount(4);
   await expect(result.getByRole("row", { name: /\+60 .*14\.00/ })).toBeVisible();
   await expect(result.getByRole("region", { name: "Flow history and forecast (UTC)" }).locator(".recharts-line-curve")).toHaveCount(2);

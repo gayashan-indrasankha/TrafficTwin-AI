@@ -59,9 +59,27 @@ same-origin Next.js proxy. Set `API_BASE_URL` to the backend origin, for example
 Compose. If the backend is unavailable, the header says **API unavailable**.
 No fake health or data values are displayed.
 
-The shell links the architecture's nine page groups. Module pages explicitly
-say **Not built yet** until their owners add content. Full module workflows
-belong to later tasks.
+The shell links the architecture's nine page groups.
+
+## Design
+
+The look comes from road signs, so the tool has one clear idea behind it.
+
+- **Colours** are CSS variables in `src/app/globals.css`, with a light and a dark
+  set. Use the Tailwind names (`bg-surface`, `text-muted`, `bg-brand`), not hex
+  values. Green is for actions and open roads. Orange is for closed roads and for
+  results that are worse than a baseline.
+- **Each data label has one colour** everywhere: badge, chart and side bar.
+  `labelColor()` in `data-label-badge.tsx` returns it.
+- **Each place has one sign** (`PlaceSign`): SR-87, Porto, Pettah and the six-node
+  network. Put the sign in the `PageHeader`, so it is clear where the numbers
+  come from. Data of two places never shares a chart.
+- **Building blocks:** `Panel` and `Stat` (`ui/panel.tsx`), `Segmented`, `Button`,
+  `ChartFrame`, and the CSS classes `panel`, `control`, `link` and `data-table`.
+- **Theme:** the page follows the system until the user presses the button in the
+  top bar. The choice is stored in the browser only.
+- The cars in the road drawing show the route. They are not simulated traffic, and
+  the page says so. They stop when the system asks for less motion.
 
 ## Contract types and shared components
 
@@ -107,9 +125,11 @@ POST bodies above 200 MB including multipart framing. The backend video
 route remains disabled pending TT-054.
 
 New runtime dependencies are pinned: Next.js and React (MIT) provide the App
-Router; Tailwind (MIT) styles the shell; shadcn/ui-style Button, Badge and Card
+Router; Tailwind (MIT) styles the shell; shadcn/ui-style Button and Badge
 use Radix Slot (MIT), class-variance-authority (Apache-2.0), clsx (MIT) and
-tailwind-merge (MIT); lucide-react (ISC) supplies accessible icons. Development
+tailwind-merge (MIT); lucide-react (ISC) supplies accessible icons;
+`@fontsource-variable/overpass` (OFL-1.1) is the typeface, served from our own
+build so that no page needs a font from the internet. Development
 dependencies are pinned for TypeScript (Apache-2.0), ESLint and the Next.js
 ESLint config (MIT), JSON Schema type
 generation (MIT), Vitest and React Testing Library (MIT), jsdom (MIT),

@@ -4,11 +4,9 @@ import { cn } from "@/lib/utils";
 
 function Badge({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <span
-      data-slot="badge"
-      className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold", className)}
-      {...props}
-    />
+    <span data-slot="badge"
+      className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] px-1.5 py-0.5 align-middle text-xs font-semibold text-ink", className)}
+      {...props} />
   );
 }
 

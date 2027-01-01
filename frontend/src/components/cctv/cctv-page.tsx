@@ -8,6 +8,7 @@ import { FinalAccuracy } from "@/components/cctv/final-accuracy";
 import { clock, panel, versionName } from "@/components/cctv/format";
 import { LiveMonitor, type LiveMonitorHandle } from "@/components/cctv/live-monitor";
 import { SavedReplay } from "@/components/cctv/monitor";
+import { PageHeader } from "@/components/shell/page-header";
 import { ErrorState, LoadingState } from "@/components/status/feedback";
 import { JobStatusPoller } from "@/components/status/job-status-poller";
 import { Button } from "@/components/ui/button";
@@ -119,24 +120,24 @@ export function CctvPage() {
   const saved = (
     <>
       <section aria-label="Count vehicles" className={panel}>
-        <h2 className="font-semibold">Save a count with its replay</h2>
+        <h2 className="text-base font-bold">Save a count with its replay</h2>
         {options && clip ? (
           <>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-muted">
               Approved clip <strong>{clip.clip_id}</strong>, {clock(clip.section.start_s)} to {clock(clip.section.end_s)}. The
               result is saved with a video and a comparison with the count by a person. This part was also used to choose the settings, so its accuracy is better than on new video.
             </p>
             <fieldset disabled={running || live} className="grid gap-3 md:grid-cols-3">
               <legend className="mb-2 text-sm font-medium">Model version</legend>
               {options.versions.map((item) => (
-                <label key={item.id} className="flex cursor-pointer items-start gap-2 rounded-lg border border-slate-700 bg-slate-800/40 p-3 text-sm has-checked:border-sky-400 has-checked:bg-sky-500/15">
-                  <input type="radio" name="version" checked={version === item.id} onChange={() => setVersion(item.id)} />
+                <label key={item.id} className="flex cursor-pointer items-start gap-2 rounded-control border border-line-strong p-3 text-sm transition-colors has-checked:border-brand has-checked:bg-brand-soft">
+                  <input className="mt-1 accent-[var(--brand)]" type="radio" name="version" checked={version === item.id} onChange={() => setVersion(item.id)} />
                   <span><strong>{item.name}</strong>: {item.description}</span>
                 </label>
               ))}
             </fieldset>
             {!options.can_count ? (
-              <p role="note" className="rounded-lg bg-slate-800 p-3 text-sm">
+              <p role="note" className="rounded-control bg-sunken p-3 text-sm">
                 Counting is not available on this computer, because the detector is not installed. The final test results
                 below still are.
               </p>
@@ -149,7 +150,7 @@ export function CctvPage() {
               </label>
             ) : null}
             {uploading ? <LoadingState message="Uploading and checking the clip…" /> : null}
-            {live ? <p role="note" className="text-sm text-slate-300">Detection is still open in the other tab. Stop it there to run a count.</p> : null}
+            {live ? <p role="note" className="text-sm text-muted">Detection is still open in the other tab. Stop it there to run a count.</p> : null}
             <Button onClick={run} disabled={running || live || !options.can_count || !clip.available}>
               <Play />{running ? "Counting…" : "Run counting"}
             </Button>
@@ -164,7 +165,7 @@ export function CctvPage() {
           {analyses.length > 1 ? (
             <label className="flex flex-wrap items-center gap-2 text-sm font-medium">
               Saved analysis
-              <select className="max-w-full rounded-lg border border-slate-600 bg-slate-800 p-2" value={analysis.analysis_id}
+              <select className="control !w-auto max-w-full font-normal" value={analysis.analysis_id}
                 onChange={(event) => setSelected(event.target.value)}>
                 {analyses.map((item) => (
                   <option key={item.analysis_id} value={item.analysis_id}>{versionName(item.model_id)} ({item.analysis_id})</option>
@@ -175,31 +176,28 @@ export function CctvPage() {
           {shown === "saved" ? <SavedReplay key={`replay ${analysis.analysis_id}`} analysis={analysis} /> : null}
           <AnalysisResult key={analysis.analysis_id} analysis={analysis} />
         </>
-      ) : <p className={`${panel} text-sm text-slate-300`}>No count is saved on this computer yet.</p>}
+      ) : <p className={`${panel} text-sm text-muted`}>No count is saved on this computer yet.</p>}
     </>
   );
 
   return (
-    <div className="dark-page space-y-5">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight">CCTV Analytics</h1>
-        <p className="mt-2 text-slate-400">
-          Play a recorded clip from Pettah, Colombo. The system detects and counts the vehicles while it plays. This is recorded video, not a live camera.
-        </p>
-      </header>
+    <div className="space-y-5">
+      <PageHeader title="CCTV Analytics" place="team-cctv">
+        Play a recorded clip, and the system detects and counts the vehicles while it plays. This is recorded video, not a live camera.
+      </PageHeader>
 
       {loadError ? <ErrorState message={loadError} onRetry={() => setReload((value) => value + 1)} /> : null}
       {!options && !loadError ? <LoadingState message="Loading approved clips…" /> : null}
 
       {canPlay && options && clip ? (
         <>
-          <div role="tablist" aria-label="CCTV views" onKeyDown={moveWithKeys} className="flex gap-1 border-b border-slate-700">
+          <div role="tablist" aria-label="CCTV views" onKeyDown={moveWithKeys} className="flex gap-1 border-b border-line-strong">
             {tabs.map(({ id, name }) => (
               <button key={id} id={`tab-${id}`} type="button" role="tab" aria-selected={shown === id} aria-controls={`panel-${id}`}
                 tabIndex={shown === id ? 0 : -1} onClick={() => open(id)}
                 className={cn(
-                  "-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                  shown === id ? "border-sky-400 text-white" : "border-transparent text-slate-400 hover:text-slate-100",
+                  "-mb-px border-b-[3px] px-4 py-2 font-bold transition-colors",
+                  shown === id ? "border-brand" : "border-transparent text-muted hover:text-ink",
                 )}>{name}</button>
             ))}
           </div>

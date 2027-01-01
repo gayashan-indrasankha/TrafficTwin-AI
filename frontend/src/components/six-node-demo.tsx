@@ -1,25 +1,51 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Play, ChartNoAxesCombined, SlidersHorizontal, Check, LoaderCircle } from "lucide-react";
+import { ChartNoAxesCombined, Check, LoaderCircle, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/shell/page-header";
 import { DataLabelBadge } from "@/components/status/data-label-badge";
+import { ErrorState, LoadingState } from "@/components/status/feedback";
 import { JobStatusPoller } from "@/components/status/job-status-poller";
 import { getSimulation, startSimulation, getNetworks, estimateScenario } from "@/lib/api/client";
 import type { JobStatus } from "@/lib/contracts/JobStatus";
 import type { SimulationResult } from "@/lib/contracts/SimulationResult";
 
 import { Road } from "./scenario/route";
-import "./scenario/workspace.css";
 import Link from "next/link";
 import { NetworkMap } from "@/components/map/network-map";
 import type { NetworkSpec } from "@/lib/contracts/NetworkSpec";
 import type { SurrogateResult } from "@/lib/contracts/SurrogateResult";
 import type { ScenarioSpec } from "@/lib/contracts/SimulationResult";
 import { metrics } from "./scenario-comparison";
+import { Panel, Stat } from "@/components/ui/panel";
+import { cn } from "@/lib/utils";
 
-const field =
-  "mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-950";
+/** What the user has done and what comes next. The comparison needs one open and one closed run. */
+function Steps({ open, closed }: { open: boolean; closed: boolean }) {
+  const steps = [
+    { text: open ? "Open run saved for comparison." : "Run with all roads open", done: open },
+    { text: "Close a road and run again", done: closed },
+    { text: "Compare the two runs", done: false },
+  ];
+  const current = steps.findIndex((step) => !step.done);
+  return (
+    <ol className="grid overflow-hidden rounded-panel border border-line bg-surface sm:grid-cols-3">
+      {steps.map((step, index) => (
+        <li key={index} aria-current={index === current ? "step" : undefined}
+          className={cn("flex items-center gap-3 border-line px-5 py-3 not-first:border-t sm:not-first:border-l sm:not-first:border-t-0", index === current ? "font-bold" : "text-muted")}>
+          <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold",
+            step.done ? "bg-brand text-white" : index === current ? "bg-[#ffd24d] text-[#15211e]" : "border border-line-strong")}>
+            {step.done ? <Check aria-label="Done" className="size-3.5" strokeWidth={3} /> : index + 1}
+          </span>
+          {step.text}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const mainMetrics = ["Mean speed", "Mean total delay", "Mean journey", "Completion"];
 
 export function SixNodeDemo() {
   const [networks, setNetworks] = useState<NetworkSpec[]>([]);
@@ -114,228 +140,168 @@ export function SixNodeDemo() {
     }
   }
 
+  const closedDone = !!normal && !!result?.scenario.closed_edges.length && result.run_status === "completed";
+
   return (
-    <div className="scenario-view max-w-6xl space-y-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight">Scenario Simulator</h1>
-        <p className="mt-2 text-slate-600">
-          Compare an open road with a closure using the same demand and seed.
-        </p>
-      </header>
-      {!network && !error && <p role="status">Loading networks…</p>}
+    <div className="space-y-5">
+      <PageHeader title="Scenario Simulator" place={network ? (osm ? "bay-area" : "six-node") : undefined}>
+        Close a road and see what happens to the traffic. Both runs use the same demand and the same seed.
+      </PageHeader>
+      {!network && !error && <LoadingState message="Loading networks…" />}
       {network && (
-        <section className="grid items-stretch gap-5 md:grid-cols-[minmax(304px,2fr)_3fr] lg:grid-cols-[minmax(314px,2fr)_3fr]">
-          <fieldset
-            disabled={busy}
-            className="min-w-0 space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-sm font-medium"
-          >
+        <>
+        <Steps open={!!normal} closed={closedDone} />
+        <section className="grid items-stretch gap-5 md:grid-cols-[19rem_minmax(0,1fr)] xl:grid-cols-[21rem_minmax(0,1fr)]">
+          <fieldset disabled={busy} className="panel flex flex-col">
             <legend className="sr-only">Simulation settings</legend>
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-4 font-semibold">
-              <SlidersHorizontal size={16} className="text-teal-700" />
-              Simulation settings
-              <span className="ml-auto">
-                <DataLabelBadge label="synthetic" />
-              </span>
-            </div>
-            <label className="block">
-              Network
-              <select
-                className={field}
-                aria-label="Network"
-                value={index}
-                onChange={(e) => {
-                  reset();
-                  setIndex(Number(e.target.value));
-                  setEdge("");
-                  setDemand(networks[Number(e.target.value)].kind === "osm" ? "300" : "600");
-                }}
-              >
-                {networks.map((n, i) => (
-                  <option key={n.network_id} value={i}>
-                    {n.kind === "osm" ? "SR-87 northbound · San Jose" : "Six-node benchmark"}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {osm && (
-              <p className="text-sm text-slate-700">
-                SR-87 demand is synthetic and has not been calibrated against observed traffic.
-              </p>
-            )}
-            <div className="grid grid-cols-2 gap-3">
-              <label>
-                Demand (veh/h)
-                <input
-                  className={field}
-                  type="number"
-                  min={low}
-                  max={high}
-                  value={demand}
+            <div className="panel-head"><h2 className="text-base font-bold">Settings</h2><DataLabelBadge label="synthetic" /></div>
+            <div className="flex flex-1 flex-col gap-5 p-5">
+              <label className="block text-sm font-semibold">
+                Network
+                <select
+                  className="control mt-1.5 font-normal"
+                  aria-label="Network"
+                  value={index}
                   onChange={(e) => {
                     reset();
-                    setDemand(e.target.value);
+                    setIndex(Number(e.target.value));
+                    setEdge("");
+                    setDemand(networks[Number(e.target.value)].kind === "osm" ? "300" : "600");
                   }}
-                />
-              </label>
-              <label>
-                Seed
-                <input
-                  className={field}
-                  type="number"
-                  min={0}
-                  max={2147483647}
-                  value={seed}
-                  onChange={(e) => {
-                    reset();
-                    setSeed(e.target.value);
-                  }}
-                />
-              </label>
-            </div>
-            <p className="text-xs text-slate-600">
-              {low}–{high} veh/h · 15 min demand · {osm ? 60 : 30} min run
-            </p>
-            {!valid && <p role="alert">Use whole numbers within range and a seed from 0 to 2147483647.</p>}
-            {osm ? (
-              <label className="block">
-                Road closure
-                <select className={field} value={edge} onChange={(e) => selectEdge(e.target.value)}>
-                  <option value="">All roads open</option>
-                  {network.eligible_closures.map((e) => (
-                    <option key={e} value={e}>
-                      {e}
+                >
+                  {networks.map((n, i) => (
+                    <option key={n.network_id} value={i}>
+                      {n.kind === "osm" ? "SR-87 northbound · San Jose" : "Six-node benchmark"}
                     </option>
                   ))}
                 </select>
               </label>
-            ) : (
-              <label className="flex cursor-pointer items-center justify-between gap-2 border-y border-slate-100 py-3">
-                Close road A–B
-                <input
-                  type="checkbox"
-                  aria-label="Close road A–B"
-                  className="h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 p-1 before:block before:size-4 before:rounded-full before:bg-white before:shadow-sm checked:bg-teal-700 checked:before:translate-x-5"
-                  checked={!!edge}
-                  onChange={(e) => selectEdge(e.target.checked ? "AB" : "")}
-                />
-              </label>
-            )}
-            <div className="flex flex-wrap gap-2">
-              <Button className="primary grow px-2" disabled={!valid || busy} onClick={() => run()}>
-                {busy && sending !== "ml" ? <LoaderCircle className="animate-spin" /> : <Play />}Run
-                simulation
-              </Button>
-              {!osm && (
-                <Button
-                  className="grow px-2"
-                  variant="outline"
-                  disabled={!valid || busy}
-                  onClick={() => run(true)}
-                >
-                  {sending === "ml" ? <LoaderCircle className="animate-spin" /> : <ChartNoAxesCombined />}
-                  ML estimate
-                </Button>
+              {osm && (
+                <p className="text-sm text-muted">
+                  SR-87 demand is synthetic and has not been calibrated against observed traffic.
+                </p>
               )}
+              <div>
+                <div className="flex items-end justify-between gap-3">
+                  <label htmlFor="demand" className="pb-2.5 text-sm font-semibold">Demand (veh/h)</label>
+                  <input id="demand" className="control !w-24 text-right font-bold tabular-nums" type="number" min={low} max={high} value={demand}
+                    onChange={(e) => { reset(); setDemand(e.target.value); }} />
+                </div>
+                <input type="range" aria-label="Demand slider" min={low} max={high} step={50} value={Number(demand) || low}
+                  onChange={(e) => { reset(); setDemand(e.target.value); }} className="mt-3 block w-full accent-[var(--brand)]" />
+                <p className="mt-1 flex justify-between text-[0.8125rem] tabular-nums text-muted"><span>{low}</span><span>{high.toLocaleString("en-US")}</span></p>
+              </div>
+              {osm ? (
+                <label className="block text-sm font-semibold">
+                  Road closure
+                  <select className="control mt-1.5 font-normal" value={edge} onChange={(e) => selectEdge(e.target.value)}>
+                    <option value="">All roads open</option>
+                    {network.eligible_closures.map((e) => (
+                      <option key={e} value={e}>
+                        {e}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <label className={cn("flex cursor-pointer items-center justify-between gap-3 rounded-control border px-3.5 py-3 font-semibold transition-colors",
+                  edge ? "border-closed bg-closed-soft" : "border-line-strong")}>
+                  Close road A–B
+                  <input
+                    type="checkbox"
+                    aria-label="Close road A–B"
+                    className="h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-line-strong p-1 transition-colors before:block before:size-4 before:rounded-full before:bg-white before:transition-transform checked:bg-closed checked:before:translate-x-5"
+                    checked={!!edge}
+                    onChange={(e) => selectEdge(e.target.checked ? "AB" : "")}
+                  />
+                </label>
+              )}
+              <label className="flex items-center justify-between gap-3 text-sm font-semibold">
+                Seed
+                <input className="control !w-32 text-right font-normal tabular-nums" type="number" min={0} max={2147483647} value={seed}
+                  onChange={(e) => { reset(); setSeed(e.target.value); }} />
+              </label>
+              {!valid && <p role="alert" className="text-sm font-semibold text-danger">Use whole numbers within range and a seed from 0 to 2147483647.</p>}
+              <div className="mt-auto space-y-2.5">
+                <Button className="w-full" disabled={!valid || busy} onClick={() => run()}>
+                  {busy && sending !== "ml" ? <LoaderCircle className="animate-spin" /> : <Play />}Run simulation
+                </Button>
+                {!osm && (
+                  <Button className="w-full" variant="outline" disabled={!valid || busy} onClick={() => run(true)}>
+                    {sending === "ml" ? <LoaderCircle className="animate-spin" /> : <ChartNoAxesCombined />}
+                    ML estimate
+                  </Button>
+                )}
+                <p className="text-center text-[0.8125rem] text-muted">15 min of demand, {osm ? 60 : 30} min run</p>
+              </div>
             </div>
-            {normal && (
-              <p className="flex items-center gap-2 text-teal-800">
-                <Check size={16} />
-                Open run saved for comparison.
-              </p>
-            )}
           </fieldset>
           <div className="min-w-0">
             {osm ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="panel h-full p-4">
                 <NetworkMap network={network} selectedEdgeId={edge || null} onSelectEdge={selectEdge} />
               </div>
             ) : (
-              <Road closed={!!edge} />
+              <Road closed={!!edge} onToggle={() => selectEdge(edge ? "" : "AB")} />
             )}
           </div>
         </section>
+        </>
       )}
-      <div aria-live="polite" className="space-y-4">
+      <div aria-live="polite" className="space-y-5">
         {id && <JobStatusPoller key={id} jobId={id} onTerminal={setTerminal} />}
-        {error && (
-          <p role="alert" className="text-rose-800">
-            {error}
-          </p>
-        )}
+        {error && <ErrorState message={error} />}
         {estimate && (
-          <section className="rounded-xl border border-amber-200 bg-white p-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-semibold">Benchmark prediction</h2>
-              <DataLabelBadge label="ml_estimate" />
-              <span className="text-sm text-teal-800">Within supported range</span>
-            </div>
-            <p className="my-2 text-sm">
+          <Panel title="Model estimate" label={<DataLabelBadge label="ml_estimate" />} aside="Within supported range">
+            <dl className="grid gap-5 sm:grid-cols-3">
+              {Object.entries(estimate.predictions).map(([k, v]) => (
+                <Stat key={k} value={v.toFixed(2)} unit={estimate.units[k]}
+                  name={k.replace(/_(kmh|s)$/, "").replaceAll("_", " ").replace(/^m/, "M")} />
+              ))}
+            </dl>
+            <div className="mt-5 border-t border-line pt-4"><p className="max-w-4xl text-sm">
               The model ignores the random seed. The simple piecewise interpolation baseline was more
               accurate on both v1 validation and test data. On average in the v1 test, the model
               overestimated the increase in journey time from closing A–B by about 17 seconds.{" "}
               <a
-                className="font-medium text-teal-800 underline underline-offset-2"
+                className="link"
                 href="https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/RQ1_MODEL_CARD.md"
               >
                 RQ1 model card
               </a>
-            </p>
-            <dl className="my-4 grid gap-4 border-y border-slate-100 py-4 sm:grid-cols-3">
-              {Object.entries(estimate.predictions).map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-sm text-slate-600">
-                    {k
-                      .replace(/_(kmh|s)$/, "")
-                      .replaceAll("_", " ")
-                      .replace(/^m/, "M")}
-                  </dt>
-                  <dd className="text-xl font-semibold">
-                    {v.toFixed(2)} {estimate.units[k]}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="text-xs text-slate-600">
+            </p></div>
+            <p className="mt-2 text-[0.8125rem] text-muted">
               {estimate.model_id} · {estimate.model_version}
             </p>
-          </section>
+          </Panel>
         )}
         {result && (
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-semibold">Simulation result</h2>
-              <DataLabelBadge label={result.label} />
-              <span>Run {result.run_status}</span>
-              {normal && edge && result.run_status === "completed" && (
-                <Button className="primary sm:ml-auto" asChild>
-                  <Link
-                    href={
-                      "/scenario/compare?open=" +
-                      encodeURIComponent(normal) +
-                      "&closed=" +
-                      encodeURIComponent(result.run_id)
-                    }
-                  >
-                    Compare runs
-                  </Link>
-                </Button>
-              )}
-            </div>
+          <Panel title="Simulation result" label={<><DataLabelBadge label={result.label} /><span className="text-sm text-muted">Run {result.run_status}</span></>}
+            aside={closedDone && edge ? (
+              <Button asChild>
+                <Link href={"/scenario/compare?open=" + encodeURIComponent(normal) + "&closed=" + encodeURIComponent(result.run_id)}>
+                  Compare runs
+                </Link>
+              </Button>
+            ) : null}>
             {result.run_status !== "completed" && (
-              <p>Incomplete trip data. Comparison requires completed runs.</p>
+              <p className="mb-4 font-semibold text-closed-ink">Incomplete trip data. Comparison requires completed runs.</p>
             )}
-            <dl className="mt-4 grid grid-cols-2 gap-y-4 border-t border-slate-100 pt-4 sm:grid-cols-3 xl:grid-cols-4">
-              {metrics(result).map(([label, value]) => (
+            <dl className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+              {mainMetrics.map((name) => <Stat key={name} name={name} value={metrics(result).find(([label]) => label === name)?.[1]} />)}
+            </dl>
+            <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-line pt-4 sm:grid-cols-4 xl:grid-cols-7">
+              {metrics(result).filter(([label]) => !mainMetrics.includes(label)).map(([label, value]) => (
                 <div key={label}>
-                  <dt className="text-sm text-slate-600">{label}</dt>
-                  <dd className="text-base font-semibold tabular-nums sm:text-xl">{value}</dd>
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="font-bold tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 break-words text-xs text-slate-500">
+            <p className="mt-4 break-words text-[0.8125rem] text-muted">
               {result.run_id} · {result.sumo_version}
             </p>
-          </section>
+          </Panel>
         )}
       </div>
     </div>
