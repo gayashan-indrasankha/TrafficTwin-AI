@@ -59,4 +59,8 @@ delete a finished CCTV replay. Hesara checked the correction personally before a
 **Pasindu:** In the review of RQ3, Pasindu used Codex and noticed that the training and test footage come from different times in the same clip,
 although the plan asked for separate clips. The report names this limit and does not claim that the result holds for a new clip.
 
-_Write here: Gayashan, Lasal and Yasith._
+**Gayashan:** Claude Code told me that I could start the release check. I compared this with our roadmap, which showed that the task was still
+waiting for other work, and asked if it was sure. It checked again and corrected itself: two tasks were not finished, so I could only prepare
+the check, not complete it.
+
+_Write here: Lasal and Yasith._

@@ -1,7 +1,7 @@
 # 16. Contribution of Gayashan
 
-Drafted with Claude Code from the project records. Gayashan read it on 1 January 2027 and confirmed that it is true. The part "What I can
-explain" is still open.
+Drafted with Claude Code from the project records. Gayashan read it on 1 January 2027 and confirmed that it is true, also the part
+"What I can explain".
 
 ## My work
 
@@ -36,10 +36,11 @@ log shows which of my checks are still open.
 
 ## What I can explain
 
-_Name the parts that you can explain without help, for example how a vehicle is counted, why we tuned on validation data, or how the API
-starts a job. Only you can write this part._
+I can explain how our system counts vehicles: RF-DETR finds them in each frame, ByteTrack follows them, and each vehicle counts once when it
+crosses a line. I can explain why we chose the settings on the validation section and used the test section only once for the final model.
 
-_Write here._
+I can also explain the main result: training on our own frames made counting by type much better, especially for three-wheelers, but the total
+did not improve. I know the main limits: training and test use the same clip, and 101 of the corrected frames were not reviewed by a person.
 
 ## Records on GitHub, 1 January 2027
 
