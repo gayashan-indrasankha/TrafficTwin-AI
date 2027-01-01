@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" role="img" aria-labelledby="t d" font-family="Overpass,'Segoe UI',-apple-system,Helvetica,Arial,sans-serif">
+<title id="t">How a vehicle is counted</title><desc id="d">Five steps: read a video frame, detect vehicles with fine-tuned RF-DETR Nano, track them with ByteTrack, correct the camera movement, and count each vehicle once when it crosses the line.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14231e"/><stop offset="1" stop-color="#0b1512"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffc629"/></marker></defs>
+<rect width="1200" height="268" rx="18" fill="url(#bg)"/>
+<rect x="30" y="34" width="212" height="200" rx="12" fill="#1d2f29" stroke="#3d574e" stroke-width="1.5"/>
+<circle cx="60" cy="66" r="15" fill="#ffc629"/>
+<text x="60" y="72" font-size="17" font-weight="700" fill="#17211f" text-anchor="middle">1</text>
+<text x="50" y="114" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Read</text>
+<text x="50" y="144" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">A frame of the</text>
+<text x="50" y="169" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">recorded clip</text>
+<rect x="262" y="34" width="212" height="200" rx="12" fill="#00674f" stroke="#2f9c80" stroke-width="1.5"/>
+<circle cx="292" cy="66" r="15" fill="#ffc629"/>
+<text x="292" y="72" font-size="17" font-weight="700" fill="#17211f" text-anchor="middle">2</text>
+<text x="282" y="114" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Detect</text>
+<text x="282" y="144" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">RF-DETR Nano,</text>
+<text x="282" y="169" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">fine-tuned on</text>
+<text x="282" y="194" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">our own frames</text>
+<path d="M243 134H260" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="494" y="34" width="212" height="200" rx="12" fill="#00674f" stroke="#2f9c80" stroke-width="1.5"/>
+<circle cx="524" cy="66" r="15" fill="#ffc629"/>
+<text x="524" y="72" font-size="17" font-weight="700" fill="#17211f" text-anchor="middle">3</text>
+<text x="514" y="114" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Track</text>
+<text x="514" y="144" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">ByteTrack keeps</text>
+<text x="514" y="169" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">one number for</text>
+<text x="514" y="194" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">each vehicle</text>
+<path d="M475 134H492" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="726" y="34" width="212" height="200" rx="12" fill="#00674f" stroke="#2f9c80" stroke-width="1.5"/>
+<circle cx="756" cy="66" r="15" fill="#ffc629"/>
+<text x="756" y="72" font-size="17" font-weight="700" fill="#17211f" text-anchor="middle">4</text>
+<text x="746" y="114" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Steady</text>
+<text x="746" y="144" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">Correct the small</text>
+<text x="746" y="169" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">movements of the</text>
+<text x="746" y="194" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">handheld phone</text>
+<path d="M707 134H724" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="958" y="34" width="212" height="200" rx="12" fill="#00674f" stroke="#2f9c80" stroke-width="1.5"/>
+<circle cx="988" cy="66" r="15" fill="#ffc629"/>
+<text x="988" y="72" font-size="17" font-weight="700" fill="#17211f" text-anchor="middle">5</text>
+<text x="978" y="114" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Count</text>
+<text x="978" y="144" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">Once, when it</text>
+<text x="978" y="169" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">crosses the line, by</text>
+<text x="978" y="194" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">type and direction</text>
+<path d="M939 134H956" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>

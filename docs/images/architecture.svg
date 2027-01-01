@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 668" role="img" aria-labelledby="t d" font-family="Overpass,'Segoe UI',-apple-system,Helvetica,Arial,sans-serif">
+<title id="t">System architecture</title><desc id="d">Offline: recorded data goes through Python pipelines into versioned files. Online: the website talks to the API, which reads those files, starts background jobs and uses an SQLite database.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14231e"/><stop offset="1" stop-color="#0b1512"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffc629"/></marker></defs>
+<rect width="1200" height="668" rx="18" fill="url(#bg)"/>
+<text x="40" y="46" font-size="16" font-weight="700" fill="#ffc629" text-anchor="start" letter-spacing="1.5">OFFLINE</text>
+<text x="134" y="46" font-size="16" font-weight="400" fill="#8fa69d" text-anchor="start">prepare, train and test</text>
+<rect x="40" y="66" width="320" height="176" rx="12" fill="#1d2f29" stroke="#3d574e" stroke-width="1.5"/>
+<text x="60" y="104" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Recorded data</text>
+<text x="60" y="134" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Freeway sensors, San José</text>
+<text x="60" y="159" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Taxi GPS, Porto</text>
+<text x="60" y="184" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Our own road video, Colombo</text>
+<text x="60" y="209" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Road map, OpenStreetMap</text>
+<rect x="440" y="66" width="320" height="176" rx="12" fill="#1d2f29" stroke="#3d574e" stroke-width="1.5"/>
+<text x="460" y="104" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Python pipelines</text>
+<text x="460" y="134" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Clean and split the data</text>
+<text x="460" y="159" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Generate SUMO benchmarks</text>
+<text x="460" y="184" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Train and tune the models</text>
+<text x="460" y="209" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Calibrate, then test once</text>
+<rect x="840" y="66" width="320" height="176" rx="12" fill="#1d2f29" stroke="#3d574e" stroke-width="1.5"/>
+<text x="860" y="104" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Versioned files</text>
+<text x="860" y="134" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Trained models</text>
+<text x="860" y="159" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Test results and baselines</text>
+<text x="860" y="184" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Dataset manifests with</text>
+<text x="860" y="209" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">source, licence and checksum</text>
+<path d="M362 154H436" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M762 154H836" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M40 318H1160" stroke="#3d574e" stroke-width="1.5" stroke-dasharray="6 7"/>
+<path d="M1000 244V286H600V374" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1014" y="278" font-size="16" font-weight="600" fill="#ffc629" text-anchor="start">read only</text>
+<text x="40" y="354" font-size="16" font-weight="700" fill="#ffc629" text-anchor="start" letter-spacing="1.5">ONLINE</text>
+<text x="122" y="354" font-size="16" font-weight="400" fill="#8fa69d" text-anchor="start">while a person uses it</text>
+<rect x="40" y="378" width="320" height="250" rx="12" fill="#00674f" stroke="#2f9c80" stroke-width="1.5"/>
+<text x="60" y="416" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Website</text>
+<text x="60" y="446" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">9 pages: maps, charts, tables</text>
+<text x="60" y="471" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start"></text>
+<text x="60" y="496" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">Next.js, React, TypeScript</text>
+<text x="60" y="521" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">Tailwind CSS</text>
+<text x="60" y="546" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">MapLibre, Recharts</text>
+<rect x="440" y="378" width="320" height="250" rx="12" fill="#00674f" stroke="#2f9c80" stroke-width="1.5"/>
+<text x="460" y="416" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">API</text>
+<text x="460" y="446" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">26 routes, 15 data contracts</text>
+<text x="460" y="471" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">Checks every request</text>
+<text x="460" y="496" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">Loads models and results</text>
+<text x="460" y="521" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start"></text>
+<text x="460" y="546" font-size="17" font-weight="400" fill="#d5efe6" text-anchor="start">Python, FastAPI, Pydantic</text>
+<rect x="840" y="378" width="320" height="142" rx="12" fill="#1d2f29" stroke="#3d574e" stroke-width="1.5"/>
+<text x="860" y="416" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Background jobs</text>
+<text x="860" y="446" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">SUMO road closures</text>
+<text x="860" y="471" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Vehicle counting with RF-DETR</text>
+<text x="860" y="496" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">At most 2 at a time</text>
+<rect x="840" y="540" width="320" height="88" rx="12" fill="#1d2f29" stroke="#3d574e" stroke-width="1.5"/>
+<text x="860" y="578" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">SQLite</text>
+<text x="860" y="608" font-size="17" font-weight="400" fill="#c3d3cc" text-anchor="start">Jobs and simulation runs</text>
+<path d="M364 503H436" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M764 449H836" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M764 584H836" fill="none" stroke="#ffc629" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+</svg>
