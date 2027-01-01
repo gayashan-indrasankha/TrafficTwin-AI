@@ -93,6 +93,8 @@ it("switches to LargeST flow replay and displays the correct units", async () =>
   fireEvent.click(screen.getByRole("button", { name: "Show flow forecast" }));
   const result = await screen.findByRole("region", { name: "Flow forecast result" });
   expect(result).toHaveTextContent("vehicles per 5 min");
+  expect(result).toHaveTextContent("CC BY-NC 4.0");
+  expect(result).toHaveTextContent("Historical replay for SR-87 northbound only.");
   expect(createFlowForecast).toHaveBeenCalledWith(expect.objectContaining({ metric: "flow", source_id: "largest", origin_utc: origin }));
   expect(createSpeedForecast).not.toHaveBeenCalled();
 });

@@ -97,6 +97,10 @@ function ForecastReplay({ metric }: { metric: "speed" | "flow" }) {
       <p className="break-words">Model: {result.model_id}. Version: {result.model_version}.</p>
       <p>Recorded data period: {result.period.start_utc} to {result.period.end_utc} (end exclusive). Unit: {unit}.</p>
       <p><DataLabelBadge label="observed" /> History is recorded sensor {metric}. <DataLabelBadge label="forecast_replay" /> Forecasts use frozen models. Missing values stay missing.</p>
+      {flow && <aside className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700" aria-label="Flow data licence and limitations">
+        <p><strong>LargeST 2019 licence:</strong> <a className="underline" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> (noncommercial use).</p>
+        <p className="mt-1">Historical replay for SR-87 northbound only. Accuracy varies by station and horizon, and recorded zero counts can be unreliable. Live traffic, other corridors, and the effects of closures or incidents are outside this evaluation.</p>
+      </aside>}
       <TimeSeriesChart title={`${title} history and forecast (UTC)`} unit={unit} label="forecast_replay" history={result.history}
         forecast={result.horizons_min.map((h, i) => ({ timestamp_utc: new Date(Date.parse(result.origin_utc) + h * 60_000).toISOString(), value: result.values[i] }))} />
       <table className="w-full text-left text-sm"><caption className="text-left font-semibold">Forecast replay · {metric} in {unit}</caption>
