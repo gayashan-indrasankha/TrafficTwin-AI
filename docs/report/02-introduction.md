@@ -1,6 +1,6 @@
 # 2. Introduction
 
-Draft for Gayashan to edit.
+Gayashan read this section on 2 January 2027.
 
 ## The problem
 

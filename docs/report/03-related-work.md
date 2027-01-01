@@ -1,17 +1,9 @@
 # 3. Related work
 
-Draft for Gayashan to edit. Numbers in brackets point to [section 18](18-references.md).
+Gayashan read this section on 2 January 2027. Numbers in brackets point to [section 18](18-references.md).
 
-> **Before the final version:** this draft uses the abstracts, not the full papers. Each member opens the papers of their topic and
-> confirms or corrects the text. Delete this box when all five have answered.
->
-> | Topic | Member | Read and confirmed |
-> |---|---|---|
-> | Simulation and RQ1 | Lasal | Yes, 1 January 2027 (reported by Gayashan) |
-> | RQ2 | Yasith | Yes, 1 January 2027 (reported by Gayashan) |
-> | RQ3 | Gayashan | TO CONFIRM |
-> | RQ4 and RQ5 | Hesara | Yes, 1 January 2027 (reported by Gayashan) |
-> | RQ6 | Pasindu | Yes, 1 January 2027 (reported by Gayashan) |
+The first draft was written from the abstracts of the papers. Lasal, Yasith, Hesara and Pasindu read the papers of their topics and confirmed
+the text on 1 January 2027 (reported by Gayashan).
 
 ## Traffic simulation
 

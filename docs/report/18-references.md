@@ -1,6 +1,6 @@
 # 18. References
 
-Draft. IEEE style. Title, authors and year were checked in the publisher, DataCite or arXiv records.
+IEEE style. Title, authors and year were checked in the publisher, DataCite or arXiv records.
 
 [1] P. Alvarez Lopez et al., "Microscopic Traffic Simulation using SUMO," in *Proc. 21st Int. Conf. Intelligent Transportation Systems (ITSC)*, 2018, pp. 2575-2582, doi: [10.1109/ITSC.2018.8569938](https://doi.org/10.1109/ITSC.2018.8569938).
 

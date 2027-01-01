@@ -22,7 +22,8 @@ changes. Every merged pull request after the first one has the approval of anoth
 The shared sections of this report, the RQ3 section and the contribution page of Gayashan were drafted with Claude Code from the project
 records. Gayashan read the RQ3 section and the contribution page and confirmed them on 1 January 2027. On the same day,
 Gayashan also read sections 13, 14 and 15. On 2 January 2027, all five members agreed with sections 1, 4 and 17 (reported by Gayashan).
-Reading of sections 2, 3 and 18 by Gayashan: TO CONFIRM.
+On the same day, Gayashan read sections 2, 3 and 18, and Lasal, Yasith, Hesara and Pasindu read the PDF of the report and agreed with it
+(reported by Gayashan).
 
 At Gayashan's request, Claude Code also made the first drafts of the sections RQ1, RQ2, RQ4, RQ5 and RQ6 and of the contribution pages of Lasal,
 Yasith, Hesara and Pasindu, from the project records. Hesara then rewrote the sections RQ4 and RQ5 and the

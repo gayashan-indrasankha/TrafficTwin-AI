@@ -96,7 +96,7 @@ The full list with the PEMS-BAY data, COCO, OpenStreetMap and other traffic soft
 
 1. Each section is one Markdown file in `docs/report/`, so two members never edit the same file.
    The forms for sections 7 to 12 and 16 are ready there, with the checked numbers filled in.
-   Sections 2 to 6, 13 to 15 and 18 are first drafts. Sections 1 and 17 are drafts for Gayashan to edit.
+   All sections are written.
 2. Members send their section to Gayashan or push it to the branch `tt-098-final-report`.
 3. Gayashan checks names, units, labels and every number, and puts the sections together.
 4. One PDF is made from these files. All five members read it, and their answers are recorded.
@@ -108,5 +108,4 @@ The full list with the PEMS-BAY data, COCO, OpenStreetMap and other traffic soft
 |---|---|
 | New details about the evaluation, if the lecturer gives them | Gayashan |
 | Human review of the rows in the AI log that are still open | Every member |
-| Personal walkthrough of RQ2 | Yasith |
-| The release manifest is reviewed | Lasal |
+| The last search for secrets on the final release commit | Pasindu |

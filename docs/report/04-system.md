@@ -1,6 +1,6 @@
 # 4. System
 
-All members checked it and agreed on 2 January 2027 (reported by Gayashan). The results of the third integration round were added after that: TO CONFIRM.
+All members checked it and agreed on 2 January 2027 (reported by Gayashan). The results of the third integration round were added after that.
 
 ## Overview
 

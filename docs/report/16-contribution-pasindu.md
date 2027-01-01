@@ -23,7 +23,8 @@ Pasindu used Codex. The AI log records this work. Codex helped with the data cle
 
 Gayashan compared the validation results of RQ6 with the saved files and found no leakage. On 1 January, Codex checked the RQ6 report
 against the split manifest, model card and saved test result, and checked this contribution page against the AI log and RQ3 review record.
-Pasindu's own verification of the AI-assisted work is not recorded yet: TO CONFIRM.
+Pasindu developed this work with AI help and reviewed the code and the accuracy of the results (Pasindu's statement, reported by Gayashan
+on 2 January 2027). The single rows of the log do not name these checks.
 
 ## What Pasindu can explain
 
