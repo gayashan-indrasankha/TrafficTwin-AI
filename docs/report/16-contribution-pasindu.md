@@ -19,16 +19,17 @@ checked the 21 frames of Gayashan.
 
 ## Use of AI, and checks
 
-Pasindu used Codex. The AI log has 16 rows for this work. Codex helped with the data cleaning, the training, the tests, the documents and the pages.
+Pasindu used Codex. The AI log records this work. Codex helped with the data cleaning, the training, the tests, the documents and the pages.
 
-Gayashan compared the validation results of RQ6 with the saved files and found no leakage. In all 16 rows, Pasindu's own check is not
-recorded yet. What Pasindu checked, and how: TO CONFIRM.
+Gayashan compared the validation results of RQ6 with the saved files and found no leakage. On 1 January, Codex checked the RQ6 report
+against the split manifest, model card and saved test result, and checked this contribution page against the AI log and RQ3 review record.
+Pasindu's own verification of the AI-assisted work is not recorded yet: TO CONFIRM.
 
 ## What Pasindu can explain
 
-_Name the parts that you can explain without help, for example a model, a page or a test. Only Pasindu can write this part._
-
-_Write here._
+I can explain the main purpose and workflow of the GPS travel-time page: it uses recorded Porto taxi trips to estimate a trip time from
+the start, a user-supplied destination and the departure time. I can also explain the reported average test error at a high level and
+why the result is limited to this older Porto taxi data and supported areas.
 
 ## Records on GitHub, 1 January 2027
 
