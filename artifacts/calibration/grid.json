@@ -1,0 +1,2984 @@
+[
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.0,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1490,
+      "404451": 1484,
+      "400178": 1476,
+      "401567": 1471,
+      "404452": 1463,
+      "401597": 1458,
+      "400418": 1451,
+      "400654": 1442,
+      "400664": 1431,
+      "404453": 1421
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-amf0earj",
+      "requested": 1500,
+      "runtime_s": 2.9530000000086147,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1419,
+      "unfinished": 81,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.946,
+      "mean_speed_kmh": 101.9585617575831,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 5.649175475687096,
+      "mean_total_delay_s": 5.649175475687096,
+      "mean_journey_time_s": 199.80126849894293,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.0,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1489,
+      "404451": 1485,
+      "400178": 1477,
+      "401567": 1470,
+      "404452": 1463,
+      "401597": 1459,
+      "400418": 1451,
+      "400654": 1442,
+      "400664": 1426,
+      "404453": 1418
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-f0xfpwqs",
+      "requested": 1500,
+      "runtime_s": 2.9690000000118744,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1416,
+      "unfinished": 84,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.944,
+      "mean_speed_kmh": 101.6984928576988,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 5.650423728813553,
+      "mean_total_delay_s": 5.650423728813553,
+      "mean_journey_time_s": 200.24717514124293,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.0,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1489,
+      "404451": 1486,
+      "400178": 1478,
+      "401567": 1472,
+      "404452": 1462,
+      "401597": 1457,
+      "400418": 1450,
+      "400654": 1445,
+      "400664": 1429,
+      "404453": 1418
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-m3e9awzg",
+      "requested": 1500,
+      "runtime_s": 3.0940000000118744,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1417,
+      "unfinished": 83,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9446666666666667,
+      "mean_speed_kmh": 101.03362536749181,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 5.763232180663383,
+      "mean_total_delay_s": 5.763232180663383,
+      "mean_journey_time_s": 201.6499647141849,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.025,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1490,
+      "404451": 1484,
+      "400178": 1440,
+      "401567": 1430,
+      "404452": 1425,
+      "401597": 1420,
+      "400418": 1413,
+      "400654": 1405,
+      "400664": 1394,
+      "404453": 1418
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-05mw7__i",
+      "requested": 1500,
+      "runtime_s": 3.3280000000086147,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1416,
+      "unfinished": 84,
+      "teleport_count": 0,
+      "trips_via_detour": 33,
+      "completion_rate": 0.944,
+      "mean_speed_kmh": 100.66934777745207,
+      "mean_entry_wait_s": 0.006355932203389831,
+      "mean_time_loss_s": 10.662627118644076,
+      "mean_total_delay_s": 10.668983050847466,
+      "mean_journey_time_s": 207.1066384180791,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.025,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1489,
+      "404451": 1486,
+      "400178": 1440,
+      "401567": 1435,
+      "404452": 1426,
+      "401597": 1421,
+      "400418": 1414,
+      "400654": 1406,
+      "400664": 1392,
+      "404453": 1416
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-x04oggp7",
+      "requested": 1500,
+      "runtime_s": 3.25,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1414,
+      "unfinished": 86,
+      "teleport_count": 0,
+      "trips_via_detour": 33,
+      "completion_rate": 0.9426666666666667,
+      "mean_speed_kmh": 100.59416430676934,
+      "mean_entry_wait_s": 0.006364922206506365,
+      "mean_time_loss_s": 10.366039603960415,
+      "mean_total_delay_s": 10.372404526166921,
+      "mean_journey_time_s": 207.4016973125884,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.025,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1490,
+      "404451": 1486,
+      "400178": 1440,
+      "401567": 1436,
+      "404452": 1427,
+      "401597": 1421,
+      "400418": 1413,
+      "400654": 1408,
+      "400664": 1391,
+      "404453": 1413
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-epzrfpct",
+      "requested": 1500,
+      "runtime_s": 3.187999999994645,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1413,
+      "unfinished": 87,
+      "teleport_count": 0,
+      "trips_via_detour": 33,
+      "completion_rate": 0.942,
+      "mean_speed_kmh": 99.99015255869935,
+      "mean_entry_wait_s": 0.006369426751592357,
+      "mean_time_loss_s": 10.266659589525839,
+      "mean_total_delay_s": 10.27302901627743,
+      "mean_journey_time_s": 208.55980184005662,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.05,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1499,
+      "401957": 1490,
+      "404451": 1484,
+      "400178": 1403,
+      "401567": 1397,
+      "404452": 1390,
+      "401597": 1384,
+      "400418": 1379,
+      "400654": 1370,
+      "400664": 1359,
+      "404453": 1414
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-wihj20d6",
+      "requested": 1500,
+      "runtime_s": 3.5940000000118744,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1412,
+      "unfinished": 88,
+      "teleport_count": 0,
+      "trips_via_detour": 64,
+      "completion_rate": 0.9413333333333334,
+      "mean_speed_kmh": 99.65771971105167,
+      "mean_entry_wait_s": 0.0453257790368272,
+      "mean_time_loss_s": 15.529511331444791,
+      "mean_total_delay_s": 15.574837110481619,
+      "mean_journey_time_s": 214.38526912181302,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "393882514#0_0": 6.0,
+        "393882514#0_1": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.05,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1489,
+      "404451": 1486,
+      "400178": 1403,
+      "401567": 1398,
+      "404452": 1390,
+      "401597": 1385,
+      "400418": 1379,
+      "400654": 1371,
+      "400664": 1356,
+      "404453": 1412
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-q4_ws20d",
+      "requested": 1500,
+      "runtime_s": 3.4070000000065193,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1410,
+      "unfinished": 90,
+      "teleport_count": 0,
+      "trips_via_detour": 64,
+      "completion_rate": 0.94,
+      "mean_speed_kmh": 99.35885413437506,
+      "mean_entry_wait_s": 0.04539007092198582,
+      "mean_time_loss_s": 15.886425531914897,
+      "mean_total_delay_s": 15.931815602836883,
+      "mean_journey_time_s": 215.3163120567376,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "956137893#0_2": 5.93
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.5,
+      "bypass_fraction": 0.05,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 1498,
+      "401957": 1490,
+      "404451": 1486,
+      "400178": 1404,
+      "401567": 1398,
+      "404452": 1391,
+      "401597": 1385,
+      "400418": 1377,
+      "400654": 1373,
+      "400664": 1357,
+      "404453": 1410
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.5,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-ajtmbuj8",
+      "requested": 1500,
+      "runtime_s": 3.4059999999881256,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 1500,
+      "departed": 1500,
+      "arrived": 1410,
+      "unfinished": 90,
+      "teleport_count": 0,
+      "trips_via_detour": 64,
+      "completion_rate": 0.94,
+      "mean_speed_kmh": 98.77710068463884,
+      "mean_entry_wait_s": 0.04539007092198582,
+      "mean_time_loss_s": 16.242744680851104,
+      "mean_total_delay_s": 16.28813475177309,
+      "mean_journey_time_s": 217.0900709219858,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "956137893#0_2": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.0,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2247,
+      "401957": 2234,
+      "404451": 2225,
+      "400178": 2214,
+      "401567": 2207,
+      "404452": 2192,
+      "401597": 2185,
+      "400418": 2171,
+      "400654": 2160,
+      "400664": 2149,
+      "404453": 2128
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-yyerruv6",
+      "requested": 2250,
+      "runtime_s": 4.125,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2125,
+      "unfinished": 125,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9444444444444444,
+      "mean_speed_kmh": 101.04300539768748,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 7.3734823529411795,
+      "mean_total_delay_s": 7.3734823529411795,
+      "mean_journey_time_s": 201.29929411764707,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.0,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2247,
+      "401957": 2232,
+      "404451": 2227,
+      "400178": 2217,
+      "401567": 2203,
+      "404452": 2196,
+      "401597": 2184,
+      "400418": 2174,
+      "400654": 2162,
+      "400664": 2139,
+      "404453": 2127
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-vfdmcgec",
+      "requested": 2250,
+      "runtime_s": 4.046999999991385,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2126,
+      "unfinished": 124,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9448888888888889,
+      "mean_speed_kmh": 100.4550521592149,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 7.630399811853246,
+      "mean_total_delay_s": 7.630399811853246,
+      "mean_journey_time_s": 202.5047036688617,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.0,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2246,
+      "401957": 2232,
+      "404451": 2226,
+      "400178": 2217,
+      "401567": 2206,
+      "404452": 2193,
+      "401597": 2185,
+      "400418": 2173,
+      "400654": 2160,
+      "400664": 2143,
+      "404453": 2124
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-ohtt0wh_",
+      "requested": 2250,
+      "runtime_s": 4.032000000006519,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2123,
+      "unfinished": 127,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9435555555555556,
+      "mean_speed_kmh": 100.28503047619336,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 7.4560621761657995,
+      "mean_total_delay_s": 7.4560621761657995,
+      "mean_journey_time_s": 202.91662741403675,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.025,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2247,
+      "401957": 2235,
+      "404451": 2227,
+      "400178": 2161,
+      "401567": 2152,
+      "404452": 2139,
+      "401597": 2130,
+      "400418": 2117,
+      "400654": 2106,
+      "400664": 2096,
+      "404453": 2125
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-pj0r13w8",
+      "requested": 2250,
+      "runtime_s": 4.344000000011874,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2122,
+      "unfinished": 128,
+      "teleport_count": 0,
+      "trips_via_detour": 49,
+      "completion_rate": 0.9431111111111111,
+      "mean_speed_kmh": 99.87290333468775,
+      "mean_entry_wait_s": 0.00942507068803016,
+      "mean_time_loss_s": 12.203737040527809,
+      "mean_total_delay_s": 12.213162111215839,
+      "mean_journey_time_s": 208.5617342130066,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.025,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2247,
+      "401957": 2234,
+      "404451": 2227,
+      "400178": 2162,
+      "401567": 2151,
+      "404452": 2142,
+      "401597": 2131,
+      "400418": 2119,
+      "400654": 2108,
+      "400664": 2087,
+      "404453": 2121
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-pvt2n1ev",
+      "requested": 2250,
+      "runtime_s": 4.407000000006519,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2121,
+      "unfinished": 129,
+      "teleport_count": 0,
+      "trips_via_detour": 48,
+      "completion_rate": 0.9426666666666667,
+      "mean_speed_kmh": 99.54103117056653,
+      "mean_entry_wait_s": 0.010843941537010843,
+      "mean_time_loss_s": 11.96165959453088,
+      "mean_total_delay_s": 11.97250353606789,
+      "mean_journey_time_s": 209.1994342291372,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.025,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2246,
+      "401957": 2233,
+      "404451": 2226,
+      "400178": 2163,
+      "401567": 2150,
+      "404452": 2139,
+      "401597": 2131,
+      "400418": 2119,
+      "400654": 2107,
+      "400664": 2090,
+      "404453": 2119
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-9w1gz7fn",
+      "requested": 2250,
+      "runtime_s": 4.453000000008615,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2117,
+      "unfinished": 133,
+      "teleport_count": 0,
+      "trips_via_detour": 48,
+      "completion_rate": 0.9408888888888889,
+      "mean_speed_kmh": 99.31577981605164,
+      "mean_entry_wait_s": 0.009919697685403874,
+      "mean_time_loss_s": 11.824860651865862,
+      "mean_total_delay_s": 11.834780349551265,
+      "mean_journey_time_s": 209.62730278696267,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.05,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2247,
+      "401957": 2235,
+      "404451": 2226,
+      "400178": 2105,
+      "401567": 2096,
+      "404452": 2084,
+      "401597": 2076,
+      "400418": 2064,
+      "400654": 2052,
+      "400664": 2041,
+      "404453": 2105
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-67n03oku",
+      "requested": 2250,
+      "runtime_s": 4.796999999991385,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2102,
+      "unfinished": 148,
+      "teleport_count": 0,
+      "trips_via_detour": 84,
+      "completion_rate": 0.9342222222222222,
+      "mean_speed_kmh": 98.54114616932603,
+      "mean_entry_wait_s": 0.018553758325404377,
+      "mean_time_loss_s": 24.85987155090394,
+      "mean_total_delay_s": 24.878425309229343,
+      "mean_journey_time_s": 222.9200761179829,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837527_2": 79.95,
+        "395380954_2": 19.24,
+        "417905593#1_0": 13.5,
+        "956137893#0_2": 6.01,
+        "393882514#0_0": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.05,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2247,
+      "401957": 2234,
+      "404451": 2226,
+      "400178": 2107,
+      "401567": 2093,
+      "404452": 2087,
+      "401597": 2078,
+      "400418": 2065,
+      "400654": 2053,
+      "400664": 2034,
+      "404453": 2107
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-t38_8xp9",
+      "requested": 2250,
+      "runtime_s": 4.812999999994645,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2107,
+      "unfinished": 143,
+      "teleport_count": 0,
+      "trips_via_detour": 87,
+      "completion_rate": 0.9364444444444444,
+      "mean_speed_kmh": 98.22319352335509,
+      "mean_entry_wait_s": 0.0208827717133365,
+      "mean_time_loss_s": 22.5629805410536,
+      "mean_total_delay_s": 22.583863312766937,
+      "mean_journey_time_s": 221.75035595633602,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "956137893#0_2": 13.52,
+        "393882514#0_0": 6.0,
+        "32837527_2": 0.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 0.75,
+      "bypass_fraction": 0.05,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2246,
+      "401957": 2233,
+      "404451": 2226,
+      "400178": 2107,
+      "401567": 2093,
+      "404452": 2085,
+      "401597": 2077,
+      "400418": 2065,
+      "400654": 2053,
+      "400664": 2038,
+      "404453": 2108
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 0.75,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-5onf16ay",
+      "requested": 2250,
+      "runtime_s": 4.60899999999674,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 2250,
+      "departed": 2250,
+      "arrived": 2107,
+      "unfinished": 143,
+      "teleport_count": 0,
+      "trips_via_detour": 90,
+      "completion_rate": 0.9364444444444444,
+      "mean_speed_kmh": 97.78614722858109,
+      "mean_entry_wait_s": 0.01945894636924537,
+      "mean_time_loss_s": 21.17876127195061,
+      "mean_total_delay_s": 21.198220218319857,
+      "mean_journey_time_s": 221.077835785477,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "393882514#0_0": 6.0,
+        "956137893#0_2": 6.0,
+        "393883045#0_0": 5.33,
+        "32837527_2": 0.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.0,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2995,
+      "401957": 2977,
+      "404451": 2967,
+      "400178": 2950,
+      "401567": 2944,
+      "404452": 2922,
+      "401597": 2913,
+      "400418": 2901,
+      "400654": 2877,
+      "400664": 2853,
+      "404453": 2827
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-6a_wk3x_",
+      "requested": 3000,
+      "runtime_s": 5.265999999974156,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2825,
+      "unfinished": 175,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9416666666666667,
+      "mean_speed_kmh": 98.4686789145153,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 11.866176991150459,
+      "mean_total_delay_s": 11.866176991150459,
+      "mean_journey_time_s": 206.38442477876106,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.0,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2995,
+      "401957": 2979,
+      "404451": 2967,
+      "400178": 2951,
+      "401567": 2938,
+      "404452": 2921,
+      "401597": 2912,
+      "400418": 2888,
+      "400654": 2881,
+      "400664": 2856,
+      "404453": 2829
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-_g305olb",
+      "requested": 3000,
+      "runtime_s": 5.14100000000326,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2823,
+      "unfinished": 177,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.941,
+      "mean_speed_kmh": 98.17091281046898,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 12.095727948990405,
+      "mean_total_delay_s": 12.095727948990405,
+      "mean_journey_time_s": 207.0056677293659,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.0,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2995,
+      "401957": 2977,
+      "404451": 2969,
+      "400178": 2955,
+      "401567": 2938,
+      "404452": 2924,
+      "401597": 2912,
+      "400418": 2895,
+      "400654": 2880,
+      "400664": 2854,
+      "404453": 2835
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-lj_0lo93",
+      "requested": 3000,
+      "runtime_s": 5.062999999994645,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2833,
+      "unfinished": 167,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9443333333333334,
+      "mean_speed_kmh": 98.1152561968033,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 11.780624779385793,
+      "mean_total_delay_s": 11.780624779385793,
+      "mean_journey_time_s": 207.2326156018355,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.025,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2996,
+      "401957": 2977,
+      "404451": 2967,
+      "400178": 2878,
+      "401567": 2871,
+      "404452": 2852,
+      "401597": 2842,
+      "400418": 2829,
+      "400654": 2811,
+      "400664": 2781,
+      "404453": 2826
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-_jlf9h9t",
+      "requested": 3000,
+      "runtime_s": 5.375,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2825,
+      "unfinished": 175,
+      "teleport_count": 0,
+      "trips_via_detour": 65,
+      "completion_rate": 0.9416666666666667,
+      "mean_speed_kmh": 97.59171130355787,
+      "mean_entry_wait_s": 0.023008849557522124,
+      "mean_time_loss_s": 16.350538053097342,
+      "mean_total_delay_s": 16.373546902654862,
+      "mean_journey_time_s": 213.2353982300885,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "417905593#1_0": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.025,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2996,
+      "401957": 2979,
+      "404451": 2966,
+      "400178": 2879,
+      "401567": 2872,
+      "404452": 2848,
+      "401597": 2839,
+      "400418": 2814,
+      "400654": 2807,
+      "400664": 2779,
+      "404453": 2819
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-feiegdel",
+      "requested": 3000,
+      "runtime_s": 5.546999999991385,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2816,
+      "unfinished": 184,
+      "teleport_count": 0,
+      "trips_via_detour": 65,
+      "completion_rate": 0.9386666666666666,
+      "mean_speed_kmh": 97.22799270960112,
+      "mean_entry_wait_s": 0.023082386363636364,
+      "mean_time_loss_s": 16.690703125000024,
+      "mean_total_delay_s": 16.713785511363657,
+      "mean_journey_time_s": 214.00532670454547,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.025,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2996,
+      "401957": 2978,
+      "404451": 2969,
+      "400178": 2880,
+      "401567": 2865,
+      "404452": 2851,
+      "401597": 2841,
+      "400418": 2822,
+      "400654": 2810,
+      "400664": 2786,
+      "404453": 2825
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-i_6tn1ux",
+      "requested": 3000,
+      "runtime_s": 5.594000000011874,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2825,
+      "unfinished": 175,
+      "teleport_count": 0,
+      "trips_via_detour": 65,
+      "completion_rate": 0.9416666666666667,
+      "mean_speed_kmh": 97.12381418356134,
+      "mean_entry_wait_s": 0.023008849557522124,
+      "mean_time_loss_s": 16.70630442477877,
+      "mean_total_delay_s": 16.729313274336295,
+      "mean_journey_time_s": 214.56141592920355,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "393882514#0_0": 13.5,
+        "393882514#0_1": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.05,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2996,
+      "401957": 2976,
+      "404451": 2970,
+      "400178": 2805,
+      "401567": 2796,
+      "404452": 2780,
+      "401597": 2775,
+      "400418": 2757,
+      "400654": 2733,
+      "400664": 2709,
+      "404453": 2780
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-6l6bc54w",
+      "requested": 3000,
+      "runtime_s": 6.328000000008615,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2777,
+      "unfinished": 223,
+      "teleport_count": 0,
+      "trips_via_detour": 91,
+      "completion_rate": 0.9256666666666666,
+      "mean_speed_kmh": 96.62070829810087,
+      "mean_entry_wait_s": 0.03276917536910335,
+      "mean_time_loss_s": 31.892596326971486,
+      "mean_total_delay_s": 31.92536550234059,
+      "mean_journey_time_s": 229.68203096867123,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "395380950_2": 119.63,
+        "32837527_2": 79.95,
+        "395380954_2": 64.24,
+        "417905593#1_0": 20.6,
+        "393883045#0_0": 13.54
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.05,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2996,
+      "401957": 2979,
+      "404451": 2965,
+      "400178": 2806,
+      "401567": 2797,
+      "404452": 2773,
+      "401597": 2766,
+      "400418": 2748,
+      "400654": 2736,
+      "400664": 2709,
+      "404453": 2781
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-gcbrd6zk",
+      "requested": 3000,
+      "runtime_s": 6.328000000008615,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2776,
+      "unfinished": 224,
+      "teleport_count": 0,
+      "trips_via_detour": 92,
+      "completion_rate": 0.9253333333333333,
+      "mean_speed_kmh": 96.24921726240626,
+      "mean_entry_wait_s": 0.03314121037463977,
+      "mean_time_loss_s": 33.250317002881815,
+      "mean_total_delay_s": 33.28345821325645,
+      "mean_journey_time_s": 231.60338616714697,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "395380950_2": 119.63,
+        "32837527_2": 79.95,
+        "395380954_2": 64.24,
+        "956137893#0_2": 13.51,
+        "32837584_2": 8.12
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.0,
+      "bypass_fraction": 0.05,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 2996,
+      "401957": 2978,
+      "404451": 2969,
+      "400178": 2806,
+      "401567": 2792,
+      "404452": 2777,
+      "401597": 2769,
+      "400418": 2753,
+      "400654": 2739,
+      "400664": 2716,
+      "404453": 2780
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.0,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-ey7im4so",
+      "requested": 3000,
+      "runtime_s": 6.23399999999674,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3000,
+      "departed": 3000,
+      "arrived": 2776,
+      "unfinished": 224,
+      "teleport_count": 0,
+      "trips_via_detour": 86,
+      "completion_rate": 0.9253333333333333,
+      "mean_speed_kmh": 96.22139521090475,
+      "mean_entry_wait_s": 0.030979827089337175,
+      "mean_time_loss_s": 33.477301873198755,
+      "mean_total_delay_s": 33.508281700288094,
+      "mean_journey_time_s": 232.203530259366,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "395380950_2": 119.63,
+        "32837527_2": 79.95,
+        "395380954_2": 64.24,
+        "32837584_2": 45.63,
+        "393882514#0_0": 13.51
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.0,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3744,
+      "401957": 3721,
+      "404451": 3708,
+      "400178": 3689,
+      "401567": 3677,
+      "404452": 3655,
+      "401597": 3641,
+      "400418": 3620,
+      "400654": 3598,
+      "400664": 3558,
+      "404453": 3522
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-qfsfdt1d",
+      "requested": 3750,
+      "runtime_s": 6.219000000011874,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3516,
+      "unfinished": 234,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9376,
+      "mean_speed_kmh": 95.30840112074216,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 18.20606655290107,
+      "mean_total_delay_s": 18.20606655290107,
+      "mean_journey_time_s": 213.01678043230945,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.0,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3744,
+      "401957": 3717,
+      "404451": 3706,
+      "400178": 3690,
+      "401567": 3675,
+      "404452": 3646,
+      "401597": 3631,
+      "400418": 3613,
+      "400654": 3590,
+      "400664": 3561,
+      "404453": 3533
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-mxwov_rf",
+      "requested": 3750,
+      "runtime_s": 6.125,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3527,
+      "unfinished": 223,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9405333333333333,
+      "mean_speed_kmh": 94.98115374638137,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 18.621573575276408,
+      "mean_total_delay_s": 18.621573575276408,
+      "mean_journey_time_s": 213.8622058406578,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.0,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3744,
+      "401957": 3721,
+      "404451": 3710,
+      "400178": 3692,
+      "401567": 3675,
+      "404452": 3656,
+      "401597": 3644,
+      "400418": 3622,
+      "400654": 3590,
+      "400664": 3554,
+      "404453": 3521
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-idjqe47g",
+      "requested": 3750,
+      "runtime_s": 6.125,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3520,
+      "unfinished": 230,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9386666666666666,
+      "mean_speed_kmh": 95.12104148702737,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 18.190119318181825,
+      "mean_total_delay_s": 18.190119318181825,
+      "mean_journey_time_s": 213.56193181818182,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.025,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3744,
+      "401957": 3721,
+      "404451": 3708,
+      "400178": 3598,
+      "401567": 3585,
+      "404452": 3563,
+      "401597": 3554,
+      "400418": 3525,
+      "400654": 3508,
+      "400664": 3466,
+      "404453": 3520
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-tdkz5geo",
+      "requested": 3750,
+      "runtime_s": 6.8439999999827705,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3517,
+      "unfinished": 233,
+      "teleport_count": 0,
+      "trips_via_detour": 78,
+      "completion_rate": 0.9378666666666666,
+      "mean_speed_kmh": 94.66418415123657,
+      "mean_entry_wait_s": 0.012510662496445835,
+      "mean_time_loss_s": 23.060659653113515,
+      "mean_total_delay_s": 23.07317031560996,
+      "mean_journey_time_s": 220.14671595109468,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "956137893#0_2": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.025,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3744,
+      "401957": 3719,
+      "404451": 3707,
+      "400178": 3598,
+      "401567": 3586,
+      "404452": 3556,
+      "401597": 3543,
+      "400418": 3520,
+      "400654": 3495,
+      "400664": 3474,
+      "404453": 3526
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-nfpi6sm9",
+      "requested": 3750,
+      "runtime_s": 7.01500000001397,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3520,
+      "unfinished": 230,
+      "teleport_count": 0,
+      "trips_via_detour": 80,
+      "completion_rate": 0.9386666666666666,
+      "mean_speed_kmh": 94.10141321698073,
+      "mean_entry_wait_s": 0.0125,
+      "mean_time_loss_s": 23.46068749999999,
+      "mean_total_delay_s": 23.47318749999999,
+      "mean_journey_time_s": 221.05710227272726,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "393882514#0_0": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.025,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3744,
+      "401957": 3723,
+      "404451": 3709,
+      "400178": 3596,
+      "401567": 3580,
+      "404452": 3565,
+      "401597": 3555,
+      "400418": 3532,
+      "400654": 3497,
+      "400664": 3475,
+      "404453": 3520
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-jr2fy2z0",
+      "requested": 3750,
+      "runtime_s": 6.85899999999674,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3517,
+      "unfinished": 233,
+      "teleport_count": 0,
+      "trips_via_detour": 78,
+      "completion_rate": 0.9378666666666666,
+      "mean_speed_kmh": 94.3390259580828,
+      "mean_entry_wait_s": 0.01194199601933466,
+      "mean_time_loss_s": 23.21145009951663,
+      "mean_total_delay_s": 23.223392095535964,
+      "mean_journey_time_s": 220.8359397213534,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "956137893#0_2": 13.51,
+        "417905593#1_0": 13.5
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.05,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3744,
+      "401957": 3722,
+      "404451": 3707,
+      "400178": 3506,
+      "401567": 3489,
+      "404452": 3472,
+      "401597": 3462,
+      "400418": 3436,
+      "400654": 3417,
+      "400664": 3384,
+      "404453": 3446
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-vvoroxqm",
+      "requested": 3750,
+      "runtime_s": 7.828000000008615,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3442,
+      "unfinished": 308,
+      "teleport_count": 0,
+      "trips_via_detour": 90,
+      "completion_rate": 0.9178666666666667,
+      "mean_speed_kmh": 94.49008146669185,
+      "mean_entry_wait_s": 0.01336432306798373,
+      "mean_time_loss_s": 39.058320743753576,
+      "mean_total_delay_s": 39.07168506682156,
+      "mean_journey_time_s": 236.5642068564788,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837584_2": 195.74,
+        "395380950_2": 119.63,
+        "32837527_2": 79.95,
+        "395380954_2": 64.24,
+        "393882514#0_0": 13.5
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.05,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3745,
+      "401957": 3719,
+      "404451": 3707,
+      "400178": 3506,
+      "401567": 3491,
+      "404452": 3471,
+      "401597": 3456,
+      "400418": 3431,
+      "400654": 3410,
+      "400664": 3385,
+      "404453": 3451
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-jdkz5xte",
+      "requested": 3750,
+      "runtime_s": 7.9689999999827705,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3443,
+      "unfinished": 307,
+      "teleport_count": 0,
+      "trips_via_detour": 89,
+      "completion_rate": 0.9181333333333334,
+      "mean_speed_kmh": 94.03730992683133,
+      "mean_entry_wait_s": 0.012198663955852455,
+      "mean_time_loss_s": 38.47960499564333,
+      "mean_total_delay_s": 38.49180365959918,
+      "mean_journey_time_s": 236.54719721173396,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837584_2": 195.79,
+        "395380950_2": 119.63,
+        "32837527_2": 79.95,
+        "395380954_2": 64.24,
+        "393882514#0_0": 13.52
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.25,
+      "bypass_fraction": 0.05,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 3745,
+      "401957": 3723,
+      "404451": 3709,
+      "400178": 3505,
+      "401567": 3488,
+      "404452": 3473,
+      "401597": 3463,
+      "400418": 3442,
+      "400654": 3407,
+      "400664": 3387,
+      "404453": 3438
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.25,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-_avtp4qu",
+      "requested": 3750,
+      "runtime_s": 7.937999999994645,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 3750,
+      "departed": 3750,
+      "arrived": 3433,
+      "unfinished": 317,
+      "teleport_count": 0,
+      "trips_via_detour": 80,
+      "completion_rate": 0.9154666666666667,
+      "mean_speed_kmh": 93.97628307848012,
+      "mean_entry_wait_s": 0.012816778327993009,
+      "mean_time_loss_s": 39.18977861928348,
+      "mean_total_delay_s": 39.202595397611475,
+      "mean_journey_time_s": 236.86251092339063,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837584_2": 203.07,
+        "395380950_2": 119.45,
+        "32837527_2": 79.77,
+        "395380954_2": 64.06,
+        "956137893#0_2": 13.52
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.0,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4493,
+      "401957": 4465,
+      "404451": 4448,
+      "400178": 4430,
+      "401567": 4403,
+      "404452": 4375,
+      "401597": 4358,
+      "400418": 4340,
+      "400654": 4306,
+      "400664": 4269,
+      "404453": 4241
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-4narlr5l",
+      "requested": 4500,
+      "runtime_s": 7.217999999993481,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4235,
+      "unfinished": 265,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9411111111111111,
+      "mean_speed_kmh": 92.52564947426839,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 24.40357969303418,
+      "mean_total_delay_s": 24.40357969303418,
+      "mean_journey_time_s": 219.15962219598583,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.0,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4493,
+      "401957": 4467,
+      "404451": 4450,
+      "400178": 4422,
+      "401567": 4404,
+      "404452": 4375,
+      "401597": 4356,
+      "400418": 4342,
+      "400654": 4306,
+      "400664": 4267,
+      "404453": 4235
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-9aujtntl",
+      "requested": 4500,
+      "runtime_s": 7.125,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4229,
+      "unfinished": 271,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.9397777777777778,
+      "mean_speed_kmh": 91.6653423470132,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 25.887020572239322,
+      "mean_total_delay_s": 25.887020572239322,
+      "mean_journey_time_s": 221.24994088436983,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.0,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4493,
+      "401957": 4464,
+      "404451": 4450,
+      "400178": 4430,
+      "401567": 4405,
+      "404452": 4385,
+      "401597": 4362,
+      "400418": 4339,
+      "400654": 4301,
+      "400664": 4263,
+      "404453": 4219
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.0
+        }
+      },
+      "run_id": "sumo-lidfw18k",
+      "requested": 4500,
+      "runtime_s": 7.23399999999674,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4212,
+      "unfinished": 288,
+      "teleport_count": 0,
+      "trips_via_detour": 0,
+      "completion_rate": 0.936,
+      "mean_speed_kmh": 92.29544306658936,
+      "mean_entry_wait_s": 0.0,
+      "mean_time_loss_s": 24.56479344729347,
+      "mean_total_delay_s": 24.56479344729347,
+      "mean_journey_time_s": 219.8034188034188,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {}
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.025,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4493,
+      "401957": 4465,
+      "404451": 4446,
+      "400178": 4320,
+      "401567": 4295,
+      "404452": 4265,
+      "401597": 4253,
+      "400418": 4231,
+      "400654": 4202,
+      "400664": 4165,
+      "404453": 4218
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-in7s8f8y",
+      "requested": 4500,
+      "runtime_s": 9.10899999999674,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4210,
+      "unfinished": 290,
+      "teleport_count": 0,
+      "trips_via_detour": 87,
+      "completion_rate": 0.9355555555555556,
+      "mean_speed_kmh": 91.88302670124959,
+      "mean_entry_wait_s": 0.01163895486935867,
+      "mean_time_loss_s": 31.620524940617496,
+      "mean_total_delay_s": 31.632163895486855,
+      "mean_journey_time_s": 228.58004750593824,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "956137893#0_2": 6.03,
+        "393882514#0_0": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.025,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4492,
+      "401957": 4466,
+      "404451": 4453,
+      "400178": 4313,
+      "401567": 4291,
+      "404452": 4266,
+      "401597": 4251,
+      "400418": 4232,
+      "400654": 4201,
+      "400664": 4161,
+      "404453": 4207
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-su604pzk",
+      "requested": 4500,
+      "runtime_s": 10.030999999988126,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4205,
+      "unfinished": 295,
+      "teleport_count": 0,
+      "trips_via_detour": 83,
+      "completion_rate": 0.9344444444444444,
+      "mean_speed_kmh": 91.46751139281443,
+      "mean_entry_wait_s": 0.008323424494649227,
+      "mean_time_loss_s": 31.901077288941668,
+      "mean_total_delay_s": 31.909400713436316,
+      "mean_journey_time_s": 229.3605231866825,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837527_2": 79.95,
+        "395380954_2": 19.24,
+        "956137893#0_2": 6.01,
+        "393882514#0_0": 6.0,
+        "393882514#0_1": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.025,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4492,
+      "401957": 4466,
+      "404451": 4450,
+      "400178": 4316,
+      "401567": 4294,
+      "404452": 4277,
+      "401597": 4255,
+      "400418": 4231,
+      "400654": 4203,
+      "400664": 4163,
+      "404453": 4197
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.025
+        }
+      },
+      "run_id": "sumo-e2mqiehv",
+      "requested": 4500,
+      "runtime_s": 9.187000000005355,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4190,
+      "unfinished": 310,
+      "teleport_count": 0,
+      "trips_via_detour": 86,
+      "completion_rate": 0.9311111111111111,
+      "mean_speed_kmh": 91.27623184782115,
+      "mean_entry_wait_s": 0.012410501193317422,
+      "mean_time_loss_s": 32.06911455847256,
+      "mean_total_delay_s": 32.08152505966588,
+      "mean_journey_time_s": 229.51145584725538,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837527_2": 72.39,
+        "956137893#0_2": 6.02,
+        "393882514#0_1": 6.01,
+        "393882514#0_0": 6.0
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.05,
+      "seed": 17
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4493,
+      "401957": 4466,
+      "404451": 4448,
+      "400178": 4211,
+      "401567": 4183,
+      "404452": 4161,
+      "401597": 4145,
+      "400418": 4117,
+      "400654": 4089,
+      "400664": 4059,
+      "404453": 4112
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 17,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-sprx439p",
+      "requested": 4500,
+      "runtime_s": 9.640999999974156,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4105,
+      "unfinished": 395,
+      "teleport_count": 0,
+      "trips_via_detour": 91,
+      "completion_rate": 0.9122222222222223,
+      "mean_speed_kmh": 91.28683952715068,
+      "mean_entry_wait_s": 0.012423873325213155,
+      "mean_time_loss_s": 46.452187576126626,
+      "mean_total_delay_s": 46.464611449451844,
+      "mean_journey_time_s": 243.5605359317905,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837584_2": 480.15,
+        "395380950_2": 119.63,
+        "32837527_2": 79.95,
+        "395380954_2": 64.24,
+        "393882514#0_0": 13.5
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.05,
+      "seed": 18
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4492,
+      "401957": 4466,
+      "404451": 4453,
+      "400178": 4202,
+      "401567": 4183,
+      "404452": 4159,
+      "401597": 4144,
+      "400418": 4123,
+      "400654": 4094,
+      "400664": 4059,
+      "404453": 4108
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 18,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-jkco6hi_",
+      "requested": 4500,
+      "runtime_s": 9.515999999974156,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4103,
+      "unfinished": 397,
+      "teleport_count": 0,
+      "trips_via_detour": 85,
+      "completion_rate": 0.9117777777777778,
+      "mean_speed_kmh": 90.51835391772048,
+      "mean_entry_wait_s": 0.011211308798440166,
+      "mean_time_loss_s": 46.53904460151112,
+      "mean_total_delay_s": 46.55025591030956,
+      "mean_journey_time_s": 244.05142578601024,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837584_2": 480.69,
+        "395380950_2": 119.63,
+        "32837527_2": 79.95,
+        "965512033_2": 66.01,
+        "395380954_2": 64.24
+      }
+    }
+  },
+  {
+    "config": {
+      "schedule": "sr87-n-v1-whole-second-schedule-v1",
+      "base_vph": 3000,
+      "multiplier": 1.5,
+      "bypass_fraction": 0.05,
+      "seed": 19
+    },
+    "label": "simulated",
+    "status": "eligible",
+    "counts": {
+      "401129": 4492,
+      "401957": 4465,
+      "404451": 4452,
+      "400178": 4208,
+      "401567": 4184,
+      "404452": 4158,
+      "401597": 4141,
+      "400418": 4127,
+      "400654": 4090,
+      "400664": 4041,
+      "404453": 4091
+    },
+    "result": {
+      "schema_version": "1.0",
+      "label": "simulated",
+      "scenario": {
+        "schema_version": "1.0",
+        "label": "synthetic",
+        "network_id": "sr87-n",
+        "network_version": "sr87-n-v1",
+        "closed_edges": [],
+        "route_policy": "fixed-split",
+        "seed": 19,
+        "sim_end_s": 3600,
+        "factors": {
+          "base_vph": 3000,
+          "multiplier": 1.5,
+          "route_split": 0.05
+        }
+      },
+      "run_id": "sumo-jwx22mqm",
+      "requested": 4500,
+      "runtime_s": 9.187999999994645,
+      "sumo_version": "Eclipse SUMO sumo 1.29.0",
+      "loaded": 4500,
+      "departed": 4500,
+      "arrived": 4082,
+      "unfinished": 418,
+      "teleport_count": 0,
+      "trips_via_detour": 88,
+      "completion_rate": 0.9071111111111111,
+      "mean_speed_kmh": 90.85413974534767,
+      "mean_entry_wait_s": 0.011513963743263106,
+      "mean_time_loss_s": 45.637158255757,
+      "mean_total_delay_s": 45.64867221950026,
+      "mean_journey_time_s": 243.20578147966683,
+      "run_status": "partial"
+    },
+    "last_step_queues": {
+      "step": 3599.0,
+      "top_lane_queue_lengths_m": {
+        "32837584_2": 480.69,
+        "395380950_2": 118.83,
+        "32837527_2": 79.16,
+        "395380954_2": 63.44,
+        "417905593#1_0": 21.0
+      }
+    }
+  }
+]
