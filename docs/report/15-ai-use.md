@@ -20,7 +20,11 @@ made the decisions, filmed the clips, counted the vehicles, labelled the frames,
 changes. Every merged pull request after the first one has the approval of another member on GitHub.
 
 The shared sections of this report, the RQ3 section and the contribution page of Gayashan were drafted with Claude Code from the project
-records. Gayashan read the RQ3 section and the contribution page and confirmed them on 1 January 2027. The shared sections: TO CONFIRM. How the other members wrote their sections: TO CONFIRM.
+records. Gayashan read the RQ3 section and the contribution page and confirmed them on 1 January 2027. The shared sections:
+TO CONFIRM.
+
+At Gayashan's request, Claude Code also made the first drafts of the sections RQ1, RQ2, RQ4, RQ5 and RQ6 and of the contribution pages of Lasal,
+Yasith, Hesara and Pasindu, from the project records. Each member reads and corrects their own pages: TO CONFIRM.
 
 AI also touched the data of one experiment. In RQ3, Claude Code corrected the labels of 112 of the 139 frames. No person has reviewed
 101 of them. The test result does not use these labels, because people counted the test vehicles by hand. But the model learned from

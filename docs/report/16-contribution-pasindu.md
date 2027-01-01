@@ -1,37 +1,38 @@
 # 16. Contribution of Pasindu
 
-Draft. Pasindu writes this page about their own work.
+First draft by Gayashan with Claude Code, from the project records. Pasindu reads and corrects it: TO CONFIRM.
 
-> **How to use this form.** Replace every "Write here" with your own words. Write only what you did yourself. Delete this box and
-> the questions in _italics_ when you finish. Do not write your index number here, because the repository is public.
+## Work of Pasindu
 
-## My work
+**Taxi travel time (RQ6).** Pasindu was responsible for this experiment: choosing and cleaning the Porto data, the baselines, the trained model,
+the single test and the model card. Pasindu was also responsible for the GPS page and its API.
 
-_What did you build, test or write? Which part are you most proud of?_
+**Website base.** Pasindu was responsible for the frontend shell, the navigation and the shared map and charts that the other pages use.
 
-_Write here._
+**Dashboard and About.** Pasindu was responsible for these two pages and for several corrections after the integration review.
 
-## How I worked with the others
+## Work with the others
 
-_Whose work did you check or help with? Who helped you?_
+Gayashan reviewed the pull requests, and Lasal reviewed the RQ6 experiment. Pasindu reviewed or approved ten merged pull requests. In the review of RQ3,
+Pasindu found that the split was not by clip, as the plan asked, and checked 11 frames that an AI assistant had corrected. Pasindu also labelled 27 frames and
+checked the 21 frames of Gayashan.
 
-_Write here._
+## Use of AI, and checks
 
-## How I used AI, and how I checked it
+Pasindu used Codex. The AI log has 16 rows for this work. Codex helped with the data cleaning, the training, the tests, the documents and the pages.
 
-_What did AI tools do for you? What did you check yourself, and how? It is fine to say that something was not checked._
+Gayashan compared the validation results of RQ6 with the saved files and found no leakage. In all 16 rows, Pasindu's own check is not
+recorded yet. What Pasindu checked, and how: TO CONFIRM.
 
-_Write here._
+## What Pasindu can explain
 
-## What I can explain
-
-_Name the parts that you can explain without help, for example a model, a page or a test._
+_Name the parts that you can explain without help, for example a model, a page or a test. Only Pasindu can write this part._
 
 _Write here._
 
 ## Records on GitHub, 1 January 2027
 
-This list helps you to remember. The person who opened a pull request did not always do all of the work in it. Say so where it is true.
+The person who opened a pull request did not always do all of the work in it.
 
 **Opened and merged (14):**
 

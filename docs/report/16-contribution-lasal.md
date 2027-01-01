@@ -1,37 +1,39 @@
 # 16. Contribution of Lasal
 
-Draft. Lasal writes this page about their own work.
+First draft by Gayashan with Claude Code, from the project records. Lasal reads and corrects it: TO CONFIRM.
 
-> **How to use this form.** Replace every "Write here" with your own words. Write only what you did yourself. Delete this box and
-> the questions in _italics_ when you finish. Do not write your index number here, because the repository is public.
+## Work of Lasal
 
-## My work
+**Simulation and surrogate (RQ1).** Lasal was responsible for the six-node experiment. This covers the delay metrics, the SUMO runs, two datasets
+(240 and 1,200 simulated runs), the trained models, the test and the model card.
 
-_What did you build, test or write? Which part are you most proud of?_
+**SR-87 network.** Lasal proposed the SR-87 corridor and was responsible for its network in SUMO with seven possible closures. This network is also the base
+of the calibration in RQ4.
 
-_Write here._
+**Scenario Simulator.** Lasal was responsible for this page and its API. It shows a fast estimate and can compare it with real SUMO runs.
 
-## How I worked with the others
+## Work with the others
 
-_Whose work did you check or help with? Who helped you?_
+Gayashan reviewed the RQ1 experiment and the pull requests. Lasal prepared the hourly SR-87 simulation that Hesara used for the calibration, and
+reviewed the README. For the counting experiment, Lasal filmed the two clips, labelled 26 frames and checked the 31 frames of Yasith.
 
-_Write here._
+## Use of AI, and checks
 
-## How I used AI, and how I checked it
+Lasal used Codex. The AI log has 26 rows for this work. Codex helped with the simulation code, the datasets, the training, the tests, the
+documents and the page.
 
-_What did AI tools do for you? What did you check yourself, and how? It is fine to say that something was not checked._
+The log records that Lasal personally went through the SUMO runner, the v2 dataset, the training and the choice of models, the SR-87 closures, the final
+evaluation and the Scenario Simulator. In 11 rows, a human check is still open or partly open.
 
-_Write here._
+## What Lasal can explain
 
-## What I can explain
-
-_Name the parts that you can explain without help, for example a model, a page or a test._
+_Name the parts that you can explain without help, for example a model, a page or a test. Only Lasal can write this part._
 
 _Write here._
 
 ## Records on GitHub, 1 January 2027
 
-This list helps you to remember. The person who opened a pull request did not always do all of the work in it. Say so where it is true.
+The person who opened a pull request did not always do all of the work in it.
 
 **Opened and merged (14):**
 

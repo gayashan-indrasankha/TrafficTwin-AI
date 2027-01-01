@@ -1,37 +1,41 @@
 # 16. Contribution of Hesara
 
-Draft. Hesara writes this page about their own work.
+First draft by Gayashan with Claude Code, from the project records. Hesara reads and corrects it: TO CONFIRM.
 
-> **How to use this form.** Replace every "Write here" with your own words. Write only what you did yourself. Delete this box and
-> the questions in _italics_ when you finish. Do not write your index number here, because the repository is public.
+## Work of Hesara
 
-## My work
+**Flow forecasting (RQ5) and calibration (RQ4).** Hesara was responsible for both experiments, from the data to the test and the report. This
+includes the Sensors, Flow and Calibration views of the application.
 
-_What did you build, test or write? Which part are you most proud of?_
+**Data and contracts.** Hesara was responsible for the shared JSON formats, the description of the LargeST data and the code that reads the sensor data.
 
-_Write here._
+**Running the system.** Hesara was responsible for starting the website and the API together in Docker, the security checks and the Docker check on GitHub.
+Hesara also connected the first SUMO jobs to the Scenario page.
 
-## How I worked with the others
+## Work with the others
 
-_Whose work did you check or help with? Who helped you?_
+Gayashan and Pasindu reviewed the pull requests. Hesara reviewed or approved 14 merged pull requests, most of them from Gayashan, and reviewed the RQ2
+experiment of Yasith. In the review of PR 60, Hesara found a problem with the deletion of old video files, and it was fixed before the
+merge. Hesara counted the vehicles of the test section for RQ3 separately from Yasith. Hesara also labelled 34 frames and
+checked the 27 frames of Pasindu.
 
-_Write here._
+## Use of AI, and checks
 
-## How I used AI, and how I checked it
+Hesara used Codex. The AI log has 20 rows for this work. Codex helped with the data code, the training, the calibration, the tests, the Docker
+setup and the pages.
 
-_What did AI tools do for you? What did you check yourself, and how? It is fine to say that something was not checked._
+Some results have a second check in the log. For example, Gayashan repeated the sensor calculations on made-up data with other code, and an independent
+calculation matched 432 baseline scores. In 8 rows, a human check is still open or partly open.
 
-_Write here._
+## What Hesara can explain
 
-## What I can explain
-
-_Name the parts that you can explain without help, for example a model, a page or a test._
+_Name the parts that you can explain without help, for example a model, a page or a test. Only Hesara can write this part._
 
 _Write here._
 
 ## Records on GitHub, 1 January 2027
 
-This list helps you to remember. The person who opened a pull request did not always do all of the work in it. Say so where it is true.
+The person who opened a pull request did not always do all of the work in it.
 
 **Opened and merged (15):**
 
