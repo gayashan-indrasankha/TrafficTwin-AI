@@ -41,7 +41,7 @@ Five university students built it as an Applied Machine Learning project, from d
 
 ### 1. Close a road and compare
 
-![Compare runs: with road A–B closed, the mean journey rises from 130.25 to 268.62 seconds and all 135 vehicles take the detour](docs/images/compare.webp)
+![Compare runs: with road A–B closed, the mean journey rises from 130.25 to 268.62 seconds and all 135 vehicles take the detour](docs/images/compare-dark.webp)
 
 Run the traffic with all roads open, close a road and run it again with the same demand and random seed. Each run is a real [Eclipse SUMO](https://eclipse.dev/sumo/) simulation in the background. In this run, all 135 vehicles took the detour and the mean journey doubled from 130 to 269 seconds (`simulated`).
 
@@ -49,7 +49,7 @@ It also works on a map of the SR-87 freeway in San José, built from OpenStreetM
 
 ### 2. Count vehicles in video
 
-![The fine-tuned detector draws boxes around buses, cars, three-wheelers and a motorcycle in a recorded clip from Pettah, Colombo](docs/images/vehicle-detection.webp)
+![The fine-tuned detector draws boxes around buses, cars, three-wheelers and a motorcycle in a recorded clip from Pettah, Colombo](docs/images/vehicle-detection-dark.webp)
 
 Three-wheelers are everywhere in Sri Lanka, but the pretrained detector does not know them. In our test it counted **0 of 68**. We filmed our own clips, labelled 139 frames and fine-tuned the model. It then counted **70**, and the counting error by vehicle type fell by 76%. The test was a later part of the same clip, so we do not claim the same result for another road.
 
@@ -57,8 +57,8 @@ Three-wheelers are everywhere in Sri Lanka, but the pretrained detector does not
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/forecast.webp" alt="Flow forecast for one SR-87 sensor, 15, 30 and 60 minutes after 14:00 UTC on 5 November 2019"></td>
-<td width="50%"><img src="docs/images/gps.webp" alt="Map of Porto with taxi speeds for each square and an estimated trip time of 11 minutes 14 seconds"></td>
+<td width="50%"><img src="docs/images/forecast-dark.webp" alt="Flow forecast for one SR-87 sensor, 15, 30 and 60 minutes after 14:00 UTC on 5 November 2019"></td>
+<td width="50%"><img src="docs/images/gps-dark.webp" alt="Map of Porto with taxi speeds for each square and an estimated trip time of 11 minutes 14 seconds"></td>
 </tr>
 <tr>
 <td><b>Forecasting.</b> Go back to any moment in the recorded test period and see what the model would have predicted 15, 30 and 60 minutes ahead (<code>forecast_replay</code>).</td>
@@ -68,7 +68,7 @@ Three-wheelers are everywhere in Sri Lanka, but the pretrained detector does not
 
 ### 4. Know where every number comes from
 
-![Dashboard with four separate places: the SR-87 freeway, the six-node test network, Porto and Pettah](docs/images/dashboard.webp)
+![Dashboard with four separate places: the SR-87 freeway, the six-node test network, Porto and Pettah](docs/images/dashboard-dark.webp)
 
 Each number carries one label: observed, simulated, ML estimate, forecast replay or synthetic. The data comes from four separate places, and the app never mixes them. The design comes from road signs, works on a phone and has a light and a dark theme.
 
@@ -89,7 +89,7 @@ Error is the mean absolute error (MAE). The tasks have different units and place
 
 The app shows every final test, including the ones we lost:
 
-![Model Evaluation page: each bar is the model error as a share of the best baseline error. Three orange bars show where the baseline was better](docs/images/evaluation.webp)
+![Model Evaluation page: each bar is the model error as a share of the best baseline error. Three orange bars show where the baseline was better](docs/images/evaluation-dark.webp)
 
 **What we learned**
 
