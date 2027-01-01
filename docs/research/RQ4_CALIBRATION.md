@@ -64,6 +64,7 @@ hourly GEH values. Each row compares both settings on the same observed bins.
 
 Temporal MAE fell by 26.1% on this holdout. Absolute errors remain large.
 The eight-station sensitivity view reuses frozen predictions without reselection.
+After calibration, pooled held-out MAE at the two lane-mismatch stations (400178 and 404452) rose from 807.55 to 1,161.13 vehicles per station-hour.
 The two excluded sensors report two lanes while the newer OSM network maps three.
 The primary analysis keeps them with no scaling. Empty starts, missing ramp demand,
 and the difference between the 2019 observations and the later network make the
