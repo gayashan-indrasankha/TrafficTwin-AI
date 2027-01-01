@@ -183,7 +183,7 @@ simulation without calibration.
 | 2 | Done: the RQ2 model card is on the About page ([74](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/74)) | Pasindu |
 | 3 | Done: the speed forecast was tested with the real RQ2 files and its time was measured (TT-096) | Yasith, Gayashan |
 | 4 | Done: the README shows the finished pages and the final design ([71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71), [77](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/77), [84](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/84)) | Gayashan |
-| 5 | Partly done: the search for secrets found no leaks on `main` at `43e022e` (NFR-4). Run it once more on the final release commit | Hesara |
+| 5 | Partly done: the search for secrets found no leaks on `main` at `43e022e` (NFR-4). Run it once more on the final release commit | Hesara or Pasindu |
 | 6 | Done: the pale buttons ([80](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/80)) and the chart label are fixed, and the final design was checked ([record](ACCESSIBILITY.md)) | Pasindu |
 | 7 | Done: all finished pages are added, and the integration review tested them together (TT-096) | Gayashan |
 | 8 | Done: the numbers in the report and slides match section 3, and the report names the limits of section 4. The slides name the main ones. Check again if they change | Gayashan |
@@ -194,5 +194,5 @@ simulation without calibration.
 
 | Role | Member | Date | Result |
 |---|---|---|---|
-| Owner | Gayashan | 1 January 2027 | Read the first draft (`160666d`) and compared five main numbers, one per experiment, with their result files. All match. The final version is not checked yet |
-| Reviewer | Lasal (planned) | TO CONFIRM | TO CONFIRM |
+| Owner | Gayashan | 1 January 2027 | Read the first draft (`160666d`) and compared five main numbers, one per experiment, with their result files. All match. On 2 January 2027, Gayashan also read the final version |
+| Reviewer | Pasindu (in place of Lasal) | TO CONFIRM | TO CONFIRM |
