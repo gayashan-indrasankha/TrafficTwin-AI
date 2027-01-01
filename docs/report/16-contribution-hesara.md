@@ -18,7 +18,7 @@ I used Codex to draft code, tests and documentation, to check saved results and 
 
 ## What I can explain
 
-TO CONFIRM in my own walkthrough. I will cover how the forecasting split keeps the test period out of model selection, how the three baselines work, and why the overall calibration improvement still leaves two stations with worse errors.
+I can explain how we split the SR-87 flow data by time, chose models and baselines on validation, and used the test period once at the end. I can also explain how we calibrated SUMO and why the overall error fell even though two stations with a lane mismatch got worse.
 
 ## Records on GitHub, 1 January 2027
 
