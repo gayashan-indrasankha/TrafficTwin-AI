@@ -70,5 +70,7 @@ test("primary button text keeps readable contrast on hover", async ({ page }) =>
   const button = page.getByRole("button", { name: "Speed", exact: true });
   await expect(button).toBeVisible();
   await button.hover();
-  await expect.poll(() => contrastRatio(button)).toBeGreaterThanOrEqual(4.5);
+  // The colour changes gradually, so wait for the end before measuring.
+  await button.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
+  expect(await contrastRatio(button)).toBeGreaterThanOrEqual(4.5);
 });
