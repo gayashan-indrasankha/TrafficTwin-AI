@@ -24,7 +24,7 @@ def test_health_reports_status_and_versions(client):
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["api_version"] == "0.1.0"
+    assert body["api_version"] == "1.0.0"
     assert body["python_version"].startswith("3.11.")
 
 

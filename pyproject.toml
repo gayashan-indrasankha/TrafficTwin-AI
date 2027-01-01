@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "traffictwin-ai"
-version = "0.1.0"
+version = "1.0.0"
 description = "Traffic simulation, short-term forecasting and what-if scenario analysis"
 requires-python = "==3.11.*"
 dependencies = [
