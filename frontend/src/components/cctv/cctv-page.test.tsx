@@ -193,7 +193,9 @@ it("updates the numbers while the clip plays, pauses, and compares with the pers
   const send = feed();
   render(<CctvPage />);
   const summary = await screen.findByRole("region", { name: "Count summary" });
-  expect(within(summary).getByText("–")).toBeVisible(); // nothing was counted yet, which is not the same as 0
+  // Nothing was counted yet, which is not the same as 0. The total and each of the six types say so.
+  expect(within(summary).getAllByText("–")).toHaveLength(7);
+  expect(within(summary).queryByText("0")).toBeNull();
   fireEvent.change(screen.getByRole("combobox", { name: "Model" }), { target: { value: "default" } });
   fireEvent.click(screen.getByRole("button", { name: "Play and detect" }));
   send([{ type: "status", message: "Loading the detector" }, new Uint8Array()]);

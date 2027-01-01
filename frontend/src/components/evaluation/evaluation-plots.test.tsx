@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { EvaluationPlots } from "./evaluation-plots";
 
-vi.mock("@/components/charts/shared-charts", () => ({ PredictionScatterChart: (props: unknown) => <div data-testid="scatter">{JSON.stringify(props)}</div> }));
+vi.mock("@/components/charts/shared-charts", () => ({ axisStyle: {}, tooltipStyle: {}, PredictionScatterChart: (props: unknown) => <div data-testid="scatter">{JSON.stringify(props)}</div> }));
 vi.mock("recharts", () => {
   const frame = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   const empty = () => null;

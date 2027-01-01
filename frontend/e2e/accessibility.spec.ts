@@ -36,10 +36,10 @@ async function contrastRatio(locator: Locator) {
 test("shared navigation and forecast legend have readable text contrast", async ({ page }) => {
   await page.goto("/components-demo");
   await expect(page.getByRole("heading", { name: "Shared components demo" })).toBeVisible();
-  const workspace = page.getByText("Workspace", { exact: true });
-  const subtitle = page.getByText("Traffic decision support", { exact: true });
+  const group = page.getByText("Traffic tools", { exact: true }).first();
+  const meaning = page.getByText("by a trained model").first();
   const legend = page.locator(".recharts-legend-wrapper").getByText("Forecast", { exact: true });
-  for (const item of [workspace, subtitle, legend]) {
+  for (const item of [group, meaning, legend]) {
     await expect(item).toBeVisible();
     expect(await contrastRatio(item)).toBeGreaterThanOrEqual(4.5);
   }
