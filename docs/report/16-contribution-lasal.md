@@ -10,16 +10,18 @@ First draft by Gayashan with Claude Code, from the project records. Lasal reads 
 **SR-87 network.** Lasal proposed the SR-87 corridor and was responsible for its network in SUMO with seven possible closures. This network is also the base
 of the calibration in RQ4.
 
-**Scenario Simulator.** Lasal was responsible for this page and its API. It shows a fast estimate and can compare it with real SUMO runs.
+**Scenario Simulator.** Lasal was responsible for this page and its API. The page compares open-road and closure runs
+in SUMO at the same demand and seed. It offers a separate ML estimate for six-node v1.
 
 ## Work with the others
 
-Gayashan reviewed the RQ1 experiment and the pull requests. Lasal prepared the hourly SR-87 simulation that Hesara used for the calibration, and
-reviewed the README. For the counting experiment, Lasal filmed the two clips, labelled 26 frames and checked the 31 frames of Yasith.
+Gayashan reviewed the RQ1 experiment and the pull requests. Lasal prepared the hourly SR-87 simulation that Hesara used for calibration.
+Lasal also reviewed the README and posted the [RQ6 peer review](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/59#issuecomment-8254777036)
+of Pasindu’s Porto travel-time model. For the counting experiment, Lasal filmed the two clips, labelled 26 frames and checked the 31 frames of Yasith.
 
 ## Use of AI, and checks
 
-Lasal used Codex. The AI log has 26 rows for this work. Codex helped with the simulation code, the datasets, the training, the tests, the
+Lasal used Codex. Before this report edit, the AI log contained 26 entries for his work. Codex helped with the simulation code, the datasets, the training, the tests, the
 documents and the page.
 
 The log records that Lasal personally went through the SUMO runner, the v2 dataset, the training and the choice of models, the SR-87 closures, the final
@@ -52,7 +54,7 @@ The person who opened a pull request did not always do all of the work in it.
 - [65](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/65) TT-064 clarify the RQ6 split manifest’s test history
 - [72](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/72) TT-025 clarify where the piecewise baseline wins on v2 with AB open
 
-**Reviews or approvals recorded on merged pull requests (1):** [71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71).
+**README approvals on merged pull requests (2)** — [#71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71#pullrequestreview-6582175654) and [#77](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/77#pullrequestreview-6583053172).
 
 **Other work recorded in the repository:**
 
