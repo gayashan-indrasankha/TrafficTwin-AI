@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { SpeedSensor } from "@/lib/api/client";
 
-export function SensorMap({ sensors, selected, onSelect }: {
-  sensors: SpeedSensor[]; selected: string; onSelect: (id: string) => void;
+export function SensorMap({ sensors, selected, onSelect, name = "SR-87 speed sensor map",
+  attribution = "Observed station positions: PEMS-BAY 2017 metadata (CC BY 4.0)." }: {
+  sensors: SpeedSensor[]; selected: string; onSelect: (id: string) => void; name?: string; attribution?: string;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const callback = useRef(onSelect);
@@ -43,9 +44,9 @@ export function SensorMap({ sensors, selected, onSelect }: {
     selectedRef.current = selected;
     for (const button of buttons.current) button.setAttribute("aria-pressed", String(button.dataset.sensorId === selected));
   }, [selected]);
-  return <section aria-label="SR-87 speed sensor map" className="space-y-2">
-    <div ref={container} className="h-96 rounded-xl border bg-slate-100" aria-label="Map of PEMS-BAY sensor locations" />
-    <p className="text-sm text-slate-600">Observed station positions: PEMS-BAY 2017 metadata (CC BY 4.0). <a className="underline" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+  return <section aria-label={name} className="space-y-2">
+    <div ref={container} className="h-96 rounded-xl border bg-slate-100" aria-label="Mapped sensor locations" />
+    <p className="text-sm text-slate-600">{attribution} <a className="underline" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
     {error && <p role="status">{error}</p>}
   </section>;
 }

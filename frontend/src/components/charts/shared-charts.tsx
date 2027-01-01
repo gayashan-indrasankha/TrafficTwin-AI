@@ -18,9 +18,8 @@ function ChartFrame({ title, unit, label, children, footer }: Omit<ChartMeta, "l
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4" aria-label={title}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h2 className="font-semibold text-slate-900">{title}</h2>
+        <h2 className="font-semibold text-slate-900">{title} <span className="text-sm font-normal text-slate-600">({unit})</span></h2>
         {label && <DataLabelBadge label={label} />}
-        <span className="text-sm text-slate-500">Unit: {unit}</span>
       </div>
       <div className="h-72 w-full">{children}</div>
       {footer}
@@ -32,20 +31,20 @@ const utcTime = (minute: number) => new Date(minute * 60_000).toISOString().slic
 
 export function TimeSeriesChart({ history, forecast, ...meta }: ChartMeta & {
   history: HistoryPoint[];
-  forecast: ForecastPoint[];
+  forecast?: ForecastPoint[];
 }) {
-  const rows = timeSeriesRows(history, forecast);
+  const rows = timeSeriesRows(history, forecast ?? []);
   return (
     <ChartFrame {...meta}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={rows} accessibilityLayer>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis type="number" dataKey="minute_utc" domain={["dataMin", "dataMax"]} tickFormatter={utcTime} />
-          <YAxis unit={` ${meta.unit}`} />
+          <YAxis />
           <Tooltip labelFormatter={(value) => `${utcTime(Number(value))} UTC`} />
-          <Legend />
+          {forecast && <Legend />}
           <Line name="History" dataKey="history" stroke="#1d4ed8" strokeWidth={2} dot={{ r: 4 }} connectNulls={false} isAnimationActive={false} />
-          <Line name="Forecast" dataKey="forecast" stroke="#9a3412" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4 }} isAnimationActive={false} />
+          {forecast && <Line name="Forecast" dataKey="forecast" stroke="#9a3412" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4 }} isAnimationActive={false} />}
         </LineChart>
       </ResponsiveContainer>
     </ChartFrame>
@@ -68,7 +67,7 @@ export function ComparisonBarChart({ items, ...meta }: Omit<ChartMeta, "label"> 
       <ul className="mt-3 flex flex-wrap gap-3 text-sm" aria-label="Bar values and data labels">
         {items.map((item) => (
           <li key={item.name} className="flex items-center gap-2">
-            <span>{item.name}: {item.value === null ? "Missing" : `${item.value} ${meta.unit}`}</span>
+            <span>{item.name}: {item.value === null ? "Missing" : item.value}</span>
             <DataLabelBadge label={item.label} />
           </li>
         ))}
@@ -78,9 +77,9 @@ export function ComparisonBarChart({ items, ...meta }: Omit<ChartMeta, "label"> 
         <BarChart data={items} accessibilityLayer>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="name" />
-          <YAxis unit={` ${meta.unit}`} />
+          <YAxis />
           <Tooltip />
-          <Bar dataKey="value" name={meta.unit} isAnimationActive={false}>
+          <Bar dataKey="value" name="Value" isAnimationActive={false}>
             {items.map((item) => <Cell key={item.name} fill={barColors[item.label]} />)}
           </Bar>
         </BarChart>
@@ -100,8 +99,8 @@ export function PredictionScatterChart({ points, ...meta }: ChartMeta & {
       <ResponsiveContainer width="100%" height="100%">
         <ScatterChart accessibilityLayer>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis type="number" dataKey="actual" name="Actual" unit={` ${meta.unit}`} domain={[minimum, maximum]} />
-          <YAxis type="number" dataKey="predicted" name="Predicted" unit={` ${meta.unit}`} domain={[minimum, maximum]} />
+          <XAxis type="number" dataKey="actual" name="Actual" domain={[minimum, maximum]} />
+          <YAxis type="number" dataKey="predicted" name="Predicted" domain={[minimum, maximum]} />
           <Tooltip cursor={{ strokeDasharray: "3 3" }} />
           <ReferenceLine segment={[{ x: minimum, y: minimum }, { x: maximum, y: maximum }]} stroke="#64748b" strokeDasharray="4 4" label="y = x" />
           <Scatter name="Predicted vs actual" data={points} fill="#0891b2" isAnimationActive={false} />
