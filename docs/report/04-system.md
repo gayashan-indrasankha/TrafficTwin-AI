@@ -92,21 +92,21 @@ CC BY-NC 4.0._
 |---|---|
 | Python tests on 1 January 2027 | 735 passed, 19 skipped. 18 of these need SUMO and one needs an external file |
 | GitHub checks on `main` | Python tests, website tests, and a Docker build with one real SUMO closure. All passed |
-| Integration review, two rounds | All nine pages tested in Docker. The speed forecast was **not tested with its real files** |
+| Integration review, two rounds | All nine pages tested in Docker with the real data files. A new CCTV count was tested with the real model only outside Docker |
 | Problems found in the integration review | 9 in total, all fixed. The last two corrections were tested again in Docker on 1 January 2027 |
 
 The tests show that the software works. They do not show how accurate a model is. Section 13 does this.
 
 ## Speed
 
-Measured on 1 January 2027 on one laptop with Windows 11, through the website and without Docker:
+Measured on 1 January 2027 on one laptop with Windows 11, through the website and without Docker, if the table does not say something else:
 
 | Action | Goal | Measured |
 |---|---:|---:|
 | Estimate for a closure | under 200 ms | median 37 to 46 ms, slowest 82 ms |
 | Page load, nine pages | under 3 s | 19 to 163 ms |
 | Flow forecast | under 1 s | median 97 ms, slowest 384 ms |
-| Speed forecast | under 1 s | Not measured |
+| Speed forecast | under 1 s | median 352 ms, slowest 466 ms, in Docker |
 
 Page load ends at the load event of the browser. Data that a page asks for later is not included. In Docker, the flow forecast took
 292 ms (median) and 407 ms (slowest).

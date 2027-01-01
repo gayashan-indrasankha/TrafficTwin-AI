@@ -27,7 +27,6 @@ Draft for Gayashan to edit. All members check it: TO CONFIRM.
 
 - The closures on the SR-87 map use artificial demand. They do not use the calibrated settings from RQ4.
 - Counting vehicles needs a graphics card and files that we do not publish. It does not work in the Docker version.
-- The speed forecast was not tested with its real files in the integration review: TO CONFIRM before the final version.
 - The Dataset Explorer shows sample rows only for the artificial dataset.
 - The accessibility was checked, but this was not a full audit.
 - Some data and model files are not public. A reader can start the application, but cannot repeat every result without them.
