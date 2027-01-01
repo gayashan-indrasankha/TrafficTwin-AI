@@ -51,17 +51,18 @@ how the settings were chosen, test result, where it fails, limits, what the writ
 
 | Section | Figure | State |
 |---|---|---|
-| System | Architecture diagram | To make from the architecture document |
+| System | Architecture diagram | [Ready](figures/architecture.png) |
 | System | Screenshots of the pages | To make after the Dashboard fix (TA-77). Not of the CCTV replay |
 | RQ1 | [v1 test](../research/rq1_test.png), [v2 in range](../research/rq1_v2_in_range.png), [v2 high demand](../research/rq1_v2_high_demand.png) | Ready |
 | RQ2 | [Daily profile](../research/figures/rq2/daily_profile.png), [peak periods](../research/figures/rq2/peak_periods.png), [weekday and weekend](../research/figures/rq2/weekday_weekend.png), [sensor correlation](../research/figures/rq2/sensor_correlation.png) | Ready. They show the data, not the test results |
-| RQ3 | Count error by vehicle type, before and after fine-tuning | To make from the saved test file |
-| RQ4 | Error before and after calibration, by hour | To make from the saved holdout file |
+| RQ3 | Count error by vehicle type, before and after fine-tuning | [Ready](figures/rq3-error-by-type.png) |
+| RQ4 | Error before and after calibration, by hour | [Ready](figures/rq4-error-by-hour.png) |
 | RQ5 | [Flow forecast](../research/rq5-flow.png) | Ready |
-| RQ6 | Error by trip length and time of day, model against baseline | To make from the saved test file |
-| Results | Model against best baseline for every experiment, each with its own unit | To make from the saved files |
+| RQ6 | Error by trip length and time of day, model against baseline | [Ready](figures/rq6-error-by-group.png) |
+| Results | Model error as a share of the best baseline error, for every experiment | [Ready](figures/results-overview.png) |
 
-New figures use only saved results. No model is run again for a figure.
+New figures use only saved results. No model is run again for a figure. To draw them again, run
+`python docs/report/figures/make_figures.py` from the repository root.
 
 ## 4. Sources for related work
 

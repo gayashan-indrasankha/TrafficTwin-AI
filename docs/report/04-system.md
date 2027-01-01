@@ -15,7 +15,9 @@ The application has a website and an API. Training happens offline. The API only
 | Machine learning | scikit-learn [21], RF-DETR [11], ByteTrack [12] | Estimates, forecasts and vehicle counts |
 | Delivery | Docker Compose, GitHub Actions | Starts the application and tests every change |
 
-<!-- FIGURE: architecture diagram, to make from docs/architecture/ARCHITECTURE.md section 3 -->
+![Parts of the system](figures/architecture.png)
+
+_Parts of the system. Training happens before the application starts. Saved files that are large or private stay outside the repository_
 
 **How a simulation runs.** The user chooses a demand and a road to close. The API checks the values and starts a job in the
 background. SUMO simulates the traffic with the road open and with the road closed. The page then compares

@@ -37,7 +37,9 @@ the two errors in one row. **Do not compare rows of different experiments**, bec
 Labels: RQ1 `ml_estimate` against `simulated`; RQ2 `forecast_replay`; RQ3 `ml_estimate` against `observed`; RQ4 `simulated` against `observed`; RQ5 `forecast_replay`; RQ6 `ml_estimate` against `observed`. For RQ4, "model" means the calibrated simulation and "baseline" the
 simulation before calibration. The result files are linked in sections 7 to 12.
 
-<!-- FIGURE: one small chart for each experiment, model against baseline, to make from the saved files -->
+![Model error as a share of the best baseline error](figures/results-overview.png)
+
+_Model error as a share of the best baseline error. Below 100% the model is better. Each row compares two errors of the same test, so do not rank the experiments with this figure. The two stations with a lane mismatch are also part of the ten fitting stations_
 
 ## What the results mean
 
