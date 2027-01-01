@@ -6,6 +6,7 @@ Draft for Gayashan to edit. All members check it: TO CONFIRM.
 
 The table shows the MAE of each final model and of its best baseline on held-out test data. Lower is better. The last column compares
 the two errors in one row. **Do not compare rows of different experiments**, because they have other units, places and tasks.
+For RQ5, the baseline in each row was chosen on the validation data, before the test.
 
 | Exp. | Case | Unit | Model MAE | Best baseline MAE | Model error compared with baseline |
 |---|---|---|---:|---|---|
@@ -63,8 +64,9 @@ the error by type from 7.31 to 1.75. Changing only the settings already gave the
 at naming the vehicles, and not at finding more of them.
 
 **Calibration made the simulation better, but not good.** In RQ4, the error fell by 26.1% for the ten stations. The mean GEH is still
-11.07. The FHWA guide [15] gives an example target of GEH below 5 for more than 85% of road links. Our mean is far above 5, so the
-simulation is not ready for real decisions.
+11.07. The FHWA guide [15] gives an example target of GEH below 5 for more than 85% of road links. This target is for single
+links, so our mean cannot show if we meet it. But an error of about 636 vehicles per hour and station is still large, so the simulation is not
+ready for real decisions.
 
 ## Answers to the research questions
 

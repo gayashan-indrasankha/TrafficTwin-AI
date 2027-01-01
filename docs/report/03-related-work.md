@@ -55,7 +55,8 @@ two clips, and another measure of error. Our results and theirs cannot be compar
 Calibration changes the settings of a simulation until its results are close to real measurements. The guide of the US Federal Highway
 Administration [15] gives example targets. One of them is a GEH value below 5 for more than 85% of the road links. GEH is a measure
 for the difference between two traffic counts. Wang et al. [16] also calibrate SUMO with sensor data, and check if the simulation shows
-the same traffic patterns. We change only the demand and the share of traffic that leaves the freeway, so our study is much smaller.
+the same traffic patterns. They fit the behaviour of the drivers. We fit something else: the demand and the share of traffic that leaves
+the freeway. So the two results cannot be compared directly.
 
 ## Predicting taxi travel time (RQ6)
 

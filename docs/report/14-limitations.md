@@ -20,7 +20,7 @@ Draft for Gayashan to edit. All members check it: TO CONFIRM.
 | RQ2 | One corridor and half a year. The errors are much larger in the morning peak. One sensor repeats its values, and we do not know why. The two test periods overlap |
 | RQ3 | Training and test come from the same clip on one morning. Most labels were corrected by an AI assistant without a human review. Trucks could not really be tested, because the test has only one |
 | RQ4 | The errors are still large. The simulation starts empty and has no traffic from ramps. Two stations became worse. The best share of leaving traffic is at the edge of what we tried |
-| RQ5 | The test is only two months and has Thanksgiving and Christmas, which were not in the training data. The cause of long periods with zero flow is not known |
+| RQ5 | The test is only two months and has Thanksgiving and Christmas, which were not in the training data. The cause of long periods with zero flow is not known. The hour that repeats when the clocks change in autumn is not resolved |
 | RQ6 | The user must give the destination. The model does not know the route or the traffic, so long trips have large errors. The data is from two months in 2013 |
 
 ## The application

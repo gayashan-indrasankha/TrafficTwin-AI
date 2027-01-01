@@ -24,7 +24,9 @@ records. Gayashan read the RQ3 section and the contribution page and confirmed t
 TO CONFIRM.
 
 At Gayashan's request, Claude Code also made the first drafts of the sections RQ1, RQ2, RQ4, RQ5 and RQ6 and of the contribution pages of Lasal,
-Yasith, Hesara and Pasindu, from the project records. Each member reads and corrects their own pages: TO CONFIRM.
+Yasith, Hesara and Pasindu, from the project records. Hesara then rewrote the sections RQ4 and RQ5 and the
+contribution page with the help of Codex, and reviewed them on 1 January 2027. Lasal, Yasith and Pasindu read and correct their own
+pages: TO CONFIRM.
 
 AI also touched the data of one experiment. In RQ3, Claude Code corrected the labels of 112 of the 139 frames. No person has reviewed
 101 of them. The test result does not use these labels, because people counted the test vehicles by hand. But the model learned from
@@ -51,4 +53,7 @@ The log has rows where the human check is still open. We will not hide this. The
 _Gayashan collects one or two sentences from each member. For example: a mistake of an AI tool that you found, or a case where
 it saved much time. Only real examples._
 
-_Write here._
+**Hesara:** In the review of [pull request 60](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/60), Codex reproduced an error in the cleanup of old files. It could
+delete a finished CCTV replay. Hesara checked the correction personally before approving it.
+
+_Write here: Gayashan, Lasal, Yasith and Pasindu._
