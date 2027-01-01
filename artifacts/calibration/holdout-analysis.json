@@ -1,0 +1,112 @@
+{
+  "label": "simulated",
+  "data_label": "observed",
+  "fit_freeze_sha256": "fa04bdee1cdefb9964b8bc22aaa65f0f6903325c0cd9be8443da77c1ace1eca8",
+  "temporal": {
+    "n": 200,
+    "metrics": {
+      "uncalibrated": {
+        "count_mae": 860.9533333333331,
+        "count_rmse": 1031.3850579573946,
+        "geh": 15.038449843760086
+      },
+      "calibrated": {
+        "count_mae": 635.9933333333335,
+        "count_rmse": 874.1558607530403,
+        "geh": 11.066036220353963
+      }
+    }
+  },
+  "spatial": {
+    "n": 20,
+    "metrics": {
+      "uncalibrated": {
+        "count_mae": 697.9999999999997,
+        "count_rmse": 906.039133322127,
+        "geh": 11.873626272472709
+      },
+      "calibrated": {
+        "count_mae": 615.1,
+        "count_rmse": 638.8351726210586,
+        "geh": 10.391615561925672
+      }
+    }
+  },
+  "without_lane_mismatches": {
+    "n": 160,
+    "metrics": {
+      "uncalibrated": {
+        "count_mae": 874.3041666666679,
+        "count_rmse": 1059.0455136584073,
+        "geh": 14.71720647138282
+      },
+      "calibrated": {
+        "count_mae": 504.70833333333337,
+        "count_rmse": 710.2009672542619,
+        "geh": 8.243102079639838
+      }
+    }
+  },
+  "by_hour_pacific": {
+    "7": {
+      "n": 50,
+      "metrics": {
+        "uncalibrated": {
+          "count_mae": 948.8599999999996,
+          "count_rmse": 1046.4443213940137,
+          "geh": 16.978607353813956
+        },
+        "calibrated": {
+          "count_mae": 676.7400000000002,
+          "count_rmse": 899.0701356895851,
+          "geh": 12.134234826820578
+        }
+      }
+    },
+    "8": {
+      "n": 50,
+      "metrics": {
+        "uncalibrated": {
+          "count_mae": 883.0399999999995,
+          "count_rmse": 956.6621718825886,
+          "geh": 15.753064958692457
+        },
+        "calibrated": {
+          "count_mae": 631.6133333333337,
+          "count_rmse": 825.9648068908397,
+          "geh": 11.258863294791421
+        }
+      }
+    },
+    "16": {
+      "n": 50,
+      "metrics": {
+        "uncalibrated": {
+          "count_mae": 762.8933333333335,
+          "count_rmse": 1005.5380803883619,
+          "geh": 13.057073922287902
+        },
+        "calibrated": {
+          "count_mae": 608.7066666666665,
+          "count_rmse": 853.7394970884789,
+          "geh": 10.35734093771543
+        }
+      }
+    },
+    "17": {
+      "n": 50,
+      "metrics": {
+        "uncalibrated": {
+          "count_mae": 849.0199999999995,
+          "count_rmse": 1110.7049523213227,
+          "geh": 14.365053140245978
+        },
+        "calibrated": {
+          "count_mae": 626.9133333333331,
+          "count_rmse": 914.9741939287445,
+          "geh": 10.513705822088433
+        }
+      }
+    }
+  }
+}
