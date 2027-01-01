@@ -84,6 +84,23 @@ describe("API proxy", () => {
     expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array([1, 2, 3]));
   });
 
+  it("passes on the API's rule not to store a response, and adds no rule itself", async () => {
+    // The CCTV replay can show faces and number plates, so the API sends it with no-store.
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(new Uint8Array([1]), {
+        status: 206, headers: { "content-type": "video/mp4", "cache-control": "no-store" },
+      }))
+      .mockResolvedValueOnce(Response.json({ status: "ok" }));
+    vi.stubGlobal("fetch", fetchMock);
+    const path = ["video", "analyses", "run-1", "replay"];
+
+    const replay = await GET(new NextRequest(`http://localhost/api/v1/${path.join("/")}`), context(path));
+    expect(replay.headers.get("cache-control")).toBe("no-store");
+
+    const health = await GET(new NextRequest("http://localhost/api/v1/health"), context(["health"]));
+    expect(health.headers.get("cache-control")).toBeNull();
+  });
+
   it("keeps a slow video response readable after the five-second header limit", async () => {
     let streamController!: ReadableStreamDefaultController<Uint8Array>;
     const stream = new ReadableStream<Uint8Array>({
