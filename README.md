@@ -2,7 +2,7 @@
 
 A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 minutes ahead, and tests road closures with the SUMO simulator and a trained ML surrogate. It is a university Applied Machine Learning group project by Gayashan, Lasal, Yasith, Hesara and Pasindu.
 
-**Status:** in development. The app starts with one command, and all pages are built. Recorded data is replayed and is never live.
+**Status:** version 1.0.0, a research prototype. The app starts with one command, and all pages are built. Recorded data is replayed and is never live.
 
 ![Dashboard: recorded traffic on SR-87, the six-node test network, taxi speeds in Porto and vehicle counts in Pettah](docs/report/figures/pages/dashboard.png)
 
@@ -119,6 +119,8 @@ Then open <http://127.0.0.1:8000/docs>. See [backend/README.md](backend/README.m
 - [Implementation plan](docs/planning/IMPLEMENTATION_PLAN.md)
 - [Project context](PROJECT_CONTEXT.md)
 - Model cards with our ML results: [RQ1 scenarios](docs/research/RQ1_MODEL_CARD.md), [RQ2 speed](docs/research/RQ2_MODEL_CARD.md), [RQ3 vehicle counting](docs/research/RQ3_MODEL_CARD.md), [RQ5 flow](docs/research/RQ5_MODEL_CARD.md), [RQ6 travel time](docs/research/RQ6_MODEL_CARD.md)
+- [Final report](docs/report/01-summary.md): one file for each section. The PDF is in the release
+- [Release manifest](docs/testing/RELEASE_MANIFEST.md): what works, our results and their limits
 - [AI assistance log](docs/AI_USE.md)
 
 ## Licence

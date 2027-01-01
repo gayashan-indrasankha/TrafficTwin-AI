@@ -1,16 +1,15 @@
 # TT-097 · Release manifest and claims check
 
-**Draft, 2 January 2027.** Owner: Gayashan. First checked on `main` at `5b70b2a`, last checked at `b368f5d`. This version has the final
+**For release v1.0.0, 2 January 2027.** Owner: Gayashan. First checked on `main` at `5b70b2a`, last checked at `b368f5d`. This version has the final
 website design ([83](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/83)) and the CCTV page that detects vehicles while the clip plays ([82](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/82)).
 
-This document lists what the product can do, which results we may claim, and where the evidence is. It is a draft because
-some checks are still open (section 5).
-Another member must review it before the release (section 6).
+This document lists what the product can do, which results we may claim, and where the evidence is. Section 5
+lists the open points, and section 6 the review.
 
 ## 1. How this was checked
 
 - **Features:** each requirement in the [PRD](../requirements/PRD.md) was compared with the code, the tests and the
-  integration review TT-096 ([59](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/59), not merged yet).
+  integration review TT-096 ([59](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/59)).
 - **Numbers:** a script searched the saved result files for all 526 decimal numbers in the five model cards. 510 were
   found directly. The other 16 were recalculated from saved or listed values and are correct: 8 times in milliseconds,
   6 sums over vehicle types and 2 differences. The script does not check whole numbers or sentences.
@@ -183,7 +182,7 @@ simulation without calibration.
 | 2 | Done: the RQ2 model card is on the About page ([74](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/74)) | Pasindu |
 | 3 | Done: the speed forecast was tested with the real RQ2 files and its time was measured (TT-096) | Yasith, Gayashan |
 | 4 | Done: the README shows the finished pages and the final design ([71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71), [77](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/77), [84](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/84)) | Gayashan |
-| 5 | Partly done: the search for secrets found no leaks on `main` at `43e022e` (NFR-4). Run it once more on the final release commit | Hesara or Pasindu |
+| 5 | Partly done: the search for secrets found no leaks on `main` at `43e022e` (NFR-4). On 2 January 2027 Pasindu ran it on `main` at `3d60886` and on the history of all branches, also with no leaks. The result for the final release commit is in the notes of release v1.0.0 | Pasindu |
 | 6 | Done: the pale buttons ([80](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/80)) and the chart label are fixed, and the final design was checked ([record](ACCESSIBILITY.md)) | Pasindu |
 | 7 | Done: all finished pages are added, and the integration review tested them together (TT-096) | Gayashan |
 | 8 | Done: the numbers in the report and slides match section 3, and the report names the limits of section 4. The slides name the main ones. Check again if they change | Gayashan |
@@ -195,4 +194,4 @@ simulation without calibration.
 | Role | Member | Date | Result |
 |---|---|---|---|
 | Owner | Gayashan | 1 January 2027 | Read the first draft (`160666d`) and compared five main numbers, one per experiment, with their result files. All match. On 2 January 2027, Gayashan also read the final version |
-| Reviewer | Pasindu (in place of Lasal) | TO CONFIRM | TO CONFIRM |
+| Reviewer | Pasindu (in place of Lasal) | 2 January 2027 | Reviewed the claims, the result table, the limits and the open checks, and approved them in [70](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/70) |

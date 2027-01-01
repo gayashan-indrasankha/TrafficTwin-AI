@@ -1,6 +1,6 @@
 # TT-098 · Final report outline
 
-**Draft.** Owner: Gayashan. This is the plan for the report. It is not the report text.
+Owner: Gayashan. This is the plan for the report. It is not the report text.
 
 ## 1. Rules for every section
 
