@@ -1,6 +1,6 @@
 # 16. Contribution of Pasindu
 
-First draft by Gayashan with Claude Code, from the project records. Pasindu reads and corrects it: TO CONFIRM.
+First draft by Gayashan with Claude Code, from the project records. Pasindu checked and corrected it on 1 January 2027.
 
 ## Work of Pasindu
 

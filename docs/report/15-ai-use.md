@@ -25,8 +25,8 @@ TO CONFIRM.
 
 At Gayashan's request, Claude Code also made the first drafts of the sections RQ1, RQ2, RQ4, RQ5 and RQ6 and of the contribution pages of Lasal,
 Yasith, Hesara and Pasindu, from the project records. Hesara then rewrote the sections RQ4 and RQ5 and the
-contribution page with the help of Codex, and reviewed them on 1 January 2027. Lasal, Yasith and Pasindu read and correct their own
-pages: TO CONFIRM.
+contribution page with the help of Codex, and reviewed them on 1 January 2027. Pasindu checked and corrected the section RQ6 and the
+contribution page with the help of Codex on the same day. Lasal and Yasith read and correct their own pages: TO CONFIRM.
 
 AI also touched the data of one experiment. In RQ3, Claude Code corrected the labels of 112 of the 139 frames. No person has reviewed
 101 of them. The test result does not use these labels, because people counted the test vehicles by hand. But the model learned from
@@ -56,4 +56,7 @@ it saved much time. Only real examples._
 **Hesara:** In the review of [pull request 60](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/60), Codex reproduced an error in the cleanup of old files. It could
 delete a finished CCTV replay. Hesara checked the correction personally before approving it.
 
-_Write here: Gayashan, Lasal, Yasith and Pasindu._
+**Pasindu:** In the review of RQ3, Pasindu used Codex and noticed that the training and test footage come from different times in the same clip,
+although the plan asked for separate clips. The report names this limit and does not claim that the result holds for a new clip.
+
+_Write here: Gayashan, Lasal and Yasith._
