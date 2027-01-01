@@ -3,7 +3,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { Pause, Play, Square, Video } from "lucide-react";
 
-import { clock, panel, words } from "@/components/cctv/format";
+import { clock, words } from "@/components/cctv/format";
 import { CountPanels, look } from "@/components/cctv/monitor";
 import { DataLabelBadge } from "@/components/status/data-label-badge";
 import { ErrorState, LoadingState } from "@/components/status/feedback";
@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import type { VideoAccuracy, VideoOptions, VideoVersionId } from "@/lib/api/client";
 import { playWithDetection, type LiveCrossing, type LiveFrame } from "@/lib/api/live-video";
 import type { VideoAnalysis } from "@/lib/contracts/VideoAnalysis";
-import { cn } from "@/lib/utils";
 
 const size = { width: 1280, height: 720 };
 const recentCount = 6;
@@ -36,11 +35,11 @@ async function draw(canvas: HTMLCanvasElement | null, frame: LiveFrame, picture:
   context.textBaseline = "middle";
   context.lineWidth = 3;
   for (const { box_px: [left, top, right, bottom], class: kind, track_id } of frame.boxes) {
-    const { color } = look(kind);
+    const { box } = look(kind);
     const text = `${words(kind)} ${track_id}`;
-    context.strokeStyle = color;
+    context.strokeStyle = box;
     context.strokeRect(left, top, right - left, bottom - top);
-    context.fillStyle = color;
+    context.fillStyle = box;
     context.fillRect(left - 1, top - 20, context.measureText(text).width + 10, 20);
     context.fillStyle = "#07101d"; // dark text has enough contrast on all box colours
     context.fillText(text, left + 4, top - 10);
@@ -157,14 +156,14 @@ export function LiveMonitor({ clip, versions, version, onVersion, blocked, onAct
   const label = accuracy?.detected_label ?? "ml_estimate";
   return (
     <CountPanels counts={counts} label={label}>
-      <section aria-label="Detection during playback" className={cn(panel, "space-y-0 overflow-hidden p-0")}>
-        <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-          <h2 className="flex items-center gap-2 font-semibold"><Video aria-hidden="true" className="size-4 text-sky-400" />Detection during playback</h2>
-          <span className="rounded-md bg-slate-700/70 px-2 py-1 text-xs font-semibold text-slate-100">Recorded clip, not a live camera</span>
-          <label className="ml-auto flex items-center gap-2 text-xs text-slate-300">
+      <section aria-label="Detection during playback" className="panel overflow-hidden">
+        <div className="panel-head">
+          <h2 className="flex items-center gap-2 text-base font-bold"><Video aria-hidden="true" className="size-4 text-link" />Detection during playback</h2>
+          <span className="rounded-[3px] border border-line-strong px-1.5 py-0.5 text-xs font-semibold">Recorded clip, not a live camera</span>
+          <label className="ml-auto flex items-center gap-2 text-sm font-semibold">
             Model
             <select value={version} disabled={active} onChange={(event) => onVersion(event.target.value as VideoVersionId)}
-              className="rounded-lg border border-slate-600 bg-slate-800 px-2 py-1.5">
+              className="control !h-9 !w-44 font-normal">
               {versions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
           </label>
@@ -172,12 +171,12 @@ export function LiveMonitor({ clip, versions, version, onVersion, blocked, onAct
         <div className="relative aspect-video bg-black">
           <canvas ref={canvas} {...size} role="img" aria-label="Video with the vehicles that are detected now" className="size-full" />
           {shown || state === "finished" ? null : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0a1322]/90 p-6 text-center">
-              {state === "starting" ? <LoadingState message={`${status}…`} /> : null}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#111a18] p-6 text-center">
+              {state === "starting" ? <div className="[&>div]:text-[#e9efed]"><LoadingState message={`${status}…`} /></div> : null}
               {state === "failed" ? <ErrorState message={status} /> : null}
               {state !== "starting" ? (
                 <>
-                  <p className="max-w-md text-sm text-slate-300">
+                  <p className="max-w-md text-[#c3d0cc]">
                     {blocked ? "A count is running in the Saved counts tab. Detection can start when it is finished."
                       : "Each frame goes through the detector right before you see it. The first start takes some seconds."}
                   </p>
@@ -188,44 +187,44 @@ export function LiveMonitor({ clip, versions, version, onVersion, blocked, onAct
           )}
         </div>
         <div role="progressbar" aria-label="Played part of the clip" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(state === "idle" ? 0 : played)}
-          className="h-1 bg-slate-800"><div className="h-full bg-sky-400" style={{ width: `${state === "idle" ? 0 : played}%` }} /></div>
-        <div className="flex min-h-16 flex-wrap items-center gap-3 px-4 py-3 text-sm">
+          className="h-1.5 bg-line"><div className="h-full bg-brand" style={{ width: `${state === "idle" ? 0 : played}%` }} /></div>
+        <div className="flex min-h-16 flex-wrap items-center gap-3 px-5 py-3 text-sm">
           {shown ? <Button onClick={toggle}>{state === "paused" ? <><Play />Continue</> : <><Pause />Pause</>}</Button> : null}
           {active ? <Button variant="outline" onClick={stop}><Square />Stop</Button> : null}
           {state === "finished" ? <Button onClick={start} disabled={blocked}><Play />Play again</Button> : null}
           {shown ? (
             <>
-              <span className="tabular-nums text-slate-300">{clock(now.time_s)} of {clock(end_s)}</span>
-              <span className="tabular-nums text-slate-300">{now.visible} vehicles in view</span>
+              <span className="tabular-nums text-muted">{clock(now.time_s)} of {clock(end_s)}</span>
+              <span className="tabular-nums text-muted">{now.visible} vehicles in view</span>
               <DataLabelBadge label={label} />
-              <span className="ml-auto text-xs tabular-nums text-slate-400">
+              <span className="ml-auto text-xs tabular-nums text-muted">
                 {state === "paused" ? "Paused" : now.speed >= 0.95 ? "Detecting in real time" : now.speed > 0 ? `Detecting at ${now.speed.toFixed(2)}× speed: this computer is slower than the video` : ""}
               </span>
             </>
           ) : null}
           {accuracy ? (
-            <p className="flex flex-wrap items-center gap-2 text-slate-300">
-              Counted by the system: <strong className="tabular-nums text-white">{accuracy.detected_total}</strong><DataLabelBadge label={accuracy.detected_label} />
-              Counted by a person: <strong className="tabular-nums text-white">{accuracy.manual_total}</strong><DataLabelBadge label={accuracy.manual_label} />
+            <p className="flex flex-wrap items-center gap-2 ">
+              Counted by the system: <strong className="text-lg tabular-nums">{accuracy.detected_total}</strong><DataLabelBadge label={accuracy.detected_label} />
+              Counted by a person: <strong className="text-lg tabular-nums">{accuracy.manual_total}</strong><DataLabelBadge label={accuracy.manual_label} />
             </p>
           ) : null}
         </div>
-        <div className="border-t border-slate-800 px-4 py-3">
+        <div className="border-t border-line px-5 py-3.5">
           <h3 className="flex items-center gap-3 text-sm font-semibold">Last counted vehicles <DataLabelBadge label={label} /></h3>
           {recent.length ? (
             <ul className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {recent.map((item) => {
                 const { color, icon: Icon } = look(item.class);
                 return (
-                  <li key={`${item.track_id} ${item.zone_id}`} className="flex items-center gap-2 rounded-lg border-l-4 bg-slate-800/50 px-3 py-2 text-xs" style={{ borderColor: color }}>
-                    <Icon aria-hidden="true" className="size-4 text-slate-300" />
+                  <li key={`${item.track_id} ${item.zone_id}`} className="flex items-center gap-2 rounded-[2px] border-l-4 bg-sunken px-3 py-2 text-[0.8125rem]" style={{ borderColor: color }}>
+                    <Icon aria-hidden="true" className="size-4 text-muted" />
                     <span>{words(item.class)} {item.track_id}, {words(item.zone_id)}, {item.direction}</span>
-                    <span className="ml-auto tabular-nums text-slate-400">{clock(item.time_s)}</span>
+                    <span className="ml-auto tabular-nums text-muted">{clock(item.time_s)}</span>
                   </li>
                 );
               })}
             </ul>
-          ) : <p className="mt-2 text-xs text-slate-400">A vehicle appears here when it crosses a yellow line.</p>}
+          ) : <p className="mt-2 text-xs text-muted">A vehicle appears here when it crosses a yellow line.</p>}
         </div>
       </section>
     </CountPanels>

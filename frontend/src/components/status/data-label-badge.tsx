@@ -4,15 +4,22 @@ import { Badge } from "@/components/ui/badge";
 
 export type DataLabel = JobStatus["label"] | ForecastResult["label"];
 
-const labels: Record<DataLabel, { text: string; classes: string }> = {
-  observed: { text: "Observed", classes: "bg-emerald-100 text-emerald-900" },
-  simulated: { text: "Simulated", classes: "bg-violet-100 text-violet-900" },
-  ml_estimate: { text: "ML estimate", classes: "bg-amber-100 text-amber-950" },
-  forecast_replay: { text: "Forecast replay", classes: "bg-sky-100 text-sky-900" },
-  synthetic: { text: "Synthetic", classes: "bg-slate-200 text-slate-900" },
+const labels: Record<DataLabel, { text: string; meaning: string; color: string; onDark: string }> = {
+  observed: { text: "Observed", meaning: "on a real road", color: "var(--observed)", onDark: "#2fa37f" },
+  simulated: { text: "Simulated", meaning: "by SUMO", color: "var(--simulated)", onDark: "#a184ec" },
+  ml_estimate: { text: "ML estimate", meaning: "by a trained model", color: "var(--ml-estimate)", onDark: "#c98324" },
+  forecast_replay: { text: "Forecast replay", meaning: "of a past time", color: "var(--forecast-replay)", onDark: "#5b93f0" },
+  synthetic: { text: "Synthetic", meaning: "invented input", color: "var(--synthetic)", onDark: "#8a9a95" },
 };
 
+export const dataLabels = Object.entries(labels).map(([id, label]) => ({ id, ...label }));
+export const labelColor = (label: DataLabel) => labels[label].color;
+
 export function DataLabelBadge({ label }: { label: DataLabel }) {
-  const item = labels[label];
-  return <Badge className={item.classes}>{item.text}</Badge>;
+  const { text, color } = labels[label];
+  return (
+    <Badge style={{ background: `color-mix(in srgb, ${color} 13%, var(--surface))` }}>
+      <span aria-hidden="true" className="size-2 rounded-[1px]" style={{ background: color }} />{text}
+    </Badge>
+  );
 }

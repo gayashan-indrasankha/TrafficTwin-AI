@@ -1,13 +1,8 @@
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
 import type { VideoAnalysis } from "@/lib/contracts/VideoAnalysis";
 
-/** One dark panel of the CCTV page. */
-export const panel = "space-y-4 rounded-2xl border border-slate-800 bg-[#0f1b2d] p-5";
-
-export const tooltipStyle = {
-  contentStyle: { background: "#0a1322", border: "1px solid #334155", borderRadius: 8, color: "#f1f5f9" },
-  itemStyle: { color: "#f1f5f9" }, cursor: { fill: "#1e293b", opacity: 0.5 },
-};
+/** One panel of the CCTV page. */
+export const panel = "panel space-y-4 p-5";
 
 /** Seconds in the clip as minutes and seconds, for example 90 -> "1:30". */
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
