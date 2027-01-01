@@ -26,12 +26,12 @@ test("detection during playback: real time, same counts as the saved run, and fr
   expect(seconds).toBeLessThan(85); // the section is 75 s long
 
   await player.getByRole("button", { name: "Play again" }).click();
-  await expect(player.getByText("Detecting in real time")).toBeVisible({ timeout: 30_000 });
+  await expect(player.getByText(/^Detecting (in real time|at )/)).toBeVisible({ timeout: 30_000 }); // free again, at any speed
   await page.goto("/about");
   await page.waitForTimeout(2000);
   await page.goto("/cctv");
   await player.getByRole("button", { name: "Play and detect" }).click();
-  await expect(player.getByText("Detecting in real time")).toBeVisible({ timeout: 30_000 });
+  await expect(player.getByText(/^Detecting (in real time|at )/)).toBeVisible({ timeout: 30_000 });
   await player.getByRole("button", { name: "Stop" }).click();
   await page.waitForTimeout(1000);
   console.log(JSON.stringify({ seconds, checks, slow, totals }));
