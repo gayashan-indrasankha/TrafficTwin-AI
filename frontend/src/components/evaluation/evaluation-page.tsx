@@ -9,7 +9,7 @@ import { comparisonRows, diagnostics, evaluationChoices, experimentNames, experi
 import { EvaluationPlots } from "./evaluation-plots";
 
 const repository = "https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/";
-const cards = { RQ2: "RQ2_MODEL_CARD.md", RQ3: "RQ3_MODEL_CARD.md", RQ5: "RQ5_MODEL_CARD.md", RQ6: "RQ6_MODEL_CARD.md" };
+const cards = { RQ1: "RQ1_MODEL_CARD.md", RQ2: "RQ2_MODEL_CARD.md", RQ3: "RQ3_MODEL_CARD.md", RQ5: "RQ5_MODEL_CARD.md", RQ6: "RQ6_MODEL_CARD.md" };
 
 function Result({ artifact }: { artifact: EvaluationArtifact }) {
   const [group, setGroup] = useState("");
@@ -53,7 +53,7 @@ function Experiment({ rq, artifacts }: { rq: typeof experiments[number]; artifac
   const artifact = choices[selection]?.artifact;
   return <section aria-label={`${rq} evaluations`} className="min-w-0 space-y-4 rounded-xl border bg-white p-4">
     <h2 className="text-xl font-semibold">{rq} · {experimentNames[rq]}</h2>
-    {rq in cards ? <a className="text-blue-700 underline" href={repository + cards[rq as keyof typeof cards]}>{rq} model card</a> : <p>RQ1 model card not available yet.</p>}
+    <a className="text-blue-700 underline" href={repository + cards[rq]}>{rq} model card</a>
     {!artifacts.length ? <p>No saved evaluations for {rq}.</p> : <>
       <label className="grid min-w-0 gap-1">{rq} evaluation record
         <select className="w-full min-w-0 max-w-full rounded border p-2" value={selection} onChange={(e) => setSelection(Number(e.target.value))}>

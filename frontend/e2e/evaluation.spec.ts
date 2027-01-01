@@ -24,11 +24,12 @@ test("evaluation page: labelled synthetic comparisons, groups, plots and model c
   await expect(residual.locator(".recharts-reference-line")).toHaveCount(1);
   await section.getByLabel("Metric group").selectOption("sensor:example");
   await expect(section.getByRole("row", { name: "speed MAE km/h 30 sensor:example 0 Unavailable", exact: true })).toBeVisible();
-  for (const rq of ["RQ2", "RQ3", "RQ5", "RQ6"]) {
+  for (const rq of ["RQ1", "RQ2", "RQ3", "RQ5", "RQ6"]) {
     await expect(page.getByRole("link", { name: `${rq} model card`, exact: true })).toHaveAttribute("href", new RegExp(`/docs/research/${rq}_MODEL_CARD.md$`));
   }
   await page.setViewportSize({ width: 375, height: 812 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  // The charts need a moment to shrink after the resize.
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
 
