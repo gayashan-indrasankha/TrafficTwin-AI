@@ -40,7 +40,7 @@ test("Porto GPS loads a map and estimates travel time (synthetic API)", async ({
   await page.getByRole("combobox", { name: "Destination cell" }).fill(destination);
   await page.getByRole("button", { name: "Estimate" }).click();
   await expect(page.getByText("Travel time: 123 seconds.", { exact: false })).toBeVisible();
-  await expect(page.getByText("ML estimate")).toBeVisible();
+  await expect(page.getByRole("main").getByText("ML estimate")).toBeVisible();
   expect(predictionInputs).toEqual({ origin_cell: origin, destination_cell: destination, departure_utc: "2013-08-24T13:00:00Z" });
   await page.getByRole("combobox", { name: "Destination cell" }).fill(origin);
   await expect(page.getByText(/Travel time: 123 seconds/)).toHaveCount(0);

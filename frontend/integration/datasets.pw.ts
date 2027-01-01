@@ -12,10 +12,10 @@ test("every committed manifest: list/detail, fields, split descriptions and perm
   const errors: string[] = [];
   page.on("pageerror", (issue) => errors.push(issue.message));
   await page.goto("/datasets");
-  const picker = page.getByRole("combobox", { name: /^Dataset/ });
-  await expect(picker.locator("option")).toHaveCount(manifests.length);
+  const places = page.getByRole("navigation", { name: "Datasets by place" });
+  await expect(places.getByRole("button")).toHaveCount(manifests.length);
   for (const manifest of manifests) {
-    await picker.selectOption(manifest.dataset_id);
+    await places.getByRole("button", { name: manifest.dataset_id, exact: true }).click();
     const section = page.getByRole("region", { name: "Dataset manifest", exact: true });
     await expect(section.getByRole("heading", { name: manifest.dataset_id, exact: true })).toBeVisible();
     const detail = await page.request.get(`/api/v1/datasets/${encodeURIComponent(manifest.dataset_id)}`);
@@ -44,7 +44,12 @@ test("every committed manifest: list/detail, fields, split descriptions and perm
     if (manifest.dataset_id === "six-node-benchmark-v1") await expect(section.getByText("160 runs", { exact: true })).toBeVisible();
     if (manifest.dataset_id.endsWith("rq6-split-v1")) await expect(section.getByText("176175 trips", { exact: true })).toBeVisible();
   }
+  // A phone has no room for the list, so it gets a select box with the same datasets.
   await page.setViewportSize({ width: 375, height: 812 });
+  const picker = page.getByRole("combobox", { name: /^Dataset/ });
+  await expect(picker.locator("option")).toHaveCount(manifests.length);
+  await picker.selectOption(manifests[0].dataset_id);
+  await expect(page.getByRole("heading", { name: manifests[0].dataset_id, exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
   console.log(`Read-only evidence: all ${manifests.length} manifests listed; every detail field and split description matched; only the synthetic fixture exposed.`);

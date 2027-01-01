@@ -20,3 +20,13 @@ The text check sampled visible short text across Dashboard, Scenario, Forecastin
 - `frontend/e2e/accessibility.spec.ts` exercises these checks in Chromium with the built site.
 
 Charts shown only after API responses, and the pages from PRs #67 and #68, need another check after those PRs merge. This pass does not claim that every chart, control or colour combination meets WCAG.
+
+## New design — 1 January 2027 (TA-80)
+
+The new design replaced the colours in the table above. The built site was checked again in Chromium, this time with the real API and data.
+
+- **Contrast:** a script measured the visible text on the nine pages and the component demo, in the light and the dark theme. At first, chart axis text and the "/" in the page path were too pale. After the fix, all measured text had at least 4.5:1, or 3:1 for large text.
+- **Width:** no page scrolled sideways at 1440 or 375 pixels.
+- **Keyboard:** the tests in `frontend/e2e/accessibility.spec.ts` passed with the new design.
+
+The script is not in the repository. The logo was added after this check. This is not a complete WCAG audit: a screen reader was not tested, and text inside the map images was not measured.
