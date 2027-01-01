@@ -1,41 +1,28 @@
 # 16. Contribution of Hesara
 
-First draft by Gayashan with Claude Code, from the project records. Hesara reads and corrects it: TO CONFIRM.
+Reviewed by Hesara.
 
-## Work of Hesara
+## My work
 
-**Flow forecasting (RQ5) and calibration (RQ4).** Hesara was responsible for both experiments, from the data to the test and the report. This
-includes the Sensors, Flow and Calibration views of the application.
+I was responsible for the sensor and flow work on SR-87. I worked with Codex on the shared data contracts, the LargeST manifest and station list, and the pipeline that prepares the sensor readings. My RQ5 work covered the recorded flow patterns, three forecasting baselines and the models that predict counts at three horizons. For RQ4, I used Lasal's corridor network and simulator hooks to fit hourly demand and report the held-out results, including the stations where the original simulation did better.
 
-**Data and contracts.** Hesara was responsible for the shared JSON formats, the description of the LargeST data and the code that reads the sensor data.
+I also contributed the Sensors, Flow Forecast and Calibration pages, the first connection between a scenario page and a SUMO job, and Docker work that made it possible to start and check the application together.
 
-**Running the system.** Hesara was responsible for starting the website and the API together in Docker, the security checks and the Docker check on GitHub.
-Hesara also connected the first SUMO jobs to the Scenario page.
+## How I worked with the others
 
-## Work with the others
+Yasith reviewed the RQ5 protocol, and I reused the feature and evaluation code he developed for the speed work. I reviewed his final RQ2 pull request using the saved results. I reviewed Lasal's calibration protocol and discussed the bypass share and warm-up with him. Gayashan reviewed my calibration and forecast work, and tested the Docker setup on a second computer.
 
-Gayashan and Pasindu reviewed the pull requests. Hesara reviewed or approved 14 merged pull requests, most of them from Gayashan, and reviewed the RQ2
-experiment of Yasith. In the review of PR 60, Hesara found a problem with the deletion of old video files, and it was fixed before the
-merge. Hesara counted the vehicles of the test section for RQ3 separately from Yasith. Hesara also labelled 34 frames and
-checked the 27 frames of Pasindu.
+## How I used AI, and how I checked it
 
-## Use of AI, and checks
+I used Codex to draft code, tests and documentation, to check saved results and to prepare these report sections. I signed off on my sensor, flow, calibration, job and dataset contracts in PR #6. I also manually reviewed the updated PR #60 before approving it. During that review, Codex reproduced a case where CCTV startup cleanup could delete an unrelated completed replay. Gayashan changed the cleanup to match full job IDs and leave legacy folders alone. The automated test evidence and my review decision are separate records.
 
-Hesara used Codex. The AI log has 20 rows for this work. Codex helped with the data code, the training, the calibration, the tests, the Docker
-setup and the pages.
+## What I can explain
 
-Some results have a second check in the log. For example, Gayashan repeated the sensor calculations on made-up data with other code, and an independent
-calculation matched 432 baseline scores. In 8 rows, a human check is still open or partly open.
-
-## What Hesara can explain
-
-_Name the parts that you can explain without help, for example a model, a page or a test. Only Hesara can write this part._
-
-_Write here._
+TO CONFIRM in my own walkthrough. I will cover how the forecasting split keeps the test period out of model selection, how the three baselines work, and why the overall calibration improvement still leaves two stations with worse errors.
 
 ## Records on GitHub, 1 January 2027
 
-The person who opened a pull request did not always do all of the work in it.
+This list helps you to remember. The person who opened a pull request did not always do all of the work in it. Say so where it is true.
 
 **Opened and merged (15):**
 
