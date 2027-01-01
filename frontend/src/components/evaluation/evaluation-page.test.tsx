@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, expect, it, vi } from "vitest";
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
 import { getEvaluations } from "@/lib/api/client";
-import { comparisonRows, diagnostics } from "./evaluation-data";
+import { comparisonRows, diagnostics, evaluationChoices } from "./evaluation-data";
 import { EvaluationPage } from "./evaluation-page";
 
 vi.mock("@/lib/api/client", () => ({ getEvaluations: vi.fn() }));
@@ -31,6 +31,33 @@ it("aligns by all dimensions, keeps zero/negative results and baseline-only metr
   const differentUnits = structuredClone(artifact);
   differentUnits.baselines[0].metrics[1].unit = "m/s";
   expect(comparisonRows(differentUnits)[0].values).toEqual([4, null]);
+});
+
+it("names single-target choices and distinguishes otherwise identical choices", async () => {
+  const records = ["speed", "delay", "journey_time"].map((target): EvaluationArtifact => ({ ...artifact, experiment: "RQ1",
+    metrics: [{ ...artifact.metrics[0], target }], baselines: [{ model_id: "reference", metrics: [{ ...artifact.metrics[0], target }] }] }));
+  vi.mocked(getEvaluations).mockResolvedValue([...records, structuredClone(records[0])]);
+  render(<EvaluationPage />);
+  const section = await screen.findByRole("region", { name: "RQ1 evaluations" });
+  const texts = within(within(section).getByLabelText("RQ1 evaluation record")).getAllByRole("option").map((o) => o.textContent!);
+  expect(new Set(texts).size).toBe(4);
+  for (const target of ["speed", "delay", "journey_time"]) expect(texts.some((text) => text.includes(`target: ${target}`))).toBe(true);
+});
+
+it("opens final test models first using frozen metadata, never test metric ranking", async () => {
+  const baseline = { ...artifact, split: "validation", model_id: "persistence" };
+  const testBaseline = { ...baseline, split: "test" };
+  const unselected: EvaluationArtifact = { ...artifact, model_id: "other-test-model", metrics: [{ ...artifact.metrics[0], value: 0 }] };
+  const selected = { ...artifact, split: "70-15-15.test", model_id: "chosen-test-model", environment: { primary_selected: "True" } };
+  const records = [baseline, testBaseline, unselected, selected];
+  expect(evaluationChoices(records).map((choice) => choice.artifact.model_id)).toEqual(["chosen-test-model", "other-test-model", "persistence", "persistence"]);
+  expect(records[0]).toBe(baseline);
+  vi.mocked(getEvaluations).mockResolvedValue(records);
+  render(<EvaluationPage />);
+  const section = await screen.findByRole("region", { name: "RQ2 evaluations" });
+  expect(within(section).getByRole("columnheader", { name: "Model: chosen-test-model" })).toBeTruthy();
+  const rq6 = evaluationChoices([{ ...baseline, experiment: "RQ6" }, { ...artifact, experiment: "RQ6", model_id: "chosen-trip-model" }]);
+  expect(rq6[0].artifact.model_id).toBe("chosen-trip-model");
 });
 
 it("shows baselines, group metrics, limitations, links and separate split records", async () => {

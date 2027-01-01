@@ -5,7 +5,7 @@ import { DataLabelBadge } from "@/components/status/data-label-badge";
 import { EmptyState, ErrorState, LoadingState } from "@/components/status/feedback";
 import { getEvaluations } from "@/lib/api/client";
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
-import { comparisonRows, diagnostics, experiments } from "./evaluation-data";
+import { comparisonRows, diagnostics, evaluationChoices, experimentNames, experiments } from "./evaluation-data";
 import { EvaluationPlots } from "./evaluation-plots";
 
 const repository = "https://github.com/gayashan-indrasankha/TrafficTwin-AI/blob/main/docs/research/";
@@ -19,14 +19,15 @@ function Result({ artifact }: { artifact: EvaluationArtifact }) {
   return <div className="space-y-4">
     <p className="break-words"><DataLabelBadge label={artifact.label} /> Dataset: {artifact.dataset_id} · Split: {artifact.split} · Model: {artifact.model_id}</p>
     <p className="break-words">Workspace: {artifact.environment.workspace ?? "Not recorded"} · Scheme: {artifact.environment.scheme ?? "Not recorded"}</p>
-    <label className="grid max-w-lg gap-1">Metric group
-      <select className="rounded border p-2" value={group} onChange={(e) => setGroup(e.target.value)}>
+    <label className="grid min-w-0 max-w-lg gap-1">Metric group
+      <select className="min-w-0 max-w-full rounded border p-2" value={group} onChange={(e) => setGroup(e.target.value)}>
         <option value="">Overall</option><option value="*">All groups</option>
         {groups.map((g) => <option key={g} value={g}>{g}</option>)}
       </select>
     </label>
+    <p><DataLabelBadge label={artifact.label} /> Baseline vs model. Missing comparisons are unavailable, never zero. Values are shown to six significant figures; R² can be negative. Compare within the same dataset, split and dimensions.</p>
     <div className="overflow-x-auto"><table className="w-full text-left text-sm">
-      <caption className="pb-2 text-left"><DataLabelBadge label={artifact.label} /> Baseline vs model. Missing comparisons are unavailable, never zero. Values are shown to six significant figures; R² can be negative. Compare within the same dataset, split and dimensions.</caption>
+      <caption className="sr-only">Baseline vs model metrics</caption>
       <thead><tr>{["Target", "Metric", "Unit", "Horizon (min)", "Group", `Model: ${artifact.model_id}`, ...artifact.baselines.map((b) => `Baseline: ${b.model_id}`)].map((name, i) => <th className="border-b p-2" scope="col" key={i}>{name}</th>)}</tr></thead>
       <tbody>{rows.filter((r) => group === "*" || (r.metric.group ?? "") === group).map(({ key, metric, values }) => <tr key={key}>
         <th className="p-2" scope="row">{metric.target}</th><td className="p-2">{metric.metric}</td><td className="p-2">{metric.unit}</td>
@@ -48,14 +49,15 @@ function Result({ artifact }: { artifact: EvaluationArtifact }) {
 
 function Experiment({ rq, artifacts }: { rq: typeof experiments[number]; artifacts: EvaluationArtifact[] }) {
   const [selection, setSelection] = useState(0);
-  const artifact = artifacts[selection];
-  return <section aria-label={`${rq} evaluations`} className="space-y-4 rounded-xl border bg-white p-4">
-    <h2 className="text-xl font-semibold">{rq}</h2>
+  const choices = evaluationChoices(artifacts);
+  const artifact = choices[selection]?.artifact;
+  return <section aria-label={`${rq} evaluations`} className="min-w-0 space-y-4 rounded-xl border bg-white p-4">
+    <h2 className="text-xl font-semibold">{rq} · {experimentNames[rq]}</h2>
     {rq in cards ? <a className="text-blue-700 underline" href={repository + cards[rq as keyof typeof cards]}>{rq} model card</a> : <p>RQ1 model card not available yet.</p>}
     {!artifacts.length ? <p>No saved evaluations for {rq}.</p> : <>
-      <label className="grid gap-1">{rq} evaluation record
-        <select className="w-full rounded border p-2" value={selection} onChange={(e) => setSelection(Number(e.target.value))}>
-          {artifacts.map((a, i) => <option key={i} value={i}>{a.dataset_id} · {a.split} · {a.model_id} · {a.label} · {a.environment.scheme ?? a.environment.config ?? `record ${i + 1}`}</option>)}
+      <label className="grid min-w-0 gap-1">{rq} evaluation record
+        <select className="w-full min-w-0 max-w-full rounded border p-2" value={selection} onChange={(e) => setSelection(Number(e.target.value))}>
+          {choices.map((choice, i) => <option key={i} value={i}>{choice.text}</option>)}
         </select>
       </label>
       {artifact && <Result key={selection} artifact={artifact} />}

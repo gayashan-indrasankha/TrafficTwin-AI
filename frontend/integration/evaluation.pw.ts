@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { EvaluationArtifact } from "../src/lib/contracts/EvaluationArtifact";
+import { evaluationChoices } from "../src/components/evaluation/evaluation-data";
 
 function savedFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ?
@@ -21,10 +22,20 @@ test("all committed evaluations: real API to page, every record and comparison c
   let cellsChecked = 0;
   for (const rq of ["RQ1", "RQ2", "RQ3", "RQ5", "RQ6"] as const) {
     const section = page.getByRole("region", { name: `${rq} evaluations`, exact: true });
-    const artifacts = returned.filter((a) => a.experiment === rq);
+    const artifacts = evaluationChoices(returned.filter((a) => a.experiment === rq)).map((choice) => choice.artifact);
     expect(artifacts.length).toBeGreaterThan(0);
     const picker = section.getByLabel(`${rq} evaluation record`);
     await expect(picker.locator("option")).toHaveCount(artifacts.length);
+    const texts = await picker.locator("option").allTextContents();
+    expect(new Set(texts).size).toBe(texts.length);
+    if (rq === "RQ1") expect(texts.every((text) => text.includes("target:"))).toBe(true);
+    if (rq === "RQ2" || rq === "RQ6") {
+      const baselineIds = new Set(artifacts.flatMap((a) => a.baselines.map((b) => b.model_id)));
+      expect(artifacts[0].split).toMatch(/(?:^|\.)test$/);
+      expect(baselineIds.has(artifacts[0].model_id)).toBe(false);
+      if (rq === "RQ2") expect(artifacts[0].environment.primary_selected).toBe("True");
+      await expect(section.getByRole("columnheader", { name: `Model: ${artifacts[0].model_id}`, exact: true })).toBeVisible();
+    }
     for (const [index, artifact] of artifacts.entries()) {
       await picker.selectOption(String(index));
       await section.getByRole("combobox", { name: /^Metric group/ }).selectOption("*");
