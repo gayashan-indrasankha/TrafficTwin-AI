@@ -890,7 +890,7 @@ Owner: Pasindu · Phase 2 · 6 h · Priority M · Req: FR-PLT-1, NFR-7 · Depend
 **Goal:** A Next.js app with navigation to every page, so owners only build their page content.
 
 **Steps:**
-1. Next.js + TypeScript + Tailwind + shadcn/ui, navy/blue theme.
+1. Next.js + TypeScript + Tailwind + shadcn/ui, navy/blue theme (replaced by the road-sign design in TA-80).
 2. Layout with navigation for the 9 pages from ARCHITECTURE.md section 6 (empty pages say 'not built yet', no fake numbers).
 3. Typed API client from the contracts.
 4. Shared components: data-label badge (observed/simulated/ml_estimate/forecast_replay/synthetic), loading, error, empty states, job status poller.

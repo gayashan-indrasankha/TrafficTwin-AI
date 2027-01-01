@@ -194,7 +194,7 @@ Select a bounded network and matching observation sites/time windows. Create obs
 
 ## 8. Target UI and product functionality
 
-Use a cohesive professional navy/blue design with accessible typography, clear units, legends, and provenance labels. Previous generated images are design mockups, not implemented screenshots or measured results. The expanded design should support these pages; combine related views if necessary to reduce UI work.
+Use one cohesive professional design (since 1 January 2027: the road-sign design in `frontend/README.md`) with accessible typography, clear units, legends, and provenance labels. Previous generated images are design mockups, not implemented screenshots or measured results. The expanded design should support these pages; combine related views if necessary to reduce UI work.
 
 | Screen | Functional content |
 |---|---|
