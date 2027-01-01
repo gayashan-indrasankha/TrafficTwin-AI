@@ -1,6 +1,6 @@
 # 1. Summary
 
-Draft for Gayashan to edit. All members check it: TO CONFIRM.
+All members checked it and agreed on 2 January 2027 (reported by Gayashan).
 
 TrafficTwin AI is a web application for studying road traffic. It shows recorded data from road video, taxi GPS and freeway sensors. It
 forecasts speed and flow up to 60 minutes ahead. It also answers the question "what if this road is closed?" with the SUMO simulator or with a

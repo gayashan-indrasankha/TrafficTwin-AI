@@ -1,6 +1,6 @@
 # 5. Data
 
-Draft for Gayashan to edit. All members checked it and agreed on 1 January 2027 (reported by Gayashan).
+All members checked it and agreed on 1 January 2027 (reported by Gayashan).
 
 ## Sources
 

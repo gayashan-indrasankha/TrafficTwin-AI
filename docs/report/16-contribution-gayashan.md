@@ -15,7 +15,7 @@ their own routes to this base.
 
 **Planning and integration.** I worked on the plan, the requirements and the architecture, and shared the tasks between the members. I am also
 responsible for the integration review, the release manifest and putting this report together. I opened all pages of the
-application in Docker in both rounds of the review.
+application in Docker in the first two rounds of the review.
 
 ## How I worked with the others
 

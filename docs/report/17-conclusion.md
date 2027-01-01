@@ -1,6 +1,6 @@
 # 17. Conclusion
 
-Draft for Gayashan to edit. All members check it: TO CONFIRM.
+All members checked it and agreed on 2 January 2027 (reported by Gayashan).
 
 We wanted to see if one application can bring traffic video, GPS, sensors, forecasts and simulation together, and still show clearly where
 every number comes from. TrafficTwin AI does this on nine pages.

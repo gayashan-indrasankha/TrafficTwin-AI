@@ -107,7 +107,6 @@ The full list with the PEMS-BAY data, COCO, OpenStreetMap and other traffic soft
 | Point | Owner |
 |---|---|
 | New details about the evaluation, if the lecturer gives them | Gayashan |
-| The CCTV page is tested again after its last change (#82) | Gayashan |
 | Human review of the rows in the AI log that are still open | Every member |
 | Personal walkthrough of RQ2 | Yasith |
 | The release manifest is reviewed | Lasal |

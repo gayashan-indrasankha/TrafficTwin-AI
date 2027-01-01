@@ -1,6 +1,6 @@
 # 4. System
 
-Draft for Gayashan to edit. All members checked it and agreed on 1 January 2027 (reported by Gayashan). The design part, the new screenshots and the new test and page-load numbers were added on 2 January: TO CONFIRM.
+All members checked it and agreed on 2 January 2027 (reported by Gayashan). The results of the third integration round were added after that: TO CONFIRM.
 
 ## Overview
 
@@ -105,7 +105,7 @@ dark theme and also works on a phone.
 | Python tests on 1 January 2027 | 750 passed, 19 skipped. The skipped tests need SUMO or external files |
 | Website tests with the final design | 113 unit tests and 13 browser tests passed |
 | GitHub checks on `main` | Python tests, website tests, and a Docker build with one real SUMO closure. All passed |
-| Integration review, two rounds | All nine pages tested in Docker with the real data files. A new CCTV count was tested with the real model only outside Docker |
+| Integration review, three rounds | All nine pages tested in Docker with the real data files, the last time on 2 January 2027 with the final design. The CCTV count was tested with the real model only outside Docker |
 | Problems found in the integration review | 9 in total, all fixed. The last two corrections were tested again in Docker on 1 January 2027 |
 
 The tests show that the software works. They do not show how accurate a model is. Section 13 does this.
@@ -123,6 +123,9 @@ Measured on 1 January 2027 on one laptop with Windows 11, through the website an
 
 Page load was measured on 2 January 2027, three times for each page with an empty browser cache. It ends at the load event of the browser. Data that a page asks for later is not included. In Docker, the flow forecast took
 292 ms (median) and 407 ms (slowest).
+
+The CCTV page can also count while the clip plays. On 2 January 2027, 75 seconds of video took 81 seconds on the same laptop, so it was a little slower than
+real time.
 
 ## What we left out
 

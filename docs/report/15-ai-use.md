@@ -21,7 +21,8 @@ changes. Every merged pull request after the first one has the approval of anoth
 
 The shared sections of this report, the RQ3 section and the contribution page of Gayashan were drafted with Claude Code from the project
 records. Gayashan read the RQ3 section and the contribution page and confirmed them on 1 January 2027. On the same day,
-Gayashan also read sections 13, 14 and 15. Reading of the other shared sections by Gayashan: TO CONFIRM.
+Gayashan also read sections 13, 14 and 15. On 2 January 2027, all five members agreed with sections 1, 4 and 17 (reported by Gayashan).
+Reading of sections 2, 3 and 18 by Gayashan: TO CONFIRM.
 
 At Gayashan's request, Claude Code also made the first drafts of the sections RQ1, RQ2, RQ4, RQ5 and RQ6 and of the contribution pages of Lasal,
 Yasith, Hesara and Pasindu, from the project records. Hesara then rewrote the sections RQ4 and RQ5 and the
@@ -44,11 +45,11 @@ them.
 
 ## What was not checked by a person
 
-The log has rows where the human check is still open. We will not hide this. The final numbers are counted on the last day:
+In most rows of the log, a human check is still open or partly open. We do not hide this. The numbers were counted on 2 January 2027:
 
-| Rows in the log | Rows with an open human check |
+| Rows in the log | Rows with an open or partly open human check |
 |---:|---:|
-| TO CONFIRM | TO CONFIRM |
+| 144 | 100 |
 
 ## What we learned about working with AI
 

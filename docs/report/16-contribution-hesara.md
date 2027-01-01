@@ -22,7 +22,7 @@ I can explain how we split the SR-87 flow data by time, chose models and baselin
 
 ## Records on GitHub, 1 January 2027
 
-This list helps you to remember. The person who opened a pull request did not always do all of the work in it. Say so where it is true.
+The person who opened a pull request did not always do all of the work in it.
 
 **Opened and merged (15):**
 
