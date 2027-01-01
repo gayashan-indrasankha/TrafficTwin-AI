@@ -45,7 +45,7 @@ export function TimeSeriesChart({ history, forecast, ...meta }: ChartMeta & {
           <Tooltip labelFormatter={(value) => `${utcTime(Number(value))} UTC`} />
           <Legend />
           <Line name="History" dataKey="history" stroke="#1d4ed8" strokeWidth={2} dot={{ r: 4 }} connectNulls={false} isAnimationActive={false} />
-          <Line name="Forecast" dataKey="forecast" stroke="#ea580c" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4 }} isAnimationActive={false} />
+          <Line name="Forecast" dataKey="forecast" stroke="#9a3412" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4 }} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </ChartFrame>
