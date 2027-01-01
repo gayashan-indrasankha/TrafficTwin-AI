@@ -1,6 +1,6 @@
 # 6. Shared method
 
-Draft for Gayashan to edit. Yasith checks it against the ML protocol: TO CONFIRM.
+Draft for Gayashan to edit. All members checked it and agreed on 1 January 2027 (reported by Gayashan).
 
 All experiments follow one written protocol. All five members confirmed on 25 December 2026 that they read it.
 

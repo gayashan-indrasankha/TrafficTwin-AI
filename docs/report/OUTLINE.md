@@ -52,7 +52,7 @@ how the settings were chosen, test result, where it fails, limits, what the writ
 | Section | Figure | State |
 |---|---|---|
 | System | Architecture diagram | [Ready](figures/architecture.png) |
-| System | Screenshots of the pages | Ready: six pages in [figures/pages](figures/pages/). Not of the CCTV replay |
+| System | Screenshots of the pages | Ready: seven pages with the final design in [figures/pages](figures/pages/). Not of the CCTV replay |
 | RQ1 | [v1 test](../research/rq1_test.png), [v2 in range](../research/rq1_v2_in_range.png), [v2 high demand](../research/rq1_v2_high_demand.png) | Ready |
 | RQ2 | [Daily profile](../research/figures/rq2/daily_profile.png), [peak periods](../research/figures/rq2/peak_periods.png), [weekday and weekend](../research/figures/rq2/weekday_weekend.png), [sensor correlation](../research/figures/rq2/sensor_correlation.png) | Ready. They show the data, not the test results |
 | RQ3 | Count error by vehicle type, before and after fine-tuning | [Ready](figures/rq3-error-by-type.png) |
@@ -96,7 +96,7 @@ The full list with the PEMS-BAY data, COCO, OpenStreetMap and other traffic soft
 
 1. Each section is one Markdown file in `docs/report/`, so two members never edit the same file.
    The forms for sections 7 to 12 and 16 are ready there, with the checked numbers filled in.
-   Sections 2 to 6, 13 to 15 and 18 are first drafts. Sections 1 and 17 are written last.
+   Sections 2 to 6, 13 to 15 and 18 are first drafts. Sections 1 and 17 are drafts for Gayashan to edit.
 2. Members send their section to Gayashan or push it to the branch `tt-098-final-report`.
 3. Gayashan checks names, units, labels and every number, and puts the sections together.
 4. One PDF is made from these files. All five members read it, and their answers are recorded.

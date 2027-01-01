@@ -1,6 +1,6 @@
 # 14. Limitations
 
-Draft for Gayashan to edit. All members check it: TO CONFIRM.
+Gayashan read it. All members checked it and agreed on 1 January 2027 (reported by Gayashan).
 
 ## The whole project
 

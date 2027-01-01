@@ -1,6 +1,6 @@
 # 15. How we used AI
 
-Draft for Gayashan to edit. All members check it: TO CONFIRM.
+Gayashan read it. All members checked it and agreed on 1 January 2027 (reported by Gayashan).
 
 The lecturer allows AI tools for the whole project. No format for the disclosure was given, so we keep a log in the repository
 ([AI_USE.md](../AI_USE.md)). Each row says what an AI tool made, who used it and if a person checked it.
@@ -20,14 +20,15 @@ made the decisions, filmed the clips, counted the vehicles, labelled the frames,
 changes. Every merged pull request after the first one has the approval of another member on GitHub.
 
 The shared sections of this report, the RQ3 section and the contribution page of Gayashan were drafted with Claude Code from the project
-records. Gayashan read the RQ3 section and the contribution page and confirmed them on 1 January 2027. The shared sections:
-TO CONFIRM.
+records. Gayashan read the RQ3 section and the contribution page and confirmed them on 1 January 2027. On the same day,
+Gayashan also read sections 13, 14 and 15. Reading of the other shared sections by Gayashan: TO CONFIRM.
 
 At Gayashan's request, Claude Code also made the first drafts of the sections RQ1, RQ2, RQ4, RQ5 and RQ6 and of the contribution pages of Lasal,
 Yasith, Hesara and Pasindu, from the project records. Hesara then rewrote the sections RQ4 and RQ5 and the
 contribution page with the help of Codex, and reviewed them on 1 January 2027. Pasindu checked and corrected the section RQ6 and the
 contribution page with the help of Codex on the same day. Lasal corrected the section RQ1 and the contribution page with the help of Codex, read both
-and confirmed them on the same day. The pages of Yasith are not checked yet: TO CONFIRM.
+and confirmed them on the same day. Yasith read the section RQ2 and the contribution page of Yasith
+and confirmed them too.
 
 AI also touched the data of one experiment. In RQ3, Claude Code corrected the labels of 112 of the 139 frames. No person has reviewed
 101 of them. The test result does not use these labels, because people counted the test vehicles by hand. But the model learned from

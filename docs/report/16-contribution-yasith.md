@@ -1,6 +1,6 @@
 # 16. Contribution of Yasith
 
-First draft by Gayashan with Claude Code, from the project records. Yasith reads and corrects it: TO CONFIRM.
+First draft by Gayashan with Claude Code, from the project records. Yasith read it and confirmed on 1 January 2027 that it is true.
 
 ## Work of Yasith
 
@@ -22,7 +22,8 @@ of Hesara.
 Yasith used Codex. The AI log has 34 rows for this work. Codex helped with the data preparation, the features, the training, the tests, the
 documents and the pages. The rows describe small steps, and each step has automatic checks.
 
-In all 34 rows, Yasith's own check is not recorded yet. What Yasith checked, and how: TO CONFIRM.
+Yasith developed this work with AI help and reviewed the code and the accuracy of the results (Yasith's statement, 1 January 2027). The single
+rows of the log do not name these checks.
 
 ## What Yasith can explain
 

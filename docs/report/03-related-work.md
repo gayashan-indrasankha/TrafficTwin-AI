@@ -7,11 +7,11 @@ Draft for Gayashan to edit. Numbers in brackets point to [section 18](18-referen
 >
 > | Topic | Member | Read and confirmed |
 > |---|---|---|
-> | Simulation and RQ1 | Lasal | TO CONFIRM |
-> | RQ2 | Yasith | TO CONFIRM |
+> | Simulation and RQ1 | Lasal | Yes, 1 January 2027 (reported by Gayashan) |
+> | RQ2 | Yasith | Yes, 1 January 2027 (reported by Gayashan) |
 > | RQ3 | Gayashan | TO CONFIRM |
-> | RQ4 and RQ5 | Hesara | TO CONFIRM |
-> | RQ6 | Pasindu | TO CONFIRM |
+> | RQ4 and RQ5 | Hesara | Yes, 1 January 2027 (reported by Gayashan) |
+> | RQ6 | Pasindu | Yes, 1 January 2027 (reported by Gayashan) |
 
 ## Traffic simulation
 

@@ -1,6 +1,6 @@
 # 5. Data
 
-Draft for Gayashan to edit. Each data owner checks their rows: TO CONFIRM.
+Draft for Gayashan to edit. All members checked it and agreed on 1 January 2027 (reported by Gayashan).
 
 ## Sources
 

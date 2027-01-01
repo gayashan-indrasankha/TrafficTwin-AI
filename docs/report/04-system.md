@@ -1,6 +1,6 @@
 # 4. System
 
-Draft for Gayashan to edit. Hesara and Pasindu check their parts: TO CONFIRM.
+Draft for Gayashan to edit. All members checked it and agreed on 1 January 2027 (reported by Gayashan). The design part, the new screenshots and the new test and page-load numbers were added on 2 January: TO CONFIRM.
 
 ## Overview
 
@@ -33,7 +33,7 @@ and are never replaced with zero.
 
 | Page | What the user can do | Needs extra data files |
 |---|---|---|
-| Dashboard | See all modules with source, period and label | No |
+| Dashboard | See the four places, the model results and the source of every page | No |
 | Scenario Simulator | Close a road and compare the results | For the estimate and SR-87 simulations |
 | Forecasting | See speed and flow 15, 30 and 60 minutes ahead | Yes |
 | GPS & Sensors | See taxi speeds, estimate a trip, see sensor readings | Yes |
@@ -47,12 +47,13 @@ If a file is missing, the page shows an error message. It never shows an invente
 
 ### Screenshots
 
-The screenshots were made on 1 January 2027 with the real saved results. The application ran on a laptop without Docker. The video of the CCTV
+The screenshots were made on 2 January 2027 with the final design and the real saved results. The application ran on a laptop without Docker. The video of the CCTV
 page is not shown, because people and number plates can be visible in it.
 
 ![Dashboard](figures/pages/dashboard.png)
 
-_Dashboard. Each card shows the source, the period and the label of its data._
+_Top of the dashboard. Each of the four places has its own sign, and every chart has its label. Data: LargeST (CC BY-NC 4.0), UCI Porto taxi data (CC BY 4.0) and
+our own video._
 
 ![Scenario Simulator](figures/pages/scenario.png)
 
@@ -70,12 +71,23 @@ OpenStreetMap contributors._
 
 ![CCTV Analytics](figures/pages/cctv.png)
 
-_CCTV Analytics before a count is started. The table shows the final test of RQ3 (`ml_estimate` compared with `observed` counts)._
+_CCTV Analytics, saved counts, before a count is started. The table shows the final test of RQ3 (`ml_estimate` compared with `observed` counts)._
 
 ![SUMO and Calibration](figures/pages/calibration.png)
 
 _SUMO & Calibration with the results of RQ4 (`simulated` compared with `observed` counts). The page also shows the two stations that became worse. Data: LargeST,
 CC BY-NC 4.0._
+
+![Model Evaluation](figures/pages/evaluation.png)
+
+_Model Evaluation. Each row compares the error of a model with the best simple baseline of the same test. Orange rows are tests where the baseline was
+better. Do not compare the rows with each other, because the units, places and tasks are different._
+
+### Design
+
+The design comes from road signs. Green means an action or an open road, and orange means a closed road or a result that is worse than the baseline. Each
+place has its own sign, so the reader can see that the data is not from one network. Each data label has one colour on every page. The website has a light and a
+dark theme and also works on a phone.
 
 ## Safety and privacy
 
@@ -90,7 +102,8 @@ CC BY-NC 4.0._
 
 | Check | Result |
 |---|---|
-| Python tests on 1 January 2027 | 735 passed, 19 skipped. 18 of these need SUMO and one needs an external file |
+| Python tests on 1 January 2027 | 750 passed, 19 skipped. The skipped tests need SUMO or external files |
+| Website tests with the final design | 113 unit tests and 13 browser tests passed |
 | GitHub checks on `main` | Python tests, website tests, and a Docker build with one real SUMO closure. All passed |
 | Integration review, two rounds | All nine pages tested in Docker with the real data files. A new CCTV count was tested with the real model only outside Docker |
 | Problems found in the integration review | 9 in total, all fixed. The last two corrections were tested again in Docker on 1 January 2027 |
@@ -104,11 +117,11 @@ Measured on 1 January 2027 on one laptop with Windows 11, through the website an
 | Action | Goal | Measured |
 |---|---:|---:|
 | Estimate for a closure | under 200 ms | median 37 to 46 ms, slowest 82 ms |
-| Page load, nine pages | under 3 s | 19 to 163 ms |
+| Page load, nine pages, final design | under 3 s | median 429 ms, slowest 1,394 ms |
 | Flow forecast | under 1 s | median 97 ms, slowest 384 ms |
 | Speed forecast | under 1 s | median 352 ms, slowest 466 ms, in Docker |
 
-Page load ends at the load event of the browser. Data that a page asks for later is not included. In Docker, the flow forecast took
+Page load was measured on 2 January 2027, three times for each page with an empty browser cache. It ends at the load event of the browser. Data that a page asks for later is not included. In Docker, the flow forecast took
 292 ms (median) and 407 ms (slowest).
 
 ## What we left out
