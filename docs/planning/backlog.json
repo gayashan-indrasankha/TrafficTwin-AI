@@ -70,7 +70,7 @@
    "key": "E9",
    "name": "Integration, evaluation and release",
    "owner": "Gayashan",
-   "summary": "Vertical slice, integration reviews, learning sessions, claims verification, report, presentation and final release by 20 Jan.",
+   "summary": "Vertical slice, integration reviews, claims verification, report, presentation and final release by 20 Jan.",
    "jira": "TA-9"
   }
  ],
@@ -1391,91 +1391,6 @@
     "Security checklist completed in docs/testing."
    ],
    "jira": "TA-63"
-  },
-  {
-   "id": "TT-095",
-   "epic": "E9",
-   "phase": 3,
-   "owner": "Gayashan",
-   "est_h": 0,
-   "pri": "M",
-   "req": "Learning outcomes",
-   "deps": [
-    "TT-022",
-    "TT-032",
-    "TT-041",
-    "TT-050",
-    "TT-051",
-    "TT-062"
-   ],
-   "title": "Run learning session 1 (after data and baselines)",
-   "goal": "Every member can explain every method at the viva.",
-   "steps": [
-    "Agree a time with all five members once data and baselines are ready.",
-    "Run a 45-minute session: each member shows their data and baseline.",
-    "Write short notes: questions asked and anything someone could not explain."
-   ],
-   "done": [
-    "Session 1 held with all five members and notes shared."
-   ],
-   "jira": "TA-25",
-   "organising": true
-  },
-  {
-   "id": "TT-100",
-   "epic": "E9",
-   "phase": 4,
-   "owner": "Gayashan",
-   "est_h": 0,
-   "pri": "M",
-   "req": "Learning outcomes",
-   "deps": [
-    "TT-024",
-    "TT-033",
-    "TT-042",
-    "TT-052",
-    "TT-063"
-   ],
-   "title": "Run learning session 2 (after models)",
-   "goal": "Every member can explain every method at the viva.",
-   "steps": [
-    "Agree a time with all five members once models are ready.",
-    "Run a 45-minute session: each member shows their model and validation results.",
-    "Write short notes: questions asked and anything someone could not explain."
-   ],
-   "done": [
-    "Session 2 held with all five members and notes shared."
-   ],
-   "jira": "TA-68",
-   "organising": true
-  },
-  {
-   "id": "TT-101",
-   "epic": "E9",
-   "phase": 5,
-   "owner": "Gayashan",
-   "est_h": 0,
-   "pri": "M",
-   "req": "Learning outcomes",
-   "deps": [
-    "TT-025",
-    "TT-034",
-    "TT-042",
-    "TT-053",
-    "TT-064"
-   ],
-   "title": "Run learning session 3 (after test evaluations)",
-   "goal": "Every member can explain every method at the viva.",
-   "steps": [
-    "Agree a time with all five members once test evaluations are ready.",
-    "Run a 45-minute session: each member shows their test results and error analysis.",
-    "Write short notes: questions asked and anything someone could not explain."
-   ],
-   "done": [
-    "Session 3 held with all five members and notes shared."
-   ],
-   "jira": "TA-69",
-   "organising": true
   },
   {
    "id": "TT-096",

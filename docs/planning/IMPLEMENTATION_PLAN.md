@@ -5,6 +5,7 @@
 **Workload change 1 (agreed by all five members, reported by Gayashan on 24 Dec 2026):** Yasith compiles the report (TT-098); Lasal, Yasith and Pasindu each run one learning session (TT-095, TT-100, TT-101)  
 **Workload change 2 (agreed by all five members, reported by Gayashan on 24 Dec 2026):** detector fine-tuning (TT-053) becomes a required task for Gayashan; Gayashan finishes CI (TT-014); Hesara prepares the release (TT-099)  
 **Workload change 3 (agreed by all five members, reported by Gayashan on 24 Dec 2026; replaces the owners of organising tasks in changes 1 and 2):** Gayashan does all organising tasks with Claude Code, hours not counted; Gayashan builds the backend skeleton (TT-013) and compares more training settings (TT-053, 8 h to 10 h); Hesara runs the first vertical slice (TT-090); Yasith builds the Dataset Explorer page (TT-092)  
+**Scope change (requested by Gayashan on 1 Jan 2027):** the plan keeps development and release work only, so the three learning sessions (TT-095, TT-100, TT-101) are removed; members study individually after development  
 **Finish target:** everything below done by **20 Jan 2027**; 21–24 Jan rehearsal only; submission 25 Jan  
 **Source of truth:** `docs/planning/backlog.json` (this file is generated from it). The team works from Jira project **TA** (TrafficTwin AI): https://gayashanindrasankha.atlassian.net/jira/software/projects/TA
 
@@ -24,15 +25,15 @@
 | Hesara | 39 | 1.3 h | 1–2 h, up to 2–3 h when necessary |
 | Pasindu | 41 | 1.4 h | Free the full day |
 
-Estimates are rough planning numbers, not measurements, and exclude about 2 h each for report sections and peer reviews. They also exclude the organising tasks marked "not counted" (TT-001, TT-002, TT-003, TT-095, TT-096, TT-097, TT-098, TT-099, TT-100, TT-101), which Gayashan does with Claude Code. Their time was estimated at 24 h before this change. **Every member needs about 1.5 hours every day, including holidays.** If someone falls behind, use the cut order in section 5 rather than skipping evaluation.
+Estimates are rough planning numbers, not measurements, and exclude about 2 h each for report sections and peer reviews. They also exclude the organising tasks marked "not counted" (TT-001, TT-002, TT-003, TT-096, TT-097, TT-098, TT-099), which Gayashan does with Claude Code. Their time was estimated at 24 h before this change. **Every member needs about 1.5 hours every day, including holidays.** If someone falls behind, use the cut order in section 5 rather than skipping evaluation.
 
 ## 3. Phases
 
 1. **Unblock and decide** — TT-001, TT-002, TT-003, TT-004, TT-005, TT-006, TT-007
 2. **Foundations** — TT-010, TT-011, TT-012, TT-013, TT-014, TT-015, TT-016, TT-017
-3. **Data and baselines** — TT-020, TT-021, TT-022, TT-023, TT-030, TT-031, TT-032, TT-040, TT-041, TT-050, TT-051, TT-060, TT-061, TT-062, TT-095
-4. **Models and module features** — TT-024, TT-026, TT-027, TT-028, TT-033, TT-035, TT-042, TT-043, TT-044, TT-052, TT-053, TT-054, TT-063, TT-065, TT-090, TT-100
-5. **Integration and evaluation** — TT-025, TT-034, TT-055, TT-064, TT-036, TT-091, TT-092, TT-093, TT-094, TT-096, TT-101
+3. **Data and baselines** — TT-020, TT-021, TT-022, TT-023, TT-030, TT-031, TT-032, TT-040, TT-041, TT-050, TT-051, TT-060, TT-061, TT-062
+4. **Models and module features** — TT-024, TT-026, TT-027, TT-028, TT-033, TT-035, TT-042, TT-043, TT-044, TT-052, TT-053, TT-054, TT-063, TT-065, TT-090
+5. **Integration and evaluation** — TT-025, TT-034, TT-055, TT-064, TT-036, TT-091, TT-092, TT-093, TT-094, TT-096
 6. **Release** — TT-097, TT-098, TT-099
 
 **Critical path:** TT-001 → TT-010/TT-011 → TT-013 + TT-015 → TT-021 → TT-090 (vertical slice) → module APIs and pages → TT-093 end-to-end tests → TT-097 claims check → TT-098 report → TT-099 release.
@@ -72,7 +73,6 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 | TT-060 | TA-37 | 3 | Pasindu | Get the Porto taxi data and make a bounded subset | 3 | M | — | RQ6, FR-GPS-1 |
 | TT-061 | TA-38 | 3 | Pasindu | Clean trajectories and build GPS features | 5 | M | TT-060 | FR-GPS-1 |
 | TT-062 | TA-39 | 3 | Pasindu | GPS EDA and travel-time baselines | 4 | M | TT-061, TT-012 | RQ6 |
-| TT-095 | TA-25 | 3 | Gayashan | Run learning session 1 (after data and baselines) | not counted | M | TT-022, TT-032, TT-041, TT-050, TT-051, TT-062 | Learning outcomes |
 | TT-024 | TA-40 | 4 | Lasal | Train and tune surrogate models on v1 and v2 | 7 | M | TT-022, TT-023, TT-012 | RQ1, FR-SIM-2 |
 | TT-026 | TA-41 | 4 | Lasal | Import the OSM corridor and support closures | 6 | M | TT-007, TT-021 | FR-SIM-3 |
 | TT-027 | TA-42 | 4 | Lasal | Scenario API and Scenario Simulator / Comparison pages | 6 | M | TT-013, TT-016, TT-021, TT-024 | FR-SIM-1..4 |
@@ -88,7 +88,6 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 | TT-063 | TA-52 | 4 | Pasindu | Train and tune travel-time models | 6 | M | TT-062 | RQ6, FR-GPS-2 |
 | TT-065 | TA-53 | 4 | Pasindu | GPS API and GPS page | 4 | M | TT-013, TT-016, TT-061, TT-063 | FR-GPS-1, FR-GPS-2 |
 | TT-090 | TA-54 | 4 | Hesara | First vertical slice: UI -> API -> SUMO job | 3 | M | TT-013, TT-015, TT-021 | FR-PLT-4 |
-| TT-100 | TA-68 | 4 | Gayashan | Run learning session 2 (after models) | not counted | M | TT-024, TT-033, TT-042, TT-052, TT-063 | Learning outcomes |
 | TT-025 | TA-55 | 5 | Lasal | RQ1 test evaluation, speed benchmark and model card | 4 | M | TT-024 | RQ1, NFR-5 |
 | TT-034 | TA-56 | 5 | Yasith | RQ2 test evaluation on both splits and model card | 4 | M | TT-033 | RQ2 |
 | TT-036 | TA-59 | 5 | Yasith | Model Evaluation page | 3 | M | TT-012, TT-015 | FR-PLT-2 |
@@ -99,7 +98,6 @@ Priority: M = must, C = stretch (only after the owner's M tasks are done).
 | TT-093 | TA-62 | 5 | Pasindu | End-to-end tests of the main journeys | 4 | M | TT-027, TT-035, TT-054, TT-065 | NFR-3 |
 | TT-094 | TA-63 | 5 | Hesara | Docker Compose deployment and security checks | 4 | M | TT-013, TT-015 | NFR-1, NFR-4 |
 | TT-096 | TA-64 | 5 | Gayashan | Integration review and defect triage | not counted | M | TT-090 | All |
-| TT-101 | TA-69 | 5 | Gayashan | Run learning session 3 (after test evaluations) | not counted | M | TT-025, TT-034, TT-042, TT-053, TT-064 | Learning outcomes |
 | TT-097 | TA-65 | 6 | Gayashan | Release manifest and claims check | not counted | M | TT-025, TT-034, TT-042, TT-043, TT-052, TT-053, TT-064 | NFR-2 |
 | TT-098 | TA-66 | 6 | Gayashan | Final report (each member writes their own sections) | not counted | M | TT-097 | Assignment |
 | TT-099 | TA-67 | 6 | Gayashan | Screenshots, demo script, slides and v1.0.0 release | not counted | M | TT-093, TT-094, TT-097 | Assignment |
@@ -959,7 +957,7 @@ Owner: Pasindu · Phase 5 · 4 h · Priority M · Req: NFR-3 · Depends on: TT-0
 
 ### E9 — Integration, evaluation and release (Gayashan)
 
-Vertical slice, integration reviews, learning sessions, claims verification, report, presentation and final release by 20 Jan.
+Vertical slice, integration reviews, claims verification, report, presentation and final release by 20 Jan.
 
 #### TT-090 (TA-54) — First vertical slice: UI -> API -> SUMO job
 
@@ -974,48 +972,6 @@ Owner: Hesara · Phase 4 · 3 h · Priority M · Req: FR-PLT-4 · Depends on: TT
 
 **Done when:**
 - Slice demonstrated and recorded (screen recording or Playwright run).
-
-#### TT-095 (TA-25) — Run learning session 1 (after data and baselines)
-
-Owner: Gayashan · Phase 3 · hours not counted · Priority M · Req: Learning outcomes · Depends on: TT-022, TT-032, TT-041, TT-050, TT-051, TT-062
-
-**Goal:** Every member can explain every method at the viva.
-
-**Steps:**
-1. Agree a time with all five members once data and baselines are ready.
-2. Run a 45-minute session: each member shows their data and baseline.
-3. Write short notes: questions asked and anything someone could not explain.
-
-**Done when:**
-- Session 1 held with all five members and notes shared.
-
-#### TT-100 (TA-68) — Run learning session 2 (after models)
-
-Owner: Gayashan · Phase 4 · hours not counted · Priority M · Req: Learning outcomes · Depends on: TT-024, TT-033, TT-042, TT-052, TT-063
-
-**Goal:** Every member can explain every method at the viva.
-
-**Steps:**
-1. Agree a time with all five members once models are ready.
-2. Run a 45-minute session: each member shows their model and validation results.
-3. Write short notes: questions asked and anything someone could not explain.
-
-**Done when:**
-- Session 2 held with all five members and notes shared.
-
-#### TT-101 (TA-69) — Run learning session 3 (after test evaluations)
-
-Owner: Gayashan · Phase 5 · hours not counted · Priority M · Req: Learning outcomes · Depends on: TT-025, TT-034, TT-042, TT-053, TT-064
-
-**Goal:** Every member can explain every method at the viva.
-
-**Steps:**
-1. Agree a time with all five members once test evaluations are ready.
-2. Run a 45-minute session: each member shows their test results and error analysis.
-3. Write short notes: questions asked and anything someone could not explain.
-
-**Done when:**
-- Session 3 held with all five members and notes shared.
 
 #### TT-096 (TA-64) — Integration review and defect triage
 
