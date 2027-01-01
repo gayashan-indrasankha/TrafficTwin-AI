@@ -1,5 +1,20 @@
 # TrafficTwin frontend shell (TT-015)
 
+## Dataset Explorer (TT-092)
+
+`/datasets` lists every contract-valid manifest from `/api/v1/datasets` and reads
+the selected detail. Source, licence, checksum, geography, time zone, nullable
+period/interval, all split descriptions and limitations remain unchanged.
+The count column extracts explicitly recorded runs/trips/rows/points from split
+text. It does not infer dataset counts from dates or ratios. Other counts show
+Not recorded. The synthetic PEMS fixture alone has permitted sample rows;
+observed data and GPS trajectories are not exposed. Source fixture zeros and
+invalid strings are retained, and blanks are Missing, never converted to zero.
+
+After a production build, run `npm.cmd exec playwright test -- --config
+playwright.datasets.config.ts` to check every committed manifest through the
+real API/proxy/browser, with isolated storage and no raw-data installation.
+
 ## Model Evaluation (TT-036)
 
 `/evaluation` reads `/api/v1/evaluations`. Each RQ has a record picker; datasets,

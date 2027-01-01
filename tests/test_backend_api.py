@@ -8,10 +8,6 @@ from backend.app.errors import ApiError
 from backend.app.main import create_app
 from backend.app.settings import REPO_ROOT, Settings
 
-STUB_ROUTES = [
-    ("GET", "/datasets"),
-]
-
 
 def assert_error(response, status, code):
     assert response.status_code == status
@@ -43,23 +39,19 @@ def test_the_analysis_route_does_not_accept_uploads(client):
     assert_error(response, 400, "invalid_input")
 
 
-@pytest.mark.parametrize(("method", "path"), STUB_ROUTES)
-def test_unfinished_routes_say_so_and_return_no_data(client, method, path):
-    error = assert_error(client.request(method, f"/api/v1{path}"), 501, "not_built_yet")
-    assert error["details"]["task"].startswith("TT-")
-
-
 def test_every_architecture_route_exists(client):
     documented = {
         (method.upper(), path) for path, methods in client.get("/openapi.json").json()["paths"].items() for method in methods
     }
-    assert len(documented) == 25
+    assert len(documented) == 27
     assert {
         ("GET", "/api/v1/networks"),
         ("GET", "/api/v1/networks/{network_id}"),
         ("POST", "/api/v1/predictions/scenario"),
         ("POST", "/api/v1/forecasts"),
         ("GET", "/api/v1/forecasts/options"),
+        ("GET", "/api/v1/datasets"),
+        ("GET", "/api/v1/datasets/{dataset_id}"),
         ("GET", "/api/v1/observations"),
         ("GET", "/api/v1/observations/options"),
         ("GET", "/api/v1/calibrations/{calibration_id}"),
