@@ -7,7 +7,7 @@ A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 mi
 | Page | What works on `main` | Extra files in `TT_DATA_DIR` |
 |---|---|---|
 | Dashboard, About & Reports | Yes | None |
-| Scenario Simulator | Run and compare open and closed roads in SUMO | None for the six-node network. The ML estimate and the SR-87 map need [extra files](docs/TT027.md) |
+| Scenario Simulator | Run and compare open and closed roads in SUMO | None for the six-node network. The ML estimate and running SR-87 simulations require [extra files](docs/TT027.md) |
 | Forecasting | Speed and flow forecasts for SR-87 | Prepared sensor data and trained models for [speed](ml/forecast_speed/README.md) and [flow](backend/README.md#recorded-sensors-and-flow-forecasts) |
 | GPS & Sensors | Taxi speeds and travel time in Porto, and recorded sensor readings from SR-87 | Porto speeds, the [travel-time model](docs/research/RQ6_MODEL_CARD.md) and the prepared [sensor data](ingestion/sensors/README.md) |
 | CCTV Analytics | Saved test results, and vehicle counting in our own clip | None for the saved results. [Counting](backend/README.md#vehicle-counting-video) needs the clip, the model and a detector that is not in Docker |
