@@ -19,9 +19,9 @@ export function HealthStatus() {
   }, []);
 
   const content = {
-    loading: { icon: LoaderCircle, text: "Checking API", classes: "text-slate-600" },
-    available: { icon: CircleCheck, text: "API connected", classes: "text-emerald-800" },
-    unavailable: { icon: CircleOff, text: "API unavailable", classes: "text-amber-900" },
+    loading: { icon: LoaderCircle, text: "Checking API", classes: "text-slate-600 dark:text-slate-300" },
+    available: { icon: CircleCheck, text: "API connected", classes: "text-emerald-800 dark:text-emerald-400" },
+    unavailable: { icon: CircleOff, text: "API unavailable", classes: "text-amber-900 dark:text-amber-300" },
   }[state];
   const Icon = content.icon;
 

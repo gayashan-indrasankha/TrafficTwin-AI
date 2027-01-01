@@ -10,7 +10,7 @@ export function MobileNavigation() {
 
   return (
     <details ref={details} className="group relative lg:hidden">
-      <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-slate-300 text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 [&::-webkit-details-marker]:hidden">
+      <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-slate-300 text-slate-800 dark:border-slate-600 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 [&::-webkit-details-marker]:hidden">
         <Menu aria-hidden="true" className="size-5" />
         <span className="sr-only">Open navigation</span>
       </summary>

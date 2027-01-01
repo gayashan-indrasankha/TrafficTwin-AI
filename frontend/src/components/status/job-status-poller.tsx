@@ -62,19 +62,19 @@ export function JobStatusPoller({ jobId, onTerminal }: { jobId: string; onTermin
 
   const progress = Math.round(job.progress * 100);
   return (
-    <section aria-label="Job status" className="rounded-xl border border-slate-200 bg-white p-4">
+    <section aria-label="Job status" className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800/40">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Job status</p>
-          <p className="mt-1 font-semibold text-slate-900">{job.state[0].toUpperCase() + job.state.slice(1)}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Job status</p>
+          <p className="mt-1 font-semibold text-slate-900 dark:text-white">{job.state[0].toUpperCase() + job.state.slice(1)}</p>
         </div>
         <DataLabelBadge label={job.label} />
       </div>
-      <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="Job progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+      <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700" role="progressbar" aria-label="Job progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${progress}%` }} />
       </div>
-      <p className="mt-2 text-sm text-slate-600">{progress}% complete</p>
-      {job.error ? <p role="alert" className="mt-3 text-sm text-rose-800">{job.error.message}</p> : null}
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{progress}% complete</p>
+      {job.error ? <p role="alert" className="mt-3 text-sm text-rose-800 dark:text-rose-300">{job.error.message}</p> : null}
     </section>
   );
 }
