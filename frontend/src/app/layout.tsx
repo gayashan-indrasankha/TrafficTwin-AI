@@ -40,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-8">
                 <div className="flex items-center gap-3">
                   <MobileNavigation />
-                  <span className="whitespace-nowrap text-lg font-extrabold tracking-[-0.01em] lg:hidden">TrafficTwin AI</span>
+                  <span className="flex items-center gap-2 whitespace-nowrap text-lg font-extrabold tracking-[-0.01em] lg:hidden"><BrandMark className="size-7" />TrafficTwin AI</span>
                   <Breadcrumb />
                 </div>
                 <div className="flex items-center gap-2"><HealthStatus /><ThemeToggle /></div>

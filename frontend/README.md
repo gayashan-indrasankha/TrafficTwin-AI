@@ -69,6 +69,8 @@ The look comes from road signs, so the tool has one clear idea behind it.
   set. Use the Tailwind names (`bg-surface`, `text-muted`, `bg-brand`), not hex
   values. Green is for actions and open roads. Orange is for closed roads and for
   results that are worse than a baseline.
+- **The logo** (`BrandMark`) is a solid road with its dashed digital twin beside it.
+  The browser-tab icon `src/app/icon.svg` has the same drawing; a test checks it.
 - **Each data label has one colour** everywhere: badge, chart and side bar.
   `labelColor()` in `data-label-badge.tsx` returns it.
 - **Each place has one sign** (`PlaceSign`): SR-87, Porto, Pettah and the six-node
