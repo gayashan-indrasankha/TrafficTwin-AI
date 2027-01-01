@@ -77,8 +77,8 @@ Closed minus open at identical inputs and seed. No unmatched rows.
 
 ## v2 · high demand extrapolation
 
-**With AB open**, the piecewise baseline had lower MAE than the random forests across the 100
-high-demand runs. For [delay](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_total_delay_s_rf_100_5.json),
+**With AB open** across the 100 high-demand runs, the piecewise baseline had lower MAE for delay
+and journey time, while the random forest had lower MAE for [speed](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_speed_kmh_rf_300_1.json). For [delay](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_total_delay_s_rf_100_5.json),
 MAE was 8.71 s for the baseline versus 10.05 s for the forest. For
 [journey time](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_journey_time_s_rf_300_5.json),
 it was 9.44 s versus 10.75 s. The table below uses the nearest training point as the
