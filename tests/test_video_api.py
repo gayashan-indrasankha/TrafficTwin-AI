@@ -62,6 +62,7 @@ def ready(clip, tmp_path, settings, monkeypatch):  # noqa: F811
     monkeypatch.setattr(video, "missing_programs", list)
     monkeypatch.setattr(video, "load_detector", lambda config, data_dir: Traffic())
     monkeypatch.setattr(video, "_loaded", {})
+    monkeypatch.setattr(video, "_references", {})
     if shutil.which("ffmpeg") is None:  # GitHub has no FFmpeg. The conversion has its own test below.
         monkeypatch.setattr(video, "convert_for_browser", shutil.copyfile)
     settings.data_dir = tmp_path / "data"
@@ -281,6 +282,17 @@ def test_detection_refuses_what_counting_refuses(client, ready, settings, monkey
     monkeypatch.setattr(video, "missing_programs", lambda: ["rfdetr"])
     assert_error(client.post(f"{API}/live", json=RUN), 503, "detector_unavailable")
     assert not video.live_slot.locked()
+
+
+def test_playing_and_counting_share_one_detector(client, ready, monkeypatch):
+    loaded = []
+    monkeypatch.setattr(video, "load_detector", lambda config, data_dir: loaded.append(1) or Traffic())
+    assert unpack(client.post(f"{API}/live", json=RUN).content)[-1][0]["type"] == "done"
+    assert finish(client, client.post(f"{API}/analyses", json=RUN))["state"] == "succeeded"
+    assert len(loaded) == 1  # a second copy can fill the memory
+    other = {**RUN, "version": "default" if RUN["version"] != "default" else "tuned"}
+    assert unpack(client.post(f"{API}/live", json=other).content)[-1][0]["type"] == "done"
+    assert len(loaded) == 2 and list(video._loaded) == [other["version"]]
 
 
 def test_a_video_that_stops_halfway_does_not_blame_the_approved_clip(client, ready, monkeypatch, caplog):

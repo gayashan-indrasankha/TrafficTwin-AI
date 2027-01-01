@@ -50,7 +50,8 @@ test("CCTV journey: count the approved clip with our model, watch the replay and
   const busy = await page.request.post("/api/v1/video/analyses", { data: { clip_id: "pettah-a", version: "default" } });
   expect(busy.status()).toBe(409);
   await expect(page.getByRole("progressbar", { name: "Job progress" })).not.toHaveAttribute("aria-valuenow", /^[0-9]$/, { timeout: 120_000 });
-  await expect(page.getByText("Succeeded", { exact: true })).toBeVisible({ timeout: 540_000 });
+  await expect(page.getByText(/^(Succeeded|Failed)$/)).toBeVisible({ timeout: 540_000 }); // a failed job ends the test at once
+  await expect(page.getByText("Succeeded", { exact: true })).toBeVisible();
 
   const job = await (await page.request.get(`/api/v1/jobs/${job_id}`)).json();
   const path = `/api/v1/video/analyses/${job.result_ref}`;

@@ -41,8 +41,10 @@ CLIP_LENGTH_TOLERANCE_S = 1  # the approved clip is 300.03 s, because a video en
 VersionId = Literal["default", "tuned", "finetuned"]
 
 live_slot = threading.Lock()  # held while a clip is played with detection: the graphics card can serve only one
-# The last detector and reference frame stay in memory, so playing again starts within seconds.
-_loaded: dict[str, tuple[Callable, Any]] = {}
+# The last detector stays in memory, so the next start takes seconds. Playing and counting share it: it needs
+# about 4 GB, and a second copy can fill the memory of a laptop.
+_loaded: dict[str, Callable] = {}
+_references: dict[str, Any] = {}  # the reference frame of each version's settings, for the camera position
 
 
 @dataclass(frozen=True)
@@ -83,6 +85,23 @@ def load_detector(config: dict[str, Any], data_dir: Path) -> Callable:
     from cv import pipeline
 
     return pipeline.load_detector(config, data_dir)
+
+
+def shared_detector(version: VersionId, config: dict[str, Any], data_dir: Path) -> Callable:
+    if version not in _loaded:
+        _loaded.clear()  # free the memory of the other version first
+        try:
+            _loaded[version] = load_detector(config, data_dir)
+        except ValueError as error:
+            raise JobFailed("model_changed", "The model on this computer is not the one in the settings.") from error
+    return _loaded[version]
+
+
+def reading_stopped(error: Exception) -> JobFailed:
+    """The checksum was right, so the clip itself is good. Reading it mostly fails when the memory is full."""
+    logger.warning("The approved clip could not be read further: %s", error)
+    message = "The video could not be read further. Close other programs to free memory, then start again."
+    return JobFailed("clip_not_usable", message)
 
 
 def clip_length_s(path: Path) -> float:
@@ -205,17 +224,12 @@ class VideoService:
                 job.report_progress(0.05 + 0.85 * share)
 
         try:
-            try:
-                detector = load_detector(config, self.data_dir)
-            except ValueError as error:
-                raise JobFailed(
-                    "model_changed", "The model on this computer is not the one in the settings."
-                ) from error
+            detector = shared_detector(version, config, self.data_dir)
             job.report_progress(0.05)
             try:
                 result = pipeline.analyse(config, clip, section, folder, detector, report)
             except (pipeline.ClipError, CameraMotionError) as error:
-                raise JobFailed("clip_not_usable", "The clip is damaged or the camera view does not fit.") from error
+                raise reading_stopped(error) from error
             drawn = folder / result["annotated_video_ref"]
             convert_for_browser(drawn, folder / "replay.mp4")
             job.report_progress(0.98)
@@ -258,19 +272,15 @@ class VideoService:
             raise JobFailed("clip_changed", "The clip on this computer is not the approved file.")
         if version not in _loaded:
             yield pack({"type": "status", "message": "Loading the detector"})
-            _loaded.clear()  # free the memory of the other version first
-            try:
-                _loaded[version] = (load_detector(config, self.data_dir), live.read_reference(config, clip))
-            except ValueError as error:
-                raise JobFailed(
-                    "model_changed", "The model on this computer is not the one in the settings."
-                ) from error
-        detector, reference = _loaded[version]
+        detector = shared_detector(version, config, self.data_dir)
         yield pack({"type": "status", "message": "Starting the video"})
 
         counter, known, sent = None, 0, None
-        frames = live.watch(config, clip, section, detector, reference)
+        frames = None
         try:
+            if version not in _references:
+                _references[version] = live.read_reference(config, clip)
+            frames = live.watch(config, clip, section, detector, _references[version])
             for frame in frames:
                 counter = frame.counter
                 message = {
@@ -298,12 +308,10 @@ class VideoService:
                     message["counts"] = sent = counts
                 yield pack(message, frame.jpeg)
         except (pipeline.ClipError, CameraMotionError) as error:
-            # The checksum was right, so the file itself is good. Reading mostly fails when the memory is full.
-            logger.warning("Detection during playback stopped: %s", error)
-            message = "The video could not be read further. Close other programs to free memory, then start again."
-            raise JobFailed("clip_not_usable", message) from error
+            raise reading_stopped(error) from error
         finally:
-            frames.close()
+            if frames is not None:
+                frames.close()
         with tempfile.TemporaryDirectory() as folder:
             crossings = Path(folder) / "crossings.csv"
             model_id = config["model"]["model_id"] if "model" in config else f"rf-detr-{config['detector']}-coco"
