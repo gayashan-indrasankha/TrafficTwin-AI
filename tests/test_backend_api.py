@@ -43,9 +43,10 @@ def test_every_architecture_route_exists(client):
     documented = {
         (method.upper(), path) for path, methods in client.get("/openapi.json").json()["paths"].items() for method in methods
     }
-    assert len(documented) == 27
+    assert len(documented) == 28
     assert {
         ("GET", "/api/v1/networks"),
+        ("POST", "/api/v1/video/live"),
         ("GET", "/api/v1/networks/{network_id}"),
         ("POST", "/api/v1/predictions/scenario"),
         ("POST", "/api/v1/forecasts"),

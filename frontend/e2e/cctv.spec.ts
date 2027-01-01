@@ -38,7 +38,8 @@ test("CCTV page counts a clip and shows the results (made-up API answers)", asyn
     }
     if (path === "/video/analyses/made-up-run/accuracy") return route.fulfill({ json: {
       analysis_id: "made-up-run", manual_label: "synthetic", detected_label: "synthetic", interval_s: 15, manual_total: 5,
-      detected_total: 4, relative_error: 0.2, mae: 1, mae_by_type: 1.5, types: [{ class: "car", manual: 4, detected: 3, mae: 1 }],
+      detected_total: 4, relative_error: 0.2, mae: 1, mae_by_type: 1.5, types: [{ class: "car", manual: 4, detected: 3, mae: 1 },
+        { class: "three_wheeler", manual: 1, detected: 1, mae: 0 }],
       intervals: [{ start_s: 90, zone_id: "left-road", direction: "away", manual: 5, detected: 4 }] } });
     if (path === "/video/accuracy") return route.fulfill({ json: {
       label: "synthetic", split: "a made-up test", model_id: "rf-detr-nano-pettah-A", baselines: [], limitations: ["Made up."],
@@ -49,6 +50,7 @@ test("CCTV page counts a clip and shows the results (made-up API answers)", asyn
 
   await page.goto("/cctv");
   await expect(page.getByRole("heading", { name: "CCTV Analytics" })).toBeVisible();
+  await page.getByRole("tab", { name: "Saved counts" }).click();
   await page.getByRole("button", { name: "Run counting" }).click();
   await expect(page.getByText("40% complete")).toBeVisible();
   await expect(page.getByRole("button", { name: "Counting…" })).toBeDisabled();
@@ -58,5 +60,9 @@ test("CCTV page counts a clip and shows the results (made-up API answers)", asyn
   await expect(page.getByRole("img", { name: /Vehicles per interval/ }).locator(".recharts-bar-rectangle")).toHaveCount(2);
   await expect(page.getByText("The replay is not on this computer or cannot be played.")).toBeVisible();
   await expect(page.getByRole("row", { name: "Fine-tuned Nano 1.25 0.50 11 10.0%" })).toBeVisible();
+
+  // On a phone, wide tables scroll inside their own box and the page does not move sideways.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
   expect(errors).toEqual([]);
 });
