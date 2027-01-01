@@ -2,7 +2,18 @@
 
 A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 minutes ahead, and tests road closures with the SUMO simulator and a trained ML surrogate. It is a university Applied Machine Learning group project by Gayashan, Lasal, Yasith, Hesara and Pasindu.
 
-**Status:** in development. The frontend shell and the backend skeleton are available; the modules are still being built.
+**Status:** in development. The app starts with one command, and most pages work. Recorded data is replayed and is never live.
+
+| Page | What works on `main` | Extra files in `TT_DATA_DIR` |
+|---|---|---|
+| Dashboard, About & Reports | Yes | None |
+| Scenario Simulator | Run and compare open and closed roads in SUMO | None for the six-node network. The ML estimate and the SR-87 map need [extra files](docs/TT027.md) |
+| Forecasting | Speed forecasts. Flow forecasts are not built yet | Prepared sensor data and [trained models](ml/forecast_speed/README.md) |
+| GPS & Sensors | Taxi speeds and travel time in Porto. Sensor data is not built yet | Porto speeds and the [travel-time model](docs/research/RQ6_MODEL_CARD.md) |
+| CCTV Analytics | Saved test results, and vehicle counting in our own clip | None for the saved results. [Counting](backend/README.md#vehicle-counting-video) needs the clip, the model and a detector that is not in Docker |
+| SUMO & Calibration, Model Evaluation, Dataset Explorer | Not built yet | |
+
+Without the extra files, these pages show an error message and no made-up numbers. Some of the files are not public.
 
 ## Set up
 
@@ -28,7 +39,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-All tests should pass. Tests that need SUMO are skipped when it is not installed. To run them too, install it with `.venv\Scripts\python -m pip install eclipse-sumo==1.29.0`, and put `@pytest.mark.sumo` above every new test that starts SUMO. GitHub skips these tests, so run them yourself before a pull request that changes the simulation.
+All tests should pass. Tests that need SUMO are skipped when it is not installed. To run them too, install it with `.venv\Scripts\python -m pip install eclipse-sumo==1.29.0`, and put `@pytest.mark.sumo` above every new test that starts SUMO. The `python` check on GitHub skips these tests, so run them yourself before a pull request that changes the simulation.
 
 To run vehicle counting with the real detector (Gayashan's laptop, NVIDIA GPU, several GB of disk space), also install:
 
@@ -39,7 +50,7 @@ To run vehicle counting with the real detector (Gayashan's laptop, NVIDIA GPU, s
 
 Then copy `.env.example` to `.env` and set `TT_DATA_DIR` to a folder outside the repository. Raw data never goes into Git.
 
-### Frontend shell
+### Frontend
 
 After the Python setup, run these from `frontend/` with Node 24:
 
@@ -89,7 +100,7 @@ Then open <http://127.0.0.1:8000/docs>. See [backend/README.md](backend/README.m
 1. Pick your task in Jira (project TA) and read it in the [implementation plan](docs/planning/IMPLEMENTATION_PLAN.md).
 2. Create a branch from the latest `main`, named like `tt-012-evaluation-module`.
 3. Follow [AGENTS.md](AGENTS.md). It applies to people and AI agents.
-4. Run `ruff check .` and `pytest`, and the frontend commands above if you changed `frontend/`. Then open a pull request. It needs one approval, and both CI checks (`python` and `frontend`) must pass.
+4. Run `ruff check .` and `pytest`, and the frontend commands above if you changed `frontend/`. Then open a pull request. It needs one approval. Three CI checks run: `python`, `frontend` and `docker`. All three should pass. GitHub blocks the merge only for the first two.
 
 ## Documents
 
@@ -97,6 +108,7 @@ Then open <http://127.0.0.1:8000/docs>. See [backend/README.md](backend/README.m
 - [Architecture and contracts](docs/architecture/ARCHITECTURE.md)
 - [Implementation plan](docs/planning/IMPLEMENTATION_PLAN.md)
 - [Project context](PROJECT_CONTEXT.md)
+- Model cards with our ML results: [RQ1 scenarios](docs/research/RQ1_MODEL_CARD.md), [RQ2 speed](docs/research/RQ2_MODEL_CARD.md), [RQ3 vehicle counting](docs/research/RQ3_MODEL_CARD.md), [RQ5 flow](docs/research/RQ5_MODEL_CARD.md), [RQ6 travel time](docs/research/RQ6_MODEL_CARD.md)
 - [AI assistance log](docs/AI_USE.md)
 
 ## Licence

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "label": "simulated",
+  "data_label": "observed",
+  "network_id": "sr87-n",
+  "mapping": [
+    {
+      "sensor_id": "401129",
+      "edge_id": "727202049"
+    },
+    {
+      "sensor_id": "401957",
+      "edge_id": "123555228"
+    },
+    {
+      "sensor_id": "404451",
+      "edge_id": "123555228"
+    },
+    {
+      "sensor_id": "400178",
+      "edge_id": "24167679"
+    },
+    {
+      "sensor_id": "401567",
+      "edge_id": "956169006"
+    },
+    {
+      "sensor_id": "404452",
+      "edge_id": "28379297"
+    },
+    {
+      "sensor_id": "401597",
+      "edge_id": "28379297"
+    },
+    {
+      "sensor_id": "400418",
+      "edge_id": "956168973"
+    },
+    {
+      "sensor_id": "400654",
+      "edge_id": "28433666#0"
+    },
+    {
+      "sensor_id": "400664",
+      "edge_id": "28433666#1"
+    },
+    {
+      "sensor_id": "404453",
+      "edge_id": "28433570"
+    }
+  ],
+  "params": {
+    "base_vph": 3000,
+    "bypass_fraction": 0.05,
+    "multiplier_07_pacific": 1.25,
+    "multiplier_08_pacific": 1.25,
+    "multiplier_16_pacific": 1.25,
+    "multiplier_17_pacific": 1.25
+  },
+  "fit_window": {
+    "start_utc": "2019-06-03T07:00:00Z",
+    "end_utc": "2019-06-08T07:00:00Z"
+  },
+  "holdout_window": {
+    "start_utc": "2019-06-10T07:00:00Z",
+    "end_utc": "2019-06-15T07:00:00Z"
+  },
+  "metrics": {
+    "uncalibrated": {
+      "count_mae": 860.9533333333331,
+      "count_rmse": 1031.3850579573946,
+      "geh": 15.038449843760086
+    },
+    "calibrated": {
+      "count_mae": 635.9933333333335,
+      "count_rmse": 874.1558607530403,
+      "geh": 11.066036220353963
+    }
+  }
+}
