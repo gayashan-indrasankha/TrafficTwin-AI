@@ -1,9 +1,10 @@
 # TT-097 · Release manifest and claims check
 
-**Draft, 1 January 2027.** Owner: Gayashan. Checked on `main` at `5b70b2a`.
+**Draft, 1 January 2027.** Owner: Gayashan. First checked on `main` at `5b70b2a`, updated at `2580a65` with the
+calibration result, the RQ1 card, the README and the CCTV replay fix.
 
 This document lists what the product can do, which results we may claim, and where the evidence is. It is a draft because
-TT-043 (calibration), TT-025's last step and some pages are not finished, and the report and slides are not written yet.
+TT-025's last step and some pages are not finished, and the report and slides are not written yet.
 Another member must review it before the release (section 6).
 
 ## 1. How this was checked
@@ -13,6 +14,8 @@ Another member must review it before the release (section 6).
 - **Numbers:** a script searched the saved result files for all 526 decimal numbers in the five model cards. 510 were
   found directly. The other 16 were recalculated from saved or listed values and are correct: 8 times in milliseconds,
   6 sums over vehicle types and 2 differences. The script does not check whole numbers or sentences.
+- **Calibration:** the saved runs were used to repeat the selection of the settings and the synthetic test. The held-out errors
+  were not recalculated, because the raw counts are not on this laptop.
 - **Main results:** every row in section 3 was read from its result file, with the right split, horizon and unit.
 - No model was trained or evaluated for this check, and no test set was used again.
 
@@ -31,13 +34,13 @@ M = must, S = should, C = stretch.
 |---|---|---|---|---|---|
 | FR-SIM-1 | Run the six-node benchmark | M | Verified | Real SUMO runs in [TT-090](TT-090.md), TT-096 and the [review of 53](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/53#issuecomment-8264519209) | Lasal |
 | FR-SIM-2 | ML estimate for a scenario | M | Verified | Tested with the real v1 models on 1 January 2027. Demand of 299 and 1401 vehicles per hour was refused. Speed: see NFR-5 | Lasal |
-| FR-SIM-3 | Close a road on the SR-87 map | M | Verified | 7 roads can be closed. Real SUMO runs in the [review of 53](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/53#issuecomment-8264519209). The demand is synthetic and not calibrated | Lasal |
+| FR-SIM-3 | Close a road on the SR-87 map | M | Verified | 7 roads can be closed. Real SUMO runs in the [review of 53](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/53#issuecomment-8264519209). The demand is synthetic. The simulator does not use the calibrated settings | Lasal |
 | FR-SIM-4 | Compare open and closed | M | Verified | Same review, and [six-node.pw.ts](../../frontend/integration/six-node.pw.ts) | Lasal |
 | FR-SIM-5 | Several or timed closures | C | Not implemented | Cut by the team on 31 December 2026 | Lasal |
 | FR-FC-1 | Speed forecast 15, 30 and 60 minutes ahead | M | With limitations | Yasith ran it with the real data and models for the 70/15/15 split ([58](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/58)). The integration review has not tested this page yet | Yasith |
 | FR-FC-2 | Flow forecast | M | Not implemented | The models are finished. The page belongs to TT-044, draft [68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68) | Hesara |
 | FR-SEN-1 | Sensor time series with gaps | M | Not implemented | TT-044, draft [68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68) | Hesara |
-| FR-CAL-1 | Calibrated against uncalibrated simulation | M | Blocked | Waits for the result of TT-043. The page belongs to TT-044 | Hesara |
+| FR-CAL-1 | Calibrated against uncalibrated simulation | M | Not implemented | The result is finished ([report](../research/RQ4_CALIBRATION.md)). The page belongs to TT-044, draft [68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68) | Hesara |
 | FR-CV-1 | Count vehicles in an approved clip | M | Verified | Real model run on 1 January 2027 (TT-096). Upload limits of 200 MB and 5 minutes in [test_video_api.py](../../tests/test_video_api.py) | Gayashan |
 | FR-CV-2 | Counting accuracy against manual counts | M | Verified | [Result file](../../artifacts/cctv_counting/finetuned/evaluation_test.json), shown on the CCTV page | Gayashan |
 | FR-GPS-1 | Taxi speeds on a map | M | Verified | Three recorded hours compared with the real Porto file (TT-096) | Pasindu |
@@ -55,7 +58,7 @@ M = must, S = should, C = stretch.
 | NFR-1 | Reproducibility | With limitations | `docker compose up` starts the app ([TT-094](TT-094.md), and CI on every change). Every dataset manifest has a source, licence, checksum and split. The saved model selections of RQ1 and RQ5 name no source or licence, these are only in the dataset manifests | All |
 | NFR-2 | Honesty | With limitations | Sections 3 and 4. The report, the slides and the unfinished pages are not checked yet | Gayashan |
 | NFR-3 | Testing | With limitations | CI passes on `main`. The end-to-end tests of the main journeys are open in draft [66](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/66) (TT-093) | Pasindu |
-| NFR-4 | Security | With limitations | [TT-094](TT-094.md). No `shell=True` in our Python code, and no video, model file or `.env` in Git. The search for secrets was last run on 26 December 2026 and must run again before the release. The website does not pass on the "do not store" rule of the CCTV replay, fix in [69](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/69) | Hesara |
+| NFR-4 | Security | With limitations | [TT-094](TT-094.md). No `shell=True` in our Python code, and no video, model file or `.env` in Git. The search for secrets was last run on 26 December 2026 and must run again before the release. The website now passes on the "do not store" rule of the CCTV replay ([69](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/69)) | Hesara |
 | NFR-5 | Performance | With limitations | See the table below. The speed forecast is not measured | Gayashan |
 | NFR-6 | Licensing | With limitations | No AGPL found in 619 npm packages and the installed Python packages. `cuda-toolkit`, which comes only with the graphics card version of PyTorch, names no licence: TO CONFIRM | Gayashan |
 | NFR-7 | Accessibility | With limitations | Pages fit a 375 px screen (TT-096). Contrast, keyboard use and chart legends have no recorded check: TO CONFIRM | Pasindu |
@@ -92,7 +95,7 @@ The numbers are errors of `ml_estimate` against `simulated` values. The files ca
 | v2 high demand | Delay (s) | 40.912 | 42.372 piecewise | Model, small gain | [file](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_total_delay_s_rf_100_5.json) |
 | v2 high demand | Journey time (s) | 47.660 | 56.263 nearest | Model | [file](../../artifacts/surrogate/evaluation_v2_v2_high_demand_mean_journey_time_s_rf_300_5.json) |
 
-For v2, the model card compares only with the nearest training point. For delay, piecewise interpolation is the better
+For v2, the table in the model card compares only with the nearest training point. For delay, piecewise interpolation is the better
 baseline, so this table uses it.
 
 ### RQ2 · Speed forecast (Yasith)
@@ -135,9 +138,16 @@ Label `ml_estimate`, compared with `observed` trips.
 |---|---:|---:|---|---|
 | MAE (s) | 210.112 | 239.880 median by distance | Model | [file](../../artifacts/gps_travel_time/evaluation_tt064_test.json) |
 
-### Calibration (Hesara)
+### RQ4 · Calibration of the SR-87 simulation (Hesara)
 
-No result yet. TT-043 is not finished, so nothing may be claimed.
+Label `simulated`, compared with `observed` counts of 10 to 14 June 2019. MAE in vehicles per hour and station. The baseline is the
+simulation without calibration.
+
+| Stations | Calibrated MAE | Baseline MAE | Better | Evidence |
+|---|---:|---:|---|---|
+| Ten fitting stations | 635.99 | 860.95 | Calibrated, 26.1% | [result](../../artifacts/calibration/calibration-result.json) |
+| Station 400654, never used for fitting | 615.10 | 698.00 | Calibrated | [details](../../artifacts/calibration/holdout-analysis.json) |
+| Two stations with a lane mismatch | 1161.13 | 807.55 | **Baseline** | [report](../research/RQ4_CALIBRATION.md) |
 
 ## 4. What we must say next to each result
 
@@ -157,19 +167,22 @@ No result yet. TT-043 is not finished, so nothing may be claimed.
 | RQ5 | The data licence is CC BY-NC 4.0, so only noncommercial use is allowed |
 | RQ5 | The test has 61 days with Thanksgiving and Christmas, and the repeated autumn hour is not resolved. The confidence intervals are exploratory |
 | RQ6 | The user must give the destination. For trips of 5 km or more the MAE is 337.97 s, and R² is negative in all three length groups |
-| SR-87 closures | The demand is synthetic and not calibrated |
+| RQ4 | The errors are still large: the mean GEH, a common measure for traffic counts, fell only from 15.04 to 11.07 |
+| RQ4 | Calibration made stations 400178 and 404452 worse. Our map has three lanes there, and the sensors report two |
+| RQ4 | It covers only four rush hours on five weekdays. The simulation starts empty and has no traffic from ramps. The data licence is CC BY-NC 4.0 |
+| SR-87 closures | The demand is synthetic. The closure page does not use the calibrated settings |
 
 ## 5. Open points
 
 | No. | Point | Owner |
 |---|---|---|
-| 1 | Add the v2 piecewise result for the open road at high demand to the RQ1 model card. The saved results do not change | Lasal |
+| 1 | Done: the RQ1 model card names the v2 cases where piecewise interpolation wins ([72](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/72)) | Lasal |
 | 2 | Add the RQ2 model card to the About page | Pasindu |
 | 3 | Copy the RQ2 model files and prepared data to the demo laptop, then test the forecast page and measure its speed | Yasith, Gayashan |
-| 4 | Update the README: it still says that the modules are being built, and it names two of the three CI checks | Gayashan |
+| 4 | Done: the README is corrected ([71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71)). Update its page table when the next pages are merged | Gayashan |
 | 5 | Run the search for secrets again before the release | Hesara |
 | 6 | Check contrast, keyboard use and chart legends | Pasindu |
-| 7 | Add the calibration result and the pages that are not finished | Gayashan |
+| 7 | Add the pages that are not finished. The calibration result is added | Gayashan |
 | 8 | Check the claims in the report and slides (TT-098, TT-099) against section 3 | Gayashan |
 
 ## 6. Review
