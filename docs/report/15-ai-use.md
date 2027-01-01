@@ -19,8 +19,8 @@ AI assistants did a large part of this project. They wrote much of the code, tes
 made the decisions, filmed the clips, counted the vehicles, labelled the frames, ran and checked parts of the work, and approved the
 changes. Every merged pull request after the first one has the approval of another member on GitHub.
 
-The shared sections of this report were also drafted with Claude Code and then edited by Gayashan: TO CONFIRM after the editing. The
-experiment sections and the contributions are written by the members: TO CONFIRM.
+The shared sections of this report, the RQ3 section and the contribution page of Gayashan were drafted with Claude Code from the project
+records. Gayashan read the RQ3 section and the contribution page and confirmed them on 1 January 2027. The shared sections: TO CONFIRM. How the other members wrote their sections: TO CONFIRM.
 
 AI also touched the data of one experiment. In RQ3, Claude Code corrected the labels of 112 of the 139 frames. No person has reviewed
 101 of them. The test result does not use these labels, because people counted the test vehicles by hand. But the model learned from

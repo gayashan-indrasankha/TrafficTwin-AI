@@ -34,7 +34,7 @@ and are never replaced with zero.
 | Page | What the user can do | Needs extra data files |
 |---|---|---|
 | Dashboard | See all modules with source, period and label | No |
-| Scenario Simulator | Close a road and compare the results | For the estimate and the SR-87 map |
+| Scenario Simulator | Close a road and compare the results | For the estimate and SR-87 simulations |
 | Forecasting | See speed and flow 15, 30 and 60 minutes ahead | Yes |
 | GPS & Sensors | See taxi speeds, estimate a trip, see sensor readings | Yes |
 | CCTV Analytics | See the counting results and count vehicles in our own clip | For a new count |

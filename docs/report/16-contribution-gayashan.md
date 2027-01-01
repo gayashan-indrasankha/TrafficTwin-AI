@@ -1,37 +1,49 @@
 # 16. Contribution of Gayashan
 
-Draft. Gayashan writes this page about their own work.
-
-> **How to use this form.** Replace every "Write here" with your own words. Write only what you did yourself. Delete this box and
-> the questions in _italics_ when you finish. Do not write your index number here, because the repository is public.
+Drafted with Claude Code from the project records. Gayashan read it on 1 January 2027 and confirmed that it is true. The part "What I can
+explain" is still open.
 
 ## My work
 
-_What did you build, test or write? Which part are you most proud of?_
+**Vehicle counting (RQ3).** I was responsible for this experiment from the video to the web page. I counted 111 vehicles in the validation
+section by hand, labelled 21 frames and checked the 26 frames of Lasal. I also watched the 31 errors of the tuned model and chose
+a main reason for each one. I made the decisions about the data, for example to continue with two clips, and gave the go-ahead for each single test
+run.
 
-_Write here._
+**Backend and setup.** I was responsible for the repository setup, the automatic checks on GitHub and the base of the API. The other members added
+their own routes to this base.
+
+**Planning and integration.** I worked on the plan, the requirements and the architecture, and shared the tasks between the members. I am also
+responsible for the integration review, the release manifest and putting this report together. I opened all pages of the
+application in Docker in both rounds of the review.
 
 ## How I worked with the others
 
-_Whose work did you check or help with? Who helped you?_
+I reviewed the RQ1 experiment of Lasal. I also reviewed or approved pull requests from all four members. Pasindu reviewed my RQ3
+experiment and found that our split was not by clip, as the plan asked. We added this limit to the report. Hesara and Yasith made the two
+separate counts of my test section, and Lasal filmed the clips. All five of us labelled the frames.
 
-_Write here._
+Hesara and Pasindu reviewed most of my pull requests.
 
 ## How I used AI, and how I checked it
 
-_What did AI tools do for you? What did you check yourself, and how? It is fine to say that something was not checked._
+I used Claude Code for most of my work. It wrote most of the code, tests and documents in my tasks, and it helped me to prepare reviews of
+the work of others. It also corrected the labels of 112 frames.
 
-_Write here._
+I gave the tasks, answered the questions, made the decisions and approved each step before it was published. I checked the results by hand counting,
+by opening the pages and by comparing five main results with their saved files. I have not reviewed all of the code and documents line by line. The AI
+log shows which of my checks are still open.
 
 ## What I can explain
 
-_Name the parts that you can explain without help, for example a model, a page or a test._
+_Name the parts that you can explain without help, for example how a vehicle is counted, why we tuned on validation data, or how the API
+starts a job. Only you can write this part._
 
 _Write here._
 
 ## Records on GitHub, 1 January 2027
 
-This list helps you to remember. The person who opened a pull request did not always do all of the work in it. Say so where it is true.
+Most of the code and documents in these pull requests were written with Claude Code.
 
 **Opened and merged (20):**
 

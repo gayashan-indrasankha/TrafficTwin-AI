@@ -11,7 +11,7 @@
 - Results from different places are never combined or compared as one network.
 - Recorded data is never called live. Do not say that a method is new.
 - Write weak results as clearly as good ones.
-- Write your own section in your own words. Cite a source only after you have read the part that you use.
+- Write your own section in your own words. If an AI tool drafts it, read and correct it, and say so in section 15. Cite a source only after you have read the part that you use.
 - No student index numbers, secrets, CCTV images, faces or number plates in the repository.
 
 **Format.** The assignment gives no template, page limit or reference style, and the lecturer lets us choose (reported by Gayashan
