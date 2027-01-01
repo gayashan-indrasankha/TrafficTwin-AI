@@ -26,7 +26,8 @@ TO CONFIRM.
 At Gayashan's request, Claude Code also made the first drafts of the sections RQ1, RQ2, RQ4, RQ5 and RQ6 and of the contribution pages of Lasal,
 Yasith, Hesara and Pasindu, from the project records. Hesara then rewrote the sections RQ4 and RQ5 and the
 contribution page with the help of Codex, and reviewed them on 1 January 2027. Pasindu checked and corrected the section RQ6 and the
-contribution page with the help of Codex on the same day. Lasal and Yasith read and correct their own pages: TO CONFIRM.
+contribution page with the help of Codex on the same day. Lasal corrected the section RQ1 and the contribution page with the help of Codex, read both
+and confirmed them on the same day. The pages of Yasith are not checked yet: TO CONFIRM.
 
 AI also touched the data of one experiment. In RQ3, Claude Code corrected the labels of 112 of the 139 frames. No person has reviewed
 101 of them. The test result does not use these labels, because people counted the test vehicles by hand. But the model learned from
@@ -63,4 +64,8 @@ although the plan asked for separate clips. The report names this limit and does
 waiting for other work, and asked if it was sure. It checked again and corrected itself: two tasks were not finished, so I could only prepare
 the check, not complete it.
 
-_Write here: Lasal and Yasith._
+**Lasal:** Codex first wrote that the piecewise baseline was better than the trained models at high demand with the road open. In the review of
+[pull request 72](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/72), we compared this with the saved results and corrected it: the baseline was better for delay and
+journey time, but the trained model was better for speed.
+
+_Write here: Yasith._

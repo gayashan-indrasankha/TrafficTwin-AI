@@ -1,6 +1,6 @@
 # 16. Contribution of Lasal
 
-First draft by Gayashan with Claude Code, from the project records. Lasal reads and corrects it: TO CONFIRM.
+First draft by Gayashan with Claude Code, from the project records. Lasal corrected it, read it and confirmed on 1 January 2027 that it is true.
 
 ## Work of Lasal
 
@@ -29,9 +29,8 @@ evaluation and the Scenario Simulator. In 11 rows, a human check is still open o
 
 ## What Lasal can explain
 
-_Name the parts that you can explain without help, for example a model, a page or a test. Only Lasal can write this part._
-
-_Write here._
+I can explain how we generated the SUMO datasets, trained and evaluated the surrogate models, compared them against simple baselines, and why random
+forests struggle with high-demand scenarios.
 
 ## Records on GitHub, 1 January 2027
 
