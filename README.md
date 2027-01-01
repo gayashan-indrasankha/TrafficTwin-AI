@@ -68,10 +68,7 @@ Three-wheelers are everywhere in Sri Lanka, but the pretrained detector does not
 
 ### 4. Know where every number comes from
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.webp">
-  <img src="docs/images/dashboard-light.webp" alt="Dashboard with four separate places: the SR-87 freeway, the six-node test network, Porto and Pettah">
-</picture>
+![Dashboard with four separate places: the SR-87 freeway, the six-node test network, Porto and Pettah](docs/images/dashboard.webp)
 
 Each number carries one label: observed, simulated, ML estimate, forecast replay or synthetic. The data comes from four separate places, and the app never mixes them. The design comes from road signs, works on a phone and has a light and a dark theme.
 
