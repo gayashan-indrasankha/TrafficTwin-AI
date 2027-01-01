@@ -9,7 +9,6 @@ from backend.app.main import create_app
 from backend.app.settings import REPO_ROOT, Settings
 
 STUB_ROUTES = [
-    ("GET", "/evaluations"),
     ("GET", "/datasets"),
 ]
 

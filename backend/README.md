@@ -33,7 +33,7 @@ def start_simulation(scenario: Scenario, runner: JobRunnerDep, database: Databas
 - **Shared objects:** `app/dependencies.py` has `JobRunnerDep`, `DatabaseDep`, `ArtifactsDep` and `SettingsDep`.
 - **Errors:** raise `ApiError(422, "unsupported_domain", "...")` in a route and `JobFailed("code", "...")` in a job. Never put file paths in a message.
 - **Contracts:** test your responses with `contract_problems("SimulationResult", response.json()) == []`.
-- **Evaluation results:** save them as `artifacts/<module>/evaluation*.json`. Files that do not match the contract are left out and logged.
+- **Evaluation results:** `GET /api/v1/evaluations` returns a JSON array of saved `EvaluationArtifact` documents, unchanged, from `TT_ARTIFACTS_DIR` (default `artifacts/`). Save them as `evaluation*.json` anywhere under that folder, including split/run subfolders. Files are read on each request in path order; missing folders return `[]`. Files that cannot be read or do not match the contract are left out and logged. This route does not run models or evaluations.
 - **Not finished yet?** Keep the 501 answer. Never return example data.
 
 ## Recorded sensors and flow forecasts

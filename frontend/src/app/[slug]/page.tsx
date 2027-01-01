@@ -9,6 +9,7 @@ import { GpsSensorsPage } from "@/components/sensors/sensors-page";
 import { SixNodeDemo } from "@/components/six-node-demo";
 import { ForecastingPage } from "@/components/forecasting/forecasting-page";
 import { CalibrationPage } from "@/components/calibration/calibration-page";
+import { EvaluationPage } from "@/components/evaluation/evaluation-page";
 import { pages } from "@/lib/navigation";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -32,6 +33,7 @@ export default async function ModuleShellPage({ params }: PageProps) {
   if (slug === "scenario") return <SixNodeDemo />;
   if (slug === "forecasting") return <ForecastingPage />;
   if (slug === "calibration") return <CalibrationPage />;
+  if (slug === "evaluation") return <EvaluationPage />;
 
   return (
     <div className="space-y-8">
