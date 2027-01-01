@@ -1,10 +1,10 @@
 # TT-097 · Release manifest and claims check
 
-**Draft, 1 January 2027.** Owner: Gayashan. First checked on `main` at `5b70b2a`, last updated at `43e022e`. Latest changes:
-Model Evaluation, flow forecasts, recorded sensors, the calibration page and the Dataset Explorer are finished and added.
+**Draft, 2 January 2027.** Owner: Gayashan. First checked on `main` at `5b70b2a`, last checked at `b368f5d`. This version has the final
+website design ([83](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/83)) and the CCTV page that detects vehicles while the clip plays ([82](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/82)).
 
 This document lists what the product can do, which results we may claim, and where the evidence is. It is a draft because
-some checks are still open (section 5), and the report and slides are not written yet.
+some checks are still open (section 5).
 Another member must review it before the release (section 6).
 
 ## 1. How this was checked
@@ -17,8 +17,9 @@ Another member must review it before the release (section 6).
 - **Calibration:** the saved runs were used to repeat the selection of the settings and the synthetic test. The held-out errors
   were not recalculated, so that the held-out data is not used again.
 - **Main results:** every row in section 3 was read from its result file, with the right split, horizon and unit.
-- **Finished pages:** all nine pages were opened with the real files that are on Gayashan's laptop. The files for the speed
-  forecast are not there yet.
+- **Finished pages:** all nine pages were tested with the real files on Gayashan's laptop, also the speed forecast (TT-096, round 3).
+- **Report and slides:** a script compared the 21 result rows in the report and the main numbers on the slides with the saved result files.
+  All match. It does not check sentences. The slides are not in the repository.
 - No model was trained or evaluated for this check, and no test set was used again.
 
 | Status | Meaning |
@@ -39,15 +40,15 @@ M = must, S = should, C = stretch.
 | FR-SIM-3 | Close a road on the SR-87 map | M | Verified | 7 roads can be closed. Real SUMO runs in the [review of 53](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/53#issuecomment-8264519209). The demand is synthetic. The simulator does not use the calibrated settings | Lasal |
 | FR-SIM-4 | Compare open and closed | M | Verified | Same review, and [six-node.pw.ts](../../frontend/integration/six-node.pw.ts) | Lasal |
 | FR-SIM-5 | Several or timed closures | C | Not implemented | Cut by the team on 31 December 2026 | Lasal |
-| FR-FC-1 | Speed forecast 15, 30 and 60 minutes ahead | M | With limitations | Yasith ran it with the real data and models for the 70/15/15 split ([58](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/58)). The integration review has not tested this page yet | Yasith |
+| FR-FC-1 | Speed forecast 15, 30 and 60 minutes ahead | M | Verified | Real data and models of the 70/15/15 split: 44 of 44 forecasts in Docker are the same as our code. Times without complete history are refused (TT-096, [58](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/58)) | Yasith |
 | FR-FC-2 | Flow forecast | M | Verified | Real models and data: 30 forecasts for station 400418 in December 2019 worked. A start time with missing history is refused ([68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68)) | Hesara |
 | FR-SEN-1 | Sensor time series with gaps | M | Verified | Real SR-87 files. Missing values stay gaps and are never zero ([68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68), [test_sensor_replay.py](../../tests/test_sensor_replay.py)) | Hesara |
 | FR-CAL-1 | Calibrated against uncalibrated simulation | M | Verified | The page shows the saved result with the fitted settings, both weeks, MAE, RMSE and GEH ([68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68), [report](../research/RQ4_CALIBRATION.md)) | Hesara |
-| FR-CV-1 | Count vehicles in an approved clip | M | Verified | Real model run on 1 January 2027 (TT-096). Upload limits of 200 MB and 5 minutes in [test_video_api.py](../../tests/test_video_api.py) | Gayashan |
+| FR-CV-1 | Count vehicles in an approved clip | M | Verified | Real model runs on 1 and 2 January 2027 (TT-096). The page also counts while the clip plays: 109 vehicles, as in the saved run. Upload limits of 200 MB and 5 minutes in [test_video_api.py](../../tests/test_video_api.py) | Gayashan |
 | FR-CV-2 | Counting accuracy against manual counts | M | Verified | [Result file](../../artifacts/cctv_counting/finetuned/evaluation_test.json), shown on the CCTV page | Gayashan |
 | FR-GPS-1 | Taxi speeds on a map | M | Verified | Three recorded hours compared with the real Porto file (TT-096) | Pasindu |
 | FR-GPS-2 | Travel time for a trip | S | Verified | Real model tested, unknown cells are refused (TT-096) | Pasindu |
-| FR-PLT-1 | Dashboard with source, period and label | M | With limitations | The cards for SUMO & Calibration and the Dataset Explorer still say "No matching evidence loaded", although both pages work | Pasindu |
+| FR-PLT-1 | Dashboard with source, period and label | M | Verified | The two cards without details are fixed ([79](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/79)) and were tested again in Docker (TT-096) | Pasindu |
 | FR-PLT-2 | Model Evaluation page | M | Verified | All 74 saved records of RQ1, RQ2, RQ3, RQ5 and RQ6 are shown with their baselines and limits ([67](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/67)). There are no predicted against actual plots, because no plot data was saved. RQ4 has its own page | Yasith |
 | FR-PLT-3 | Dataset Explorer | M | With limitations | All 13 manifests are shown with source, licence, period and splits ([76](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/76)). The PRD also asks for sample rows. Only the synthetic dataset shows them | Yasith |
 | FR-PLT-4 | Long jobs run in the background | M | Verified | SUMO and CCTV jobs in TT-096, [test_backend_jobs.py](../../tests/test_backend_jobs.py) | Gayashan |
@@ -58,23 +59,23 @@ M = must, S = should, C = stretch.
 | ID | Rule | Status | Evidence and what is missing | Owner |
 |---|---|---|---|---|
 | NFR-1 | Reproducibility | With limitations | `docker compose up` starts the app ([TT-094](TT-094.md), and CI on every change). Every dataset manifest has a source, licence, checksum and split. The saved model selections of RQ1 and RQ5 name no source or licence, these are only in the dataset manifests | All |
-| NFR-2 | Honesty | With limitations | Sections 3 and 4. The report and the slides are not checked yet | Gayashan |
-| NFR-3 | Testing | With limitations | CI passes on `main`. The end-to-end tests of the main journeys are open in draft [66](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/66) (TT-093) | Pasindu |
+| NFR-2 | Honesty | With limitations | Sections 3 and 4. The numbers in the report and the slides match the saved results. Many human checks in the [AI log](../AI_USE.md) are still open | Gayashan |
+| NFR-3 | Testing | Verified | CI passes on `main` at `b368f5d`. The browser tests of the main journeys are merged ([66](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/66), [record](TT-093.md)) | Pasindu |
 | NFR-4 | Security | With limitations | [TT-094](TT-094.md). No `shell=True` in our Python code, and no video, model file or `.env` in Git. On 1 January 2027 Hesara ran Gitleaks 8.30.1 on `main` at `43e022e` and on the history of the remote branches, and it found no leaks. Hesara also checked all 545 tracked files and found no raw GPS data, private CCTV footage, model files or keys. Changes merged after `43e022e` are not covered, so the search must run once more on the final release commit. The website now passes on the "do not store" rule of the CCTV replay ([69](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/69)) | Hesara |
-| NFR-5 | Performance | With limitations | See the table below. The speed forecast is not measured | Gayashan |
+| NFR-5 | Performance | Verified | See the table below. All four actions are under their target on Gayashan's laptop. Other computers were not measured | Gayashan |
 | NFR-6 | Licensing | With limitations | No AGPL found in 619 npm packages and the installed Python packages. `cuda-toolkit`, which comes only with the graphics card version of PyTorch, names no licence: TO CONFIRM | Gayashan |
-| NFR-7 | Accessibility | With limitations | Pages fit a 375 px screen (TT-096). Text contrast, keyboard use and chart legends are checked, and three contrast problems are fixed ([record](ACCESSIBILITY.md)). This is not a full audit. On 1 January 2027 a script measured the text on all nine pages and on the flow, sensor and calibration results. It found one problem: blue buttons are slightly too pale while the mouse is over them (3.76:1, target 4.5:1). The "y = x" chart label is also too pale (3.95:1) | Pasindu |
+| NFR-7 | Accessibility | With limitations | The final design was checked in the light and the dark theme: text contrast, keyboard use and the width of a 375 px screen ([record](ACCESSIBILITY.md)). The pale buttons and the pale chart label are fixed. This is not a full audit, and no screen reader was used | Pasindu |
 
-Times measured on 1 January 2027 on Gayashan's laptop (Windows 11), through the website, without Docker:
+Times measured on 2 January 2027 on Gayashan's laptop (Windows 11), through the website, in Docker with the final design:
 
 | Action | Target | Measured |
 |---|---:|---:|
-| ML estimate, warm, 3 scenarios with 30 requests each | under 200 ms | median 37 to 46 ms, slowest 82 ms |
-| Page load, 9 pages with 4 loads each | under 3 s | 19 to 163 ms |
-| Flow forecast, 30 start times at one station | under 1 s | median 97 ms, slowest 384 ms |
-| Speed forecast | under 1 s | Not measured. The model files are not on this laptop |
+| ML estimate, warm, 30 requests | under 200 ms | median 36 ms, slowest 50 ms |
+| Page load, 9 pages with 3 loads each, without Docker | under 3 s | median 429 ms, slowest 1,394 ms |
+| Flow forecast, 11 stations with 3 start times | under 1 s | median 254 ms, slowest 417 ms |
+| Speed forecast, 11 sensors with 4 start times | under 1 s | median 310 ms, slowest 453 ms |
 
-Page load is the time until the browser's load event. Data that a page requests after that is not included.
+Page load was measured with an empty browser cache. It is the time until the browser's load event. Data that a page requests after that is not included.
 
 ## 3. Test results we may claim
 
@@ -180,14 +181,14 @@ simulation without calibration.
 |---|---|---|
 | 1 | Done: the RQ1 model card names the v2 cases where piecewise interpolation wins ([72](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/72)) | Lasal |
 | 2 | Done: the RQ2 model card is on the About page ([74](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/74)) | Pasindu |
-| 3 | Copy the RQ2 model files and prepared data to the demo laptop, then test the speed forecast and measure its time. The files were not in the shared folder on 1 January 2027 | Yasith, Gayashan |
-| 4 | Done: the README is corrected ([71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71)). Its page table for the finished pages is in open [77](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/77) | Gayashan |
+| 3 | Done: the speed forecast was tested with the real RQ2 files and its time was measured (TT-096) | Yasith, Gayashan |
+| 4 | Done: the README shows the finished pages and the final design ([71](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/71), [77](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/77), [84](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/84)) | Gayashan |
 | 5 | Partly done: the search for secrets found no leaks on `main` at `43e022e` (NFR-4). Run it once more on the final release commit | Hesara |
-| 6 | Partly done: contrast, keyboard use and chart legends are checked ([75](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/75)). Darken the "y = x" label and the blue buttons under the mouse, and check keyboard use on the new pages | Pasindu |
-| 7 | Done: the finished pages are added ([67](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/67), [68](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/68), [76](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/76)). The integration review must still test them together (TT-096) | Gayashan |
-| 8 | Check the claims in the report and slides (TT-098, TT-099) against section 3 | Gayashan |
-| 9 | Show the real source, period and label on the two dashboard cards (FR-PLT-1) | Pasindu |
-| 10 | Decide if other datasets may show sample rows (FR-PLT-3), or keep this as a limit | Yasith |
+| 6 | Done: the pale buttons ([80](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/80)) and the chart label are fixed, and the final design was checked ([record](ACCESSIBILITY.md)) | Pasindu |
+| 7 | Done: all finished pages are added, and the integration review tested them together (TT-096) | Gayashan |
+| 8 | Done: the numbers in the report and slides match section 3, and the report names the limits of section 4. The slides name the main ones. Check again if they change | Gayashan |
+| 9 | Done: the two dashboard cards show source, period and label ([79](https://github.com/gayashan-indrasankha/TrafficTwin-AI/pull/79)) | Pasindu |
+| 10 | Sample rows: only the synthetic dataset shows them. We keep this as a limit unless Yasith decides something else | Yasith |
 
 ## 6. Review
 

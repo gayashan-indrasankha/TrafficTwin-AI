@@ -5,6 +5,8 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 
 import { DataLabelBadge } from "@/components/status/data-label-badge";
 import type { NetworkSpec } from "@/lib/contracts/NetworkSpec";
+import { mapStyle, setMapTheme } from "@/lib/map-style";
+import { useIsDark } from "@/lib/theme";
 import { networkFeatures, selectableEdge } from "./network-data";
 
 type Props = {
@@ -20,6 +22,8 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
   const onSelectRef = useRef(onSelectEdge);
   const [error, setError] = useState<string | null>(null);
   const [roadsReady, setRoadsReady] = useState(false);
+  const dark = useIsDark();
+  const darkRef = useRef(dark);
   const features = useMemo(() => networkFeatures(network), [network]);
 
   useEffect(() => {
@@ -32,18 +36,7 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
       maplibre.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
       const instance = new maplibre.Map({
         container: containerRef.current,
-        style: {
-          version: 8,
-          sources: {
-            osm: {
-              type: "raster",
-              tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-              tileSize: 256,
-              attribution: "© OpenStreetMap contributors",
-            },
-          },
-          layers: [{ id: "osm", type: "raster", source: "osm" }],
-        },
+        style: mapStyle(darkRef.current),
         center: [0, 0],
         zoom: 12,
       });
@@ -57,7 +50,7 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
           type: "line",
           source: "network-edges",
           paint: {
-            "line-color": ["case", ["get", "eligible"], "#1d4ed8", "#64748b"],
+            "line-color": ["case", ["get", "eligible"], "#00856a", "#7c8a86"],
             "line-width": 5,
           },
         });
@@ -66,7 +59,7 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
           type: "line",
           source: "network-edges",
           filter: ["==", ["get", "edgeId"], selectedRef.current ?? ""],
-          paint: { "line-color": "#f97316", "line-width": 9 },
+          paint: { "line-color": "#e8590c", "line-width": 9 },
         });
         const bounds = new maplibre.LngLatBounds();
         for (const feature of features.features) {
@@ -111,20 +104,27 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
   }, [selectedEdgeId]);
 
   useEffect(() => {
+    darkRef.current = dark;
+    setMapTheme(mapRef.current, dark);
+  }, [dark]);
+
+  useEffect(() => {
     onSelectRef.current = onSelectEdge;
   }, [onSelectEdge]);
 
   return (
-    <section aria-label="Network map" className="space-y-3">
-      <div className="flex items-center gap-2 text-sm text-slate-600">
+    <section aria-label="Network map" className="flex h-full flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
         <DataLabelBadge label={network.label} />
         <span>{network.attribution}</span>
       </div>
-      <div ref={containerRef} aria-label="Map with network edges" className="h-80 overflow-hidden rounded-xl border border-slate-200 bg-slate-100" />
-      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="text-sm text-blue-700 underline">© OpenStreetMap contributors</a>
-      {roadsReady && <p role="status" className="text-sm text-slate-600">Network roads loaded</p>}
-      {error && <p role="status" className="text-sm text-amber-800">{error}</p>}
-      <div aria-label="Selectable edges" className="flex flex-wrap gap-2">
+      <div ref={containerRef} aria-label="Map with network edges" className="min-h-80 flex-1 overflow-hidden rounded-control border border-line bg-sunken" />
+      <p className="flex flex-wrap gap-x-4 text-sm text-muted">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="link font-medium">© OpenStreetMap contributors</a>
+        {roadsReady && <span role="status">Network roads loaded</span>}
+      </p>
+      {error && <p role="status" className="text-sm font-medium text-closed-ink">{error}</p>}
+      <div role="group" aria-label="Selectable edges" className="flex max-h-36 flex-wrap gap-2 overflow-y-auto">
         {network.edges.filter((edge) => selectableEdge(network, edge.id)).map((edge) => {
           return (
             <button
@@ -132,7 +132,7 @@ export function NetworkMap({ network, selectedEdgeId = null, onSelectEdge }: Pro
               type="button"
               aria-pressed={selectedEdgeId === edge.id}
               onClick={() => onSelectEdge?.(edge.id)}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium enabled:hover:bg-blue-50 enabled:focus-visible:outline-2 enabled:focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-orange-100 aria-pressed:border-orange-500"
+              className="rounded-[3px] border border-line-strong px-2.5 py-1 text-sm font-semibold tabular-nums hover:bg-sunken aria-pressed:border-closed aria-pressed:bg-closed aria-pressed:text-white dark:aria-pressed:text-[#1b1008]"
             >
               {edge.id}
             </button>

@@ -1,11 +1,14 @@
 """Vehicle counting on approved clips. Owner: Gayashan (TT-054)."""
 
 import threading
+from collections.abc import AsyncIterator
 from typing import Any
 
+import anyio
 from fastapi import APIRouter, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict
+from starlette.concurrency import run_in_threadpool
 
 from backend.app.dependencies import ArtifactsDep, DatabaseDep, JobRunnerDep, SettingsDep
 from backend.app.errors import ApiError
@@ -14,6 +17,8 @@ from backend.app.jobs.runner import JobContext
 from backend.app.services import video
 
 router = APIRouter(tags=["video"])
+# Held while a start checks that the detector is free and takes it. Counting and playing use the same lock, so two
+# starts at the same moment can never both find it free.
 _starting = threading.Lock()
 
 
@@ -51,6 +56,45 @@ async def upload_clip(request: Request, settings: SettingsDep) -> dict[str, str]
     return {"clip_id": clip_id}
 
 
+def _reserve_live_slot(runner: JobRunnerDep) -> bool:
+    with _starting:
+        return not runner.store.has_unfinished("video_analysis") and video.live_slot.acquire(blocking=False)
+
+
+def _refuse_when_busy(runner: JobRunnerDep) -> None:
+    if runner.store.has_unfinished("video_analysis") or video.live_slot.locked():
+        raise ApiError(409, "counting_busy", "Another clip is being counted. Wait until it is finished.")
+
+
+@router.post("/video/live", response_class=StreamingResponse)
+def play_with_detection(
+    body: AnalysisRequest, request: Request, runner: JobRunnerDep, settings: SettingsDep
+) -> StreamingResponse:
+    """Play the approved recording and detect while it plays. The stream format is described at `video.pack`."""
+    if body.clip_id not in video.approved_clips():
+        raise ApiError(422, "unsupported_domain", "Choose a clip from the approved list.")
+    service = video.VideoService(settings.data_dir)
+    service.check_ready(body.clip_id, body.version)
+    _refuse_when_busy(runner)  # an early answer. A count can still start before the stream, so `play` checks again.
+
+    async def stream() -> AsyncIterator[bytes]:
+        messages = service.play(body.clip_id, body.version, lambda: _reserve_live_slot(runner))
+        try:
+            while not await request.is_disconnected():
+                data = await run_in_threadpool(next, messages, None)
+                if data is None:
+                    return
+                yield data
+        finally:
+            # Also when the user closes the page: the detector must stop and become free again.
+            with anyio.CancelScope(shield=True):
+                await run_in_threadpool(messages.close)
+
+    # The pictures can show faces and number plates, so a browser or proxy must not keep a copy.
+    headers = {"Cache-Control": "no-store", "X-Data-Label": "ml_estimate"}
+    return StreamingResponse(stream(), media_type="application/octet-stream", headers=headers)
+
+
 @router.post("/video/analyses", status_code=202)
 def start_video_analysis(
     request: AnalysisRequest, runner: JobRunnerDep, database: DatabaseDep, settings: SettingsDep
@@ -65,10 +109,8 @@ def start_video_analysis(
         database.save_run(result["analysis_id"], job.job_id, request.model_dump(), result)
         return result["analysis_id"]
 
-    # The lock stops two requests at the same moment from both seeing "no job running".
     with _starting:
-        if runner.store.has_unfinished("video_analysis"):
-            raise ApiError(409, "counting_busy", "Another clip is being counted. Wait until it is finished.")
+        _refuse_when_busy(runner)
         return runner.submit("video_analysis", "ml_estimate", work)
 
 

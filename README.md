@@ -4,6 +4,14 @@ A web app that shows recorded traffic, forecasts speed and flow 15, 30 and 60 mi
 
 **Status:** in development. The app starts with one command, and all pages are built. Recorded data is replayed and is never live.
 
+![Dashboard: recorded traffic on SR-87, the six-node test network, taxi speeds in Porto and vehicle counts in Pettah](docs/report/figures/pages/dashboard.png)
+
+_Dashboard with recorded data from separate places. The places are never joined. Data: LargeST (CC BY-NC 4.0), UCI Porto taxi data (CC BY 4.0) and our own video._
+
+![Scenario Simulator with road A-B closed and a model estimate](docs/report/figures/pages/scenario.png)
+
+_Scenario Simulator with road A–B closed. The estimate comes from a trained model (`ml_estimate`), and the page says that a simple baseline was more accurate._
+
 | Page | What works on `main` | Extra files in `TT_DATA_DIR` |
 |---|---|---|
 | Dashboard, About & Reports | Yes | None |

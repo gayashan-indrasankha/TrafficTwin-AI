@@ -1,6 +1,9 @@
 import type { EvaluationArtifact } from "@/lib/contracts/EvaluationArtifact";
 import type { VideoAnalysis } from "@/lib/contracts/VideoAnalysis";
 
+/** One panel of the CCTV page. */
+export const panel = "panel space-y-4 p-5";
+
 /** Seconds in the clip as minutes and seconds, for example 90 -> "1:30". */
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
@@ -36,6 +39,31 @@ export function countTable(counts: VideoAnalysis["counts"]): { classes: string[]
     rows.set(key, row);
   }
   return { classes, rows: [...rows.values()].filter((row) => used.has(`${row.zone_id} ${row.direction}`)) };
+}
+
+/** Totals of one analysis by type, by line and direction, and by interval. Unused directions are left out. */
+export function countSummary(counts: VideoAnalysis["counts"]) {
+  const { classes, rows } = countTable(counts);
+  const types = classes.map((kind) => ({ kind, count: rows.reduce((sum, row) => sum + (row.counts[kind] ?? 0), 0) }));
+  const routes = new Map<string, { zone_id: string; direction: string; count: number }>();
+  for (const row of rows) {
+    const key = `${row.zone_id} ${row.direction}`;
+    const route = routes.get(key) ?? { zone_id: row.zone_id, direction: row.direction, count: 0 };
+    route.count += row.total;
+    routes.set(key, route);
+  }
+  // Built from all counts, so an interval without any vehicle stays visible as 0.
+  const intervals = new Map<number, { start_s: number; end_s: number; counts: Record<string, number>; total: number }>();
+  for (const item of counts) {
+    const part = intervals.get(item.start_s) ?? { start_s: item.start_s, end_s: item.start_s + item.interval_s, counts: {}, total: 0 };
+    part.counts[item.class] = (part.counts[item.class] ?? 0) + item.count;
+    part.total += item.count;
+    intervals.set(item.start_s, part);
+  }
+  return {
+    total: types.reduce((sum, item) => sum + item.count, 0), types, routes: [...routes.values()],
+    intervals: [...intervals.values()].sort((a, b) => a.start_s - b.start_s),
+  };
 }
 
 type Metric = EvaluationArtifact["metrics"][number];

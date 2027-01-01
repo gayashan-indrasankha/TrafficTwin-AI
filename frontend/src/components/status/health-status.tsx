@@ -19,16 +19,16 @@ export function HealthStatus() {
   }, []);
 
   const content = {
-    loading: { icon: LoaderCircle, text: "Checking API", classes: "text-slate-600" },
-    available: { icon: CircleCheck, text: "API connected", classes: "text-emerald-800" },
-    unavailable: { icon: CircleOff, text: "API unavailable", classes: "text-amber-900" },
+    loading: { icon: LoaderCircle, text: "Checking API", classes: "text-muted" },
+    available: { icon: CircleCheck, text: "API connected", classes: "text-link" },
+    unavailable: { icon: CircleOff, text: "API unavailable", classes: "text-closed-ink" },
   }[state];
   const Icon = content.icon;
 
   return (
     <div role="status" aria-live="polite" className={`inline-flex items-center gap-2 text-sm font-medium ${content.classes}`}>
       <Icon aria-hidden="true" className={`size-4 ${state === "loading" ? "animate-spin" : ""}`} />
-      {content.text}
+      <span className="whitespace-nowrap max-sm:sr-only">{content.text}</span>
     </div>
   );
 }
