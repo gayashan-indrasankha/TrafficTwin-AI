@@ -20,6 +20,7 @@ it("extracts only explicit counts, not dates, ratios or demand", () => {
   expect(recordedCounts(manifest.splits.train)).toBe("160 runs");
   expect(recordedCounts("60 points, 600 runs")).toBe("60 points; 600 runs");
   expect(recordedCounts("[2013-07-01, 2013-08-14): 176175 observed trips")).toBe("176175 trips");
+  expect(recordedCounts("2 observed rows with a duplicate ID; 75 observed trips crossing a boundary")).toBe("2 rows; 75 trips");
   expect(recordedCounts("2017-01-01T08:00:00Z/2017-05-08T00:05:00Z")).toBe("Not recorded");
   expect(recordedCounts("70/15/15")).toBe("Not recorded");
   expect(webSource("javascript:alert(1)")).toBe(false);
@@ -60,6 +61,13 @@ it("ignores a delayed response for a previously selected dataset", async () => {
   await screen.findByRole("heading", { name: "synthetic-b" });
   await act(async () => finish(manifest));
   expect(screen.queryByRole("heading", { name: "synthetic-a" })).toBeNull();
+});
+
+it("keeps the manifest when the same dataset is chosen again", async () => {
+  render(<DatasetPage />);
+  await screen.findByRole("heading", { name: "synthetic-a" });
+  fireEvent.change(screen.getByLabelText("Dataset"), { target: { value: "synthetic-a" } });
+  expect(screen.getByRole("heading", { name: "synthetic-a" })).toBeTruthy();
 });
 
 it("shows empty and error states without fabricated datasets", async () => {

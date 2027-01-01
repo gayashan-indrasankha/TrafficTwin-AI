@@ -69,7 +69,7 @@ export function DatasetPage() {
       .catch((issue) => { if (!controller.signal.aborted) { setSampleError(issue instanceof Error ? issue.message : "Sample unavailable"); setSamplePending(false); } });
     return () => controller.abort();
   }, [id]);
-  function select(value: string) { setManifest(null); setSample(null); setSamplePending(true); setError(""); setSampleError(""); setId(value); }
+  function select(value: string) { if (value === id) return; setManifest(null); setSample(null); setSamplePending(true); setError(""); setSampleError(""); setId(value); }
   return <div className="min-w-0 space-y-6">
     <header><h1 className="text-3xl font-bold">Dataset Explorer</h1><p>Sources, licences, periods, splits and permitted samples. Datasets from different places remain separate.</p></header>
     {listError && <ErrorState message={listError} />}

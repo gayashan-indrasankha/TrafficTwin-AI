@@ -1,6 +1,6 @@
 /** Extract explicitly written counts only. Never infer row counts from dates. */
 export function recordedCounts(description: string): string {
-  return [...description.matchAll(/(?:^|[:,]\s*)([\d,]+)\s+(?:(?:observed|simulated|synthetic)\s+)?(runs|trips|rows|points)\b/g)]
+  return [...description.matchAll(/(?:^|[:,;]\s*)([\d,]+)\s+(?:(?:observed|simulated|synthetic)\s+)?(runs|trips|rows|points)\b/g)]
     .map((match) => `${match[1]} ${match[2]}`).join("; ") || "Not recorded";
 }
 
