@@ -45,7 +45,37 @@ and are never replaced with zero.
 
 If a file is missing, the page shows an error message. It never shows an invented number.
 
-<!-- FIGURE: screenshots of the pages, after TA-77. No screenshot of the CCTV replay -->
+### Screenshots
+
+The screenshots were made on 1 January 2027 with the real saved results. The application ran on a laptop without Docker. The video of the CCTV
+page is not shown, because people and number plates can be visible in it.
+
+![Dashboard](figures/pages/dashboard.png)
+
+_Dashboard. Each card shows the source, the period and the label of its data._
+
+![Scenario Simulator](figures/pages/scenario.png)
+
+_Scenario Simulator with the road A-B closed. The estimate is an `ml_estimate`. The page says openly that a simple baseline was more accurate._
+
+![Flow forecast](figures/pages/flow-forecast.png)
+
+_Flow forecast for one sensor on 5 November 2019, 14:00 UTC (`forecast_replay`). This is one example and not a measure of accuracy. Data: LargeST,
+CC BY-NC 4.0._
+
+![GPS page](figures/pages/gps.png)
+
+_Recorded taxi speeds in Porto by area for one hour (`observed`), and an estimated trip time (`ml_estimate`). Data: UCI Porto taxi data, CC BY 4.0. Map: ©
+OpenStreetMap contributors._
+
+![CCTV Analytics](figures/pages/cctv.png)
+
+_CCTV Analytics before a count is started. The table shows the final test of RQ3 (`ml_estimate` compared with `observed` counts)._
+
+![SUMO and Calibration](figures/pages/calibration.png)
+
+_SUMO & Calibration with the results of RQ4 (`simulated` compared with `observed` counts). The page also shows the two stations that became worse. Data: LargeST,
+CC BY-NC 4.0._
 
 ## Safety and privacy
 
@@ -63,7 +93,7 @@ If a file is missing, the page shows an error message. It never shows an invente
 | Python tests on 1 January 2027 | 735 passed, 19 skipped. 18 of these need SUMO and one needs an external file |
 | GitHub checks on `main` | Python tests, website tests, and a Docker build with one real SUMO closure. All passed |
 | Integration review, two rounds | All nine pages tested in Docker. The speed forecast was **not tested with its real files** |
-| Problems found in the integration review | 9 in total: 7 fixed, 2 open (TO CONFIRM before the final version) |
+| Problems found in the integration review | 9 in total, all fixed. The last two corrections were tested without Docker. Test in Docker: TO CONFIRM |
 
 The tests show that the software works. They do not show how accurate a model is. Section 13 does this.
 
